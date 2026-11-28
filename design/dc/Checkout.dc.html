@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 16px 0">
+
+  <header style="display:flex;align-items:center;gap:12px;height:46px">
+    <a href="Cart.dc.html" aria-label="Back to bag" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Checkout</h1>
+  </header>
+
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+    <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg></span>
+    <div style="flex:1;min-width:0">
+      <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Deliver to</p>
+      <p style="margin:4px 0 0;font-size:15px;font-weight:600">Nusrat Jahan</p>
+      <p style="margin:2px 0 0;font-size:13.5px;line-height:1.4;color:#4F5E57">House 27, Road 9A, Dhanmondi, Dhaka 1209</p>
+      <p class="m" style="margin:4px 0 0;font-size:11.5px;color:#4F5E57">+880 17•• •••482</p>
+    </div>
+    <button style="font-size:13.5px;font-weight:600;padding:4px 0 8px 8px;text-decoration:underline">Change</button>
+  </section>
+
+  <p class="m" style="margin:18px 4px 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Delivery slot</p>
+  <div role="radiogroup" aria-label="Delivery slot" style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{ s.on }}" onClick="{{ s.pick }}" style="height:58px;border-radius:18px;background:{{ s.bg }};color:{{ s.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .2s">
+        <span style="font-size:13px;font-weight:600">{{ s.day }}</span>
+        <span class="m" style="font-size:11px;color:{{ s.sub }}">{{ s.time }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <p class="m" style="margin:18px 4px 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Pay with</p>
+  <div role="radiogroup" aria-label="Payment method" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <sc-for list="{{ pays }}" as="p" hint-placeholder-count="4">
+      <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="width:100%;height:56px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ p.line }}">
+        <span style="width:38px;height:38px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ p.wallet }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg></sc-if>
+          <sc-if value="{{ p.card }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg></sc-if>
+          <sc-if value="{{ p.cash }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6.5 10v4M17.5 10v4"></path></svg></sc-if>
+        </span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">{{ p.name }}</span><span style="display:block;font-size:12px;color:#4F5E57">{{ p.desc }}</span></span>
+        <span style="width:22px;height:22px;flex:none;border-radius:50%;box-shadow:{{ p.dot }};transition:box-shadow .2s"></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:12px;background:#FFFFFF;border-radius:22px;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px 0 12px">
+    <span style="display:flex">
+      <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:36px;height:36px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 0 0 2px #FFFFFF">
+      <img src="/_blob/87999754119adae0ce868335f0477896" alt="" style="width:36px;height:36px;border-radius:12px;object-fit:cover;display:block;margin-left:-10px;box-shadow:0 0 0 2px #FFFFFF">
+      <img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:36px;height:36px;border-radius:12px;object-fit:cover;display:block;margin-left:-10px;box-shadow:0 0 0 2px #FFFFFF">
+    </span>
+    <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">3 items</span><span style="display:block;font-size:12px;color:#4F5E57">Delivery free · Plus saved ৳330</span></span>
+    <span class="d" style="font-size:20px;font-weight:700;letter-spacing:-.02em">৳4,920</span>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:102px;background:#E8ECE4;box-sizing:border-box;padding:14px 16px 0">
+    <a href="OrderTracking.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>{{ cta }}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const slot = st.slot || 'm1';
+    const pay = st.pay || 'bkash';
+    const S = [
+      { k: 't1', day: 'Today', time: '20:00–22:00' },
+      { k: 'm1', day: 'Tomorrow', time: '10:00–13:00' },
+      { k: 'm2', day: 'Tomorrow', time: '16:00–19:00' }
+    ];
+    const P = [
+      { k: 'bkash', name: 'bKash', desc: 'Pay from your bKash wallet', icon: 'wallet', cta: 'Pay ৳4,920 with bKash' },
+      { k: 'nagad', name: 'Nagad', desc: 'Pay from your Nagad wallet', icon: 'wallet', cta: 'Pay ৳4,920 with Nagad' },
+      { k: 'card', name: 'Card', desc: 'Visa •••• 4421', icon: 'card', cta: 'Pay ৳4,920 by card' },
+      { k: 'cod', name: 'Cash on delivery', desc: 'Pay the rider in cash', icon: 'cash', cta: 'Place order · ৳4,920' }
+    ];
+    const cur = P.find((p) => p.k === pay);
+    return {
+      slots: S.map((s) => {
+        const on = s.k === slot;
+        return {
+          day: s.day, time: s.time, on: on,
+          bg: on ? '#10261F' : '#FFFFFF',
+          fg: on ? '#FFFFFF' : '#10261F',
+          sub: on ? '#A9BDB3' : '#4F5E57',
+          pick: () => this.setState({ slot: s.k })
+        };
+      }),
+      pays: P.map((p, i) => {
+        const on = p.k === pay;
+        return {
+          name: p.name, desc: p.desc, on: on,
+          wallet: p.icon === 'wallet', card: p.icon === 'card', cash: p.icon === 'cash',
+          dot: on ? 'inset 0 0 0 7px #10261F' : 'inset 0 0 0 1.5px #8C9A93',
+          line: i < P.length - 1 ? '0 1px 0 #E3E8DF' : 'none',
+          pick: () => this.setState({ pay: p.k })
+        };
+      }),
+      cta: cur.cta
+    };
+  }
+}
+</script>
+</body>
+</html>

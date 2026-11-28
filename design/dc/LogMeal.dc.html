@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log a meal — dinner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4">
+
+  <div aria-hidden="true" style="position:absolute;inset:0;padding:56px 20px 0;box-sizing:border-box">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="width:46px;height:46px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 2px #E8ECE4,0 0 0 4px #10261F"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block"></span>
+      <span style="width:38px;height:38px;border-radius:50%;overflow:hidden;display:block"><img src="/_blob/2649ccc4bfbed6ebcaac91a4d5b01dbd" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span style="width:38px;height:38px;border-radius:50%;overflow:hidden;display:block"><img src="/_blob/b71b24622559f378a0442c2419918355" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+    </div>
+    <p class="m" style="margin:24px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Saturday · 28 Nov · 17:42</p>
+    <p class="d" style="margin:6px 0 0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti's day</p>
+  </div>
+  <a href="Today.dc.html" aria-label="Close and go back to Today" style="position:absolute;inset:0;background:rgba(16,38,31,.55)"></a>
+
+  <section role="dialog" aria-label="Log dinner" style="position:absolute;left:0;right:0;bottom:0;height:640px;background:#FFFFFF;border-radius:30px 30px 0 0;padding:10px 20px 0;box-sizing:border-box">
+    <div style="width:40px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></div>
+
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Log · Mishti</span>
+      <a href="Today.dc.html" aria-label="Close" style="width:36px;height:36px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    </div>
+    <h1 class="d" style="margin:4px 0 0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.035em">Log dinner · <span class="m" style="font-size:24px;font-weight:500;letter-spacing:0">18:30</span></h1>
+
+    <div style="margin-top:14px;background:#E8ECE4;border-radius:18px;padding:10px;display:flex;align-items:center;gap:12px">
+      <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Salmon and Pea dry kibble" style="width:54px;height:54px;border-radius:14px;object-fit:cover;display:block;flex:none">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Salmon &amp; Pea Adult Dry</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">Dry · from her plan · chicken-free</span></span>
+      <button style="height:34px;padding:0 12px;border-radius:17px;background:#FFFFFF;font-size:13px;font-weight:600">Change</button>
+    </div>
+
+    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <p style="margin:0;font-size:15px;font-weight:600">Portion</p>
+        <p class="m" style="margin:2px 0 0;font-size:11px;color:#4F5E57">Plan 40 g · ≈ {{ kcal }} kcal</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;background:#E8ECE4;border-radius:28px;padding:5px">
+        <button aria-label="Less, 5 grams" onClick="{{ dec }}" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <span class="d" aria-live="polite" style="min-width:74px;text-align:center;font-size:26px;font-weight:700;letter-spacing:-.03em">{{ grams }}<span style="font-size:14px;font-weight:500"> g</span></span>
+        <button aria-label="More, 5 grams" onClick="{{ inc }}" style="width:44px;height:44px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </div>
+    </div>
+
+    <p style="margin:18px 0 0;font-size:15px;font-weight:600">How much did she eat?</p>
+    <div role="radiogroup" aria-label="How much did she eat" style="margin-top:8px;height:46px;border-radius:23px;background:#E8ECE4;padding:4px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+      <sc-for list="{{ eats }}" as="e" hint-placeholder-count="4">
+        <button role="radio" aria-checked="{{ e.on }}" onClick="{{ e.pick }}" style="border-radius:19px;font-size:14px;font-weight:600;background:{{ e.bg }};color:{{ e.fg }};transition:background .2s">{{ e.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px">
+      <button style="height:84px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:#4F5E57;border:1.5px dashed #8C9A93;box-sizing:border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Add photo</button>
+      <label style="height:84px;border-radius:18px;background:#E8ECE4;padding:12px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+        <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Note</span>
+        <input type="text" placeholder="Anything unusual? Left some, vomited…" style="border:0;outline:0;background:transparent;font-size:14.5px;width:100%">
+      </label>
+    </div>
+
+    <div style="margin-top:14px;display:flex;align-items:center;gap:10px">
+      <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+      <span style="flex:1;font-size:13.5px;color:#4F5E57">Logged by <strong style="color:#10261F;font-weight:600">Nusrat</strong> · now, 17:42</span>
+      <button style="font-size:13.5px;font-weight:600;padding:6px 0">Change</button>
+    </div>
+
+    <a href="Today.dc.html" style="position:absolute;left:20px;right:20px;bottom:30px;height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Save · marks dinner done</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const grams = st.grams === undefined ? 40 : st.grams;
+    const ate = st.ate || 'All';
+    const eats = ['All', 'Most', 'Some', 'None'].map((label) => {
+      const on = label === ate;
+      return {
+        label: label,
+        on: on,
+        bg: on ? '#10261F' : 'transparent',
+        fg: on ? '#FFFFFF' : '#4F5E57',
+        pick: () => this.setState({ ate: label })
+      };
+    });
+    return {
+      grams: grams,
+      kcal: Math.round(grams * 3.7),
+      dec: () => this.setState({ grams: Math.max(5, grams - 5) }),
+      inc: () => this.setState({ grams: Math.min(120, grams + 5) }),
+      eats: eats
+    };
+  }
+}
+</script>
+</body>
+</html>

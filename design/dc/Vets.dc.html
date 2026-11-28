@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find a vet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+
+  <header style="display:flex;align-items:center;justify-content:space-between;height:46px">
+    <h1 class="d" style="margin:0;font-size:36px;line-height:1;font-weight:750;letter-spacing:-.04em">Vets</h1>
+    <a href="Membership.dc.html" style="height:34px;padding:0 12px;border-radius:17px;background:#FBE7BC;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><span class="m" style="font-size:10.5px;letter-spacing:.1em">PLUS</span>2 live consults left</a>
+  </header>
+
+  <label style="margin-top:12px;height:50px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+    <input type="search" aria-label="Search vets" placeholder="Symptom, specialty or clinic" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px">
+  </label>
+
+  <div style="margin-top:10px;display:flex;gap:8px;overflow:hidden">
+    <button aria-pressed="true" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D"></span>Available now</button>
+    <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Feline</button>
+    <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Behaviour</button>
+    <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Nutrition</button>
+  </div>
+
+  <section style="margin-top:14px;background:#10261F;color:#F1F4EE;border-radius:26px;padding:18px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#F3B33D;display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 4px rgba(243,179,61,.25)"></span>Live in about 3 min</span>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#1D3B30;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;color:#DDE6E0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saw Mishti in Aug</span>
+    </div>
+    <a href="VetProfile.dc.html" style="margin-top:14px;display:flex;align-items:center;gap:14px;color:#F1F4EE">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Dr. Farhana Rahman" style="width:66px;height:66px;flex:none;border-radius:22px;object-fit:cover;object-position:50% 15%;display:block">
+      <span style="min-width:0">
+        <span style="display:block;font-size:18px;font-weight:600">Dr. Farhana Rahman</span>
+        <span style="display:block;margin-top:2px;font-size:13px;color:#A9BDB3">Feline medicine · 11 yrs</span>
+        <span class="m" style="margin-top:5px;font-size:11.5px;display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.9 <span style="color:#A9BDB3">· 312 reviews</span></span>
+      </span>
+    </a>
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+      <button aria-pressed="true" style="height:38px;border-radius:12px;background:#F3B33D;color:#10261F;font-size:13.5px;font-weight:600">Now</button>
+      <button aria-pressed="false" class="m" style="height:38px;border-radius:12px;box-shadow:inset 0 0 0 1px #3A584C;color:#F1F4EE;font-size:13px">18:20</button>
+      <button aria-pressed="false" class="m" style="height:38px;border-radius:12px;box-shadow:inset 0 0 0 1px #3A584C;color:#F1F4EE;font-size:13px">18:40</button>
+      <button aria-pressed="false" class="m" style="height:38px;border-radius:12px;box-shadow:inset 0 0 0 1px #3A584C;color:#F1F4EE;font-size:13px">19:00</button>
+    </div>
+    <a href="WaitingRoom.dc.html" style="margin-top:12px;height:52px;border-radius:26px;background:#FFFFFF;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="M16 10.5l5-3v9l-5-3z"></path></svg>Start video consult</a>
+    <p style="margin:8px 0 0;text-align:center;font-size:12px;color:#A9BDB3"><span style="text-decoration:line-through">৳600</span> Included in Plus · passport shared when you join</p>
+  </section>
+
+  <div style="margin-top:18px;display:flex;align-items:baseline;justify-content:space-between">
+    <h2 style="margin:0;font-size:17px;font-weight:600">Later</h2>
+    <span class="m" style="font-size:11px;color:#4F5E57">Video ৳600 · clinic ৳1,000</span>
+  </div>
+
+  <a href="VetProfile.dc.html" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
+    <img src="/_blob/fdd9d93399732253d9ca35bb6fc6d81d" alt="Dr. Tanvir Hossain" style="width:56px;height:56px;flex:none;border-radius:18px;object-fit:cover;object-position:50% 20%;display:block">
+    <span style="flex:1;min-width:0">
+      <span style="display:block;font-size:15.5px;font-weight:600">Dr. Tanvir Hossain</span>
+      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Nutrition · video or clinic</span>
+    </span>
+    <span style="text-align:right">
+      <span class="m" style="display:block;font-size:13px;font-weight:500">19:30</span>
+      <span style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">Today</span>
+    </span>
+  </a>
+
+  <a href="VetProfile.dc.html" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
+    <img src="/_blob/677d3a269ee8eb59e6f1588843fb214e" alt="Dr. Sadia Karim" style="width:56px;height:56px;flex:none;border-radius:18px;object-fit:cover;object-position:50% 18%;display:block">
+    <span style="flex:1;min-width:0">
+      <span style="display:block;font-size:15.5px;font-weight:600">Dr. Sadia Karim</span>
+      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Behaviour · video</span>
+    </span>
+    <span style="text-align:right">
+      <span class="m" style="display:block;font-size:13px;font-weight:500">10:00</span>
+      <span style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">Tomorrow</span>
+    </span>
+  </a>
+
+  <nav aria-label="Main" style="position:absolute;left:16px;right:16px;bottom:22px;height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+    <a href="Today.dc.html" aria-label="Today" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></a>
+    <a href="Journal.dc.html" aria-label="Journal" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"></path><path d="M8.5 8h6M8.5 12h4"></path></svg></a>
+    <a href="Sense.dc.html" aria-label="Sense" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></a>
+    <a href="Vets.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a5.5 5.5 0 0 0 11 0V3"></path><path d="M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"></path><circle cx="19.5" cy="10.8" r="2"></circle></svg>Vets</a>
+    <a href="Shop.dc.html" aria-label="Shop" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "tend-petcare-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "screens": "node scripts/convert-dc.mjs",
+    "predev": "node scripts/convert-dc.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/convert-dc.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "parse5": "^7.3.0",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 16px 0">
+
+  <header style="display:flex;align-items:center;gap:12px;height:46px">
+    <a href="Profile.dc.html" aria-label="Back to account" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="margin:0;font-size:32px;line-height:1;font-weight:750;letter-spacing:-.04em">Notifications</h1>
+  </header>
+  <p style="margin:10px 4px 0;font-size:13.5px;color:#4F5E57">For Mishti, Lalu and Tia on this phone.</p>
+
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <div style="height:60px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Routine reminders</span><span style="display:block;font-size:12px;color:#4F5E57">15 min before each task</span></span>
+      <button role="switch" aria-checked="{{ routine.on }}" aria-label="Routine reminders" onClick="{{ routine.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ routine.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ routine.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="height:60px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#C3B4F4"></span>Sense insights</span><span style="display:block;font-size:12px;color:#4F5E57">Only important ones</span></span>
+      <button role="switch" aria-checked="{{ sense.on }}" aria-label="Sense insights" onClick="{{ sense.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ sense.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ sense.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="height:60px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Vet &amp; bookings</span><span style="display:block;font-size:12px;color:#4F5E57">Reminders, notes, prescriptions</span></span>
+      <button role="switch" aria-checked="{{ vet.on }}" aria-label="Vet and bookings" onClick="{{ vet.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ vet.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ vet.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="height:60px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Orders &amp; delivery</span><span style="display:block;font-size:12px;color:#4F5E57">Dispatch, rider on the way, arrival</span></span>
+      <button role="switch" aria-checked="{{ orders.on }}" aria-label="Orders and delivery" onClick="{{ orders.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ orders.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ orders.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="height:60px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Household activity</span><span style="display:block;font-size:12px;color:#4F5E57">When Arif logs a task or books a vet</span></span>
+      <button role="switch" aria-checked="{{ household.on }}" aria-label="Household activity" onClick="{{ household.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ household.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ household.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="height:60px;display:flex;align-items:center;gap:12px">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Offers</span><span style="display:block;font-size:12px;color:#4F5E57">Member deals, at most weekly</span></span>
+      <button role="switch" aria-checked="{{ offers.on }}" aria-label="Offers" onClick="{{ offers.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ offers.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ offers.x }});transition:transform .2s"></span></button>
+    </div>
+  </section>
+
+  <section style="margin-top:12px;background:#10261F;color:#F1F4EE;border-radius:22px;padding:14px 16px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Quiet hours</span><span class="m" style="display:block;font-size:13px;margin-top:2px">23:00 – 07:00</span></span>
+      <button role="switch" aria-checked="{{ quiet.on }}" aria-label="Quiet hours" onClick="{{ quiet.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ quiet.darkBg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:{{ quiet.knob }};transform:translateX({{ quiet.x }});transition:transform .2s"></span></button>
+    </div>
+    <p style="margin:10px 0 0;font-size:12.5px;color:#A9BDB3">Urgent health alerts still come through.</p>
+  </section>
+
+  <p class="m" style="margin:16px 4px 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Send them by</p>
+  <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <button aria-pressed="{{ push.on }}" onClick="{{ push.toggle }}" style="height:46px;border-radius:23px;background:{{ push.chipBg }};color:{{ push.chipFg }};box-shadow:{{ push.ring }};font-size:14px;font-weight:600;transition:background .2s">Push</button>
+    <button aria-pressed="{{ sms.on }}" onClick="{{ sms.toggle }}" style="height:46px;border-radius:23px;background:{{ sms.chipBg }};color:{{ sms.chipFg }};box-shadow:{{ sms.ring }};font-size:14px;font-weight:600;transition:background .2s">SMS</button>
+    <button aria-pressed="{{ email.on }}" onClick="{{ email.toggle }}" style="height:46px;border-radius:23px;background:{{ email.chipBg }};color:{{ email.chipFg }};box-shadow:{{ email.ring }};font-size:14px;font-weight:600;transition:background .2s">Email</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const defaults = { routine: true, sense: true, vet: true, orders: true, household: false, offers: false, quiet: true, push: true, sms: true, email: false };
+    const sw = (k) => {
+      const on = st[k] === undefined ? defaults[k] : st[k];
+      return {
+        on: on,
+        bg: on ? '#10261F' : '#C9D2C5',
+        darkBg: on ? '#F3B33D' : '#2E4A3F',
+        knob: on ? '#10261F' : '#A9BDB3',
+        x: on ? '20px' : '0px',
+        chipBg: on ? '#10261F' : '#FFFFFF',
+        chipFg: on ? '#FFFFFF' : '#10261F',
+        ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+        toggle: () => this.setState({ [k]: !on })
+      };
+    };
+    const out = {};
+    Object.keys(defaults).forEach((k) => { out[k] = sw(k); });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

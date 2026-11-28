@@ -1,0 +1,20 @@
+/* Keep this minimal: the generated screens carry their own scoped styles and
+   rely on default browser margins and box sizing, exactly like the design files. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #e8ece4;
+  color: #10261f;
+  font-family: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #f3b33d;
+  color: #10261f;
+}

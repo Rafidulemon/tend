@@ -1,0 +1,226 @@
+import Link from 'next/link';
+import { FramedScreen, ScreenThumb } from '@/components/ScreenThumb';
+import { ScaleToFit } from '@/components/ScaleToFit';
+import { ScreenView } from '@/proto/ScreenView';
+import { FLOWS, ORDER, SCREENS, TOUR, toSlug } from '@/proto/registry';
+import s from './page.module.css';
+
+const FEATURES = [
+  {
+    screen: 'Today',
+    eyebrow: 'Daily care',
+    title: 'A day you can read at a glance',
+    body: 'A 24-hour care ring replaces the usual feed. Done, next and later are positions on a clock, and the next task always sits in the middle with one button to log it.',
+    points: ['Shared by the whole household', 'Reminders for food, litter, walks and medicine'],
+  },
+  {
+    screen: 'Passport',
+    eyebrow: 'Pet profile',
+    title: 'A passport any vet can trust',
+    body: 'Identity, microchip, vitals and vaccines shown as stamps. A dose that’s coming due turns persimmon, and one tap shares the passport before a consult.',
+    points: ['Built during a four-step onboarding', 'Vaccine cards are scanned, not typed'],
+  },
+  {
+    screen: 'SenseChat',
+    eyebrow: 'Sense · AI',
+    title: 'AI that shows its working',
+    body: 'Every Sense suggestion says why — “Passport › Health stamps” — and offers one clear next step. Lilac is reserved for AI, so it’s never confused with a vet’s advice.',
+    points: ['Answers grounded in the pet’s own records', 'Local questions too: “What about ilish?”'],
+  },
+  {
+    screen: 'Live',
+    eyebrow: 'Live vets',
+    title: 'A vet in minutes, included in Plus',
+    body: 'Book a clinic visit priced in ৳ or start a video consult. The vet’s notes become routine tasks and a shopping list while you talk.',
+    points: ['Passport and journal shared automatically', 'Summary, plan and re-check after the call'],
+  },
+  {
+    screen: 'Product',
+    eyebrow: 'Shop',
+    title: 'A shop that knows what she eats',
+    body: 'Running-low alerts come from the meal log, and every product is checked against the pet’s age, allergies and weight before you buy.',
+    points: ['Auto-replenish timed to real portions', 'Member prices for Plus'],
+  },
+  {
+    screen: 'Checkout',
+    eyebrow: 'Made for Bangladesh',
+    title: 'Pay the way people actually pay',
+    body: 'Phone sign-up with +880, prices in ৳, bKash, Nagad, card or cash on delivery, Dhaka delivery slots and an English / বাংলা switch.',
+    points: ['Bangladeshi names, places and vets', 'Bengali-ready type for ৳ and বাংলা'],
+  },
+];
+
+const Arrow = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+export default function Home() {
+  return (
+    <div className={s.page}>
+      <header className={s.nav}>
+        <Link href="/" className={s.brand}>
+          tend<span className={s.dot} />
+        </Link>
+        <nav className={s.navLinks} aria-label="Sections">
+          <a href="#features">Features</a>
+          <a href="#flows">All screens</a>
+          <a href="#design">Design language</a>
+        </nav>
+        <Link href="/prototype/today" className={s.navCta}>
+          Open prototype
+        </Link>
+      </header>
+
+      <section className={s.hero}>
+        <div className={s.heroText}>
+          <p className={s.eyebrow}>Product prototype · Bangladesh · v0.2</p>
+          <h1 className={s.heroTitle}>
+            Pet care,
+            <br />
+            kept in time.
+          </h1>
+          <p className={s.heroLead}>
+            Tend brings pet profiles, daily routines, AI guidance, live vet consults and a pet shop that knows what your pet eats into one calm
+            app. Every screen below is clickable.
+          </p>
+          <div className={s.heroActions}>
+            <Link href="/prototype/welcome?tour=1" className={s.btnPrimary}>
+              Start the guided demo <Arrow />
+            </Link>
+            <Link href="/prototype/welcome" className={s.btnGhost}>
+              Explore freely
+            </Link>
+          </div>
+          <dl className={s.stats}>
+            <div>
+              <dt>{ORDER.length}</dt>
+              <dd>screens</dd>
+            </div>
+            <div>
+              <dt>{FLOWS.length}</dt>
+              <dd>flows</dd>
+            </div>
+            <div>
+              <dt>{TOUR.length}</dt>
+              <dd>tour steps</dd>
+            </div>
+            <div>
+              <dt>৳</dt>
+              <dd>BDT prices</dd>
+            </div>
+          </dl>
+        </div>
+        <div className={s.heroPhones}>
+          <Link href="/prototype/passport" className={s.heroBack} aria-label="Open the pet passport screen">
+            <FramedScreen name="Passport" className={s.sizeBack} />
+          </Link>
+          <Link href="/prototype/today" className={s.heroFront} aria-label="Open the Today screen">
+            <FramedScreen name="Today" className={s.sizeFront} />
+          </Link>
+        </div>
+      </section>
+
+      <section className={s.how} aria-label="How to demo">
+        <div className={s.howCard}>
+          <span className={s.howNum}>01</span>
+          <h2>Guided tour</h2>
+          <p>A {TOUR.length}-step story with captions: Nusrat signs up, cares for Mishti, books a vet, joins a live consult and pays with bKash.</p>
+        </div>
+        <div className={s.howCard}>
+          <span className={s.howNum}>02</span>
+          <h2>Free explore</h2>
+          <p>Every screen in a sidebar, grouped by flow. Use ← → to step through, or tap through the app like a real user.</p>
+        </div>
+        <div className={s.howCard}>
+          <span className={s.howNum}>03</span>
+          <h2>Present mode</h2>
+          <p>
+            <kbd>P</kbd> hides everything but the phone, <kbd>F</kbd> goes fullscreen, <kbd>H</kbd> highlights what’s tappable. Works on a phone too.
+          </p>
+        </div>
+      </section>
+
+      <section id="features" className={s.features}>
+        {FEATURES.map((f, i) => (
+          <article key={f.screen} className={s.feature} data-flip={i % 2 === 1 ? '' : undefined}>
+            <Link href={`/prototype/${toSlug(f.screen)}`} className={s.featurePhone} aria-label={`Open ${SCREENS[f.screen].title} in the prototype`}>
+              <FramedScreen name={f.screen} className={s.sizeFeature} />
+            </Link>
+            <div className={s.featureText}>
+              <p className={s.eyebrowDark}>{f.eyebrow}</p>
+              <h2 className={s.featureTitle}>{f.title}</h2>
+              <p className={s.featureBody}>{f.body}</p>
+              <ul className={s.points}>
+                {f.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <Link href={`/prototype/${toSlug(f.screen)}`} className={s.textLink}>
+                Open in prototype <Arrow />
+              </Link>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="flows" className={s.flows}>
+        <div className={s.sectionHead}>
+          <p className={s.eyebrowDark}>All screens</p>
+          <h2 className={s.sectionTitle}>Five flows, {ORDER.length} screens</h2>
+        </div>
+        {FLOWS.map((f) => (
+          <div key={f.id} className={s.flow}>
+            <div className={s.flowHead}>
+              <div>
+                <h3 className={s.flowTitle}>{f.title}</h3>
+                <p className={s.flowBlurb}>{f.blurb}</p>
+              </div>
+              <Link href={`/prototype/${toSlug(f.screens[0])}`} className={s.textLink}>
+                Play this flow <Arrow />
+              </Link>
+            </div>
+            <div className={s.thumbRow}>
+              {f.screens.map((n) => (
+                <div key={n} className={s.thumbCard}>
+                  <ScreenThumb name={n} zoom={0.36} />
+                  <p className={s.thumbLabel}>
+                    <span>{String(ORDER.indexOf(n) + 1).padStart(2, '0')}</span> {SCREENS[n].title}
+                  </p>
+                  <Link href={`/prototype/${toSlug(n)}`} className={s.thumbLink} aria-label={`Open ${SCREENS[n].title}`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section id="design" className={s.design}>
+        <div className={s.sectionHead}>
+          <p className={s.eyebrowLight}>Design language</p>
+          <h2 className={s.sectionTitleLight}>Moss &amp; Marigold</h2>
+          <p className={s.designLead}>
+            Pine ink and sage for calm, marigold for care moments, lilac only for AI, persimmon only when something is overdue. Bricolage Grotesque
+            for names and numbers, Instrument Sans for reading, DM Mono for records.
+          </p>
+        </div>
+        <div className={s.board} inert>
+          <ScaleToFit width={2270} height={844}>
+            <ScreenView name="Main" mode="static" />
+          </ScaleToFit>
+        </div>
+      </section>
+
+      <footer className={s.footer}>
+        <p>
+          <strong>Tend</strong> — concept prototype. Names, prices and data are samples. Photos from Unsplash (free licence); people shown are
+          stock models standing in for personas.
+        </p>
+        <Link href="/prototype/welcome?tour=1" className={s.btnPrimary}>
+          Start the guided demo <Arrow />
+        </Link>
+      </footer>
+    </div>
+  );
+}

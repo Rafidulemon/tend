@@ -1,0 +1,63 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-28T09:00:00Z" },
+  "title": "PetCare App UI",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 2270, "h": 844, "title": "Design language", "radius": 28 },
+
+    "Welcome.dc.html": { "x": 0, "y": 1244, "w": 390, "h": 844, "title": "01 Welcome", "is_interactive": true, "radius": 44 },
+    "SignUp.dc.html": { "x": 470, "y": 1244, "w": 390, "h": 844, "title": "02 Create account", "is_interactive": true, "radius": 44 },
+    "Onboarding.dc.html": { "x": 940, "y": 1244, "w": 390, "h": 844, "title": "03 Onboarding · species", "is_interactive": true, "radius": 44 },
+    "OnboardBasics.dc.html": { "x": 1410, "y": 1244, "w": 390, "h": 844, "title": "04 Onboarding · basics", "is_interactive": true, "radius": 44 },
+    "OnboardHealth.dc.html": { "x": 1880, "y": 1244, "w": 390, "h": 844, "title": "05 Onboarding · health", "is_interactive": true, "radius": 44 },
+    "OnboardRoutine.dc.html": { "x": 2350, "y": 1244, "w": 390, "h": 844, "title": "06 Onboarding · routine", "is_interactive": true, "radius": 44 },
+    "Passport.dc.html": { "x": 2820, "y": 1244, "w": 390, "h": 844, "title": "07 Pet passport", "is_interactive": true, "radius": 44 },
+
+    "Today.dc.html": { "x": 0, "y": 2488, "w": 390, "h": 844, "title": "08 Today · day ring", "is_interactive": true, "radius": 44 },
+    "LogMeal.dc.html": { "x": 470, "y": 2488, "w": 390, "h": 844, "title": "09 Log a meal", "is_interactive": true, "radius": 44 },
+    "Notifications.dc.html": { "x": 940, "y": 2488, "w": 390, "h": 844, "title": "10 Inbox", "is_interactive": true, "radius": 44 },
+    "Routine.dc.html": { "x": 1410, "y": 2488, "w": 390, "h": 844, "title": "11 Routine editor", "is_interactive": true, "radius": 44 },
+    "Journal.dc.html": { "x": 1880, "y": 2488, "w": 390, "h": 844, "title": "12 Journal · activity", "is_interactive": true, "radius": 44 },
+    "Health.dc.html": { "x": 2350, "y": 2488, "w": 390, "h": 844, "title": "13 Health records", "is_interactive": true, "radius": 44 },
+    "MyPets.dc.html": { "x": 2820, "y": 2488, "w": 390, "h": 844, "title": "14 Your pets", "is_interactive": true, "radius": 44 },
+
+    "Sense.dc.html": { "x": 0, "y": 3732, "w": 390, "h": 844, "title": "15 Sense · AI care", "is_interactive": true, "radius": 44 },
+    "SenseChat.dc.html": { "x": 470, "y": 3732, "w": 390, "h": 844, "title": "16 Sense · ask", "is_interactive": true, "radius": 44 },
+    "Vets.dc.html": { "x": 940, "y": 3732, "w": 390, "h": 844, "title": "17 Find a vet", "is_interactive": true, "radius": 44 },
+    "VetProfile.dc.html": { "x": 1410, "y": 3732, "w": 390, "h": 844, "title": "18 Vet profile · booking", "is_interactive": true, "radius": 44 },
+    "Booked.dc.html": { "x": 1880, "y": 3732, "w": 390, "h": 844, "title": "19 Booking confirmed", "is_interactive": true, "radius": 44 },
+    "WaitingRoom.dc.html": { "x": 2350, "y": 3732, "w": 390, "h": 844, "title": "20 Waiting room", "is_interactive": true, "radius": 44 },
+    "Live.dc.html": { "x": 2820, "y": 3732, "w": 390, "h": 844, "title": "21 Live consult", "is_interactive": true, "radius": 44 },
+    "ConsultSummary.dc.html": { "x": 3290, "y": 3732, "w": 390, "h": 844, "title": "22 Consult summary", "is_interactive": true, "radius": 44 },
+
+    "Shop.dc.html": { "x": 0, "y": 4976, "w": 390, "h": 844, "title": "23 Shop", "is_interactive": true, "radius": 44 },
+    "Category.dc.html": { "x": 470, "y": 4976, "w": 390, "h": 844, "title": "24 Category · cat food", "is_interactive": true, "radius": 44 },
+    "Product.dc.html": { "x": 940, "y": 4976, "w": 390, "h": 844, "title": "25 Product · fit check", "is_interactive": true, "radius": 44 },
+    "Cart.dc.html": { "x": 1410, "y": 4976, "w": 390, "h": 844, "title": "26 Bag", "is_interactive": true, "radius": 44 },
+    "Checkout.dc.html": { "x": 1880, "y": 4976, "w": 390, "h": 844, "title": "27 Checkout", "is_interactive": true, "radius": 44 },
+    "OrderTracking.dc.html": { "x": 2350, "y": 4976, "w": 390, "h": 844, "title": "28 Order tracking", "is_interactive": true, "radius": 44 },
+
+    "Profile.dc.html": { "x": 0, "y": 6220, "w": 390, "h": 844, "title": "29 Profile", "is_interactive": true, "radius": 44 },
+    "NotificationSettings.dc.html": { "x": 470, "y": 6220, "w": 390, "h": 844, "title": "30 Notification settings", "is_interactive": true, "radius": 44 },
+    "Membership.dc.html": { "x": 940, "y": 6220, "w": 390, "h": 844, "title": "31 Membership", "is_interactive": true, "radius": 44 }
+  },
+  "order": [
+    "Main.dc.html",
+    "Welcome.dc.html", "SignUp.dc.html", "Onboarding.dc.html", "OnboardBasics.dc.html", "OnboardHealth.dc.html", "OnboardRoutine.dc.html", "Passport.dc.html",
+    "Today.dc.html", "LogMeal.dc.html", "Notifications.dc.html", "Routine.dc.html", "Journal.dc.html", "Health.dc.html", "MyPets.dc.html",
+    "Sense.dc.html", "SenseChat.dc.html", "Vets.dc.html", "VetProfile.dc.html", "Booked.dc.html", "WaitingRoom.dc.html", "Live.dc.html", "ConsultSummary.dc.html",
+    "Shop.dc.html", "Category.dc.html", "Product.dc.html", "Cart.dc.html", "Checkout.dc.html", "OrderTracking.dc.html",
+    "Profile.dc.html", "NotificationSettings.dc.html", "Membership.dc.html"
+  ],
+  "notes": {
+    "t1": { "x": 0, "y": -300, "text": "Tend — design language", "kind": "title1", "maxW": 2270 },
+    "t2": { "x": 0, "y": 944, "text": "Welcome & onboarding", "kind": "title1", "maxW": 3210 },
+    "t3": { "x": 0, "y": 2188, "text": "Daily care", "kind": "title1", "maxW": 3210 },
+    "t4": { "x": 0, "y": 3432, "text": "Sense AI & vet care", "kind": "title1", "maxW": 3680 },
+    "t5": { "x": 0, "y": 4676, "text": "Shop", "kind": "title1", "maxW": 2740 },
+    "t6": { "x": 0, "y": 5920, "text": "Account & membership", "kind": "title1", "maxW": 1330 }
+  },
+  "designSystems": []
+}

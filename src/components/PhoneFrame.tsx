@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react';
+import type { Bar } from '@/proto/registry';
+import s from './PhoneFrame.module.css';
+
+export const FRAME_W = 414;
+export const FRAME_H = 868;
+
+/** A device frame around a 390×844 screen: bezel, island, status bar and home indicator. */
+export function PhoneFrame({ children, bar = 'dark' }: { children: ReactNode; bar?: Bar }) {
+  return (
+    <div className={s.device}>
+      <div className={s.screen}>
+        {children}
+        <div className={s.status} data-tone={bar} aria-hidden="true">
+          <span className={s.time}>17:42</span>
+          <span className={s.icons}>
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+              <rect x="0" y="8" width="3" height="4" rx="1" />
+              <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
+              <rect x="10" y="3" width="3" height="9" rx="1" />
+              <rect x="15" y="0" width="3" height="12" rx="1" />
+            </svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+              <path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.5 10.5 0 0 0 8 .4C5.2.4 2.5 1.5.5 3.4l1.2 1.3A8.8 8.8 0 0 1 8 2.2z" />
+              <path d="M8 5.6c1.5 0 2.9.6 4 1.6l1.2-1.3A7.4 7.4 0 0 0 8 3.8c-2 0-3.8.8-5.2 2.1L4 7.2a5.7 5.7 0 0 1 4-1.6z" />
+              <path d="M8 9c.6 0 1.2.2 1.6.6L8 11.4 6.4 9.6C6.8 9.2 7.4 9 8 9z" />
+            </svg>
+            <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+              <rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4" />
+              <rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor" />
+              <path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45" />
+            </svg>
+          </span>
+        </div>
+        <div className={s.home} data-tone={bar} aria-hidden="true" />
+      </div>
+      <div className={s.island} aria-hidden="true" />
+    </div>
+  );
+}
