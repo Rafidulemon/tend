@@ -10,9 +10,9 @@ const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--
 const bengali = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-bengali', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Tend — pet care, kept in time',
+  title: 'Pawly — gentle care for every pet',
   description:
-    'Clickable prototype of Tend: pet profiles, daily care routines, AI guidance, live vet consults and a pet shop — designed for Bangladesh.',
+    'Clickable prototype of Pawly: a 15-day free trial, pet profiles, daily routines with record alerts, AI guidance, live vet consults and a pet shop — designed for Bangladesh.',
 };
 
 export const viewport: Viewport = {

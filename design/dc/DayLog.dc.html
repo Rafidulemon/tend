@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day log — Sat 28 Nov</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4">
+
+  <div aria-hidden="true" style="position:absolute;inset:0;padding:56px 20px 0;box-sizing:border-box">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="width:46px;height:46px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 2px #E8ECE4,0 0 0 4px #10261F"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block"></span>
+        <span style="width:38px;height:38px;border-radius:50%;overflow:hidden;display:block"><img src="/_blob/2649ccc4bfbed6ebcaac91a4d5b01dbd" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block"></span>
+        <span style="width:38px;height:38px;border-radius:50%;overflow:hidden;display:block"><img src="/_blob/b71b24622559f378a0442c2419918355" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="width:46px;height:46px;border-radius:50%;background:#FFFFFF;display:block"></span>
+        <span style="width:46px;height:46px;border-radius:50%;overflow:hidden;display:block"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></span>
+      </div>
+    </div>
+    <p class="m" style="margin:12px 0 0;font-size:11px;line-height:14px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Saturday · 28 Nov · 17:42</p>
+    <p class="d" style="margin:5px 0 0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti's day</p>
+  </div>
+  <a href="Today.dc.html" aria-label="Close and go back to Today" style="position:absolute;inset:0;background:rgba(16,38,31,.55)"></a>
+
+  <section role="dialog" aria-label="Log for Saturday 28 November" style="position:absolute;left:0;right:0;bottom:0;height:680px;background:#FFFFFF;border-radius:30px 30px 0 0;padding:10px 20px 0;box-sizing:border-box">
+    <div style="width:40px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></div>
+
+    <div style="margin-top:12px;height:36px;display:flex;align-items:center;justify-content:space-between">
+      <span class="m" style="display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">Mishti · 4 of 8 done</span>
+      <a href="Today.dc.html" aria-label="Close" style="width:36px;height:36px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    </div>
+    <h1 class="d" style="margin:4px 0 0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.035em">Log · Sat 28 Nov</h1>
+
+    <div role="tablist" aria-label="Filter the log" style="margin-top:14px;display:flex;gap:6px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="height:34px;padding:0 12px 0 11px;border-radius:17px;background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;transition:background .2s">
+          <span style="display:{{ c.dd }};width:8px;height:8px;border-radius:50%;background:{{ c.dot }};box-shadow:{{ c.ring }}"></span>
+          <span>{{ c.label }}</span>
+          <span class="m" style="font-size:11px;font-weight:500;color:{{ c.nc }}">{{ c.n }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="position:relative;margin-top:10px">
+      <span aria-hidden="true" style="position:absolute;left:75px;top:26px;bottom:26px;width:1.5px;background:#E3E8DF;opacity:{{ line }}"></span>
+      <ol aria-label="Time log" style="position:relative;list-style:none;margin:0;padding:0">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <li style="display:grid;grid-template-columns:42px 28px minmax(0,1fr) auto;column-gap:10px;align-items:center;height:52px;margin:{{ r.my }} 0;padding:0 10px;border-radius:16px;background:{{ r.bg }};box-shadow:{{ r.edge }}">
+            <span class="m" style="font-size:12.5px;color:{{ r.tCol }}">{{ r.t }}</span>
+            <span style="width:28px;height:28px;border-radius:50%;background:{{ r.icBg }};box-shadow:{{ r.icRing }};color:{{ r.icFg }};display:flex;align-items:center;justify-content:center">
+              <sc-if value="{{ r.done }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Done" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Missed, sad cat" style="font-size:16px;line-height:1">😿</span></sc-if>
+              <sc-if value="{{ r.later }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Later" role="img"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>
+            </span>
+            <span style="min-width:0">
+              <span style="display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;line-height:1.25"><span>{{ r.task }}</span><sc-if value="{{ r.next }}" hint-placeholder-val="{{ false }}"><span class="m" style="height:18px;padding:0 7px;border-radius:9px;background:#FBE7BC;font-size:10px;font-weight:500;letter-spacing:.04em;display:flex;align-items:center">Next</span></sc-if></span>
+              <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}"><strong style="color:#C2441F;font-weight:600">Missed</strong> · </sc-if>{{ r.sub }}</span>
+            </span>
+            <span style="display:flex;align-items:center;justify-content:flex-end">
+              <sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}">
+                <a href="LogMeal.dc.html" style="height:30px;padding:0 12px 0 10px;border-radius:15px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Log now</a>
+              </sc-if>
+              <sc-if value="{{ r.hasWho }}" hint-placeholder-val="{{ true }}">
+                <span title="{{ r.whoTip }}" style="display:flex;align-items:center;gap:6px;opacity:{{ r.whoOp }}">
+                  <sc-if value="{{ r.byN }}" hint-placeholder-val="{{ true }}"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block"></sc-if>
+                  <sc-if value="{{ r.byA }}" hint-placeholder-val="{{ false }}"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block"></sc-if>
+                  <span style="font-size:12.5px;font-weight:600">{{ r.who }}</span>
+                </span>
+              </sc-if>
+            </span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+
+    <a href="AddRoutine.dc.html" style="position:absolute;left:20px;right:20px;bottom:30px;height:52px;border-radius:26px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:650;box-shadow:0 10px 22px rgba(176,120,20,.24)"><span style="width:28px;height:28px;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>Add routine</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const f = st.f || 'all';
+
+    const N = { name: 'Nusrat', n: true, a: false };
+    const A = { name: 'Arif', n: false, a: true };
+    const RAW = [
+      ['07:30', 'Breakfast', 'Wet pouch · 07:34', 'done', N],
+      ['09:00', 'Litter', 'Normal · 09:06', 'done', A],
+      ['10:00', 'Fresh water', 'not logged', 'missed', null],
+      ['12:00', 'Play', '18 min wand toy · 12:10', 'done', N],
+      ['14:30', 'Litter', 'Normal · 14:31', 'done', A],
+      ['18:30', 'Dinner', '40 g dry · in 48 min', 'next', N],
+      ['21:00', 'Dental gel', 'Pea-sized · upper gums', 'later', N],
+      ['22:30', 'Litter', 'Last check of the day', 'later', A]
+    ];
+    const group = (k) => (k === 'next' ? 'later' : k);
+
+    const rows = RAW.filter((r) => f === 'all' || group(r[3]) === f).map((r) => {
+      const k = r[3];
+      const p = r[4];
+      const isDone = k === 'done';
+      const isMissed = k === 'missed';
+      return {
+        t: r[0],
+        task: r[1],
+        sub: r[2],
+        done: isDone,
+        missed: isMissed,
+        later: k === 'next' || k === 'later',
+        next: k === 'next',
+        hasWho: !!p,
+        byN: !!p && p.n,
+        byA: !!p && p.a,
+        who: p ? p.name : '',
+        whoTip: p ? (isDone ? 'Logged by ' + p.name : 'Assigned to ' + p.name) : '',
+        whoOp: isDone ? 1 : 0.5,
+        tCol: isMissed ? '#C2441F' : (isDone ? '#10261F' : '#4F5E57'),
+        icBg: isDone ? '#10261F' : (k === 'next' ? '#F3B33D' : '#FFFFFF'),
+        icFg: isDone ? '#FFFFFF' : (k === 'next' ? '#10261F' : '#4F5E57'),
+        icRing: isMissed ? 'inset 0 0 0 1.5px #C2441F' : (k === 'later' ? 'inset 0 0 0 1.5px #C9D2C5' : 'none'),
+        bg: isMissed ? '#FFFFFF' : 'transparent',
+        edge: isMissed ? 'inset 0 0 0 1.5px #C2441F' : 'none',
+        my: isMissed ? '3px' : '0px'
+      };
+    });
+
+    const COUNTS = { all: 8, done: 4, missed: 1, later: 3 };
+    const DEF = [
+      ['all', 'All', 'transparent', 'none'],
+      ['done', 'Done', '#10261F', 'none'],
+      ['missed', 'Missed', '#C2441F', 'none'],
+      ['later', 'Later', '#FFFFFF', 'inset 0 0 0 1.5px #8C9A93']
+    ];
+    const chips = DEF.map((d) => {
+      const on = f === d[0];
+      let dot = d[2];
+      let ring = d[3];
+      if (on && d[0] === 'done') dot = '#FFFFFF';
+      if (on && d[0] === 'missed') ring = '0 0 0 1.5px #FFFFFF';
+      if (on && d[0] === 'later') { dot = 'transparent'; ring = 'inset 0 0 0 1.5px #FFFFFF'; }
+      return {
+        label: d[1],
+        n: COUNTS[d[0]],
+        on: on,
+        bg: on ? '#10261F' : '#E8ECE4',
+        fg: on ? '#FFFFFF' : '#10261F',
+        nc: on ? '#F3B33D' : '#4F5E57',
+        dd: d[0] === 'all' ? 'none' : 'block',
+        dot: dot,
+        ring: ring,
+        pick: () => this.setState({ f: d[0] })
+      };
+    });
+
+    return { rows: rows, chips: chips, line: rows.length > 1 ? 1 : 0 };
+  }
+}
+</script>
+</body>
+</html>

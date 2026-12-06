@@ -48,8 +48,8 @@ class MembershipScreen extends React.Component {
       yBg: yearly ? '#F1F4EE' : 'transparent',
       yFg: yearly ? '#10261F' : '#A9BDB3',
       plans: [mk('free'), mk('plus'), mk('pack')],
-      cta: paid ? 'Start 14-day free trial' : 'Continue with Essentials',
-      fine: paid ? 'Free until 12 Dec, then ' + priceOf(cur) + (yearly ? ' a year' : ' a month') + '. Cancel anytime.' : 'No card needed. Upgrade whenever you like.'
+      cta: paid ? 'Start 15-day free trial' : 'Continue with Essentials',
+      fine: paid ? 'Free for 15 days, until 13 Dec, then ' + priceOf(cur) + (yearly ? ' a year' : ' a month') + '. Cancel anytime.' : 'No card needed. Upgrade whenever you like.'
     };
   }
 
@@ -80,7 +80,7 @@ class MembershipScreen extends React.Component {
           <div style={{ position: "relative" }}>
             <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#F3B33D", display: "flex", alignItems: "center", gap: "8px" }}>
               <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F3B33D" }}></span>
-              {"Tend membership"}
+              {"Pawly membership"}
             </p>
             {" "}
             <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "38px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>

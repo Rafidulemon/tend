@@ -58,7 +58,7 @@ class ProfileScreen extends React.Component {
           <PLink to="Membership" style={{ marginTop: "16px", display: "block", background: "#10261F", color: "#F1F4EE", borderRadius: "24px", padding: "16px" }}>
             <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#F3B33D" }}>
-                {"Tend Plus · Yearly"}
+                {"Pawly Plus · Yearly"}
               </span>
               <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#A9BDB3"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M9 5l7 7-7 7"}></path>

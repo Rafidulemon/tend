@@ -21,46 +21,80 @@ input::placeholder{color:#5E6D66}
 </helmet>
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
 
-  <div style="display:flex;align-items:center;justify-content:space-between">
-    <a href="Welcome.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
-    <span class="m" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">Account</span>
-    <span style="width:44px"></span>
+  <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+    <a href="Trial.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span class="m" style="font-size:12px;letter-spacing:.08em">01 <span style="color:#4F5E57">/ 02</span></span>
   </div>
-
-  <div style="position:relative;margin-top:16px;height:150px;border-radius:24px;overflow:hidden">
-    <img src="/_blob/f9ec2c5de84725645e8ea22d492e9659" alt="A woman carrying her cat on a porch" style="width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block">
-    <span style="position:absolute;left:12px;bottom:12px;height:30px;padding:0 12px;border-radius:15px;background:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D"></span>Free to start · no card needed</span>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px">
+    <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">Account</p></div>
+    <div><div style="height:4px;border-radius:2px;background:#C9D2C5"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Security &amp; location</p></div>
   </div>
 
   <h1 class="d" style="margin:20px 0 0;font-size:32px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Create your account</h1>
-  <p style="margin:6px 0 0;font-size:14.5px;color:#4F5E57">We'll text a 6-digit code to verify your number.</p>
+  <p style="margin:6px 0 0;font-size:14.5px;color:#4F5E57">No card needed. Your 15 days start today.</p>
 
-  <label for="phone" class="m" style="display:block;margin-top:18px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Mobile number</label>
+  <a href="SignUpSecure.dc.html" style="margin-top:18px;height:52px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.6 18.3c1.3-1.9 3.2-2.9 5.4-2.9s4.1 1 5.4 2.9"></path></svg>Continue with Google</a>
+
+  <div style="margin-top:16px;display:flex;align-items:center;gap:12px;color:#4F5E57">
+    <span style="flex:1;height:1px;background:#C9D2C5"></span>
+    <span class="m" style="font-size:11px;letter-spacing:.1em">OR WITH EMAIL</span>
+    <span style="flex:1;height:1px;background:#C9D2C5"></span>
+  </div>
+
+  <label for="su-email" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Email</label>
+  <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;padding-right:8px;box-sizing:border-box">
+    <input id="su-email" type="email" autocomplete="email" value="nusrat.jahan@example.com" placeholder="you@example.com" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 10px 0 16px;font-size:15.5px">
+    <button onClick="{{ sendOtp }}" aria-live="polite" style="height:40px;padding:0 14px;flex:none;border-radius:20px;background:{{ otpBg }};color:{{ otpFg }};font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ otpLabel }}
+    </button>
+  </div>
+
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ true }}">
+    <div role="group" aria-label="6-digit code" style="margin-top:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+      <input aria-label="Digit 1" inputmode="numeric" autocomplete="one-time-code" maxlength="1" value="4" class="m" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;text-align:center;font-size:22px;font-weight:500;padding:0">
+      <input aria-label="Digit 2" inputmode="numeric" maxlength="1" value="1" class="m" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;text-align:center;font-size:22px;font-weight:500;padding:0">
+      <input aria-label="Digit 3" inputmode="numeric" maxlength="1" value="7" class="m" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;text-align:center;font-size:22px;font-weight:500;padding:0">
+      <input aria-label="Digit 4" inputmode="numeric" maxlength="1" value="" class="m" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F;text-align:center;font-size:22px;font-weight:500;padding:0">
+      <input aria-label="Digit 5" inputmode="numeric" maxlength="1" value="" class="m" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;text-align:center;font-size:22px;font-weight:500;padding:0">
+      <input aria-label="Digit 6" inputmode="numeric" maxlength="1" value="" class="m" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;text-align:center;font-size:22px;font-weight:500;padding:0">
+    </div>
+    <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#4F5E57">
+      <span>Code sent to <span style="color:#10261F;font-weight:600">nusrat…@example.com</span></span>
+      <span class="m" style="font-size:11.5px">Resend in 0:42</span>
+    </div>
+  </sc-if>
+
+  <label for="su-phone" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Phone number</label>
   <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;overflow:hidden">
     <span class="m" style="height:56px;padding:0 14px;display:flex;align-items:center;font-size:15px;font-weight:500;border-right:1px solid #E3E8DF">+880</span>
-    <input id="phone" type="tel" inputmode="numeric" placeholder="17XX XXX XXX" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 14px;font-size:16px;letter-spacing:.04em">
-  </div>
-  <a href="Onboarding.dc.html" style="margin-top:12px;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px">Send code</a>
-
-  <div style="margin-top:18px;display:flex;align-items:center;gap:12px;color:#4F5E57">
-    <span style="flex:1;height:1px;background:#C9D2C5"></span>
-    <span class="m" style="font-size:11px;letter-spacing:.1em">OR</span>
-    <span style="flex:1;height:1px;background:#C9D2C5"></span>
+    <input id="su-phone" type="tel" inputmode="numeric" autocomplete="tel-national" value="1711-234482" placeholder="17XX-XXXXXX" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 14px;font-size:16px;letter-spacing:.04em">
   </div>
 
-  <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
-    <button style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.6 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.6-3.6-8.5S9.5 6.1 12 3.5z"></path></svg>Continue with Google</button>
-    <button style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="2.5"></rect><path d="M11 18h2"></path></svg>Continue with Apple</button>
-    <button style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"></rect><path d="M4 7.5l8 6 8-6"></path></svg>Continue with email</button>
+  <label for="su-username" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Username</label>
+  <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;padding-right:14px;box-sizing:border-box">
+    <span class="m" aria-hidden="true" style="padding-left:16px;font-size:15px;color:#4F5E57">@</span>
+    <input id="su-username" type="text" autocomplete="username" value="nusrat.j" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 8px 0 3px;font-size:16px">
+    <span style="display:flex;align-items:center;gap:6px;flex:none;font-size:12.5px;font-weight:600;color:#1D3B30"><span style="width:20px;height:20px;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Available</span>
   </div>
 
-  <p style="margin:16px 0 0;text-align:center;font-size:12.5px;line-height:1.5;color:#4F5E57">By continuing you agree to Tend's <a href="#terms" style="color:#10261F;font-weight:600;text-decoration:underline">Terms</a> and <a href="#privacy" style="color:#10261F;font-weight:600;text-decoration:underline">Privacy Policy</a>.</p>
+  <div style="position:absolute;left:20px;right:20px;bottom:24px;display:flex;flex-direction:column;gap:6px">
+    <a href="SignUpSecure.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Continue<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a href="Login.dc.html" style="height:34px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px;color:#4F5E57">Already have an account?<span style="color:#10261F;font-weight:600;text-decoration:underline;text-underline-offset:3px">Log in</span></a>
+  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    const sent = !!st.sent;
+    return {
+      sent: sent,
+      sendOtp: () => this.setState({ sent: true }),
+      otpLabel: sent ? 'Sent' : 'Send OTP',
+      otpBg: sent ? '#E8ECE4' : '#10261F',
+      otpFg: sent ? '#10261F' : '#FFFFFF'
+    };
   }
 }
 </script>

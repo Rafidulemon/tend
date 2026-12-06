@@ -9,7 +9,15 @@ const css = ".scr-SignUp{margin:0;font-family:var(--font-sans),var(--font-bengal
 
 class SignUpScreen extends React.Component {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    const sent = !!st.sent;
+    return {
+      sent: sent,
+      sendOtp: () => this.setState({ sent: true }),
+      otpLabel: sent ? 'Sent' : 'Send OTP',
+      otpBg: sent ? '#E8ECE4' : '#10261F',
+      otpFg: sent ? '#10261F' : '#FFFFFF'
+    };
   }
 
   render() {
@@ -18,27 +26,35 @@ class SignUpScreen extends React.Component {
       <div className="scr scr-SignUp">
         <style dangerouslySetInnerHTML={{ __html: css }} />
         <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <PLink to="Welcome" aria-label={"Back"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
+            <PLink to="Trial" aria-label={"Back"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M15 5l-7 7 7 7"}></path>
               </svg>
             </PLink>
             {" "}
-            <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".14em", textTransform: "uppercase" }}>
-              {"Account"}
+            <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".08em" }}>
+              {"01 "}
+              <span style={{ color: "#4F5E57" }}>
+                {"/ 02"}
+              </span>
             </span>
-            {" "}
-            <span style={{ width: "44px" }}></span>
           </div>
           {" "}
-          <div style={{ position: "relative", marginTop: "16px", height: "150px", borderRadius: "24px", overflow: "hidden" }}>
-            <img src={"/photos/hero-cat-woman.jpg"} alt={"A woman carrying her cat on a porch"} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", display: "block" }} />
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "6px", marginTop: "12px" }}>
+            <div>
+              <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
+              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase" }}>
+                {"Account"}
+              </p>
+            </div>
             {" "}
-            <span style={{ position: "absolute", left: "12px", bottom: "12px", height: "30px", padding: "0 12px", borderRadius: "15px", background: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
-              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#F3B33D" }}></span>
-              {"Free to start · no card needed"}
-            </span>
+            <div>
+              <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
+              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57" }}>
+                {"Security & location"}
+              </p>
+            </div>
           </div>
           {" "}
           <h1 className={"d"} style={{ margin: "20px 0 0", fontSize: "32px", lineHeight: "1.05", fontWeight: "750", letterSpacing: "-.035em" }}>
@@ -46,11 +62,80 @@ class SignUpScreen extends React.Component {
           </h1>
           {" "}
           <p style={{ margin: "6px 0 0", fontSize: "14.5px", color: "#4F5E57" }}>
-            {"We'll text a 6-digit code to verify your number."}
+            {"No card needed. Your 15 days start today."}
           </p>
           {" "}
-          <label htmlFor={"phone"} className={"m"} style={{ display: "block", marginTop: "18px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-            {"Mobile number"}
+          <PLink to="SignUpSecure" style={{ marginTop: "18px", height: "52px", borderRadius: "26px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "15px" }}>
+            <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <circle cx={"12"} cy={"12"} r={"9"}></circle>
+              <circle cx={"12"} cy={"10"} r={"3"}></circle>
+              <path d={"M6.6 18.3c1.3-1.9 3.2-2.9 5.4-2.9s4.1 1 5.4 2.9"}></path>
+            </svg>
+            {"Continue with Google"}
+          </PLink>
+          {" "}
+          <div style={{ marginTop: "16px", display: "flex", alignItems: "center", gap: "12px", color: "#4F5E57" }}>
+            <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
+            {" "}
+            <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".1em" }}>
+              {"OR WITH EMAIL"}
+            </span>
+            {" "}
+            <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
+          </div>
+          {" "}
+          <label htmlFor={"su-email"} className={"m"} style={{ display: "block", marginTop: "14px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+            {"Email"}
+          </label>
+          {" "}
+          <div style={{ marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center", paddingRight: "8px", boxSizing: "border-box" }}>
+            <input id={"su-email"} type={"email"} autoComplete={"email"} defaultValue={"nusrat.jahan@example.com"} placeholder={"you@example.com"} style={{ flex: "1", minWidth: "0", height: "56px", border: "0", outline: "0", background: "transparent", padding: "0 10px 0 16px", fontSize: "15.5px" }} />
+            {" "}
+            <button onClick={v.sendOtp} aria-live={"polite"} style={{ height: "40px", padding: "0 14px", flex: "none", borderRadius: "20px", background: v.otpBg, color: v.otpFg, fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px", transition: "background .2s,color .2s" }}>
+              {(v.sent) ? (
+                <>
+                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                  </svg>
+                </>
+              ) : null}
+              {v.otpLabel}{"\n    "}
+            </button>
+          </div>
+          {" "}
+          {(v.sent) ? (
+            <>
+              <div role={"group"} aria-label={"6-digit code"} style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(6,minmax(0,1fr))", gap: "8px" }}>
+                <input aria-label={"Digit 1"} inputMode={"numeric"} autoComplete={"one-time-code"} maxLength={"1"} defaultValue={"4"} className={"m"} style={{ width: "100%", height: "52px", boxSizing: "border-box", border: "0", outline: "0", borderRadius: "14px", background: "#FFFFFF", textAlign: "center", fontSize: "22px", fontWeight: "500", padding: "0" }} />
+                {" "}
+                <input aria-label={"Digit 2"} inputMode={"numeric"} maxLength={"1"} defaultValue={"1"} className={"m"} style={{ width: "100%", height: "52px", boxSizing: "border-box", border: "0", outline: "0", borderRadius: "14px", background: "#FFFFFF", textAlign: "center", fontSize: "22px", fontWeight: "500", padding: "0" }} />
+                {" "}
+                <input aria-label={"Digit 3"} inputMode={"numeric"} maxLength={"1"} defaultValue={"7"} className={"m"} style={{ width: "100%", height: "52px", boxSizing: "border-box", border: "0", outline: "0", borderRadius: "14px", background: "#FFFFFF", textAlign: "center", fontSize: "22px", fontWeight: "500", padding: "0" }} />
+                {" "}
+                <input aria-label={"Digit 4"} inputMode={"numeric"} maxLength={"1"} defaultValue={""} className={"m"} style={{ width: "100%", height: "52px", boxSizing: "border-box", border: "0", outline: "0", borderRadius: "14px", background: "#FFFFFF", boxShadow: "inset 0 0 0 2px #10261F", textAlign: "center", fontSize: "22px", fontWeight: "500", padding: "0" }} />
+                {" "}
+                <input aria-label={"Digit 5"} inputMode={"numeric"} maxLength={"1"} defaultValue={""} className={"m"} style={{ width: "100%", height: "52px", boxSizing: "border-box", border: "0", outline: "0", borderRadius: "14px", background: "#FFFFFF", textAlign: "center", fontSize: "22px", fontWeight: "500", padding: "0" }} />
+                {" "}
+                <input aria-label={"Digit 6"} inputMode={"numeric"} maxLength={"1"} defaultValue={""} className={"m"} style={{ width: "100%", height: "52px", boxSizing: "border-box", border: "0", outline: "0", borderRadius: "14px", background: "#FFFFFF", textAlign: "center", fontSize: "22px", fontWeight: "500", padding: "0" }} />
+              </div>
+              {" "}
+              <div style={{ marginTop: "8px", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12.5px", color: "#4F5E57" }}>
+                <span>
+                  {"Code sent to "}
+                  <span style={{ color: "#10261F", fontWeight: "600" }}>
+                    {"nusrat…@example.com"}
+                  </span>
+                </span>
+                {" "}
+                <span className={"m"} style={{ fontSize: "11.5px" }}>
+                  {"Resend in 0:42"}
+                </span>
+              </div>
+            </>
+          ) : null}
+          {" "}
+          <label htmlFor={"su-phone"} className={"m"} style={{ display: "block", marginTop: "14px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+            {"Phone number"}
           </label>
           {" "}
           <div style={{ marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center", overflow: "hidden" }}>
@@ -58,60 +143,45 @@ class SignUpScreen extends React.Component {
               {"+880"}
             </span>
             {" "}
-            <input id={"phone"} type={"tel"} inputMode={"numeric"} placeholder={"17XX XXX XXX"} style={{ flex: "1", minWidth: "0", height: "56px", border: "0", outline: "0", background: "transparent", padding: "0 14px", fontSize: "16px", letterSpacing: ".04em" }} />
+            <input id={"su-phone"} type={"tel"} inputMode={"numeric"} autoComplete={"tel-national"} defaultValue={"1711-234482"} placeholder={"17XX-XXXXXX"} style={{ flex: "1", minWidth: "0", height: "56px", border: "0", outline: "0", background: "transparent", padding: "0 14px", fontSize: "16px", letterSpacing: ".04em" }} />
           </div>
           {" "}
-          <PLink to="Onboarding" style={{ marginTop: "12px", height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "600", fontSize: "16px" }}>
-            {"Send code"}
-          </PLink>
+          <label htmlFor={"su-username"} className={"m"} style={{ display: "block", marginTop: "14px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+            {"Username"}
+          </label>
           {" "}
-          <div style={{ marginTop: "18px", display: "flex", alignItems: "center", gap: "12px", color: "#4F5E57" }}>
-            <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
-            {" "}
-            <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".1em" }}>
-              {"OR"}
+          <div style={{ marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center", paddingRight: "14px", boxSizing: "border-box" }}>
+            <span className={"m"} aria-hidden={"true"} style={{ paddingLeft: "16px", fontSize: "15px", color: "#4F5E57" }}>
+              {"@"}
             </span>
             {" "}
-            <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
+            <input id={"su-username"} type={"text"} autoComplete={"username"} defaultValue={"nusrat.j"} style={{ flex: "1", minWidth: "0", height: "56px", border: "0", outline: "0", background: "transparent", padding: "0 8px 0 3px", fontSize: "16px" }} />
+            {" "}
+            <span style={{ display: "flex", alignItems: "center", gap: "6px", flex: "none", fontSize: "12.5px", fontWeight: "600", color: "#1D3B30" }}>
+              <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#FBE7BC", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"3.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                </svg>
+              </span>
+              {"Available"}
+            </span>
           </div>
           {" "}
-          <div style={{ marginTop: "18px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <button style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "15px" }}>
-              <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
-                <path d={"M3.5 12h17M12 3.5c2.5 2.6 3.6 5.6 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.6-3.6-8.5S9.5 6.1 12 3.5z"}></path>
+          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "24px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <PLink to="SignUpSecure" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+              {"Continue"}
+              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                <path d={"M5 12h14M13 6l6 6-6 6"}></path>
               </svg>
-              {"Continue with Google"}
-            </button>
+            </PLink>
             {" "}
-            <button style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "15px" }}>
-              <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <rect x={"6.5"} y={"3"} width={"11"} height={"18"} rx={"2.5"}></rect>
-                <path d={"M11 18h2"}></path>
-              </svg>
-              {"Continue with Apple"}
-            </button>
-            {" "}
-            <button style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "15px" }}>
-              <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <rect x={"3.5"} y={"5.5"} width={"17"} height={"13"} rx={"2.5"}></rect>
-                <path d={"M4 7.5l8 6 8-6"}></path>
-              </svg>
-              {"Continue with email"}
-            </button>
+            <PLink to="Login" style={{ height: "34px", display: "flex", alignItems: "center", justifyContent: "center", gap: "5px", fontSize: "13.5px", color: "#4F5E57" }}>
+              {"Already have an account?"}
+              <span style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                {"Log in"}
+              </span>
+            </PLink>
           </div>
-          {" "}
-          <p style={{ margin: "16px 0 0", textAlign: "center", fontSize: "12.5px", lineHeight: "1.5", color: "#4F5E57" }}>
-            {"By continuing you agree to Tend's "}
-            <a href={"#terms"} style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline" }}>
-              {"Terms"}
-            </a>
-            {" and "}
-            <a href={"#privacy"} style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline" }}>
-              {"Privacy Policy"}
-            </a>
-            {"."}
-          </p>
         </div>
       </div>
     );

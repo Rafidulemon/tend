@@ -9,7 +9,8 @@ const css = ".scr-Onboarding{margin:0;font-family:var(--font-sans),var(--font-be
 
 class OnboardingScreen extends React.Component {
   renderVals() {
-    const sel = (this.state && this.state.sel) || 'cat';
+    const st = this.state || {};
+    const sel = st.sel || 'cat';
     const mk = (k) => {
       const on = sel === k;
       return {
@@ -37,25 +38,25 @@ class OnboardingScreen extends React.Component {
     return (
       <div className="scr scr-Onboarding">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "60px 20px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "36px" }}>
             <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".08em" }}>
               {"01 "}
               <span style={{ color: "#4F5E57" }}>
-                {"/ 04"}
+                {"/ 03"}
               </span>
             </span>
             {" "}
-            <PLink to="Today" style={{ fontSize: "14px", fontWeight: "600", color: "#4F5E57", padding: "8px 0 8px 12px" }}>
+            <PLink to="Today" style={{ display: "flex", alignItems: "center", height: "36px", paddingLeft: "12px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
               {"Skip for now"}
             </PLink>
           </div>
           {" "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "6px", marginTop: "8px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "6px", marginTop: "8px" }}>
             <div>
               <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
               <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase" }}>
-                {"Species"}
+                {"Category"}
               </p>
             </div>
             {" "}
@@ -72,28 +73,25 @@ class OnboardingScreen extends React.Component {
                 {"Health"}
               </p>
             </div>
-            {" "}
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Routine"}
-              </p>
-            </div>
           </div>
           {" "}
-          <h1 className={"d"} style={{ margin: "28px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-            {"Who are we"}
-            <br />
-            {"tending?"}
-          </h1>
-          {" "}
-          <p style={{ margin: "10px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57", maxWidth: "320px" }}>
-            {"We'll shape routines, vaccine schedules and food around them."}
+          <p className={"m"} style={{ margin: "22px 0 0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+            {"All pet categories · 7"}
           </p>
           {" "}
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "20px" }}>
+          <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+            {"What kind of"}
+            <br />
+            {"pet is joining?"}
+          </h1>
+          {" "}
+          <p style={{ margin: "10px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57", maxWidth: "330px" }}>
+            {"From paws to fins, pick one to start. We'll shape routines, vaccines and food around them."}
+          </p>
+          {" "}
+          <div role={"group"} aria-label={"Pet category"} style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "18px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
-              <button onClick={v.cat?.pick} aria-pressed={v.cat?.on} style={{ position: "relative", height: "190px", borderRadius: "24px", overflow: "hidden", background: "#D5DED8", boxShadow: v.cat?.ring, transition: "box-shadow .2s" }}>
+              <button onClick={v.cat?.pick} aria-pressed={v.cat?.on} style={{ position: "relative", height: "180px", borderRadius: "24px", overflow: "hidden", background: "#D5DED8", boxShadow: v.cat?.ring, transition: "box-shadow .2s" }}>
                 <img src={"/photos/pet-mishti-2.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
                 {" "}
                 <span style={{ position: "absolute", left: "8px", right: "8px", bottom: "8px", borderRadius: "16px", background: v.cat?.chipBg, color: v.cat?.chipFg, padding: "8px 12px", textAlign: "left", display: "block", transition: "background .2s,color .2s" }}>
@@ -117,7 +115,7 @@ class OnboardingScreen extends React.Component {
                 ) : null}
               </button>
               {" "}
-              <button onClick={v.dog?.pick} aria-pressed={v.dog?.on} style={{ position: "relative", height: "190px", borderRadius: "24px", overflow: "hidden", background: "#FBE7BC", boxShadow: v.dog?.ring, transition: "box-shadow .2s" }}>
+              <button onClick={v.dog?.pick} aria-pressed={v.dog?.on} style={{ position: "relative", height: "180px", borderRadius: "24px", overflow: "hidden", background: "#FBE7BC", boxShadow: v.dog?.ring, transition: "box-shadow .2s" }}>
                 <img src={"/photos/pet-lalu-2.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
                 {" "}
                 <span style={{ position: "absolute", left: "8px", right: "8px", bottom: "8px", borderRadius: "16px", background: v.dog?.chipBg, color: v.dog?.chipFg, padding: "8px 12px", textAlign: "left", display: "block", transition: "background .2s,color .2s" }}>
@@ -143,7 +141,7 @@ class OnboardingScreen extends React.Component {
             </div>
             {" "}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "10px" }}>
-              <button onClick={v.bird?.pick} aria-pressed={v.bird?.on} style={{ position: "relative", height: "118px", borderRadius: "22px", overflow: "hidden", background: "#1D3B30", boxShadow: v.bird?.ring, transition: "box-shadow .2s" }}>
+              <button onClick={v.bird?.pick} aria-pressed={v.bird?.on} style={{ position: "relative", height: "114px", borderRadius: "22px", overflow: "hidden", background: "#1D3B30", boxShadow: v.bird?.ring, transition: "box-shadow .2s" }}>
                 <img src={"/photos/pet-tia.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
                 {" "}
                 <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.bird?.chipBg, color: v.bird?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
@@ -161,7 +159,7 @@ class OnboardingScreen extends React.Component {
                 ) : null}
               </button>
               {" "}
-              <button onClick={v.rabbit?.pick} aria-pressed={v.rabbit?.on} style={{ position: "relative", height: "118px", borderRadius: "22px", overflow: "hidden", background: "#DCEBD0", boxShadow: v.rabbit?.ring, transition: "box-shadow .2s" }}>
+              <button onClick={v.rabbit?.pick} aria-pressed={v.rabbit?.on} style={{ position: "relative", height: "114px", borderRadius: "22px", overflow: "hidden", background: "#DCEBD0", boxShadow: v.rabbit?.ring, transition: "box-shadow .2s" }}>
                 <img src={"/photos/species-rabbit.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
                 {" "}
                 <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.rabbit?.chipBg, color: v.rabbit?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
@@ -179,7 +177,7 @@ class OnboardingScreen extends React.Component {
                 ) : null}
               </button>
               {" "}
-              <button onClick={v.fish?.pick} aria-pressed={v.fish?.on} style={{ position: "relative", height: "118px", borderRadius: "22px", overflow: "hidden", background: "#10261F", boxShadow: v.fish?.ring, transition: "box-shadow .2s" }}>
+              <button onClick={v.fish?.pick} aria-pressed={v.fish?.on} style={{ position: "relative", height: "114px", borderRadius: "22px", overflow: "hidden", background: "#10261F", boxShadow: v.fish?.ring, transition: "box-shadow .2s" }}>
                 <img src={"/photos/species-fish.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%", display: "block" }} />
                 {" "}
                 <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.fish?.chipBg, color: v.fish?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
@@ -202,8 +200,14 @@ class OnboardingScreen extends React.Component {
               <button onClick={v.reptile?.pick} aria-pressed={v.reptile?.on} style={{ position: "relative", height: "64px", borderRadius: "20px", background: v.reptile?.bg, color: v.reptile?.fg, padding: "0 12px 0 10px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "10px", textAlign: "left", transition: "background .2s,color .2s" }}>
                 <img src={"/photos/species-reptile.jpg"} alt={""} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
                 {" "}
-                <span className={"d"} style={{ fontSize: "17px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                  {"Reptile"}
+                <span style={{ display: "block" }}>
+                  <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                    {"Reptile"}
+                  </span>
+                  {" "}
+                  <span style={{ display: "block", fontSize: "12px", color: v.reptile?.sub }}>
+                    {"Gecko, turtle…"}
+                  </span>
                 </span>
               </button>
               {" "}
@@ -232,7 +236,7 @@ class OnboardingScreen extends React.Component {
             </PLink>
             {" "}
             <p style={{ margin: "0", textAlign: "center", fontSize: "13px", color: "#4F5E57" }}>
-              {"More than one? Add the others after setup."}
+              {"More than one? You can add the next right after."}
             </p>
           </div>
         </div>

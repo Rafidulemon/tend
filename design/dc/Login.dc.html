@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in to Pawly</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+    <a href="Welcome.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <img src="/_blob/180b32e0b5bada090ec0c557bd1e85a3" alt="Pawly" style="height:28px;width:auto;display:block">
+    <span style="width:44px"></span>
+  </div>
+
+  <div style="position:relative;margin-top:16px;height:140px;border-radius:24px;overflow:hidden;background:#D5DED8">
+    <img src="/_blob/f9ec2c5de84725645e8ea22d492e9659" alt="A woman carrying her cat on a porch" style="width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block">
+    <span style="position:absolute;left:12px;bottom:12px;height:30px;padding:0 12px 0 10px;border-radius:15px;background:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"></circle><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"></path><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.3c1.6.7 2.7 2.4 3 4.7"></path></svg>Synced for everyone at home</span>
+  </div>
+
+  <h1 class="d" style="margin:20px 0 0;font-size:36px;line-height:1.02;font-weight:750;letter-spacing:-.04em">Welcome back</h1>
+  <p style="margin:6px 0 0;font-size:14.5px;color:#4F5E57">Log in to pick up where you left off.</p>
+
+  <a href="Today.dc.html" style="margin-top:18px;height:52px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.6 18.3c1.3-1.9 3.2-2.9 5.4-2.9s4.1 1 5.4 2.9"></path></svg>Continue with Google</a>
+
+  <div style="margin-top:16px;display:flex;align-items:center;gap:12px;color:#4F5E57">
+    <span style="flex:1;height:1px;background:#C9D2C5"></span>
+    <span class="m" style="font-size:11px;letter-spacing:.1em">OR</span>
+    <span style="flex:1;height:1px;background:#C9D2C5"></span>
+  </div>
+
+  <label for="li-id" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Email or username</label>
+  <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center">
+    <input id="li-id" type="text" autocomplete="username" value="nusrat.j" placeholder="you@example.com or username" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 16px;font-size:16px">
+  </div>
+
+  <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;height:18px">
+    <label for="li-pw" class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Password</label>
+    <button style="font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Forgot password?</button>
+  </div>
+  <div style="position:relative;margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF">
+    <input id="li-pw" type="{{ pwType }}" autocomplete="current-password" value="Mishti-Lalu-26!" style="width:100%;height:56px;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0 54px 0 16px;font-size:16px;letter-spacing:{{ pwSpacing }}">
+    <button onClick="{{ togglePw }}" aria-label="{{ pwEyeLabel }}" aria-pressed="{{ showPw }}" style="position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;color:#4F5E57;display:flex;align-items:center;justify-content:center">
+      <sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+      <sc-if value="{{ hidePw }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+    </button>
+  </div>
+
+  <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <span style="font-size:14px;font-weight:500">Keep me logged in on this phone</span>
+    <button role="switch" aria-checked="{{ keep }}" aria-label="Keep me logged in on this phone" onClick="{{ toggleKeep }}" style="position:relative;width:48px;height:28px;flex:none;border-radius:14px;background:{{ trackBg }};transition:background .2s">
+      <span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ knobX }});transition:transform .2s"></span>
+    </button>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:24px;display:flex;flex-direction:column;gap:6px">
+    <a href="Today.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Log in<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a href="Trial.dc.html" style="height:34px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px;color:#4F5E57">New to Pawly?<span style="color:#10261F;font-weight:600;text-decoration:underline;text-underline-offset:3px">Start free trial</span><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#F3B33D"></span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const showPw = !!st.showPw;
+    const keep = st.keep === undefined ? true : st.keep;
+    return {
+      showPw: showPw,
+      hidePw: !showPw,
+      pwType: showPw ? 'text' : 'password',
+      pwSpacing: showPw ? '.01em' : '.12em',
+      pwEyeLabel: showPw ? 'Hide password' : 'Show password',
+      togglePw: () => this.setState({ showPw: !showPw }),
+      keep: keep,
+      toggleKeep: () => this.setState({ keep: !keep }),
+      trackBg: keep ? '#10261F' : '#C9D2C5',
+      knobX: keep ? '20px' : '0px'
+    };
+  }
+}
+</script>
+</body>
+</html>

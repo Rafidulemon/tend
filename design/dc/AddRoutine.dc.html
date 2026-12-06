@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a routine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque','Noto Sans Bengali',sans-serif}
+.m{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+
+  <header style="display:flex;align-items:center;gap:12px;height:44px">
+    <a href="Today.dc.html" aria-label="Back to Today" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:27px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap">Add a routine</h1>
+    <button aria-label="For Mishti. Change pet" style="flex:none;height:40px;padding:0 10px 0 4px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">Mishti<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+  </header>
+
+  <div style="margin:16px 4px 0;display:flex;align-items:baseline;justify-content:space-between">
+    <span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Task</span>
+    <span class="m" style="font-size:10.5px;color:#4F5E57">Pick one</span>
+  </div>
+  <div role="radiogroup" aria-label="Task type" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 6px">
+    <sc-for list="{{ types }}" as="c" hint-placeholder-count="7">
+      <button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="height:36px;padding:0 11px 0 9px;border-radius:18px;background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .2s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.d }}"></path></svg>{{ c.label }}</button>
+    </sc-for>
+  </div>
+
+  <section aria-label="Schedule" style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:12px 14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px">
+      <div style="min-width:0">
+        <p style="margin:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ name }}</p>
+        <p class="m" style="margin:3px 0 0;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ when }}</p>
+      </div>
+      <div role="group" aria-label="Time {{ tm.hh }}:{{ tm.mm }}" style="flex:none;display:flex;align-items:center;gap:6px">
+        <button aria-label="{{ tm.decLabel }}" onClick="{{ tm.dec }}" style="width:34px;height:34px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <div class="m" style="display:flex;align-items:center;font-size:26px;font-weight:500;letter-spacing:-.02em">
+          <button aria-label="Hour, {{ tm.hh }}" aria-pressed="{{ tm.hOn }}" onClick="{{ tm.pickH }}" style="height:42px;min-width:44px;padding:0 4px;border-radius:12px;background:{{ tm.hBg }};transition:background .2s">{{ tm.hh }}</button>
+          <span aria-hidden="true" style="color:#8C9A93">:</span>
+          <button aria-label="Minutes, {{ tm.mm }}" aria-pressed="{{ tm.mOn }}" onClick="{{ tm.pickM }}" style="height:42px;min-width:44px;padding:0 4px;border-radius:12px;background:{{ tm.mBg }};transition:background .2s">{{ tm.mm }}</button>
+        </div>
+        <button aria-label="{{ tm.incLabel }}" onClick="{{ tm.inc }}" style="width:34px;height:34px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </div>
+    </div>
+
+    <div style="height:1px;background:#E3E8DF;margin-top:10px"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px">
+      <span style="font-size:14.5px;font-weight:600">Repeat</span>
+      <div role="radiogroup" aria-label="Repeat" style="flex:none;width:240px;height:38px;border-radius:19px;background:#E8ECE4;padding:3px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <sc-for list="{{ reps }}" as="r" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{ r.on }}" onClick="{{ r.pick }}" style="border-radius:16px;font-size:13px;font-weight:600;background:{{ r.bg }};color:{{ r.fg }};transition:background .2s">{{ r.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div role="group" aria-label="Days" style="margin-top:10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+      <sc-for list="{{ dayBtns }}" as="dy" hint-placeholder-count="7">
+        <button aria-pressed="{{ dy.on }}" aria-label="{{ dy.name }}" onClick="{{ dy.tog }}" class="m" style="height:36px;border-radius:12px;background:{{ dy.bg }};color:{{ dy.fg }};font-size:12.5px;font-weight:500;transition:background .2s">{{ dy.l }}</button>
+      </sc-for>
+    </div>
+
+    <div style="height:1px;background:#E3E8DF;margin-top:12px"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px">
+      <span style="display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:600;white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>Remind</span>
+      <div role="radiogroup" aria-label="Remind me before" style="flex:none;width:240px;height:38px;border-radius:19px;background:#E8ECE4;padding:3px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+        <sc-for list="{{ leads }}" as="ld" hint-placeholder-count="4">
+          <button role="radio" aria-checked="{{ ld.on }}" onClick="{{ ld.pick }}" style="border-radius:16px;font-size:12.5px;font-weight:{{ ld.fw }};background:{{ ld.bg }};color:{{ ld.fg }};white-space:nowrap;transition:background .2s">{{ ld.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Assigned to" style="margin-top:10px;height:60px;box-sizing:border-box;background:#FFFFFF;border-radius:22px;padding:0 10px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <span style="min-width:0">
+      <span style="display:block;font-size:14.5px;font-weight:600;white-space:nowrap">Assigned to</span>
+      <span class="m" style="display:block;margin-top:2px;font-size:10.5px;color:#4F5E57;white-space:nowrap">{{ whoSub }}</span>
+    </span>
+    <span role="group" aria-label="People to remind" style="flex:none;display:flex;gap:6px">
+      <button aria-pressed="{{ wN.on }}" onClick="{{ wN.tog }}" style="height:40px;padding:0 12px 0 4px;border-radius:20px;background:{{ wN.bg }};color:{{ wN.fg }};display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;transition:background .2s"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">Nusrat<sc-if value="{{ wN.on }}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button>
+      <button aria-pressed="{{ wA.on }}" onClick="{{ wA.tog }}" style="height:40px;padding:0 12px 0 4px;border-radius:20px;background:{{ wA.bg }};color:{{ wA.fg }};display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;transition:background .2s"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">Arif<sc-if value="{{ wA.on }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button>
+    </span>
+  </section>
+
+  <section aria-label="Suggested by Sense" style="margin-top:10px;background:#C3B4F4;border-radius:22px;padding:12px 14px 4px">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:16px;margin-bottom:6px">
+      <span class="m" style="display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg>Suggested by Sense</span>
+      <span class="m" style="font-size:10.5px;color:#1D3B30">From her log &amp; breed</span>
+    </div>
+    <sc-for list="{{ sugs }}" as="sg" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:10px;align-items:center;height:44px;border-top:1px solid rgba(16,38,31,.12)">
+        <span style="width:30px;height:30px;border-radius:50%;background:#10261F;color:#C3B4F4;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ sg.d }}"></path></svg></span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sg.title }}</span>
+          <span class="m" style="display:block;margin-top:1px;font-size:10.5px;color:#1D3B30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sg.sub }}</span>
+        </span>
+        <button aria-pressed="{{ sg.on }}" aria-label="{{ sg.aria }}" onClick="{{ sg.tog }}" style="height:30px;padding:0 11px 0 9px;border-radius:15px;background:{{ sg.bg }};color:{{ sg.fg }};font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:4px;transition:background .2s">
+          <sc-if value="{{ sg.off }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+          <sc-if value="{{ sg.on }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+          <span>{{ sg.btn }}</span>
+        </button>
+      </div>
+    </sc-for>
+  </section>
+
+  <a href="Routine.dc.html" style="position:absolute;left:20px;right:20px;bottom:30px;height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Save routine</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const type = st.type || 'Grooming';
+    const h = st.h === undefined ? 20 : st.h;
+    const mi = st.mi === undefined ? 0 : st.mi;
+    const seg = st.seg || 'h';
+    const rep = st.rep || 'Custom';
+    const cd = st.cd || [false, true, false, true, false, true, false];
+    const lead = st.lead === undefined ? 15 : st.lead;
+    const wn = st.wn === undefined ? true : st.wn;
+    const wa = st.wa === undefined ? false : st.wa;
+    const sug = st.sug || [false, false, false];
+
+    const DROP = 'M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z';
+    const PAW = 'M7.5 17.5c0-3 2.2-5.5 4.5-5.5s4.5 2.5 4.5 5.5c0 1.6-1.2 2.5-2.6 2.5-1 0-1.3-.5-1.9-.5s-.9.5-1.9.5c-1.4 0-2.6-.9-2.6-2.5zM4.7 10a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0zM8.2 6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0zM12.7 6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0zM16.2 10a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0z';
+    const TYPES = [
+      ['Food', 'Meal', 'M3 11.5h18a9 9 0 0 1-18 0zM8.5 8c0-1.3 1-1.8 1-3M12.5 8c0-1.3 1-1.8 1-3M16.5 8c0-1.3 1-1.8 1-3'],
+      ['Water', 'Fresh water', DROP],
+      ['Litter', 'Litter check', 'M3 10h18l-1.6 8.6a1.2 1.2 0 0 1-1.2 1H5.8a1.2 1.2 0 0 1-1.2-1zM8 13.8h.01M12 15.2h.01M16 13.8h.01'],
+      ['Walk/Play', 'Play time', PAW],
+      ['Medicine', 'Medicine', 'M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7zM8.5 8.5l7 7'],
+      ['Grooming', 'Brushing', 'M3.5 6.5h17v4h-17zM5.5 10.5v7M8.8 10.5v7M12 10.5v7M15.2 10.5v7M18.5 10.5v7'],
+      ['Custom', 'Custom task', 'M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8zM13.5 7.3l3.2 3.2']
+    ];
+    let name = 'Brushing';
+    const types = TYPES.map((t) => {
+      const on = t[0] === type;
+      if (on) name = t[1];
+      return {
+        label: t[0],
+        d: t[2],
+        on: on,
+        bg: on ? '#10261F' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#10261F',
+        pick: () => this.setState({ type: t[0] })
+      };
+    });
+
+    const pad = (n) => (n < 10 ? '0' + n : String(n));
+    const step = (dir) => () => {
+      if (seg === 'h') this.setState({ h: (h + dir + 24) % 24 });
+      else this.setState({ mi: (mi + dir * 15 + 60) % 60 });
+    };
+    const tm = {
+      hh: pad(h),
+      mm: pad(mi),
+      hOn: seg === 'h',
+      mOn: seg === 'm',
+      hBg: seg === 'h' ? '#FBE7BC' : 'transparent',
+      mBg: seg === 'm' ? '#FBE7BC' : 'transparent',
+      pickH: () => this.setState({ seg: 'h' }),
+      pickM: () => this.setState({ seg: 'm' }),
+      dec: step(-1),
+      inc: step(1),
+      decLabel: seg === 'h' ? 'One hour earlier' : '15 minutes earlier',
+      incLabel: seg === 'h' ? 'One hour later' : '15 minutes later'
+    };
+
+    const ALL = [true, true, true, true, true, true, true];
+    const WEEK = [true, true, true, true, true, false, false]; // Bangladesh work week: Sun–Thu
+    const days = rep === 'Daily' ? ALL : (rep === 'Weekdays' ? WEEK : cd);
+    const DL = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayBtns = DL.map((l, i) => ({
+      l: l,
+      name: DN[i],
+      on: days[i],
+      bg: days[i] ? '#10261F' : '#E8ECE4',
+      fg: days[i] ? '#FFFFFF' : '#4F5E57',
+      tog: () => {
+        const nx = days.slice();
+        nx[i] = !nx[i];
+        this.setState({ rep: 'Custom', cd: nx });
+      }
+    }));
+    const reps = ['Daily', 'Weekdays', 'Custom'].map((r) => ({
+      label: r,
+      on: r === rep,
+      bg: r === rep ? '#10261F' : 'transparent',
+      fg: r === rep ? '#FFFFFF' : '#4F5E57',
+      pick: () => this.setState({ rep: r })
+    }));
+    const nOn = days.filter(Boolean).length;
+    const isWeek = days.every((v, i) => v === WEEK[i]);
+    let when;
+    if (nOn === 7) when = 'Every day';
+    else if (isWeek) when = 'Sun–Thu';
+    else if (nOn === 0) when = 'Pick a day';
+    else if (nOn <= 3) when = DN.filter((d, i) => days[i]).join(' ');
+    else when = nOn + ' days a week';
+
+    const LEADS = [[0, 'On time'], [5, '5 min'], [15, '15 min'], [30, '30 min']];
+    const leads = LEADS.map((x) => ({
+      label: x[1],
+      on: x[0] === lead,
+      bg: x[0] === lead ? '#F3B33D' : 'transparent',
+      fg: x[0] === lead ? '#10261F' : '#4F5E57',
+      fw: x[0] === lead ? '600' : '500',
+      pick: () => this.setState({ lead: x[0] })
+    }));
+
+    const person = (on, key) => ({
+      on: on,
+      bg: on ? '#10261F' : '#E8ECE4',
+      fg: on ? '#FFFFFF' : '#10261F',
+      tog: () => this.setState({ [key]: !on })
+    });
+    const nWho = (wn ? 1 : 0) + (wa ? 1 : 0);
+    const whoSub = nWho === 2 ? '2 people' : (nWho === 1 ? '1 person' : 'No one yet');
+
+    const SUG = [
+      ['Evening water top-up', 'Daily 18:00 · missed today', DROP],
+      ['Weigh-in', 'Sundays 09:00 · now 4.6 kg', 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.4-1.8'],
+      ['Nail trim', 'Every 2 weeks · Sat 11:00', 'M6 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.1 7.9L20 18M8.1 16.1L20 6']
+    ];
+    const sugs = SUG.map((s, i) => {
+      const on = !!sug[i];
+      return {
+        title: s[0],
+        sub: s[1],
+        d: s[2],
+        on: on,
+        off: !on,
+        btn: on ? 'Added' : 'Add',
+        aria: (on ? 'Remove ' : 'Add ') + s[0],
+        bg: on ? '#FFFFFF' : '#10261F',
+        fg: on ? '#10261F' : '#FFFFFF',
+        tog: () => {
+          const nx = sug.slice();
+          nx[i] = !nx[i];
+          this.setState({ sug: nx });
+        }
+      };
+    });
+
+    return {
+      types: types,
+      name: name,
+      when: when,
+      tm: tm,
+      reps: reps,
+      dayBtns: dayBtns,
+      leads: leads,
+      wN: person(wn, 'wn'),
+      wA: person(wa, 'wa'),
+      whoSub: whoSub,
+      sugs: sugs
+    };
+  }
+}
+</script>
+</body>
+</html>

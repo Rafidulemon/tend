@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tend Plus membership</title>
+<title>Pawly Plus membership</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
   </div>
 
   <div style="position:relative">
-    <p class="m" style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F3B33D;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#F3B33D"></span>Tend membership</p>
+    <p class="m" style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F3B33D;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#F3B33D"></span>Pawly membership</p>
     <h1 class="d" style="margin:8px 0 0;font-size:38px;line-height:1;font-weight:750;letter-spacing:-.04em">Care that keeps<br>up with them.</h1>
     <p style="margin:8px 0 0;font-size:14px;line-height:1.4;color:#A9BDB3">Live vets, Sense insights and member prices — for every pet at home.</p>
 
@@ -108,8 +108,8 @@ class Component extends DCLogic {
       yBg: yearly ? '#F1F4EE' : 'transparent',
       yFg: yearly ? '#10261F' : '#A9BDB3',
       plans: [mk('free'), mk('plus'), mk('pack')],
-      cta: paid ? 'Start 14-day free trial' : 'Continue with Essentials',
-      fine: paid ? 'Free until 12 Dec, then ' + priceOf(cur) + (yearly ? ' a year' : ' a month') + '. Cancel anytime.' : 'No card needed. Upgrade whenever you like.'
+      cta: paid ? 'Start 15-day free trial' : 'Continue with Essentials',
+      fine: paid ? 'Free for 15 days, until 13 Dec, then ' + priceOf(cur) + (yearly ? ' a year' : ' a month') + '. Cancel anytime.' : 'No card needed. Upgrade whenever you like.'
     };
   }
 }

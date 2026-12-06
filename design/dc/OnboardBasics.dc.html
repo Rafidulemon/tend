@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Onboarding — basics</title>
+<title>Add a pet — basics</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,57 +18,95 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 input{font:inherit;color:inherit}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:60px 20px 0">
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
 
   <div style="display:flex;align-items:center;justify-content:space-between;height:36px">
     <a href="Onboarding.dc.html" style="display:flex;align-items:center;gap:4px;height:36px;padding-right:8px;font-size:14px;font-weight:600;color:#4F5E57"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Back</a>
-    <span class="m" style="font-size:12px;letter-spacing:.08em">02 <span style="color:#4F5E57">/ 04</span></span>
+    <span class="m" style="font-size:12px;letter-spacing:.08em">02 <span style="color:#4F5E57">/ 03</span></span>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px">
-    <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Species</p></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px">
+    <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Category</p></div>
     <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">Basics</p></div>
     <div><div style="height:4px;border-radius:2px;background:#C9D2C5"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Health</p></div>
-    <div><div style="height:4px;border-radius:2px;background:#C9D2C5"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Routine</p></div>
   </div>
 
-  <h1 class="d" style="margin:22px 0 0;font-size:36px;line-height:1.02;font-weight:750;letter-spacing:-.04em">Tell us about her</h1>
-
-  <div style="position:relative;width:128px;height:128px;margin:18px auto 0">
-    <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti, a grey British Shorthair" style="width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block;box-shadow:0 0 0 4px #FFFFFF">
-    <button aria-label="Change photo" style="position:absolute;right:-2px;bottom:2px;width:42px;height:42px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 4px #E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></button>
-  </div>
+  <h1 class="d" style="margin:22px 0 0;font-size:34px;line-height:1.02;font-weight:750;letter-spacing:-.04em">Tell us the basics</h1>
+  <p style="margin:6px 0 0;font-size:14px;line-height:1.4;color:#4F5E57">Name and breed to start. The rest can wait.</p>
 
   <div style="margin-top:18px;background:#FFFFFF;border-radius:22px;padding:0 16px">
-    <label style="display:flex;align-items:center;justify-content:space-between;height:58px;border-bottom:1px solid #E3E8DF">
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;border-bottom:1px solid #E3E8DF">
       <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Name</span>
-      <input type="text" value="Mishti" style="width:180px;border:0;outline:0;background:transparent;text-align:right;font-size:16px;font-weight:600">
+      <input type="text" value="Mishti" aria-required="true" style="flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0;text-align:right;font-size:16px;font-weight:600">
     </label>
-    <button style="width:100%;display:flex;align-items:center;justify-content:space-between;height:62px;border-bottom:1px solid #E3E8DF;text-align:right">
+    <button style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px;text-align:right">
       <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Breed</span>
-      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-        <span style="font-size:15.5px;font-weight:600">British Shorthair</span>
-        <span style="height:20px;padding:0 8px;border-radius:10px;background:#C3B4F4;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg>Detected from photo</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+          <span style="font-size:15.5px;font-weight:600">British Shorthair</span>
+          <span style="height:20px;padding:0 8px;border-radius:10px;background:#C3B4F4;color:#10261F;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg>Detected from photo</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
       </span>
     </button>
-    <button style="width:100%;display:flex;align-items:center;justify-content:space-between;height:58px">
-      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Birthday</span>
-      <span style="display:flex;align-items:center;gap:8px"><span class="m" style="font-size:15px;font-weight:500">12 Mar 2023</span><span style="font-size:13px;color:#4F5E57">3 yrs 8 mo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"></rect><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"></path></svg></span>
+  </div>
+
+  <div role="group" aria-label="Photo, optional" style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:12px 12px 12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <span style="display:flex;flex-direction:column;align-items:flex-start;gap:5px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Photo</span>
+      <span class="m" style="height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center">Optional</span>
+    </span>
+    <button aria-label="Change photo" style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:13.5px;font-weight:600;color:#4F5E57">Change</span>
+      <span style="position:relative;width:62px;height:62px;flex:none;display:block">
+        <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti, a grey British Shorthair" style="width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">
+        <span style="position:absolute;right:-4px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 3px #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+      </span>
     </button>
   </div>
 
-  <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;height:64px;padding:0 12px 0 16px;display:flex;align-items:center;justify-content:space-between">
-    <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Sex</span>
-    <div role="radiogroup" aria-label="Sex" style="width:200px;height:42px;border-radius:21px;background:#E8ECE4;padding:3px;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
-      <button role="radio" aria-checked="{{ female }}" onClick="{{ setF }}" style="border-radius:18px;font-size:14px;font-weight:600;background:{{ fBg }};color:{{ fFg }};transition:background .2s">Female</button>
-      <button role="radio" aria-checked="{{ male }}" onClick="{{ setM }}" style="border-radius:18px;font-size:14px;font-weight:600;background:{{ mBg }};color:{{ mFg }};transition:background .2s">Male</button>
+  <div style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:0 12px 0 16px">
+    <div role="group" aria-label="Age, optional" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:68px;border-bottom:1px solid #E3E8DF">
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:5px">
+        <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Age</span>
+        <span class="m" style="height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center">Optional</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:6px">
+        <span style="height:38px;border-radius:19px;background:#E8ECE4;padding:0 4px;display:flex;align-items:center">
+          <button aria-label="One year less" onClick="{{ age.decY }}" style="width:28px;height:28px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+          <span class="d" aria-live="polite" style="min-width:44px;text-align:center;font-size:16px;font-weight:700;letter-spacing:-.02em">{{ age.y }}<span style="font-size:12px;font-weight:500">{{ age.yUnit }}</span></span>
+          <button aria-label="One year more" onClick="{{ age.incY }}" style="width:28px;height:28px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+        </span>
+        <span style="height:38px;border-radius:19px;background:#E8ECE4;padding:0 4px;display:flex;align-items:center">
+          <button aria-label="One month less" onClick="{{ age.decM }}" style="width:28px;height:28px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+          <span class="d" aria-live="polite" style="min-width:44px;text-align:center;font-size:16px;font-weight:700;letter-spacing:-.02em">{{ age.m }}<span style="font-size:12px;font-weight:500"> mo</span></span>
+          <button aria-label="One month more" onClick="{{ age.incM }}" style="width:28px;height:28px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+        </span>
+      </span>
     </div>
-  </div>
 
-  <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;height:64px;padding:0 14px 0 16px;display:flex;align-items:center;gap:12px">
-    <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">{{ fixLabel }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">Helps tailor food and health checks</span></span>
-    <button role="switch" aria-checked="{{ spayed }}" aria-label="{{ fixLabel }}" onClick="{{ toggleSpay }}" style="position:relative;width:48px;height:28px;flex:none;border-radius:14px;background:{{ trackBg }};transition:background .2s">
-      <span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ knobX }});transition:transform .2s"></span>
-    </button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:66px;border-bottom:1px solid #E3E8DF">
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:5px">
+        <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Gender</span>
+        <span class="m" style="height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center">Optional</span>
+      </span>
+      <div role="radiogroup" aria-label="Gender, optional" style="width:216px;height:40px;border-radius:20px;background:#E8ECE4;padding:3px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <button role="radio" aria-checked="{{ female.on }}" onClick="{{ female.pick }}" style="border-radius:17px;font-size:13.5px;font-weight:600;background:{{ female.bg }};color:{{ female.fg }};transition:background .2s,color .2s">Female</button>
+        <button role="radio" aria-checked="{{ male.on }}" onClick="{{ male.pick }}" style="border-radius:17px;font-size:13.5px;font-weight:600;background:{{ male.bg }};color:{{ male.fg }};transition:background .2s,color .2s">Male</button>
+        <button role="radio" aria-checked="{{ unsure.on }}" onClick="{{ unsure.pick }}" style="border-radius:17px;font-size:13.5px;font-weight:600;background:{{ unsure.bg }};color:{{ unsure.fg }};transition:background .2s,color .2s">Not sure</button>
+      </div>
+    </div>
+
+    <div role="group" aria-label="Weight, optional" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:68px">
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:5px">
+        <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Weight</span>
+        <span class="m" style="height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center">Optional</span>
+      </span>
+      <span style="height:42px;border-radius:21px;background:#E8ECE4;padding:0 4px;display:flex;align-items:center">
+        <button aria-label="Decrease weight" onClick="{{ weight.dec }}" style="width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <span class="d" aria-live="polite" style="min-width:76px;text-align:center;font-size:22px;font-weight:700;letter-spacing:-.03em">{{ weight.val }}<span style="font-size:13px;font-weight:500"> kg</span></span>
+        <button aria-label="Increase weight" onClick="{{ weight.inc }}" style="width:34px;height:34px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </span>
+    </div>
   </div>
 
   <div style="position:absolute;left:20px;right:20px;bottom:30px">
@@ -80,23 +118,40 @@ input{font:inherit;color:inherit}
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const sex = st.sex || 'f';
-    const spayed = st.spayed === undefined ? true : st.spayed;
-    const isF = sex === 'f';
+    const g = st.g || 'f';
+    const months = st.months === undefined ? 44 : st.months;
+    const w = st.w === undefined ? 4.6 : st.w;
+    const seg = (k) => {
+      const on = g === k;
+      return {
+        on: on,
+        bg: on ? '#10261F' : 'transparent',
+        fg: on ? '#FFFFFF' : '#4F5E57',
+        pick: () => this.setState({ g: k })
+      };
+    };
+    const yrs = Math.floor(months / 12);
+    const mos = months % 12;
+    const setMonths = (v) => this.setState({ months: Math.max(0, Math.min(359, v)) });
+    const clampW = (v) => Math.max(0.1, Math.min(99.9, Math.round(v * 10) / 10));
     return {
-      female: isF,
-      male: !isF,
-      setF: () => this.setState({ sex: 'f' }),
-      setM: () => this.setState({ sex: 'm' }),
-      fBg: isF ? '#10261F' : 'transparent',
-      fFg: isF ? '#FFFFFF' : '#4F5E57',
-      mBg: isF ? 'transparent' : '#10261F',
-      mFg: isF ? '#4F5E57' : '#FFFFFF',
-      fixLabel: isF ? 'Spayed' : 'Neutered',
-      spayed: spayed,
-      toggleSpay: () => this.setState({ spayed: !spayed }),
-      trackBg: spayed ? '#10261F' : '#C9D2C5',
-      knobX: spayed ? '20px' : '0px'
+      female: seg('f'),
+      male: seg('m'),
+      unsure: seg('u'),
+      age: {
+        y: String(yrs),
+        yUnit: yrs === 1 ? ' yr' : ' yrs',
+        m: String(mos),
+        decY: () => setMonths(months >= 12 ? months - 12 : months),
+        incY: () => setMonths(months + 12),
+        decM: () => setMonths(months - 1),
+        incM: () => setMonths(months + 1)
+      },
+      weight: {
+        val: w.toFixed(1),
+        dec: () => this.setState({ w: clampW(w - 0.1) }),
+        inc: () => this.setState({ w: clampW(w + 0.1) })
+      }
     };
   }
 }

@@ -1,9 +1,9 @@
-# Tend — clickable prototype
+# Pawly — clickable prototype
 
-A Next.js showcase for **Tend**, a pet-care app concept for Bangladesh: pet profiles, daily
-care routines, Sense (AI guidance), live vet consults, a pet shop and a subscription. Every
-one of the 31 designed screens is live and clickable, ready to demo on a laptop, a projector
-or a phone.
+A Next.js showcase for **Pawly**, a pet-care app for Bangladesh: a 15-day free trial, pet
+profiles, a dashboard with date-based records and record alerts, Sense (AI guidance), live vet
+consults, a pet shop and a subscription. Every one of the 37 designed screens is live and
+clickable, ready to demo on a laptop, a projector or a phone.
 
 ## Run it
 
@@ -28,19 +28,44 @@ Open http://localhost:3000.
 | H | Highlight everything tappable (tapping an empty spot flashes them too) |
 | P | Present mode — only the phone |
 | F | Fullscreen |
-| Esc | Leave present mode / close the screen list |
+| I | Inspect CSS (developer mode) |
+| Esc | Leave present mode / close the screen list / clear the inspected element |
 
 On a phone the prototype switches to a compact layout with the screen filling the display.
+
+### For developers: Inspect CSS
+
+Press **I** (or the "Inspect CSS" button) in the prototype:
+
+- **Hover** any element on the phone to see its tag and size; **click** to select it. Taps no longer
+  trigger the screen while inspecting, so links and buttons can be selected.
+- The right panel lists the element's real, computed CSS in design pixels (390-wide screen):
+  width/height/x/y, display, flex/grid, gap, padding, margin, position, background, border, radius,
+  shadow, font family/size/weight/line-height/letter-spacing, colour — colours are shown as hex with
+  their design-token name (Pine Ink, Marigold, Lichen…).
+- Padding is tinted green on the phone. With an element selected, **hover another** to see the
+  distance between them in red (Figma-style redlines), or the inset to a parent.
+- Use the breadcrumb or "↑ Parent" to walk up the tree, then **Copy CSS** or **Copy HTML**.
+- With nothing selected, the panel shows the colour, type and layout tokens (copyable as CSS variables).
+
+## Flows
+
+1. **Welcome, free trial & account** — one welcome screen, a “Learn more” tour, the 15-day trial / subscription page, two-step sign-up (email OTP, phone, username, password, captcha, country + state) and log-in.
+2. **Add a pet** — all pet categories, basics (name and breed required; age, photo, gender, weight optional), health info (vaccines, injuries, diseases, allergies, note) and “Add another pet”.
+3. **Daily care** — the dashboard (date strip, record alerts, day ring, “Add routine”, log drawer), the log drawer with 😿 on missed entries, add routine, meal logging, inbox, routine editor, journal, health records, your pets.
+4. **Sense AI & vet care**, 5. **Shop**, 6. **Account & membership**.
 
 ## How it's built
 
 ```
 design/dc/*.dc.html      The design-canvas artboards (source of truth for every screen)
+design/SPEC*.md          Design specs (v3 = Pawly rename + MVP requirements)
 scripts/convert-dc.mjs   Converts the artboards into React components
 src/screens/*.jsx        Generated screens (do not edit by hand)
 src/proto/registry.ts    Screen titles, flows, demo notes and the guided-tour script
 src/proto/Player.tsx     The presenter (frame, sidebar, notes, tour, shortcuts)
 src/app/page.tsx         The showcase home page
+public/brand/            Pawly logo and app icon
 public/photos/           Unsplash photos used by the screens
 ```
 

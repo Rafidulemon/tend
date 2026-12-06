@@ -70,7 +70,7 @@ class BookedScreen extends React.Component {
                     {"Where"}
                   </dt>
                   <dd style={{ margin: "2px 0 0", fontSize: "14.5px", fontWeight: "500" }}>
-                    {"Tend Partner Clinic, Road 27, Dhanmondi"}
+                    {"Pawly Partner Clinic, Road 27, Dhanmondi"}
                   </dd>
                 </div>
               </dl>
@@ -90,7 +90,7 @@ class BookedScreen extends React.Component {
                   {"Booking ID"}
                 </p>
                 <p className={"m"} style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
-                  {"TND-4F82"}
+                  {"PWL-4F82"}
                 </p>
               </div>
               {" "}

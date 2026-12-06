@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/Logo';
 import { FramedScreen, ScreenThumb } from '@/components/ScreenThumb';
 import { ScaleToFit } from '@/components/ScaleToFit';
 import { ScreenView } from '@/proto/ScreenView';
@@ -8,10 +9,17 @@ import s from './page.module.css';
 const FEATURES = [
   {
     screen: 'Today',
-    eyebrow: 'Daily care',
-    title: 'A day you can read at a glance',
-    body: 'A 24-hour care ring replaces the usual feed. Done, next and later are positions on a clock, and the next task always sits in the middle with one button to log it.',
-    points: ['Shared by the whole household', 'Reminders for food, litter, walks and medicine'],
+    eyebrow: 'Dashboard',
+    title: 'Every day, on record',
+    body: 'Pick any date to see that day’s record. Alerts flag what was missed, a big “Add routine” button sits right on the homepage, and the daily log drawer holds every moment — missed ones get a 😿.',
+    points: ['Date-based records and record alerts', 'A 24-hour care ring shared by the household'],
+  },
+  {
+    screen: 'Trial',
+    eyebrow: 'Free trial',
+    title: '15 days, everything unlocked',
+    body: 'One welcome screen, an optional learning tour, then a free trial with every feature on. The subscription page explains what happens on day 15 before anyone signs up.',
+    points: ['Sign-up with email OTP, phone, username and captcha', 'Country and state captured for vet services'],
   },
   {
     screen: 'Passport',
@@ -60,8 +68,8 @@ export default function Home() {
   return (
     <div className={s.page}>
       <header className={s.nav}>
-        <Link href="/" className={s.brand}>
-          tend<span className={s.dot} />
+        <Link href="/" className={s.brand} aria-label="Pawly home">
+          <Logo height={32} />
         </Link>
         <nav className={s.navLinks} aria-label="Sections">
           <a href="#features">Features</a>
@@ -75,15 +83,13 @@ export default function Home() {
 
       <section className={s.hero}>
         <div className={s.heroText}>
-          <p className={s.eyebrow}>Product prototype · Bangladesh · v0.2</p>
+          <p className={s.eyebrow}>Product prototype · Bangladesh · v0.3</p>
           <h1 className={s.heroTitle}>
-            Pet care,
-            <br />
-            kept in time.
+            Gentle care for every pet, <span className={s.heroAccent}>from paws to fins.</span>
           </h1>
           <p className={s.heroLead}>
-            Tend brings pet profiles, daily routines, AI guidance, live vet consults and a pet shop that knows what your pet eats into one calm
-            app. Every screen below is clickable.
+            Pawly brings daily routines, record alerts, lifetime health records, AI guidance, trusted vets and a pet shop into one calm app — free
+            for 15 days. Every screen below is clickable.
           </p>
           <div className={s.heroActions}>
             <Link href="/prototype/welcome?tour=1" className={s.btnPrimary}>
@@ -138,6 +144,14 @@ export default function Home() {
           <h2>Present mode</h2>
           <p>
             <kbd>P</kbd> hides everything but the phone, <kbd>F</kbd> goes fullscreen, <kbd>H</kbd> highlights what’s tappable. Works on a phone too.
+          </p>
+        </div>
+        <div className={s.howCard}>
+          <span className={s.howNum}>04</span>
+          <h2>Inspect CSS</h2>
+          <p>
+            For developers: press <kbd>I</kbd>, click any element and read its exact CSS — sizes, spacing, colours with token names, type. Hover
+            another element to measure the gap, then copy the CSS.
           </p>
         </div>
       </section>
@@ -214,7 +228,7 @@ export default function Home() {
 
       <footer className={s.footer}>
         <p>
-          <strong>Tend</strong> — concept prototype. Names, prices and data are samples. Photos from Unsplash (free licence); people shown are
+          <strong>Pawly</strong> — concept prototype. Names, prices and data are samples. Photos from Unsplash (free licence); people shown are
           stock models standing in for personas.
         </p>
         <Link href="/prototype/welcome?tour=1" className={s.btnPrimary}>

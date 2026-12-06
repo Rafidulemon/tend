@@ -18,15 +18,12 @@ class WelcomeScreen extends React.Component {
       <div className="scr scr-Welcome">
         <style dangerouslySetInnerHTML={{ __html: css }} />
         <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4" }}>
-          <img src={"/photos/hero-welcome.jpg"} alt={"A woman hugging her golden dog in warm evening light"} style={{ position: "absolute", top: "0", left: "0", width: "390px", height: "500px", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+          <img src={"/photos/hero-welcome.jpg"} alt={"A woman hugging her golden dog in warm evening light"} style={{ position: "absolute", top: "0", left: "0", width: "390px", height: "452px", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
           {" "}
-          <div style={{ position: "absolute", top: "0", left: "0", right: "0", height: "170px", background: "linear-gradient(to bottom,rgba(16,38,31,.66),rgba(16,38,31,0))" }}></div>
+          <div style={{ position: "absolute", top: "0", left: "0", right: "0", height: "180px", background: "linear-gradient(to bottom,rgba(16,38,31,.72),rgba(16,38,31,0))" }}></div>
           {" "}
-          <header style={{ position: "absolute", top: "56px", left: "20px", right: "20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div className={"d"} style={{ fontSize: "36px", lineHeight: "1", fontWeight: "800", letterSpacing: "-.05em", color: "#FFFFFF", display: "flex", alignItems: "flex-end", gap: "3px" }}>
-              {"tend"}
-              <span style={{ display: "inline-block", width: "9px", height: "9px", borderRadius: "50%", background: "#F3B33D", marginBottom: "5px" }}></span>
-            </div>
+          <header style={{ position: "absolute", top: "56px", left: "20px", right: "20px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "34px", width: "auto", display: "block" }} />
             {" "}
             <div role={"group"} aria-label={"Language"} style={{ height: "36px", padding: "3px", borderRadius: "18px", background: "#FFFFFF", display: "flex", gap: "2px", boxSizing: "border-box" }}>
               <button aria-pressed={"true"} className={"m"} style={{ height: "30px", padding: "0 11px", borderRadius: "15px", background: "#10261F", color: "#FFFFFF", fontSize: "11.5px", letterSpacing: ".06em" }}>
@@ -39,7 +36,7 @@ class WelcomeScreen extends React.Component {
             </div>
           </header>
           {" "}
-          <div style={{ position: "absolute", left: "20px", top: "300px", background: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.24)" }}>
+          <div style={{ position: "absolute", left: "20px", top: "246px", background: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.24)" }}>
             <span style={{ width: "38px", height: "38px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
@@ -57,7 +54,7 @@ class WelcomeScreen extends React.Component {
             </span>
           </div>
           {" "}
-          <div style={{ position: "absolute", right: "20px", top: "378px", background: "#10261F", color: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.3)" }}>
+          <div style={{ position: "absolute", right: "20px", top: "320px", background: "#10261F", color: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.3)" }}>
             <span style={{ width: "38px", height: "38px", borderRadius: "50%", background: "#1D3B30", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
@@ -74,30 +71,58 @@ class WelcomeScreen extends React.Component {
             </span>
           </div>
           {" "}
-          <section style={{ position: "absolute", top: "470px", left: "0", right: "0", bottom: "0", background: "#E8ECE4", borderRadius: "32px 32px 0 0", padding: "26px 20px 0", boxSizing: "border-box" }}>
+          <section style={{ position: "absolute", top: "416px", left: "0", right: "0", bottom: "0", background: "#E8ECE4", borderRadius: "32px 32px 0 0", padding: "26px 20px 0", boxSizing: "border-box" }}>
             <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
               {"Pet care, kept in time"}
             </p>
             {" "}
             <h1 className={"d"} style={{ margin: "10px 0 0", fontSize: "36px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
-              {"Every pet, every day, in good hands."}
+              {"Gentle care"}
+              <br />
+              {"for every pet,"}
+              <br />
+              {"from paws to fins."}
             </h1>
             {" "}
-            <p style={{ margin: "10px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57", maxWidth: "330px" }}>
-              {"Routines, live vets and supplies for cats, dogs, birds and more."}
+            <p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57" }}>
+              {"Routines, health records, vets and a shop."}
             </p>
           </section>
           {" "}
-          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "30px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <PLink to="SignUp" style={{ height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
-              {"Create account"}
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 12h14M13 6l6 6-6 6"}></path>
-              </svg>
+          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "24px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <PLink to="Trial" style={{ height: "64px", borderRadius: "32px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "12px", padding: "0 10px 0 24px", boxSizing: "border-box" }}>
+              <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
+                <span style={{ fontSize: "16.5px", lineHeight: "1.15", fontWeight: "650" }}>
+                  {"Start 15-day free trial"}
+                </span>
+                {" "}
+                <span style={{ fontSize: "12.5px", lineHeight: "1.2", color: "rgba(16,38,31,.72)" }}>
+                  {"Every feature, free for 15 days"}
+                </span>
+              </span>
+              {" "}
+              <span style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#10261F", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                </svg>
+              </span>
             </PLink>
             {" "}
-            <PLink to="Today" style={{ height: "50px", borderRadius: "25px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "600", fontSize: "15px" }}>
+            <PLink to="LearnMore" style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontWeight: "600", fontSize: "15px" }}>
+              {"Learn more"}
+              <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".06em", fontWeight: "400", color: "#4F5E57" }}>
+                {"· 5 slides"}
+              </span>
+            </PLink>
+            {" "}
+            <PLink to="Login" style={{ height: "32px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "14px", color: "#4F5E57" }}>
               {"I already have an account"}
+              <span aria-hidden={"true"}>
+                {"·"}
+              </span>
+              <span style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                {"Log in"}
+              </span>
             </PLink>
           </div>
         </div>

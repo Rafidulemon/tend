@@ -26,7 +26,7 @@ class OrderTrackingScreen extends React.Component {
             </PLink>
             {" "}
             <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".12em", textTransform: "uppercase" }}>
-              {"Order TND-20481"}
+              {"Order PWL-20481"}
             </span>
             {" "}
             <button aria-label={"Get help with this order"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -74,7 +74,7 @@ class OrderTrackingScreen extends React.Component {
               {" "}
               <span style={{ flex: "1", minWidth: "0" }}>
                 <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                  {"Rahim · Tend Express"}
+                  {"Rahim · Pawly Express"}
                 </span>
                 <span className={"m"} style={{ display: "block", fontSize: "11px", color: "#4F5E57" }}>
                   {"Scooter · 2.4 km away"}

@@ -1,0 +1,407 @@
+/* ---------- overlay inside the phone (design pixels) ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.hover,
+.sel {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.hover {
+  outline: 1.5px solid #0d99ff;
+  background: rgba(13, 153, 255, 0.06);
+}
+
+.sel {
+  outline: 2px solid #0d99ff;
+}
+
+.pad {
+  position: absolute;
+  background: rgba(48, 196, 120, 0.28);
+}
+
+.tag,
+.size {
+  position: absolute;
+  left: -2px;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #0d99ff;
+  color: #fff;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.tag {
+  bottom: calc(100% + 4px);
+}
+
+.size {
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.line {
+  position: absolute;
+  background: #f24822;
+}
+
+.lineLabelV,
+.lineLabelH {
+  position: absolute;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f24822;
+  color: #fff;
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.lineLabelV {
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+}
+
+.lineLabelH {
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
+}
+
+/* ---------- panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #e8ece4;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow,
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: #0d99ff;
+}
+
+.sectionTitle {
+  color: #9fb3a9;
+  margin-bottom: 8px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #cfdad3;
+}
+
+.textBtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 12.5px;
+  color: #9fb3a9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.elTitle {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.elTag {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(13, 153, 255, 0.16);
+  color: #6cc4ff;
+}
+
+.elLabel {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.crumb,
+.crumbOn,
+.crumbUp {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  background: #173229;
+  color: #cfdad3;
+}
+
+.crumbOn {
+  background: #0d99ff;
+  color: #fff;
+}
+
+.crumbUp {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #2e4a3f;
+}
+
+.crumb:hover,
+.crumbUp:hover {
+  color: #fff;
+}
+
+.boxGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.boxGrid div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #173229;
+}
+
+.boxGrid span {
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  color: #9fb3a9;
+}
+
+.boxGrid strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.section {
+  padding-top: 12px;
+  border-top: 1px solid #1f3a30;
+}
+
+.props {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.props div {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.props dt {
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  color: #9fb3a9;
+  padding-top: 1px;
+}
+
+.props dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.value {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: #fff;
+  word-break: break-word;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.tokenChip {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(243, 179, 61, 0.16);
+  color: #f3b33d;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.primary,
+.ghost {
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 19px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.primary {
+  flex: 1;
+  background: #0d99ff;
+  color: #fff;
+}
+
+.ghost {
+  background: transparent;
+  color: #e8ece4;
+  box-shadow: inset 0 0 0 1.5px #3a584c;
+}
+
+.section .ghost {
+  margin-top: 10px;
+}
+
+.pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0b1813;
+  box-shadow: inset 0 0 0 1px #1f3a30;
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #cfdad3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* tokens (nothing selected) */
+.tokens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.token {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.token:hover {
+  background: #173229;
+}
+
+.swatchLg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.tokenText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tokenName {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.tokenMeta {
+  font-size: 12px;
+  color: #9fb3a9;
+}
+
+.typeRow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.code {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: #cfdad3;
+  word-break: break-word;
+}
+
+.kv {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.kv div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.kv dt {
+  color: #9fb3a9;
+}
+
+.kv dd {
+  margin: 0;
+}

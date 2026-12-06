@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { Logo } from '@/components/Logo';
 import { FRAME_H, FRAME_W, PhoneFrame } from '@/components/PhoneFrame';
 import { FLOWS, ORDER, SCREENS, TOUR, bySlug, flowOf, toSlug } from './registry';
 import { ScreenView } from './ScreenView';
+import { InspectPanel, useInspector } from './Inspector';
 import s from './Player.module.css';
 
 const INTERACTIVE = 'a,button,input,label,select,textarea,[role="switch"],[role="radio"],[role="tab"],[role="checkbox"]';
@@ -50,6 +52,17 @@ export function Player() {
   const [lastName, setLastName] = useState(name);
   const [view, setView] = useState({ compact: false, medium: false, scale: 1, ready: false });
   const [drawer, setDrawer] = useState(false);
+  const [inspect, setInspect] = useState(false);
+  const inspecting = inspect && !presenting && !view.compact;
+  const { ref: inspectRef, overlay: inspectOverlay, info: inspectInfo, select: inspectSelect, clear: inspectClear } = useInspector(
+    inspecting,
+    view.scale,
+  );
+  const toggleInspect = useCallback(() => {
+    setInspect((v) => !v);
+    setPresenting(false);
+    setHotspots(false);
+  }, []);
   const stageRef = useRef<HTMLDivElement>(null);
   const flashTimer = useRef<number | undefined>(undefined);
 
@@ -94,7 +107,7 @@ export function Player() {
   }, []);
 
   useEffect(() => {
-    document.title = `${meta.title} · Tend prototype`;
+    document.title = `${meta.title} · Pawly prototype`;
   }, [meta.title]);
 
   // When the screen changes (sidebar, keys, or tapping inside the phone):
@@ -158,14 +171,16 @@ export function Player() {
       else if (k === 'p') setPresenting((v) => !v);
       else if (k === 'f') toggleFullscreen();
       else if (k === 't') (tour.active ? endTour : startTour)();
+      else if (k === 'i') toggleInspect();
       else if (e.key === 'Escape') {
         setPresenting(false);
         setDrawer(false);
+        inspectClear();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, tour.active, startTour, endTour]);
+  }, [next, prev, tour.active, startTour, endTour, toggleInspect, inspectClear]);
 
   // Tapping a non-interactive spot flashes everything that is clickable.
   const onCapture = (e: MouseEvent) => {
@@ -179,8 +194,14 @@ export function Player() {
   const isLast = tour.step === TOUR.length - 1;
 
   const screen = (
-    <div key={name} className={`${s.screenIn} ${hotspots || flash ? s.hot : ''}`} onClickCapture={onCapture}>
+    <div
+      key={name}
+      ref={inspectRef}
+      className={`${s.screenIn} ${!inspecting && (hotspots || flash) ? s.hot : ''} ${inspecting ? s.inspecting : ''}`}
+      onClickCapture={inspecting ? undefined : onCapture}
+    >
       <ScreenView name={name} />
+      {inspectOverlay}
     </div>
   );
 
@@ -222,8 +243,8 @@ export function Player() {
     return (
       <div className={s.compact}>
         <header className={s.cbar}>
-          <Link href="/" className={s.cbrand} aria-label="Tend home">
-            tend<span className={s.dot} />
+          <Link href="/" className={s.cbrand} aria-label="Pawly home">
+            <Logo height={24} />
           </Link>
           <button type="button" className={s.cround} onClick={prev} aria-label="Previous screen">
             <Chevron dir="left" />
@@ -265,10 +286,10 @@ export function Player() {
       {showSidebar && view.medium && <button type="button" className={s.backdrop} aria-label="Close screen list" onClick={() => setDrawer(false)} />}
       {showSidebar && (
         <aside className={view.medium ? `${s.sidebar} ${s.drawer}` : s.sidebar}>
-          <Link href="/" className={s.brand}>
-            tend<span className={s.dot} />
+          <Link href="/" className={s.brand} aria-label="Pawly home">
+            <Logo height={34} />
           </Link>
-          <p className={s.brandSub}>Clickable prototype · 31 screens</p>
+          <p className={s.brandSub}>Clickable prototype · {ORDER.length} screens</p>
           <button type="button" className={tour.active ? s.tourToggleOn : s.tourToggle} onClick={tour.active ? endTour : startTour}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               {tour.active ? <rect x="6" y="6" width="12" height="12" rx="2" /> : <path d="M8 5.5v13l11-6.5z" />}
@@ -303,6 +324,7 @@ export function Player() {
             <div><dt>P</dt><dd>Present mode</dd></div>
             <div><dt>F</dt><dd>Fullscreen</dd></div>
             <div><dt>T</dt><dd>Guided tour</dd></div>
+            <div><dt>I</dt><dd>Inspect CSS</dd></div>
           </dl>
         </aside>
       )}
@@ -310,8 +332,8 @@ export function Player() {
       <main className={s.stage} ref={stageRef}>
         <div className={s.toolbar}>
           {(presenting || view.medium) && (
-            <Link href="/" className={s.toolBrand}>
-              tend<span className={s.dot} />
+            <Link href="/" className={s.toolBrand} aria-label="Pawly home">
+              <Logo height={26} />
             </Link>
           )}
           {view.medium && !presenting && (
@@ -323,6 +345,12 @@ export function Player() {
             </button>
           )}
           <span className={s.toolSpacer} />
+          <button type="button" className={inspecting ? s.toolInspect : s.tool} onClick={toggleInspect} aria-pressed={inspecting}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M8 6l-6 6 6 6M16 6l6 6-6 6" />
+            </svg>
+            Inspect CSS <kbd>I</kbd>
+          </button>
           <button type="button" className={hotspots ? s.toolOn : s.tool} onClick={() => setHotspots((v) => !v)} aria-pressed={hotspots}>
             Hotspots <kbd>H</kbd>
           </button>
@@ -360,12 +388,19 @@ export function Player() {
 
       {!presenting && (
         <aside className={s.notes}>
+          {inspecting ? (
+            <InspectPanel info={inspectInfo} onSelect={inspectSelect} onClear={inspectClear} />
+          ) : (
+          <>
           {tour.active ? (
             tourCard(false)
           ) : (
             <div className={s.promo}>
-              <p className={s.promoEyebrow}>Demoing Tend?</p>
-              <p className={s.promoText}>Follow Nusrat and Mishti through a 24-step story: sign-up, daily care, an AI insight, a vet visit, a live consult and a bKash checkout.</p>
+              <p className={s.promoEyebrow}>Demoing Pawly?</p>
+              <p className={s.promoText}>
+                Follow Nusrat and Mishti through a {TOUR.length}-step story: the free trial, sign-up, adding a pet, the dashboard, a vet visit, a live
+                consult and a bKash checkout.
+              </p>
               <button type="button" className={s.primaryBtn} onClick={startTour}>
                 Start guided tour <Chevron dir="right" />
               </button>
@@ -382,8 +417,12 @@ export function Player() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p className={s.tip}>Tap an empty spot on the phone to flash everything that’s clickable.</p>
+            <p className={s.tip}>
+              Tap an empty spot on the phone to flash everything that’s clickable. Developers: press <kbd>I</kbd> to inspect the CSS of any element.
+            </p>
           </section>
+          </>
+          )}
         </aside>
       )}
     </div>

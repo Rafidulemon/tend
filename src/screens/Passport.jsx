@@ -43,7 +43,7 @@ class PassportScreen extends React.Component {
               {" "}
               <div style={{ minWidth: "0" }}>
                 <p className={"m"} style={{ margin: "0", fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                  {"Tend passport · Feline"}
+                  {"Pawly passport · Feline"}
                 </p>
                 {" "}
                 <h1 className={"d"} style={{ margin: "2px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
@@ -92,7 +92,7 @@ class PassportScreen extends React.Component {
             </dl>
             {" "}
             <div className={"m"} aria-hidden={"true"} style={{ marginTop: "16px", background: "#1D3B30", borderRadius: "12px", padding: "9px 12px", fontSize: "10px", lineHeight: "1.6", letterSpacing: ".09em", color: "#A9BDB3", whiteSpace: "nowrap", overflow: "hidden" }}>
-              {"P<TNDMISHTI<<BRITISH<SHORTHAIR<<<<<"}
+              {"P<PWLMISHTI<<BRITISH<SHORTHAIR<<<<<"}
               <br />
               {"985112004337219<F<230312<FEL<<<<<04"}
             </div>

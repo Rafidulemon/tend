@@ -20,16 +20,13 @@ class MainScreen extends React.Component {
           <section style={{ background: "#10261F", color: "#F1F4EE", borderRadius: "28px", padding: "40px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
               <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".12em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                {"Product concept · Bangladesh · v0.2"}
+                {"Product concept · Bangladesh · v0.3"}
               </p>
               {" "}
-              <div className={"d"} style={{ fontSize: "136px", lineHeight: ".86", fontWeight: "800", letterSpacing: "-.055em", display: "flex", alignItems: "flex-end", gap: "8px" }}>
-                {"tend"}
-                <span style={{ display: "inline-block", width: "28px", height: "28px", borderRadius: "50%", background: "#F3B33D", marginBottom: "12px" }}></span>
-              </div>
+              <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "96px", width: "auto", display: "block", alignSelf: "flex-start" }} />
               {" "}
-              <p className={"d"} style={{ margin: "0", fontSize: "30px", lineHeight: "1.08", fontWeight: "500", letterSpacing: "-.02em", maxWidth: "400px" }}>
-                {"Pet care, kept in time."}
+              <p className={"d"} style={{ margin: "0", fontSize: "30px", lineHeight: "1.08", fontWeight: "500", letterSpacing: "-.02em", maxWidth: "420px" }}>
+                {"Gentle care for every pet, from paws to fins."}
               </p>
               {" "}
               <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.5", color: "#A9BDB3", maxWidth: "420px" }}>

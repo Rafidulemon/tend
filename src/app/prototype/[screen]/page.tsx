@@ -7,7 +7,7 @@ export function generateStaticParams() {
 }
 
 // Static so routes stay instantly prefetchable; <Player /> sets the per-screen tab title.
-export const metadata: Metadata = { title: 'Tend prototype' };
+export const metadata: Metadata = { title: 'Pawly prototype' };
 
 // The screen itself is rendered by <Player /> in the prototype layout, which
 // reads the screen from the URL (unknown names fall back to Welcome).
