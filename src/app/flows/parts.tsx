@@ -1,8 +1,33 @@
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { Wireframe } from '@/flows/Wireframe';
-import type { Device, ScreenNode } from '@/flows/types';
+import type { Device, OpenQuestion, ScreenNode } from '@/flows/types';
 import s from './flows.module.css';
+
+/** "Why it matters", then either the decision or what the wireframes assume. */
+export function QuestionDetail({ q }: { q: OpenQuestion }) {
+  return (
+    <>
+      <p className={s.qWhy}>
+        <strong>Why it matters:</strong> {q.why}
+      </p>
+      {q.decision ? (
+        <p className={s.qDecision}>
+          <strong>Decided:</strong> {q.decision.answer}{' '}
+          <span>
+            ({q.decision.by}, {q.decision.date})
+          </span>
+        </p>
+      ) : (
+        q.proposal && (
+          <p className={s.qProposal}>
+            <strong>Wireframes assume:</strong> {q.proposal}
+          </p>
+        )
+      )}
+    </>
+  );
+}
 
 export function FlowsHeader() {
   return (

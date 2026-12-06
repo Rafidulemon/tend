@@ -34,6 +34,7 @@ design tool is the designer's choice, so the flows are built as code, not in Fig
   written `৳2,450` (no space, comma thousands). Dates like `Sat 5 Dec` (check the weekday against the 2026 calendar), times 24-hour `18:30`.
 - Prototype must be playable start → success end by tapping only, and should reach the main failure path too.
 - Phone flows: the pet-parent app, the Vet app and the Seller app are **separate phone apps** (390 × 844).
+  For the Vet app this is decided (KAN-97, Rafidul, Sun 6 Dec 2026): Pawly Vet is its own iOS and Android app, not a vet mode inside the Pawly app.
   Admin flows are **desktop** web (Admin Panel, desktop-first) and use `nav` on every screen.
 
 ## Personas and facts (keep consistent everywhere)

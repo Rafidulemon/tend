@@ -83,7 +83,7 @@ Jira KAN-95: every core journey, mapped before high-fidelity design. There are 2
   - Decisions ask you to pick a branch, and system and third-party steps play automatically.
   - Press **H** to show every hotspot, **R** to restart, and **←** to go back.
 - the **wireframes**, each with its purpose and design notes for developers.
-- the **open questions**, each tagged with the build ticket and owner it belongs to. `/flows/questions` lists them all by ticket, with a "Copy as Jira comment" button.
+- the **open questions**, each tagged with the build ticket and owner it belongs to. `/flows/questions` lists them all by ticket, with a "Copy as Jira comment" button. When a question is answered, add a `decision` (answer, who, date) to it in the data file. It then shows as Decided and drops out of the open counts.
 
 | Path | What it is |
 | --- | --- |

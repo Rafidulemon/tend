@@ -1,5 +1,8 @@
 import type { Block, Flow, FlowNode } from './types';
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 /** Every hotspot target in a block tree (including sheets and columns). */
 export function hotspotTargets(blocks: Block[]): string[] {
   const out: string[] = [];
@@ -73,7 +76,15 @@ export function validateFlows(flows: Flow[]): string[] {
     for (const n of f.nodes) if (!seen.has(n.id)) where(`"${n.id}" is not reachable from start`);
 
     if (!f.questions.length) where('no open questions logged');
-    for (const q of f.questions) if (!/^KAN-\d+$/.test(q.ticket)) where(`question ticket "${q.ticket}" is not a KAN key`);
+    for (const q of f.questions) {
+      if (!/^KAN-\d+$/.test(q.ticket)) where(`question ticket "${q.ticket}" is not a KAN key`);
+      if (q.decision) {
+        const m = /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/.exec(q.decision.date);
+        const day = m && new Date(Date.UTC(Number(m[4]), MONTHS.indexOf(m[3]), Number(m[2]))).getUTCDay();
+        if (!m || WEEKDAYS[day!] !== m[1]) where(`decision date "${q.decision.date}" must look like "Sun 6 Dec 2026" with the right weekday`);
+        if (!q.decision.answer.trim()) where(`decision on "${q.question.slice(0, 40)}…" has no answer`);
+      }
+    }
   }
 
   // Handoffs must point at real flows.

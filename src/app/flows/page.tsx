@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FLOW_ERRORS, FLOWS, MISSING_FLOWS, ROLES, flowsByRole } from '@/flows';
+import { FLOW_ERRORS, FLOWS, MISSING_FLOWS, ROLES, flowsByRole, isOpen } from '@/flows';
 import type { ScreenNode } from '@/flows/types';
 import { FlowsHeader, Thumb } from './parts';
 import s from './flows.module.css';
@@ -10,13 +10,16 @@ export const metadata: Metadata = {
   description: 'KAN-95: every core Pawly journey as a flow diagram, low-fidelity wireframes and a clickable prototype.',
 };
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 export default function FlowsIndex() {
   if (FLOW_ERRORS.length && process.env.NODE_ENV === 'production') {
     throw new Error(`Flow data has ${FLOW_ERRORS.length} problem(s):\n${FLOW_ERRORS.join('\n')}`);
   }
   const screens = FLOWS.reduce((n, f) => n + f.nodes.filter((x) => x.kind === 'screen').length, 0);
   const decisions = FLOWS.reduce((n, f) => n + f.nodes.filter((x) => x.kind === 'decision').length, 0);
-  const questions = FLOWS.reduce((n, f) => n + f.questions.length, 0);
+  const questions = FLOWS.reduce((n, f) => n + f.questions.filter(isOpen).length, 0);
+  const decided = FLOWS.reduce((n, f) => n + f.questions.filter((q) => !isOpen(q)).length, 0);
 
   return (
     <div className={s.page}>
@@ -46,6 +49,12 @@ export default function FlowsIndex() {
               <dt>{questions}</dt>
               <dd>open questions</dd>
             </div>
+            {decided > 0 && (
+              <div>
+                <dt>{decided}</dt>
+                <dd>decided</dd>
+              </div>
+            )}
           </dl>
           <div className={s.how}>
             <div>
@@ -98,7 +107,7 @@ export default function FlowsIndex() {
                         <span className={s.cardMeta}>
                           <span>{count('screen')} screens</span>
                           <span>{count('decision')} decisions</span>
-                          <span>{f.questions.length} questions</span>
+                          <span>{plural(f.questions.filter(isOpen).length, 'open question')}</span>
                         </span>
                       </div>
                     </Link>

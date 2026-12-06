@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { FLOWS, ROLES, flowById } from '@/flows';
+import { FLOWS, ROLES, flowById, isOpen } from '@/flows';
 import { FlowDiagram } from '@/flows/FlowDiagram';
 import { Prototype } from '@/flows/Prototype';
 import { JIRA_BASE, TICKETS } from '@/flows/tickets';
 import type { ScreenNode } from '@/flows/types';
-import { FlowsHeader, Thumb } from '../parts';
+import { FlowsHeader, QuestionDetail, Thumb } from '../parts';
 import s from '../flows.module.css';
 
 export function generateStaticParams() {
@@ -80,7 +80,7 @@ async function FlowView({ params }: { params: Promise<{ flow: string }> }) {
           <a href="#diagram">Flow diagram</a>
           <a href="#prototype-section">Prototype</a>
           <a href="#wireframes">Wireframes ({screens.length})</a>
-          <a href="#questions">Open questions ({flow.questions.length})</a>
+          <a href="#questions">Open questions ({flow.questions.filter(isOpen).length})</a>
         </nav>
       </section>
 
@@ -138,24 +138,18 @@ async function FlowView({ params }: { params: Promise<{ flow: string }> }) {
           To log as comments on the matching build tickets. All flows’ questions are on the <Link href="/flows/questions">open questions page</Link>.
         </p>
         <div className={s.qList}>
-          {flow.questions.map((q, i) => (
-            <div key={i} className={s.q}>
+          {[...flow.questions.filter(isOpen), ...flow.questions.filter((q) => !isOpen(q))].map((q, i) => (
+            <div key={i} className={s.q} data-decided={q.decision ? '' : undefined}>
               <div className={s.qWho}>
                 <a className={`${s.ticket} ${s.ticketLight}`} href={`${JIRA_BASE}${q.ticket}`} target="_blank" rel="noreferrer" title={TICKETS[q.ticket]?.title}>
                   {q.ticket}
                 </a>
                 <span>{q.owner}</span>
+                {q.decision && <span className={s.decidedTag}>Decided</span>}
               </div>
               <div>
                 <p className={s.qText}>{q.question}</p>
-                <p className={s.qWhy}>
-                  <strong>Why it matters:</strong> {q.why}
-                </p>
-                {q.proposal && (
-                  <p className={s.qProposal}>
-                    <strong>Wireframes assume:</strong> {q.proposal}
-                  </p>
-                )}
+                <QuestionDetail q={q} />
               </div>
             </div>
           ))}

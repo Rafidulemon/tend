@@ -426,6 +426,35 @@
 .qWhy strong {
   color: #10261f;
 }
+.qDecision {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #e3efe6;
+  color: #10261f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.qDecision span {
+  color: #4f5e57;
+  white-space: nowrap;
+}
+.decidedTag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2f5a47;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+[data-decided] .qText {
+  color: #4f5e57;
+}
+.qItem .decidedTag {
+  margin-bottom: 6px;
+}
 .qGroup {
   display: flex;
   flex-direction: column;

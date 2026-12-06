@@ -181,6 +181,13 @@ export interface OpenQuestion {
   why: string;
   /** What the wireframes currently assume. */
   proposal?: string;
+  /** Set once the question is answered. It then shows as Decided and drops out of the open counts. */
+  decision?: {
+    answer: string;
+    by: Owner;
+    /** e.g. 'Sun 6 Dec 2026' */
+    date: string;
+  };
 }
 
 export interface Flow {

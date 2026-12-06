@@ -2,10 +2,10 @@ import { parentCommerceFlows } from './data/parent-commerce';
 import { parentCoreFlows } from './data/parent-core';
 import { sellerAdminFlows } from './data/seller-admin';
 import { vetFlows } from './data/vet';
-import type { Flow, Role } from './types';
+import type { Flow, OpenQuestion, Role } from './types';
 import { validateFlows } from './validate';
 
-export type { Flow, Role } from './types';
+export type { Flow, OpenQuestion, Role } from './types';
 
 export const ROLES: { id: Role; title: string; app: string; blurb: string }[] = [
   { id: 'parent', title: 'Pet parent', app: 'Pawly app · iOS and Android', blurb: 'Nusrat signs up, adds Mishti, logs her day, books a vet and shops.' },
@@ -53,3 +53,6 @@ export const MISSING_FLOWS = FLOW_ORDER.filter((id) => !FLOWS.some((f) => f.id =
 
 export const flowById = (id: string) => FLOWS.find((f) => f.id === id);
 export const flowsByRole = (role: Role) => FLOWS.filter((f) => f.role === role);
+
+/** A question still waiting for an answer (no `decision` yet). */
+export const isOpen = (q: OpenQuestion) => !q.decision;

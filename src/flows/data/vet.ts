@@ -302,6 +302,11 @@ const vetSignup: Flow = {
       question: 'Separate Pawly Vet app, or a vet mode inside the Pawly app?',
       why: 'KAN-97 says "decide". It changes store listings, sign-in, push routing and how much Imtious builds twice.',
       proposal: 'Separate "Pawly Vet" phone app sharing the design system and API. All vet flows assume it.',
+      decision: {
+        answer: 'Separate app. Pawly Vet is its own iOS and Android app, sharing the design system and the API with the Pawly app.',
+        by: 'Rafidul',
+        date: 'Sun 6 Dec 2026',
+      },
     },
     {
       ticket: 'KAN-122',
