@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { Logo } from '@/components/Logo';
-import { FRAME_H, FRAME_W, PhoneFrame } from '@/components/PhoneFrame';
+import { PhoneFrame } from '@/components/PhoneFrame';
+import { DEFAULT_DEVICE, DEVICES, DEVICE_ORDER, VARIANTS, VARIANT_LABEL, deviceVars, frameSize, type DeviceId, type Variant } from './devices';
 import { FLOWS, ORDER, SCREENS, TOUR, bySlug, flowOf, toSlug } from './registry';
+import { STATE_NOTES } from './states';
 import { ScreenView } from './ScreenView';
 import { InspectPanel, useInspector } from './Inspector';
 import s from './Player.module.css';
@@ -18,6 +20,30 @@ const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
     <path d={dir === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
   </svg>
 );
+
+const DEVICE_KEY = 'pawly.prototype.device';
+const isDevice = (v: string | null): v is DeviceId => !!v && v in DEVICES;
+const isVariant = (v: string | null): v is Variant => !!v && (VARIANTS as string[]).includes(v);
+
+function readDevice(q: URLSearchParams): DeviceId {
+  const fromUrl = q.get('device');
+  if (isDevice(fromUrl)) return fromUrl;
+  try {
+    const saved = window.localStorage.getItem(DEVICE_KEY);
+    if (isDevice(saved)) return saved;
+  } catch {
+    /* storage blocked: use the default */
+  }
+  return DEFAULT_DEVICE;
+}
+
+function saveDevice(id: DeviceId) {
+  try {
+    window.localStorage.setItem(DEVICE_KEY, id);
+  } catch {
+    /* storage blocked: the choice lasts for this page only */
+  }
+}
 
 function toggleFullscreen() {
   if (document.fullscreenElement) void document.exitFullscreen();
@@ -37,10 +63,26 @@ export function Player() {
   // Safe to read on the first client render: until the viewport is measured the
   // player renders the same empty stage on the server and the client.
   const [startFlags] = useState(() => {
-    if (typeof window === 'undefined') return { tour: false, present: false };
+    if (typeof window === 'undefined') return { tour: false, present: false, device: DEFAULT_DEVICE, variant: 'default' as Variant };
     const q = new URLSearchParams(window.location.search);
-    return { tour: q.has('tour'), present: q.has('present') };
+    const v = q.get('state');
+    return { tour: q.has('tour'), present: q.has('present'), device: readDevice(q), variant: isVariant(v) ? v : ('default' as Variant) };
   });
+  const [device, setDevice] = useState<DeviceId>(startFlags.device);
+  const [variant, setVariant] = useState<Variant>(startFlags.variant);
+  const dev = DEVICES[device];
+  const frame = frameSize(dev);
+  const notes = STATE_NOTES[name] ?? {};
+  const pickDevice = useCallback((id: DeviceId) => {
+    setDevice(id);
+    saveDevice(id);
+  }, []);
+  const cycleDevice = useCallback(() => {
+    const nextId = DEVICE_ORDER[(DEVICE_ORDER.indexOf(device) + 1) % DEVICE_ORDER.length];
+    setDevice(nextId);
+    saveDevice(nextId);
+  }, [device]);
+  const cycleVariant = useCallback(() => setVariant((cur) => VARIANTS[(VARIANTS.indexOf(cur) + 1) % VARIANTS.length]), []);
   const [presenting, setPresenting] = useState(startFlags.present);
   const [hotspots, setHotspots] = useState(false);
   const [flash, setFlash] = useState(false);
@@ -75,15 +117,15 @@ export function Player() {
       const medium = !compact && window.innerWidth < 1180;
       if (compact) {
         const reserve = 56 + (tour.active ? 52 : 0);
-        const sc = Math.min(window.innerWidth / 390, (window.innerHeight - reserve) / 844);
+        const sc = Math.min(window.innerWidth / dev.w, (window.innerHeight - reserve) / dev.h);
         setView({ compact, medium, scale: Math.min(sc, 1.3), ready: true });
         return;
       }
       const el = stageRef.current;
       const w = el ? el.clientWidth : window.innerWidth;
       const h = el ? el.clientHeight : window.innerHeight;
-      const reserve = presenting ? 48 : 120;
-      const sc = Math.min(1, (w - 48) / FRAME_W, (h - reserve) / FRAME_H);
+      const reserve = presenting ? 48 : 172;
+      const sc = Math.min(1, (w - 48) / frame.w, (h - reserve) / frame.h);
       setView({ compact, medium, scale: Math.max(0.3, sc), ready: true });
     };
     measure();
@@ -94,7 +136,7 @@ export function Player() {
       ro.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [presenting, view.compact, view.medium, view.ready, tour.active]);
+  }, [presenting, view.compact, view.medium, view.ready, tour.active, dev.w, dev.h, frame.w, frame.h]);
 
   // After a ?tour / ?present start: tidy the URL, and jump to the tour's first
   // screen if the link pointed somewhere off the tour path.
@@ -115,6 +157,7 @@ export function Player() {
   if (lastName !== name) {
     setLastName(name);
     setDrawer(false);
+    setVariant('default');
     setTour((t) => {
       if (!t.active || TOUR[t.step]?.screen === name) return t;
       const fwd = TOUR.findIndex((st, i) => i > t.step && st.screen === name);
@@ -172,6 +215,8 @@ export function Player() {
       else if (k === 'f') toggleFullscreen();
       else if (k === 't') (tour.active ? endTour : startTour)();
       else if (k === 'i') toggleInspect();
+      else if (k === 'd') cycleDevice();
+      else if (k === 's') cycleVariant();
       else if (e.key === 'Escape') {
         setPresenting(false);
         setDrawer(false);
@@ -180,7 +225,7 @@ export function Player() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, tour.active, startTour, endTour, toggleInspect, inspectClear]);
+  }, [next, prev, tour.active, startTour, endTour, toggleInspect, inspectClear, cycleDevice, cycleVariant]);
 
   // Tapping a non-interactive spot flashes everything that is clickable.
   const onCapture = (e: MouseEvent) => {
@@ -195,12 +240,12 @@ export function Player() {
 
   const screen = (
     <div
-      key={name}
+      key={`${name}-${variant}`}
       ref={inspectRef}
       className={`${s.screenIn} ${!inspecting && (hotspots || flash) ? s.hot : ''} ${inspecting ? s.inspecting : ''}`}
       onClickCapture={inspecting ? undefined : onCapture}
     >
-      <ScreenView name={name} />
+      <ScreenView name={name} variant={variant} />
       {inspectOverlay}
     </div>
   );
@@ -271,8 +316,8 @@ export function Player() {
           </div>
         )}
         <div className={s.cstage} ref={stageRef}>
-          <div style={{ width: 390 * view.scale, height: 844 * view.scale }}>
-            <div style={{ width: 390, height: 844, transform: `scale(${view.scale})`, transformOrigin: '0 0' }}>{screen}</div>
+          <div style={{ width: dev.w * view.scale, height: dev.h * view.scale }}>
+            <div style={{ width: dev.w, height: dev.h, transform: `scale(${view.scale})`, transformOrigin: '0 0', overflow: 'hidden', ...deviceVars(dev) }}>{screen}</div>
           </div>
         </div>
       </div>
@@ -297,6 +342,10 @@ export function Player() {
             ·{' '}
             <Link href="/flows" className={s.brandLink}>
               Flows
+            </Link>{' '}
+            ·{' '}
+            <Link href="/screens" className={s.brandLink}>
+              States
             </Link>
           </p>
           <button type="button" className={tour.active ? s.tourToggleOn : s.tourToggle} onClick={tour.active ? endTour : startTour}>
@@ -334,6 +383,8 @@ export function Player() {
             <div><dt>F</dt><dd>Fullscreen</dd></div>
             <div><dt>T</dt><dd>Guided tour</dd></div>
             <div><dt>I</dt><dd>Inspect CSS</dd></div>
+            <div><dt>D</dt><dd>Device size</dd></div>
+            <div><dt>S</dt><dd>Screen state</dd></div>
           </dl>
         </aside>
       )}
@@ -371,9 +422,11 @@ export function Player() {
           </button>
         </div>
 
-        <div className={s.device} style={{ width: FRAME_W * view.scale, height: FRAME_H * view.scale, visibility: view.ready ? 'visible' : 'hidden' }}>
-          <div style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${view.scale})`, transformOrigin: '0 0' }}>
-            <PhoneFrame bar={meta.bar}>{screen}</PhoneFrame>
+        <div className={s.device} style={{ width: frame.w * view.scale, height: frame.h * view.scale, visibility: view.ready ? 'visible' : 'hidden' }}>
+          <div style={{ width: frame.w, height: frame.h, transform: `scale(${view.scale})`, transformOrigin: '0 0' }}>
+            <PhoneFrame bar={meta.bar} device={device}>
+              {screen}
+            </PhoneFrame>
           </div>
         </div>
 
@@ -385,12 +438,41 @@ export function Player() {
             <span className={s.capNum}>
               {pad2(index + 1)} / {ORDER.length}
             </span>
-            <span className={s.capTitle}>{meta.title}</span>
+            <span className={s.capTitle}>
+              {meta.title}
+              {variant !== 'default' && <span className={s.capState}> · {VARIANT_LABEL[variant]}</span>}
+            </span>
           </div>
           <button type="button" className={s.round} onClick={next} aria-label={tour.active ? 'Next tour step' : 'Next screen'}>
             <Chevron dir="right" />
           </button>
         </div>
+
+        {!presenting && (
+          <div className={s.viewBar}>
+            <div className={s.seg} role="group" aria-label="Device size">
+              {DEVICE_ORDER.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={id === device ? s.segOn : s.segBtn}
+                  aria-pressed={id === device}
+                  onClick={() => pickDevice(id)}
+                  title={`${DEVICES[id].w} × ${DEVICES[id].h}`}
+                >
+                  {DEVICES[id].label}
+                </button>
+              ))}
+            </div>
+            <div className={s.seg} role="group" aria-label="Screen state">
+              {VARIANTS.map((v) => (
+                <button key={v} type="button" className={v === variant ? s.segOn : s.segBtn} aria-pressed={v === variant} onClick={() => setVariant(v)}>
+                  {VARIANT_LABEL[v]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {presenting && tour.active && tourCard(true)}
       </main>
@@ -424,6 +506,17 @@ export function Player() {
             <ul className={s.tryList}>
               {meta.tryThis.map((t) => (
                 <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <p className={s.tryLabel}>Screen states</p>
+            <ul className={s.stateList}>
+              {VARIANTS.map((v) => (
+                <li key={v}>
+                  <button type="button" className={v === variant ? s.stateOn : s.stateBtn} aria-pressed={v === variant} onClick={() => setVariant(v)}>
+                    <strong>{VARIANT_LABEL[v]}</strong>
+                    <span>{v === 'default' ? 'The screen as designed, with Nusrat’s real data.' : (notes[v] ?? 'Not designed yet.')}</span>
+                  </button>
+                </li>
               ))}
             </ul>
             <p className={s.tip}>

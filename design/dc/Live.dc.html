@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Live vet consult</title>
+<title>Live consult — chat</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -15,60 +15,248 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 .d{font-family:'Bricolage Grotesque',sans-serif}
 .m{font-family:'DM Mono',ui-monospace,monospace}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#0B1A15">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Video feed: Dr. Farhana Rahman" style="position:absolute;top:0;left:0;width:390px;height:620px;object-fit:cover;object-position:50% 12%;display:block">
-  <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(to bottom,rgba(11,26,21,.55),rgba(11,26,21,0))"></div>
-
-  <div style="position:absolute;top:56px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between">
-    <a href="Vets.dc.html" aria-label="Minimise call" style="width:44px;height:44px;border-radius:50%;background:rgba(11,26,21,.62);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
-    <span class="m" style="height:34px;padding:0 14px;border-radius:17px;background:rgba(11,26,21,.62);color:#FFFFFF;font-size:12.5px;letter-spacing:.06em;display:flex;align-items:center;gap:8px;backdrop-filter:blur(10px)"><span style="width:8px;height:8px;border-radius:50%;background:#E8664A"></span>LIVE 08:42</span>
-    <span style="width:44px;height:44px;border-radius:50%;background:rgba(11,26,21,.62);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)" role="img" aria-label="End-to-end encrypted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
-  </div>
-
-  <div style="position:absolute;top:116px;right:16px;width:100px;height:134px;border-radius:20px;overflow:hidden;background:#D5DED8;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 10px 24px rgba(11,26,21,.3)">
-    <img src="/_blob/58ed3bab44046e8185493339753e09f2" alt="Your camera: Mishti" style="width:100px;height:134px;object-fit:cover;object-position:50% 30%;display:block">
-    <span class="m" style="position:absolute;left:8px;bottom:8px;height:20px;padding:0 7px;border-radius:10px;background:rgba(11,26,21,.7);color:#FFFFFF;font-size:10px;display:flex;align-items:center">You + Mishti</span>
-  </div>
-
-  <div style="position:absolute;left:16px;top:448px;height:44px;padding:0 14px;border-radius:22px;background:rgba(11,26,21,.7);color:#FFFFFF;display:flex;align-items:center;gap:8px;backdrop-filter:blur(10px)">
-    <span style="font-size:14px;font-weight:600">Dr. Farhana Rahman</span>
-    <span style="font-size:12.5px;color:#C9D6CE">Feline medicine</span>
-  </div>
-
-  <div style="position:absolute;left:16px;right:16px;top:510px;display:flex;align-items:center;justify-content:space-between">
-    <button aria-label="Mute microphone" style="width:54px;height:54px;border-radius:50%;background:rgba(11,26,21,.66);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></button>
-    <button aria-label="Turn camera off" style="width:54px;height:54px;border-radius:50%;background:rgba(11,26,21,.66);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="M16 10.5l5-3v9l-5-3z"></path></svg></button>
-    <button aria-label="Flip camera" style="width:54px;height:54px;border-radius:50%;background:rgba(11,26,21,.66);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><path d="M9.5 12.5a2.8 2.8 0 0 1 5-1.5M14.5 14a2.8 2.8 0 0 1-5 1.5"></path><path d="M14.5 9.5V11H13M9.5 17v-1.5H11"></path></svg></button>
-    <button aria-label="Send a photo" style="width:54px;height:54px;border-radius:50%;background:rgba(11,26,21,.66);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 15.5l-5-5-9 9"></path></svg></button>
-    <a href="ConsultSummary.dc.html" aria-label="End consult" style="width:76px;height:54px;border-radius:27px;background:#C2441F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 13.2c5.2-4.6 13.8-4.6 19 0 .5.4.5 1.1.1 1.6l-1.8 2a1.1 1.1 0 0 1-1.4.2l-2.6-1.5a1.1 1.1 0 0 1-.5-1v-1.8a12 12 0 0 0-6.6 0v1.8c0 .4-.2.8-.5 1L5.6 17a1.1 1.1 0 0 1-1.4-.2l-1.8-2c-.4-.5-.4-1.2.1-1.6z"></path></svg></a>
-  </div>
-
-  <section style="position:absolute;left:0;right:0;bottom:0;height:262px;background:#E8ECE4;border-radius:28px 28px 0 0;padding:10px 16px 0;box-sizing:border-box">
-    <div style="width:40px;height:4px;border-radius:2px;background:#B7C2B4;margin:0 auto"></div>
-    <div style="margin-top:12px;display:flex;align-items:center;gap:6px;overflow:hidden">
-      <span class="m" style="flex:none;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;margin-right:2px">Shared</span>
-      <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:500;display:flex;align-items:center">Passport</span>
-      <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:500;display:flex;align-items:center">Journal · 7 days</span>
-      <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:500;display:flex;align-items:center">2 photos</span>
+  <header style="flex:none;padding:2px 16px 0;border-bottom:1px solid #DCE2D7">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="Vets.dc.html" aria-label="Minimise consult" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+      <span style="position:relative;flex:none;width:40px;height:40px">
+        <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
+        <span aria-hidden="true" style="position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:{{ dot }};box-shadow:0 0 0 2px #E8ECE4"></span>
+      </span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dr. Farhana Rahman</span>
+        <span style="display:block;font-size:12.5px;color:{{ statusColor }};margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ status }}</span>
+      </span>
+      <a href="ConsultSummary.dc.html" style="flex:none;height:44px;padding:0 16px;border-radius:22px;background:#FFFFFF;color:#B23D1B;font-size:14px;font-weight:600;display:flex;align-items:center">End</a>
     </div>
-    <div style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:14px 16px 16px">
-      <div style="display:flex;align-items:baseline;justify-content:space-between">
-        <h2 style="margin:0;font-size:15px;font-weight:600">Live notes from Dr. Farhana</h2>
-        <span class="m" style="font-size:10.5px;color:#4F5E57">08:31</span>
+
+    <div data-scroll style="margin:10px -16px 0;padding:0 16px 10px;display:flex;align-items:center;gap:6px;overflow-x:auto">
+      <sc-if value="{{ showTimer }}">
+        <span class="m" aria-label="{{ timerLabel }}" style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#10261F;color:#FFFFFF;font-size:12px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#E8664A"></span>{{ elapsed }} <span style="color:#A9BDB3">of 20:00</span></span>
+        <span class="m" style="flex:none;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;margin:0 2px 0 6px">Shared</span>
+        <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:500;display:flex;align-items:center">Passport</span>
+        <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:500;display:flex;align-items:center">Journal · 7 days</span>
+        <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:500;display:flex;align-items:center">2 photos</span>
+      </sc-if>
+      <sc-if value="{{ isLoading }}">
+        <span class="sk" style="flex:none;width:108px;height:28px;border-radius:14px"></span>
+        <span class="sk" style="flex:none;width:76px;height:28px;border-radius:14px"></span>
+        <span class="sk" style="flex:none;width:104px;height:28px;border-radius:14px"></span>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ isError }}">
+      <div class="pw-banner off" role="alert" style="margin-bottom:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2.5 9a14 14 0 0 1 19 0"></path><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"></path><path d="M8.7 16a5 5 0 0 1 6.6 0"></path><path d="M12 19.5h.01"></path><path d="M3 3l18 18"></path></svg>
+        <span><b>Connection lost.</b> Reconnecting… Your messages are kept on this phone.</span>
+        <button onClick="{{ retry }}">{{ retryLabel }}</button>
       </div>
-      <p style="margin:6px 0 0;font-size:14px;line-height:1.42">Early gingivitis, upper gums. Enzymatic dental gel nightly for 4 weeks; re-check 03 Jan.</p>
-      <button style="margin-top:12px;width:100%;height:48px;border-radius:24px;background:#F3B33D;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add to Mishti's routine · 21:00</button>
+    </sc-if>
+  </header>
+
+  <div data-scroll role="log" aria-label="Chat with Dr. Farhana" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px;display:flex;flex-direction:column-reverse">
+  <div style="display:flex;flex-direction:column;gap:10px;padding-top:10px">
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading the chat" style="display:flex;flex-direction:column;gap:12px">
+      <span class="sk" style="width:132px;height:10px;margin:0 auto 4px"></span>
+      <sc-for list="{{ skRows }}" as="r">
+        <div style="display:flex;justify-content:{{ r.side }};align-items:flex-end;gap:8px">
+          <sc-if value="{{ r.them }}"><span class="sk" style="width:28px;height:28px;border-radius:50%;flex:none"></span></sc-if>
+          <span class="sk" style="width:{{ r.w }};height:{{ r.h }};border-radius:{{ r.rad }}"></span>
+        </div>
+      </sc-for>
     </div>
-  </section>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <p class="m" style="margin:6px 0 2px;text-align:center;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Consult started 18:40</p>
+    <div style="display:flex;align-items:flex-end;gap:8px;max-width:88%">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;margin-bottom:20px">
+      <div style="min-width:0">
+        <p style="margin:0;background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:15px;line-height:1.38">Hi Nusrat, I’m Dr. Farhana. I’ve read Mishti’s passport, her journal and your 2 photos. What have you noticed?</p>
+        <span class="m" style="display:block;margin:4px 0 0 8px;font-size:10.5px;color:#4F5E57">18:40</span>
+      </div>
+    </div>
+    <div class="st" style="padding:14px 8px 4px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.6A7.5 7.5 0 1 1 20 11.5z"></path><path d="M8.5 10h7M8.5 13.5h4.5"></path></svg></span>
+      <h2 class="st-t">Describe the problem</h2>
+      <p class="st-b">What you’ve noticed and since when. A clear photo in good light helps most.</p>
+      <button class="st-btn" onClick="{{ toggleAttach }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg>Send a photo</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showThread }}">
+    <p class="m" style="margin:6px 0 2px;text-align:center;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Consult started 18:40</p>
+
+    <div style="display:flex;align-items:flex-end;gap:8px;max-width:88%">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;margin-bottom:20px">
+      <div style="min-width:0">
+        <p style="margin:0;background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:15px;line-height:1.38">Hi Nusrat, I’ve read Mishti’s passport and journal. Could you send a photo of her upper gums, with her lip gently lifted?</p>
+        <span class="m" style="display:block;margin:4px 0 0 8px;font-size:10.5px;color:#4F5E57">18:41</span>
+      </div>
+    </div>
+
+    <div style="align-self:flex-end;max-width:78%;display:flex;flex-direction:column;align-items:flex-end">
+      <figure style="margin:0;background:#10261F;color:#FFFFFF;border-radius:20px 20px 6px 20px;padding:4px">
+        <img src="/_blob/58ed3bab44046e8185493339753e09f2" alt="Photo of Mishti’s upper gums, lip lifted" style="width:220px;max-width:100%;height:165px;border-radius:16px 16px 4px 16px;object-fit:cover;object-position:50% 30%;display:block">
+        <figcaption style="padding:8px 11px 7px;font-size:14.5px;line-height:1.35">Upper gums, lip lifted</figcaption>
+      </figure>
+      <span class="m" style="margin:4px 8px 0 0;font-size:10.5px;color:#4F5E57;display:flex;align-items:center;gap:4px">18:43 · <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4 4L14 8.5"></path><path d="M10.5 15l1.5 1.5L20 8.5"></path></svg>Read 18:44</span>
+    </div>
+
+    <div style="display:flex;align-items:flex-end;gap:8px;max-width:88%">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;margin-bottom:20px">
+      <div style="min-width:0">
+        <p style="margin:0;background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:15px;line-height:1.38">Thanks, that’s clear. There’s mild redness along the gum line and her teeth look intact. It looks like early gingivitis.</p>
+        <span class="m" style="display:block;margin:4px 0 0 8px;font-size:10.5px;color:#4F5E57">18:45</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isError }}">
+    <div style="align-self:flex-end;max-width:78%;display:flex;flex-direction:column;align-items:flex-end">
+      <p style="margin:0;background:#10261F;color:#FFFFFF;opacity:.62;border-radius:20px 20px 6px 20px;padding:11px 15px;font-size:15px;line-height:1.38">Does she need antibiotics?</p>
+      <p class="pw-err-text" style="margin:2px 4px 0">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Not sent ·
+        <button onClick="{{ retrySend }}" style="min-height:44px;padding:0 2px;font-weight:600;color:#B23D1B;text-decoration:underline;text-underline-offset:2px">{{ retrySendLabel }}</button>
+      </p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showRest }}">
+    <div style="align-self:flex-end;max-width:78%;display:flex;flex-direction:column;align-items:flex-end">
+      <p style="margin:0;background:#10261F;color:#FFFFFF;border-radius:20px 20px 6px 20px;padding:11px 15px;font-size:15px;line-height:1.38">She’s eating normally, but she chews on one side.</p>
+      <span class="m" style="margin:4px 8px 0 0;font-size:10.5px;color:#4F5E57;display:flex;align-items:center;gap:4px">18:46 · <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4 4L14 8.5"></path><path d="M10.5 15l1.5 1.5L20 8.5"></path></svg>Read</span>
+    </div>
+
+    <div style="display:flex;align-items:flex-end;gap:8px;max-width:88%">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;margin-bottom:20px">
+      <div style="flex:1;min-width:0">
+        <section aria-label="Care plan from Dr. Farhana" style="background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:14px 14px 14px 16px">
+          <span class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Care plan</span>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+            <span style="width:38px;height:38px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 13H9z"></path><rect x="9.5" y="16" width="5" height="5" rx="1.2"></rect></svg></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;line-height:1.25">Enzymatic dental gel nightly · 21:00</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:2px">4 weeks · until 26 Dec</span></span>
+          </div>
+          <button onClick="{{ addPlan }}" aria-pressed="{{ planAdded }}" style="margin-top:12px;width:100%;height:44px;border-radius:22px;background:{{ planBg }};font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px">
+            <sc-if value="{{ planAdded }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <sc-if value="{{ planOpen }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+            {{ planLabel }}
+          </button>
+        </section>
+        <span class="m" style="display:block;margin:4px 0 0 8px;font-size:10.5px;color:#4F5E57">18:47</span>
+      </div>
+    </div>
+
+    <sc-if value="{{ videoOpen }}">
+    <div style="display:flex;align-items:flex-end;gap:8px;max-width:88%">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;margin-bottom:20px">
+      <div style="flex:1;min-width:0">
+        <section aria-label="Video offer from Dr. Farhana" style="background:#10261F;color:#F1F4EE;border-radius:20px 20px 20px 6px;padding:14px 14px 14px 16px">
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;flex:none;border-radius:50%;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="M16 10.5l5-3v9l-5-3z"></path></svg></span><span class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Video offer</span></span>
+          <p style="margin:10px 0 0;font-size:16px;font-weight:600;line-height:1.3">Switch to video for a closer look?</p>
+          <p style="margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#A9BDB3">I’d like to watch her chew. Your camera only turns on if you join.</p>
+          <div style="margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+            <a href="LiveVideo.dc.html" style="height:44px;border-radius:22px;background:#F3B33D;color:#10261F;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="M16 10.5l5-3v9l-5-3z"></path></svg>Join video</a>
+            <button onClick="{{ declineVideo }}" style="height:44px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #3A584C;color:#F1F4EE;font-size:14px;font-weight:600">Not now</button>
+          </div>
+        </section>
+        <span class="m" style="display:block;margin:4px 0 0 8px;font-size:10.5px;color:#4F5E57">18:48</span>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ videoDeclined }}">
+      <p class="m" style="margin:2px 0;text-align:center;font-size:10.5px;letter-spacing:.06em;color:#4F5E57">You stayed in chat · Dr. Farhana can offer video again</p>
+    </sc-if>
+
+    <div role="status" aria-label="Dr. Farhana is typing" style="display:flex;align-items:center;gap:8px">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
+      <span aria-hidden="true" style="height:40px;padding:0 16px;border-radius:20px 20px 20px 6px;background:#FFFFFF;display:flex;align-items:center;gap:5px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#4F5E57"></span>
+        <span style="width:7px;height:7px;border-radius:50%;background:#4F5E57;opacity:.6"></span>
+        <span style="width:7px;height:7px;border-radius:50%;background:#4F5E57;opacity:.3"></span>
+      </span>
+      <span class="m" aria-hidden="true" style="font-size:10.5px;color:#4F5E57">typing…</span>
+    </div>
+  </sc-if>
+
+  </div>
+  </div>
+
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:8px 12px max(12px, var(--safe-bottom, 34px));border-top:1px solid #DCE2D7">
+    <sc-if value="{{ attachOpen }}">
+      <div role="group" aria-label="Attach" style="margin:2px 2px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <button style="height:64px;border-radius:18px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg>Camera</button>
+        <button style="height:64px;border-radius:18px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 15.5l-5-5-9 9"></path></svg>Photos</button>
+        <button style="height:64px;border-radius:18px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>File · PDF</button>
+      </div>
+    </sc-if>
+    <div style="height:54px;border-radius:27px;background:#FFFFFF;display:flex;align-items:center;gap:2px;padding:0 5px;box-shadow:0 8px 22px rgba(16,38,31,.08)">
+      <button aria-label="Attach a photo or file" aria-expanded="{{ attachOpen }}" onClick="{{ toggleAttach }}" disabled="{{ composerOff }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:{{ attachBg }};color:{{ iconColor }};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg></button>
+      <input type="text" aria-label="Message Dr. Farhana" placeholder="{{ placeholder }}" disabled="{{ composerOff }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;padding:0 4px">
+      <button aria-label="Send" disabled="{{ composerOff }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:{{ sendBg }};color:{{ sendFg }};display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+    </div>
+  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const loading = variant === 'loading';
+    const lost = variant === 'error';
+    const added = !!st.planAdded;
+    const attach = !!st.attach && !loading;
+    const elapsed = variant === 'empty' ? '00:24' : '08:42';
+    return {
+      isLoading: loading,
+      isEmpty: variant === 'empty',
+      isError: lost,
+      showThread: variant === 'default' || lost,
+      showRest: variant === 'default',
+      showTimer: !loading,
+      elapsed: elapsed,
+      timerLabel: elapsed + ' of 20 minutes',
+      dot: loading ? '#B7C2B4' : lost ? '#F3B33D' : '#2F5A47',
+      status: loading ? 'Connecting…' : lost ? 'Reconnecting…' : 'Online · Feline medicine',
+      statusColor: lost ? '#B23D1B' : loading ? '#4F5E57' : '#2F5A47',
+      videoOpen: !st.declined,
+      videoDeclined: !!st.declined,
+      declineVideo: () => this.setState({ declined: true }),
+      planAdded: added,
+      planOpen: !added,
+      planBg: added ? '#DBE8DF' : '#F3B33D',
+      planLabel: added ? 'Added to Mishti’s routine' : 'Add to Mishti’s routine',
+      addPlan: () => this.setState({ planAdded: !added }),
+      attachOpen: attach,
+      toggleAttach: () => this.setState({ attach: !attach }),
+      attachBg: attach ? '#E8ECE4' : 'transparent',
+      composerOff: loading,
+      placeholder: loading ? 'Loading chat…' : lost ? 'You can keep typing…' : variant === 'empty' ? 'Describe what you’ve noticed…' : 'Message Dr. Farhana…',
+      iconColor: loading ? '#9AA69F' : '#4F5E57',
+      sendBg: loading ? '#E3E8DF' : '#10261F',
+      sendFg: loading ? '#74827B' : '#FFFFFF',
+      skRows: [
+        { side: 'flex-start', them: true, w: '68%', h: '64px', rad: '20px 20px 20px 6px' },
+        { side: 'flex-end', them: false, w: '58%', h: '172px', rad: '20px 20px 6px 20px' },
+        { side: 'flex-start', them: true, w: '74%', h: '84px', rad: '20px 20px 20px 6px' },
+        { side: 'flex-end', them: false, w: '50%', h: '44px', rad: '20px 20px 6px 20px' },
+        { side: 'flex-start', them: true, w: '62%', h: '120px', rad: '20px 20px 20px 6px' }
+      ],
+      retryLabel: st.retrying ? 'Trying…' : 'Try now',
+      retry: () => this.setState({ retrying: true }),
+      retrySendLabel: st.resending ? 'Sending…' : 'Retry',
+      retrySend: () => this.setState({ resending: true })
+    };
   }
 }
 </script>

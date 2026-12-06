@@ -17,77 +17,150 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;height:40px">
+  <header style="flex:none;height:46px;padding:2px 20px 0;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
     <img src="/_blob/180b32e0b5bada090ec0c557bd1e85a3" alt="Pawly" style="height:24px;width:auto;display:block">
-    <a href="Today.dc.html" aria-label="Close and go to dashboard" style="width:40px;height:40px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
-  </div>
+    <a href="Today.dc.html" aria-label="Close and go to dashboard" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+  </header>
 
-  <div style="margin-top:20px;display:flex;align-items:center;gap:8px">
-    <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-    <span class="m" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Added to your household</span>
-  </div>
-  <h1 class="d" style="margin:12px 0 0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti is<br>all set</h1>
-  <p style="margin:8px 0 0;font-size:15px;line-height:1.45;color:#4F5E57">Her passport is ready for any vet visit.</p>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 20px 16px">
 
-  <section aria-label="Passport preview" style="margin-top:18px;border-radius:26px;overflow:hidden;background:#FFFFFF">
-    <div style="background:#10261F;color:#F1F4EE;padding:14px 16px">
-      <p class="m" style="margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A9BDB3">Pawly passport · Feline</p>
-      <div style="margin-top:12px;display:flex;align-items:center;gap:16px">
-        <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti, a grey British Shorthair with copper eyes" style="width:88px;height:110px;flex:none;border-radius:14px;object-fit:cover;object-position:50% 35%;display:block;box-shadow:0 0 0 3px #1D3B30,0 0 0 4.5px #F3B33D">
-        <div style="flex:1;min-width:0">
-          <h2 class="d" style="margin:0;font-size:32px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti</h2>
-          <p style="margin:4px 0 0;font-size:13.5px;color:#A9BDB3">British Shorthair · Female</p>
-          <dl style="margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px">
-            <div><dt class="m" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Age</dt><dd style="margin:3px 0 0;font-size:15px;font-weight:600">3 yrs 8 mo</dd></div>
-            <div><dt class="m" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Weight</dt><dd style="margin:3px 0 0;font-size:15px;font-weight:600">4.6 kg</dd></div>
-          </dl>
+    <sc-if value="{{ isError }}">
+      <div class="pw-banner off" role="alert" style="margin-top:14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2.5 9a14 14 0 0 1 19 0"></path><path d="M5.8 12.5a9 9 0 0 1 12.4 0"></path><path d="M9.2 16a4 4 0 0 1 5.6 0"></path><path d="M12 19.5h.01"></path><path d="M3 3l18 18"></path></svg>
+        <span><b>You’re offline.</b> Mishti is saved on this phone and syncs when you’re back.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLoading }}">
+      <div style="margin-top:20px;display:flex;align-items:center;gap:8px">
+        <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><span class="pw-spin" style="width:12px;height:12px;border-width:2px"></span></span>
+        <span class="m" role="status" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Saving to your household</span>
+      </div>
+      <h1 class="d" style="margin:12px 0 0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.04em">Making her<br>passport…</h1>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.45;color:#4F5E57">This only takes a moment.</p>
+
+      <section aria-busy="true" aria-label="Loading her passport" style="margin-top:18px;border-radius:26px;overflow:hidden;background:#FFFFFF">
+        <div style="background:#10261F;padding:14px 16px">
+          <span class="sk-d" style="width:150px;height:10px"></span>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:16px">
+            <span class="sk-d" style="width:88px;height:110px;flex:none;border-radius:14px"></span>
+            <span style="flex:1;min-width:0;display:block">
+              <span class="sk-d" style="width:70%;height:28px"></span>
+              <span class="sk-d" style="width:86%;height:12px;margin-top:10px"></span>
+              <span class="sk-d" style="width:56%;height:12px;margin-top:18px"></span>
+            </span>
+          </div>
+          <span class="sk-d" style="margin-top:14px;height:26px;border-radius:10px"></span>
+        </div>
+        <div style="padding:12px 16px 14px">
+          <span class="sk-w" style="width:80px;height:10px"></span>
+          <div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <span class="sk-w" style="height:48px;border-radius:14px"></span>
+            <span class="sk-w" style="height:48px;border-radius:14px"></span>
+            <span class="sk-w" style="height:48px;border-radius:14px"></span>
+          </div>
+          <span class="sk-w" style="margin-top:14px;height:14px;width:60%"></span>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ showSaved }}">
+    <div style="margin-top:20px;display:flex;align-items:center;gap:8px">
+      <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span class="m" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Added to your household</span>
+    </div>
+    <h1 class="d" style="margin:12px 0 0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti is<br>all set</h1>
+    <p style="margin:8px 0 0;font-size:15px;line-height:1.45;color:#4F5E57">{{ lede }}</p>
+
+    <section aria-label="Passport preview" style="margin-top:18px;border-radius:26px;overflow:hidden;background:#FFFFFF">
+      <div style="background:#10261F;color:#F1F4EE;padding:14px 16px">
+        <p class="m" style="margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A9BDB3">Pawly passport · Feline</p>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:16px">
+          <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti, a grey British Shorthair with copper eyes" style="width:88px;height:110px;flex:none;border-radius:14px;object-fit:cover;object-position:50% 35%;display:block;box-shadow:0 0 0 3px #1D3B30,0 0 0 4.5px #F3B33D">
+          <div style="flex:1;min-width:0">
+            <h2 class="d" style="margin:0;font-size:32px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti</h2>
+            <p style="margin:4px 0 0;font-size:13.5px;color:#A9BDB3">British Shorthair · Female</p>
+            <dl style="margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px">
+              <div><dt class="m" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Age</dt><dd style="margin:3px 0 0;font-size:15px;font-weight:600;white-space:nowrap">3 yrs 8 mo</dd></div>
+              <div><dt class="m" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Weight</dt><dd style="margin:3px 0 0;font-size:15px;font-weight:600">4.6 kg</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="m" aria-hidden="true" style="margin-top:14px;background:#1D3B30;border-radius:10px;padding:7px 10px;font-size:10px;line-height:1.2;letter-spacing:.09em;color:#A9BDB3;white-space:nowrap;overflow:hidden">P&lt;PWLMISHTI&lt;&lt;BRITISH&lt;SHORTHAIR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+      </div>
+
+      <div style="padding:12px 16px 14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Vaccines</span>
+          <span class="m" style="font-size:11px;color:#4F5E57">{{ vaxCount }}</span>
+        </div>
+        <sc-if value="{{ hasVax }}">
+        <ul style="list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <li style="min-width:0;border-radius:14px;background:#E8ECE4;padding:8px 10px">
+            <span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="d" style="font-size:14.5px;font-weight:700;letter-spacing:-.01em">FVRCP</span></span>
+            <span class="m" style="display:block;margin-top:3px;font-size:10.5px;color:#4F5E57">03 Jan 26</span>
+          </li>
+          <li style="min-width:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C2441F;padding:8px 10px">
+            <span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C2441F" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 6v8M12 18h.01"></path></svg><span class="d" style="font-size:14.5px;font-weight:700;letter-spacing:-.01em">Rabies</span></span>
+            <span class="m" style="display:block;margin-top:3px;font-size:10.5px;color:#C2441F">Due 07 Dec</span>
+          </li>
+          <li style="min-width:0;border-radius:14px;background:#E8ECE4;padding:8px 10px">
+            <span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="d" style="font-size:14.5px;font-weight:700;letter-spacing:-.01em">FeLV</span></span>
+            <span class="m" style="display:block;margin-top:3px;font-size:10.5px;color:#4F5E57">14 Feb 26</span>
+          </li>
+        </ul>
+        </sc-if>
+        <sc-if value="{{ isEmpty }}">
+          <div style="margin-top:8px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:10px 10px 10px 12px;display:flex;align-items:center;gap:10px">
+            <span style="flex:1;min-width:0;font-size:13px;line-height:1.35;color:#4F5E57"><b style="display:block;font-size:14px;font-weight:600;color:#10261F">No vaccines yet</b>Scan her card and Sense fills in the stamps.</span>
+            <button style="height:36px;padding:0 12px 0 10px;flex:none;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Scan card</button>
+          </div>
+        </sc-if>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #C9D2C5;display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Allergy</span>
+          <sc-if value="{{ hasVax }}"><span style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#C2441F"></span>Chicken protein</span></sc-if>
+          <sc-if value="{{ isEmpty }}"><span style="font-size:14px;font-weight:500;color:#4F5E57">None added</span></sc-if>
         </div>
       </div>
-      <div class="m" aria-hidden="true" style="margin-top:14px;background:#1D3B30;border-radius:10px;padding:7px 10px;font-size:10px;line-height:1.2;letter-spacing:.09em;color:#A9BDB3;white-space:nowrap;overflow:hidden">P&lt;PWLMISHTI&lt;&lt;BRITISH&lt;SHORTHAIR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-    </div>
+    </section>
 
-    <div style="padding:12px 16px 14px">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <span class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Vaccines</span>
-        <span class="m" style="font-size:11px;color:#4F5E57">3 on file</span>
-      </div>
-      <ul style="list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-        <li style="border-radius:14px;background:#E8ECE4;padding:8px 10px">
-          <span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="d" style="font-size:14.5px;font-weight:700;letter-spacing:-.01em">FVRCP</span></span>
-          <span class="m" style="display:block;margin-top:3px;font-size:10.5px;color:#4F5E57">03 Jan 26</span>
-        </li>
-        <li style="border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C2441F;padding:8px 10px">
-          <span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C2441F" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8M12 18h.01"></path></svg><span class="d" style="font-size:14.5px;font-weight:700;letter-spacing:-.01em">Rabies</span></span>
-          <span class="m" style="display:block;margin-top:3px;font-size:10.5px;color:#C2441F">Due 07 Dec</span>
-        </li>
-        <li style="border-radius:14px;background:#E8ECE4;padding:8px 10px">
-          <span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="d" style="font-size:14.5px;font-weight:700;letter-spacing:-.01em">FeLV</span></span>
-          <span class="m" style="display:block;margin-top:3px;font-size:10.5px;color:#4F5E57">14 Feb 26</span>
-        </li>
-      </ul>
-      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #C9D2C5;display:flex;align-items:center;justify-content:space-between">
-        <span class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Allergy</span>
-        <span style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#C2441F"></span>Chicken protein</span>
-      </div>
+    <div style="margin-top:14px;display:flex;justify-content:center">
+      <a href="Passport.dc.html" style="display:inline-flex;align-items:center;gap:6px;height:44px;font-size:14px;font-weight:600;color:#10261F;text-decoration:underline;text-decoration-color:#8C9A93;text-underline-offset:4px">View passport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
-  </section>
-
-  <div style="margin-top:14px;display:flex;justify-content:center">
-    <a href="Passport.dc.html" style="display:inline-flex;align-items:center;gap:6px;height:24px;font-size:14px;font-weight:600;color:#10261F;text-decoration:underline;text-decoration-color:#8C9A93;text-underline-offset:4px">View passport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
   </div>
 
-  <div style="position:absolute;left:20px;right:20px;bottom:30px;display:flex;flex-direction:column;gap:8px">
-    <a href="Onboarding.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add another pet</a>
-    <a href="Today.dc.html" style="height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #10261F;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px">Go to dashboard<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  <div style="flex:none;padding:12px 20px max(12px, var(--safe-bottom, 34px));display:flex;flex-direction:column;gap:8px">
+    <sc-if value="{{ ready }}">
+      <a href="Onboarding.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add another pet</a>
+      <a href="Today.dc.html" style="height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #10261F;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px">Go to dashboard<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+      <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><span class="pw-spin" style="width:16px;height:16px"></span>Add another pet</span>
+      <span aria-disabled="true" style="height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #C9D2C5;color:#74827B;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">Go to dashboard</span>
+    </sc-if>
   </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = saved with only the basics (no vaccines yet); loading = still saving; error = saved offline.
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    return {
+      isLoading: variant === 'loading',
+      isEmpty: empty,
+      isError: variant === 'error',
+      showSaved: variant !== 'loading',
+      ready: variant !== 'loading',
+      hasVax: !empty,
+      vaxCount: empty ? 'None on file' : '3 on file',
+      lede: empty ? 'Her passport is started. Add vaccines when you have her card.' : 'Her passport is ready for any vet visit, and her 5 routines start today.'
+    };
   }
 }
 </script>

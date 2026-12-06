@@ -17,9 +17,9 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <div aria-hidden="true" style="position:absolute;inset:0;padding:56px 20px 0;box-sizing:border-box">
+  <div aria-hidden="true" style="position:absolute;inset:0;padding:calc(var(--safe-top, 54px) + 2px) 20px 0;box-sizing:border-box">
     <div style="display:flex;align-items:center;justify-content:space-between">
       <div style="display:flex;align-items:center;gap:8px">
         <span style="width:46px;height:46px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 2px #E8ECE4,0 0 0 4px #10261F"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block"></span>
@@ -36,58 +36,103 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
   </div>
   <a href="Today.dc.html" aria-label="Close and go back to Today" style="position:absolute;inset:0;background:rgba(16,38,31,.55)"></a>
 
-  <section role="dialog" aria-label="Log for Saturday 28 November" style="position:absolute;left:0;right:0;bottom:0;height:680px;background:#FFFFFF;border-radius:30px 30px 0 0;padding:10px 20px 0;box-sizing:border-box">
-    <div style="width:40px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></div>
+  <section role="dialog" aria-label="Log for Saturday 28 November" style="position:relative;flex:none;margin-top:auto;height:680px;max-height:calc(100% - 56px);background:#FFFFFF;border-radius:30px 30px 0 0;box-sizing:border-box;display:flex;flex-direction:column">
+    <div style="flex:none;padding:10px 20px 0">
+      <div style="width:40px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></div>
 
-    <div style="margin-top:12px;height:36px;display:flex;align-items:center;justify-content:space-between">
-      <span class="m" style="display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">Mishti · 4 of 8 done</span>
-      <a href="Today.dc.html" aria-label="Close" style="width:36px;height:36px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      <div style="margin-top:12px;height:36px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span class="m" style="min-width:0;display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;white-space:nowrap"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:24px;height:24px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">Mishti<sc-if value="{{ isLoading }}"><span class="sk-w" style="width:80px;height:10px"></span></sc-if><sc-if value="{{ hasKick }}"><span>· {{ kick }}</span></sc-if></span>
+        <a href="Today.dc.html" aria-label="Close" style="width:36px;height:36px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      </div>
+      <h1 class="d" style="margin:4px 0 0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.035em">Log · Sat 28 Nov</h1>
+
+      <sc-if value="{{ showChips }}">
+        <div data-scroll role="tablist" aria-label="Filter the log" style="margin:14px -20px 0;padding:0 20px;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+            <button role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="flex:none;height:34px;padding:0 12px 0 11px;border-radius:17px;background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .2s">
+              <span style="display:{{ c.dd }};width:8px;height:8px;border-radius:50%;background:{{ c.dot }};box-shadow:{{ c.ring }}"></span>
+              <span>{{ c.label }}</span>
+              <span class="m" style="font-size:11px;font-weight:500;color:{{ c.nc }}">{{ c.n }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
     </div>
-    <h1 class="d" style="margin:4px 0 0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.035em">Log · Sat 28 Nov</h1>
 
-    <div role="tablist" aria-label="Filter the log" style="margin-top:14px;display:flex;gap:6px">
-      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
-        <button role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="height:34px;padding:0 12px 0 11px;border-radius:17px;background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;transition:background .2s">
-          <span style="display:{{ c.dd }};width:8px;height:8px;border-radius:50%;background:{{ c.dot }};box-shadow:{{ c.ring }}"></span>
-          <span>{{ c.label }}</span>
-          <span class="m" style="font-size:11px;font-weight:500;color:{{ c.nc }}">{{ c.n }}</span>
-        </button>
-      </sc-for>
-    </div>
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 20px 10px">
 
-    <div style="position:relative;margin-top:10px">
-      <span aria-hidden="true" style="position:absolute;left:75px;top:26px;bottom:26px;width:1.5px;background:#E3E8DF;opacity:{{ line }}"></span>
-      <ol aria-label="Time log" style="position:relative;list-style:none;margin:0;padding:0">
-        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-          <li style="display:grid;grid-template-columns:42px 28px minmax(0,1fr) auto;column-gap:10px;align-items:center;height:52px;margin:{{ r.my }} 0;padding:0 10px;border-radius:16px;background:{{ r.bg }};box-shadow:{{ r.edge }}">
-            <span class="m" style="font-size:12.5px;color:{{ r.tCol }}">{{ r.t }}</span>
-            <span style="width:28px;height:28px;border-radius:50%;background:{{ r.icBg }};box-shadow:{{ r.icRing }};color:{{ r.icFg }};display:flex;align-items:center;justify-content:center">
-              <sc-if value="{{ r.done }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Done" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
-              <sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Missed, sad cat" style="font-size:16px;line-height:1">😿</span></sc-if>
-              <sc-if value="{{ r.later }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Later" role="img"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>
-            </span>
-            <span style="min-width:0">
-              <span style="display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;line-height:1.25"><span>{{ r.task }}</span><sc-if value="{{ r.next }}" hint-placeholder-val="{{ false }}"><span class="m" style="height:18px;padding:0 7px;border-radius:9px;background:#FBE7BC;font-size:10px;font-weight:500;letter-spacing:.04em;display:flex;align-items:center">Next</span></sc-if></span>
-              <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}"><strong style="color:#C2441F;font-weight:600">Missed</strong> · </sc-if>{{ r.sub }}</span>
-            </span>
-            <span style="display:flex;align-items:center;justify-content:flex-end">
-              <sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}">
-                <a href="LogMeal.dc.html" style="height:30px;padding:0 12px 0 10px;border-radius:15px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Log now</a>
-              </sc-if>
-              <sc-if value="{{ r.hasWho }}" hint-placeholder-val="{{ true }}">
-                <span title="{{ r.whoTip }}" style="display:flex;align-items:center;gap:6px;opacity:{{ r.whoOp }}">
-                  <sc-if value="{{ r.byN }}" hint-placeholder-val="{{ true }}"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block"></sc-if>
-                  <sc-if value="{{ r.byA }}" hint-placeholder-val="{{ false }}"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block"></sc-if>
-                  <span style="font-size:12.5px;font-weight:600">{{ r.who }}</span>
+      <sc-if value="{{ isError }}">
+        <div class="pw-banner" role="alert" style="margin-top:10px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>Your 12:10 play log didn’t sync.</b> It’s safe on this phone — Arif won’t see it until it does.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isLoading }}">
+        <div aria-busy="true" aria-label="Loading the day’s log" style="margin-top:10px">
+          <sc-for list="{{ skRows }}" as="k">
+            <div style="display:grid;grid-template-columns:42px 28px minmax(0,1fr) 54px;column-gap:10px;align-items:center;height:52px;padding:0 10px">
+              <span class="sk-w" style="width:36px;height:10px"></span>
+              <span class="sk-w" style="width:28px;height:28px;border-radius:50%"></span>
+              <span style="display:block;min-width:0"><span class="sk-w" style="height:12px;width:{{ k.a }}"></span><span class="sk-w" style="height:9px;width:{{ k.b }};margin-top:7px"></span></span>
+              <span style="display:flex;align-items:center;justify-content:flex-end;gap:6px"><span class="sk-w" style="width:24px;height:24px;border-radius:50%"></span></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isEmpty }}">
+        <div class="st" style="padding-top:44px">
+          <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>
+          <h2 class="st-t">Nothing logged yet today</h2>
+          <p class="st-b">Tap a task when it’s done, or log anything else — water, litter, a walk. Arif’s logs land here too.</p>
+          <a href="QuickLog.dc.html" class="st-btn">Log something</a>
+          <a href="Routine.dc.html" class="st-btn2">See today’s routine</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showList }}">
+        <div style="position:relative;margin-top:10px">
+          <span aria-hidden="true" style="position:absolute;left:75px;top:26px;bottom:26px;width:1.5px;background:#E3E8DF;opacity:{{ line }}"></span>
+          <ol aria-label="Time log" style="position:relative;list-style:none;margin:0;padding:0">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+              <li style="display:grid;grid-template-columns:42px 28px minmax(0,1fr) auto;column-gap:10px;align-items:center;height:52px;margin:{{ r.my }} 0;padding:0 10px;border-radius:16px;background:{{ r.bg }};box-shadow:{{ r.edge }}">
+                <span class="m" style="font-size:12.5px;color:{{ r.tCol }}">{{ r.t }}</span>
+                <span style="width:28px;height:28px;border-radius:50%;background:{{ r.icBg }};box-shadow:{{ r.icRing }};color:{{ r.icFg }};display:flex;align-items:center;justify-content:center">
+                  <sc-if value="{{ r.done }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Done" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                  <sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Missed, sad cat" style="font-size:16px;line-height:1">😿</span></sc-if>
+                  <sc-if value="{{ r.later }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Later" role="img"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>
                 </span>
-              </sc-if>
-            </span>
-          </li>
-        </sc-for>
-      </ol>
+                <span style="min-width:0">
+                  <span style="display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;line-height:1.25"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.task }}</span><sc-if value="{{ r.next }}" hint-placeholder-val="{{ false }}"><span class="m" style="flex:none;height:18px;padding:0 7px;border-radius:9px;background:#FBE7BC;font-size:10px;font-weight:500;letter-spacing:.04em;display:flex;align-items:center">Next</span></sc-if></span>
+                  <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}"><strong style="color:#C2441F;font-weight:600">Missed</strong> · </sc-if><sc-if value="{{ r.unsynced }}"><strong style="color:#B23D1B;font-weight:600">Not synced</strong> · </sc-if>{{ r.sub }}</span>
+                </span>
+                <span style="display:flex;align-items:center;justify-content:flex-end">
+                  <sc-if value="{{ r.missed }}" hint-placeholder-val="{{ false }}">
+                    <a href="QuickLog.dc.html" style="height:30px;padding:0 12px 0 10px;border-radius:15px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Log now</a>
+                  </sc-if>
+                  <sc-if value="{{ r.hasWho }}" hint-placeholder-val="{{ true }}">
+                    <span title="{{ r.whoTip }}" style="display:flex;align-items:center;gap:6px;opacity:{{ r.whoOp }}">
+                      <sc-if value="{{ r.byN }}" hint-placeholder-val="{{ true }}"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block"></sc-if>
+                      <sc-if value="{{ r.byA }}" hint-placeholder-val="{{ false }}"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block"></sc-if>
+                      <span style="font-size:12.5px;font-weight:600">{{ r.who }}</span>
+                    </span>
+                  </sc-if>
+                </span>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+      </sc-if>
     </div>
 
-    <a href="AddRoutine.dc.html" style="position:absolute;left:20px;right:20px;bottom:30px;height:52px;border-radius:26px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:650;box-shadow:0 10px 22px rgba(176,120,20,.24)"><span style="width:28px;height:28px;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>Add routine</a>
+    <div style="flex:none;display:flex;gap:8px;box-sizing:border-box;padding:10px 20px max(12px, calc(var(--safe-bottom, 34px) - 4px))">
+      <sc-if value="{{ showLogBtn }}">
+        <a href="QuickLog.dc.html" style="flex:1 1 0;min-width:0;height:52px;border-radius:26px;background:#E8ECE4;color:#10261F;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;box-sizing:border-box;font-size:14.5px;font-weight:600;white-space:nowrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"></path><path d="M13.5 7.3l3.2 3.2"></path></svg><span style="overflow:hidden;text-overflow:ellipsis">Log something else</span></a>
+      </sc-if>
+      <a href="AddRoutine.dc.html" style="flex:1 1 0;min-width:0;height:52px;border-radius:26px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:650;white-space:nowrap;box-shadow:0 10px 22px rgba(176,120,20,.24)"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>Add routine</a>
+    </div>
   </section>
 </div>
 </x-dc>
@@ -95,6 +140,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
     const f = st.f || 'all';
 
     const N = { name: 'Nusrat', n: true, a: false };
@@ -116,12 +166,15 @@ class Component extends DCLogic {
       const p = r[4];
       const isDone = k === 'done';
       const isMissed = k === 'missed';
+      // Error state: the 12:10 play log is still waiting to sync.
+      const unsynced = isError && r[0] === '12:00';
       return {
         t: r[0],
         task: r[1],
         sub: r[2],
         done: isDone,
         missed: isMissed,
+        unsynced: unsynced,
         later: k === 'next' || k === 'later',
         next: k === 'next',
         hasWho: !!p,
@@ -134,9 +187,9 @@ class Component extends DCLogic {
         icBg: isDone ? '#10261F' : (k === 'next' ? '#F3B33D' : '#FFFFFF'),
         icFg: isDone ? '#FFFFFF' : (k === 'next' ? '#10261F' : '#4F5E57'),
         icRing: isMissed ? 'inset 0 0 0 1.5px #C2441F' : (k === 'later' ? 'inset 0 0 0 1.5px #C9D2C5' : 'none'),
-        bg: isMissed ? '#FFFFFF' : 'transparent',
-        edge: isMissed ? 'inset 0 0 0 1.5px #C2441F' : 'none',
-        my: isMissed ? '3px' : '0px'
+        bg: isMissed || unsynced ? '#FFFFFF' : 'transparent',
+        edge: isMissed ? 'inset 0 0 0 1.5px #C2441F' : (unsynced ? 'inset 0 0 0 1.5px #F3B33D' : 'none'),
+        my: isMissed || unsynced ? '3px' : '0px'
       };
     });
 
@@ -156,7 +209,7 @@ class Component extends DCLogic {
       if (on && d[0] === 'later') { dot = 'transparent'; ring = 'inset 0 0 0 1.5px #FFFFFF'; }
       return {
         label: d[1],
-        n: COUNTS[d[0]],
+        n: isLoading ? '' : COUNTS[d[0]],
         on: on,
         bg: on ? '#10261F' : '#E8ECE4',
         fg: on ? '#FFFFFF' : '#10261F',
@@ -168,7 +221,25 @@ class Component extends DCLogic {
       };
     });
 
-    return { rows: rows, chips: chips, line: rows.length > 1 ? 1 : 0 };
+    return {
+      rows: rows,
+      chips: chips,
+      line: rows.length > 1 ? 1 : 0,
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showList: variant === 'default' || isError,
+      showChips: !isEmpty,
+      showLogBtn: !isEmpty,
+      hasKick: !isLoading,
+      kick: isEmpty ? 'nothing logged yet' : '4 of 8 done',
+      skRows: [
+        { a: '58%', b: '74%' }, { a: '44%', b: '62%' }, { a: '66%', b: '48%' },
+        { a: '40%', b: '70%' }, { a: '52%', b: '58%' }, { a: '48%', b: '66%' }
+      ],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 }
 </script>

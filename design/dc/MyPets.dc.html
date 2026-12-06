@@ -17,14 +17,57 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 16px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <header style="display:flex;align-items:center;gap:12px">
+  <header style="flex:none;display:flex;align-items:center;gap:12px;padding:2px 16px 0">
     <a href="Profile.dc.html" aria-label="Back to profile" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
-    <h1 class="d" style="flex:1;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Your pets</h1>
-    <span class="m" style="font-size:11px;color:#4F5E57">3 of 4 · Plus</span>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Your pets</h1>
+    <sc-if value="{{ showList }}"><span class="m" style="flex:none;font-size:11px;color:#4F5E57">3 pets · Pet Plus</span></sc-if>
+    <sc-if value="{{ isLoading }}"><span class="sk" style="flex:none;width:96px;height:10px"></span></sc-if>
   </header>
 
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px calc(var(--safe-bottom, 34px) + 16px)">
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your pets" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ skCards }}" as="k">
+        <div style="position:relative;height:148px;border-radius:24px;overflow:hidden">
+          <span class="sk" style="position:absolute;inset:0;border-radius:24px"></span>
+          <span class="sk-w" style="position:absolute;top:12px;right:12px;width:{{ k.chip }};height:28px;border-radius:14px"></span>
+          <span style="position:absolute;left:12px;bottom:12px;width:150px;height:52px;border-radius:16px;background:#FFFFFF;padding:10px 12px;box-sizing:border-box">
+            <span class="sk-w" style="width:{{ k.name }};height:15px"></span>
+            <span class="sk-w" style="width:88%;height:9px;margin-top:7px"></span>
+          </span>
+        </div>
+      </sc-for>
+      <span class="sk" style="width:90px;height:10px;margin:8px 4px 0"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:14px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <sc-for list="{{ skPeople }}" as="p">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="sk-w" style="width:52px;height:52px;border-radius:50%"></span><span class="sk-w" style="width:50px;height:11px"></span><span class="sk-w" style="width:40px;height:8px"></span></span>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:56px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 17.5c0-3 2.2-5.5 4.5-5.5s4.5 2.5 4.5 5.5c0 1.6-1.2 2.5-2.6 2.5-1 0-1.3-.5-1.9-.5s-.9.5-1.9.5c-1.4 0-2.6-.9-2.6-2.5z"></path><circle cx="6.5" cy="10" r="1.8"></circle><circle cx="10" cy="6" r="1.8"></circle><circle cx="14.5" cy="6" r="1.8"></circle><circle cx="18" cy="10" r="1.8"></circle></svg></span>
+      <h2 class="st-t">No pets yet</h2>
+      <p class="st-b">Add your first one — cat, dog, bird, fish or more. Routines, health records and the passport start here.</p>
+      <a href="Onboarding.dc.html" class="st-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a pet</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isError }}">
+    <div class="st" style="padding-top:72px">
+      <span class="st-ic err"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M8.5 5.6A6 6 0 0 1 17.6 9.4 4.5 4.5 0 0 1 19.8 17"></path><path d="M16.5 18H7a4.5 4.5 0 0 1-1.6-8.7"></path></svg></span>
+      <h2 class="st-t">We couldn’t load your pets</h2>
+      <p class="st-b">Check your connection and try again. Nothing you logged is lost — it’s saved on this phone.</p>
+      <button onClick="{{ retry }}" class="st-btn"><sc-if value="{{ retrying }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showList }}">
   <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
     <a href="Passport.dc.html" aria-label="Mishti, British Shorthair, 3 years. Next: dinner at 18:30" style="position:relative;display:block;height:148px;border-radius:24px;overflow:hidden">
       <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block">
@@ -52,32 +95,55 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
     </a>
   </div>
 
-  <a href="Onboarding.dc.html" style="margin-top:10px;height:58px;border-radius:20px;border:1.5px dashed #8C9A93;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;color:#10261F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a pet <span class="m" style="font-size:11px;font-weight:400;color:#4F5E57">· 1 slot left on Plus</span></a>
+  <a href="Onboarding.dc.html" style="margin-top:10px;min-height:58px;border-radius:20px;border:1.5px dashed #8C9A93;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:8px;padding:6px 12px;font-size:15px;font-weight:600;color:#10261F"><span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a pet</span><span class="m" style="font-size:11px;font-weight:400;color:#4F5E57">· unlimited on Pet Plus</span></a>
+  </sc-if>
 
+  <sc-if value="{{ showHousehold }}">
   <p class="m" style="margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Household</p>
-  <section style="background:#FFFFFF;border-radius:22px;padding:14px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center">
+  <section style="background:#FFFFFF;border-radius:22px;padding:14px 10px;display:grid;grid-template-columns:{{ hhCols }};text-align:center">
     <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
       <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block;box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #F3B33D">
       <span style="font-size:14px;font-weight:600">Nusrat</span>
       <span class="m" style="font-size:10.5px;color:#4F5E57;margin-top:-4px">Owner</span>
     </div>
+    <sc-if value="{{ showList }}">
     <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
       <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
       <span style="font-size:14px;font-weight:600">Arif</span>
       <span class="m" style="font-size:10.5px;color:#4F5E57;margin-top:-4px">Member</span>
     </div>
+    </sc-if>
     <button style="display:flex;flex-direction:column;align-items:center;gap:6px">
       <span style="width:52px;height:52px;border-radius:50%;border:1.5px dashed #8C9A93;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
       <span style="font-size:14px;font-weight:600">Invite</span>
       <span class="m" style="font-size:10.5px;color:#4F5E57;margin-top:-4px">Family, sitter</span>
     </button>
   </section>
+  </sc-if>
+  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // error = the household couldn't load at all (nothing cached yet), so a full error block.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isEmpty = variant === 'empty';
+    return {
+      isLoading: variant === 'loading',
+      isEmpty: isEmpty,
+      isError: variant === 'error',
+      showList: variant === 'default',
+      showHousehold: variant === 'default' || isEmpty,
+      hhCols: isEmpty ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))',
+      skCards: [{ chip: '108px', name: '62px' }, { chip: '96px', name: '44px' }, { chip: '104px', name: '34px' }],
+      skPeople: [1, 2, 3],
+      retrying: !!st.retrying,
+      retryLabel: st.retrying ? 'Trying again…' : 'Try again',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 }
 </script>

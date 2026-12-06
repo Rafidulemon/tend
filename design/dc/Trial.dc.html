@@ -15,92 +15,135 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 .d{font-family:'Bricolage Grotesque',sans-serif}
 .m{font-family:'DM Mono',ui-monospace,monospace}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+.tl{min-height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;line-height:1.2}
+.tk{width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:0;display:flex;flex-direction:column">
 
-  <img src="/_blob/69689a28b32cc8e802cc3bd81cb178ee" alt="A cat and a dog lying together in the grass" style="position:absolute;top:0;left:0;width:390px;height:220px;object-fit:cover;object-position:50% 45%;display:block">
-  <div style="position:absolute;top:0;left:0;right:0;height:130px;background:linear-gradient(to bottom,rgba(16,38,31,.5),rgba(16,38,31,0))"></div>
+  <a href="Welcome.dc.html" aria-label="Close" style="position:absolute;z-index:3;top:calc(var(--safe-top, 54px) + 2px);left:20px;width:44px;height:44px;border-radius:50%;background:rgba(16,38,31,.62);color:#F1F4EE;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
 
-  <div style="position:absolute;top:56px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between">
-    <a href="Welcome.dc.html" aria-label="Close" style="width:44px;height:44px;border-radius:50%;background:rgba(16,38,31,.62);color:#F1F4EE;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
-  </div>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 0 16px">
 
-  <div style="position:absolute;left:20px;top:140px;background:#FFFFFF;border-radius:18px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(16,38,31,.24)">
-    <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;display:block">
-    <span><span class="m" style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Pawly · free trial</span><span style="display:block;font-size:14px;font-weight:600">Full access, no card</span></span>
-  </div>
-
-  <section style="position:absolute;top:196px;left:0;right:0;bottom:0;background:#E8ECE4;border-radius:28px 28px 0 0;padding:22px 20px 0;box-sizing:border-box">
-    <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.035em">15 days free.<br>Everything unlocked.</h1>
-
-    <ul aria-label="Unlocked during your trial" style="margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;column-gap:10px">
-      <li style="height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Routines &amp; reminders</li>
-      <li style="height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Health passport</li>
-      <li style="height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Sense AI guidance</li>
-      <li style="height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Live vet consults</li>
-      <li style="height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Member shop prices</li>
-      <li style="height:20px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Unlimited pets</li>
-    </ul>
-
-    <div style="margin-top:14px;background:#FFFFFF;border-radius:22px;padding:13px 16px 12px">
-      <div role="list" aria-label="How your trial works" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
-        <span aria-hidden="true" style="position:absolute;top:6px;left:7px;width:66.6667%;height:2px;background:#C9D2C5"></span>
-        <span aria-hidden="true" style="position:absolute;top:6px;left:7px;width:10%;height:2px;background:#F3B33D"></span>
-        <div role="listitem" style="position:relative">
-          <span style="display:block;width:14px;height:14px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 3px #FBE7BC"></span>
-          <span class="m" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Today</span>
-          <span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Full access</span>
-          <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57">Sat 28 Nov</span>
-        </div>
-        <div role="listitem" style="position:relative">
-          <span style="display:block;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F"></span>
-          <span class="m" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Fri 11 Dec</span>
-          <span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Reminder</span>
-          <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57">2 days before</span>
-        </div>
-        <div role="listitem" style="position:relative">
-          <span style="display:block;width:14px;height:14px;border-radius:50%;background:#10261F"></span>
-          <span class="m" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Sun 13 Dec</span>
-          <span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Plan starts</span>
-          <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57;white-space:nowrap">{{ startLine }}</span>
-        </div>
+    <div style="position:relative;height:220px">
+      <img src="/_blob/69689a28b32cc8e802cc3bd81cb178ee" alt="A cat and a dog lying together in the grass" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block">
+      <div style="position:absolute;top:0;left:0;right:0;height:130px;background:linear-gradient(to bottom,rgba(16,38,31,.5),rgba(16,38,31,0))"></div>
+      <div style="position:absolute;left:20px;top:140px;background:#FFFFFF;border-radius:18px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(16,38,31,.24)">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;display:block">
+        <span><span class="m" style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Pet Plus · free trial</span><span style="display:block;font-size:14px;font-weight:600">{{ badgeLine }}</span></span>
       </div>
     </div>
 
-    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">
-      <h2 style="margin:0;font-size:15.5px;font-weight:600">After your trial</h2>
-      <div role="radiogroup" aria-label="Billing period" style="height:38px;border-radius:19px;background:#FFFFFF;padding:3px;box-sizing:border-box;display:flex;gap:2px">
-        <button role="radio" aria-checked="{{ monthlyOn }}" onClick="{{ setMonthly }}" style="height:32px;padding:0 12px;border-radius:16px;font-size:13.5px;font-weight:600;background:{{ mBg }};color:{{ mFg }};transition:background .2s">Monthly</button>
-        <button role="radio" aria-checked="{{ yearly }}" onClick="{{ setYearly }}" style="height:32px;padding:0 6px 0 12px;border-radius:16px;font-size:13.5px;font-weight:600;background:{{ yBg }};color:{{ yFg }};display:flex;align-items:center;gap:5px;transition:background .2s">Yearly<span class="m" style="font-size:9.5px;letter-spacing:.04em;padding:2px 6px;border-radius:8px;background:#F3B33D;color:#10261F">2 MO FREE</span></button>
-      </div>
-    </div>
+    <section style="position:relative;margin-top:-24px;background:#E8ECE4;border-radius:28px 28px 0 0;padding:22px 20px 0;box-sizing:border-box">
 
-    <div role="radiogroup" aria-label="Plan after the trial" style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-      <sc-for list="{{ plans }}" as="p" hint-placeholder-count="2">
-        <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="position:relative;width:100%;text-align:left;border-radius:22px;padding:14px 14px 13px;box-sizing:border-box;background:{{ p.bg }};box-shadow:{{ p.ring }};display:block;transition:background .2s,box-shadow .2s">
-          <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}">
-            <span class="m" style="position:absolute;top:-9px;left:14px;height:18px;padding:0 7px;border-radius:9px;background:#F3B33D;color:#10261F;font-size:9px;letter-spacing:.1em;display:flex;align-items:center">RECOMMENDED</span>
-          </sc-if>
-          <span style="display:flex;align-items:center;justify-content:space-between">
-            <span class="d" style="font-size:19px;font-weight:700;letter-spacing:-.02em">{{ p.name }}</span>
-            <span style="width:20px;height:20px;border-radius:50%;background:{{ p.dotBg }};box-shadow:{{ p.dotRing }};color:#FFFFFF;display:flex;align-items:center;justify-content:center">
-              <sc-if value="{{ p.on }}" hint-placeholder-val="{{ true }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+      <sc-if value="{{ isError }}">
+        <div class="pw-banner" role="alert" style="margin-bottom:14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>We couldn’t load today’s prices.</b> These are from 26 Nov. Your trial is free either way.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ trialOn }}">
+        <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.035em">15 days free.<br>Everything unlocked.</h1>
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.4;color:#4F5E57">Every Pet Plus feature until Sun 13 Dec. No card needed.</p>
+
+        <ul aria-label="Unlocked during your trial" style="margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;column-gap:10px">
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Everything in Free</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Unlimited pets</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Sense AI guidance</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>2 chat consults/mo</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>10% member prices</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Household sharing</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>SMS reminders</li>
+          <li class="tl"><span class="tk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Auto-replenish</li>
+        </ul>
+
+        <div style="margin-top:14px;background:#FFFFFF;border-radius:22px;padding:13px 16px 12px">
+          <div role="list" aria-label="How your trial works" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+            <span aria-hidden="true" style="position:absolute;top:6px;left:7px;width:66.6667%;height:2px;background:#C9D2C5"></span>
+            <span aria-hidden="true" style="position:absolute;top:6px;left:7px;width:10%;height:2px;background:#F3B33D"></span>
+            <div role="listitem" style="position:relative;min-width:0">
+              <span style="display:block;width:14px;height:14px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 3px #FBE7BC"></span>
+              <span class="m" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Today</span>
+              <span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Full access</span>
+              <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57">Sat 28 Nov</span>
+            </div>
+            <div role="listitem" style="position:relative;min-width:0">
+              <span style="display:block;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F"></span>
+              <span class="m" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Fri 11 Dec</span>
+              <span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Reminder</span>
+              <span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57">2 days before</span>
+            </div>
+            <div role="listitem" style="position:relative;min-width:0">
+              <span style="display:block;width:14px;height:14px;border-radius:50%;background:#10261F"></span>
+              <span class="m" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Sun 13 Dec</span>
+              <span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Trial ends</span>
+              <span style="display:block;margin-top:1px;font-size:12px;line-height:1.3;color:#4F5E57">{{ endLine }}</span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isEmpty }}">
+        <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.035em">You’ve had your<br>free trial.</h1>
+        <p style="margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#4F5E57">This app store account already had 15 days of Pet Plus. Carry on with Free, or pick Pet Plus to unlock everything again.</p>
+      </sc-if>
+
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:15.5px;font-weight:600">{{ planHeading }}</h2>
+        <div role="radiogroup" aria-label="Pet Plus billing period" style="height:38px;border-radius:19px;background:#FFFFFF;padding:3px;box-sizing:border-box;display:flex;gap:2px">
+          <button role="radio" aria-checked="{{ monthlyOn }}" onClick="{{ setMonthly }}" style="height:32px;padding:0 12px;border-radius:16px;font-size:13.5px;font-weight:600;background:{{ mBg }};color:{{ mFg }};transition:background .2s">Monthly</button>
+          <button role="radio" aria-checked="{{ yearly }}" onClick="{{ setYearly }}" style="height:32px;padding:0 6px 0 12px;border-radius:16px;font-size:13.5px;font-weight:600;background:{{ yBg }};color:{{ yFg }};display:flex;align-items:center;gap:5px;transition:background .2s">Yearly<span class="m" style="font-size:9.5px;letter-spacing:.04em;padding:2px 6px;border-radius:8px;background:#F3B33D;color:#10261F">2 MO FREE</span></button>
+        </div>
+      </div>
+
+      <sc-if value="{{ isLoading }}">
+        <div aria-busy="true" aria-label="Loading plans and prices" style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <sc-for list="{{ skPlans }}" as="s">
+            <div style="border-radius:22px;padding:14px;background:#FFFFFF">
+              <span style="display:flex;align-items:center;justify-content:space-between"><span class="sk-w" style="height:16px;width:{{ s }}"></span><span class="sk-w" style="width:20px;height:20px;border-radius:50%"></span></span>
+              <span class="sk-w" style="margin-top:10px;height:20px;width:64%"></span>
+              <span class="sk-w" style="margin-top:10px;height:10px;width:92%"></span>
+              <span class="sk-w" style="margin-top:6px;height:10px;width:74%"></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showPlans }}">
+      <div role="radiogroup" aria-label="Plan after the trial" style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <sc-for list="{{ plans }}" as="p" hint-placeholder-count="2">
+          <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="position:relative;width:100%;min-width:0;text-align:left;border-radius:22px;padding:14px 14px 13px;box-sizing:border-box;background:{{ p.bg }};box-shadow:{{ p.ring }};display:block;transition:background .2s,box-shadow .2s">
+            <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}">
+              <span class="m" style="position:absolute;top:-9px;left:14px;height:18px;padding:0 7px;border-radius:9px;background:#F3B33D;color:#10261F;font-size:9px;letter-spacing:.1em;display:flex;align-items:center">RECOMMENDED</span>
+            </sc-if>
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span class="d" style="font-size:19px;font-weight:700;letter-spacing:-.02em">{{ p.name }}</span>
+              <span style="width:20px;height:20px;flex:none;border-radius:50%;background:{{ p.dotBg }};box-shadow:{{ p.dotRing }};color:#FFFFFF;display:flex;align-items:center;justify-content:center">
+                <sc-if value="{{ p.on }}" hint-placeholder-val="{{ true }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              </span>
             </span>
-          </span>
-          <span style="display:flex;align-items:baseline;gap:4px;margin-top:4px">
-            <span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em">{{ p.price }}</span>
-            <span style="font-size:12px;color:#4F5E57">{{ p.unit }}</span>
-          </span>
-          <span style="display:block;margin-top:5px;font-size:12px;line-height:1.38;color:#4F5E57">{{ p.desc }}</span>
-        </button>
-      </sc-for>
-    </div>
-  </section>
+            <span style="display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;margin-top:4px">
+              <span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em">{{ p.price }}</span>
+              <span style="font-size:12px;color:#4F5E57">{{ p.unit }}</span>
+            </span>
+            <span style="display:block;margin-top:5px;font-size:12px;line-height:1.38;color:#4F5E57">{{ p.desc }}</span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+    </section>
+  </div>
 
-  <div style="position:absolute;left:20px;right:20px;bottom:22px;display:flex;flex-direction:column;gap:10px">
-    <p style="margin:0;height:18px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:#1D3B30"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>No payment today · cancel anytime</p>
-    <a href="SignUp.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Start free trial<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  <div style="flex:none;padding:12px 20px max(14px, calc(var(--safe-bottom, 34px) - 12px));display:flex;flex-direction:column;gap:10px">
+    <p style="margin:0;min-height:18px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13px;font-weight:600;color:#1D3B30"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>{{ payNote }}</p>
+    <sc-if value="{{ canStart }}">
+      <a href="SignUp.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">{{ ctaLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+      <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><span class="pw-spin" style="width:16px;height:16px"></span>Start free trial</span>
+    </sc-if>
     <a href="Login.dc.html" style="height:28px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px;color:#4F5E57">Already a member?<span style="color:#10261F;font-weight:600;text-decoration:underline;text-underline-offset:3px">Log in</span></a>
   </div>
 </div>
@@ -109,22 +152,28 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = this store account already used its trial; loading = prices loading; error = prices failed.
+    const variant = (this.props && this.props.variant) || 'default';
+    const used = variant === 'empty';
     const yearly = !!st.yearly;
-    const plan = st.plan || 'plus';
+    // After the trial she moves to Free unless she picks Pet Plus.
+    const plan = st.plan || 'free';
     const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
     const P = {
-      plus: { name: 'Plus', m: 499, y: 4990, desc: 'Up to 4 pets · 2 consults · 10% off', rec: true },
-      pack: { name: 'Pack', m: 999, y: 9990, desc: 'Unlimited pets · 4 consults · 15% off', rec: false }
+      free: { name: 'Free', desc: '1 active pet · routines & push reminders · records & passport · shop', rec: false },
+      plus: { name: 'Pet Plus', m: 499, y: 4990, desc: used ? 'Unlimited pets, Sense, 2 chat consults a month, 10% off and more.' : 'Everything in your trial. You pay from Sun 13 Dec.', rec: true }
     };
     const mk = (k) => {
       const p = P[k];
       const on = k === plan;
+      const free = k === 'free';
       return {
         name: p.name,
         desc: p.desc,
         rec: p.rec,
-        price: fmt(yearly ? p.y : p.m),
-        unit: yearly ? '/ year' : '/ month',
+        price: free ? '৳0' : fmt(yearly ? p.y : p.m),
+        unit: free ? 'always' : (yearly ? '/ year' : '/ month'),
         on: on,
         bg: on ? '#FFFFFF' : 'transparent',
         ring: on ? '0 0 0 2.5px #10261F' : 'inset 0 0 0 1.5px #C9D2C5',
@@ -133,8 +182,20 @@ class Component extends DCLogic {
         pick: () => this.setState({ plan: k })
       };
     };
-    const cur = P[plan];
+    const plus = plan === 'plus';
+    const plusPrice = fmt(yearly ? 4990 : 499) + (yearly ? '/yr' : '/mo');
+    let payNote = plus ? 'No payment today · pay from 13 Dec if you stay' : 'No payment today · no card needed';
+    if (used) payNote = plus ? 'Pay with bKash, Nagad or card after sign-up' : 'No card needed';
+    if (variant === 'loading') payNote = 'Getting today’s prices…';
     return {
+      isLoading: variant === 'loading',
+      isEmpty: used,
+      isError: variant === 'error',
+      trialOn: !used,
+      showPlans: variant !== 'loading',
+      canStart: variant !== 'loading',
+      badgeLine: used ? 'Already used' : '15 days, no card',
+      planHeading: used ? 'Choose a plan' : 'After your trial',
       yearly: yearly,
       monthlyOn: !yearly,
       setMonthly: () => this.setState({ yearly: false }),
@@ -143,8 +204,13 @@ class Component extends DCLogic {
       mFg: yearly ? '#4F5E57' : '#FFFFFF',
       yBg: yearly ? '#10261F' : 'transparent',
       yFg: yearly ? '#FFFFFF' : '#4F5E57',
-      plans: [mk('plus'), mk('pack')],
-      startLine: cur.name + ' ' + fmt(yearly ? cur.y : cur.m) + (yearly ? '/yr' : '/mo')
+      plans: [mk('free'), mk('plus')],
+      skPlans: ['46%', '62%'],
+      endLine: plus ? 'Pet Plus ' + plusPrice : 'Then Free',
+      payNote: payNote,
+      ctaLabel: used ? (plus ? 'Continue with Pet Plus' : 'Continue with Free') : 'Start free trial',
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
     };
   }
 }

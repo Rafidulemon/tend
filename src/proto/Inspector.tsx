@@ -37,8 +37,9 @@ export const TYPE_TOKENS = [
 ];
 
 export const LAYOUT_TOKENS: [string, string][] = [
-  ['Screen', '390 × 844 px (1×)'],
-  ['Top safe area', '56 px padding'],
+  ['Screen', 'fluid: 375 × 667 (iPhone SE) to 412 × 915 (large Android); designed at 390 × 844'],
+  ['Top safe area', 'var(--safe-top): 54 px iPhone 15, 20 px SE, 36 px Android; content starts 2 px below'],
+  ['Bottom safe area', 'var(--safe-bottom): 34 px iPhone 15, 0 SE, 20 px Android'],
   ['Side gutters', '16–20 px'],
   ['Tab dock', '66 px tall, 16 px inset, 22 px from bottom'],
   ['Cards', 'radius 20–26 px on Sage Mist'],

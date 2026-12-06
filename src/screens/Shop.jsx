@@ -9,7 +9,26 @@ const css = ".scr-Shop{margin:0;font-family:var(--font-sans),system-ui,sans-seri
 
 class ShopScreen extends React.Component {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isError = variant === 'error';
+    const isEmpty = variant === 'empty';
+    return {
+      isLoading: variant === 'loading',
+      isEmpty: isEmpty,
+      isError: isError,
+      hasData: variant === 'default',
+      showSearch: !isError,
+      showCats: variant === 'default' || isEmpty,
+      // A new shopper has nothing in the bag yet; offline, the saved bag still shows.
+      hasBag: !isEmpty,
+      bagLabel: isEmpty ? 'Bag, empty' : 'Bag, 2 items',
+      skCats: ['70%', '76%', '72%', '62%', '86%'],
+      skCards: ['80%', '68%'],
+      retryLabel: st.retrying ? 'Retrying…' : 'Try again',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 
   render() {
@@ -17,211 +36,360 @@ class ShopScreen extends React.Component {
     return (
       <div className="scr scr-Shop">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "46px" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "46px", padding: "2px 20px 0" }}>
             <h1 className={"d"} style={{ margin: "0", fontSize: "36px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
               {"Shop"}
             </h1>
             {" "}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <button aria-label={"Shopping for Mishti. Change pet"} style={{ height: "40px", padding: "0 12px 0 4px", borderRadius: "20px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "7px", fontSize: "13.5px", fontWeight: "600" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: "0" }}>
+              <button aria-label={"Shopping for Mishti. Change pet"} style={{ height: "44px", padding: "0 12px 0 6px", borderRadius: "22px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "7px", fontSize: "13.5px", fontWeight: "600", whiteSpace: "nowrap" }}>
                 <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
                 {"\n        For Mishti\n      "}
               </button>
               {" "}
-              <PLink to="Cart" aria-label={"Bag, 2 items"} style={{ position: "relative", width: "44px", height: "44px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <PLink to="Cart" aria-label={v.bagLabel} style={{ position: "relative", width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <path d={"M5 8h14l-1.2 12.5H6.2z"}></path>
                   <path d={"M9 8V6.5a3 3 0 0 1 6 0V8"}></path>
                 </svg>
                 {" "}
-                <span className={"m"} style={{ position: "absolute", top: "-2px", right: "-2px", minWidth: "20px", height: "20px", borderRadius: "10px", background: "#F3B33D", color: "#10261F", fontSize: "11px", fontWeight: "500", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 2px #E8ECE4" }}>
-                  {"2"}
-                </span>
+                {(v.hasBag) ? (
+                  <>
+                    <span className={"m"} style={{ position: "absolute", top: "-2px", right: "-2px", minWidth: "20px", height: "20px", borderRadius: "10px", background: "#F3B33D", color: "#10261F", fontSize: "11px", fontWeight: "500", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 2px #E8ECE4" }}>
+                      {"2"}
+                    </span>
+                  </>
+                ) : null}
               </PLink>
             </div>
           </header>
           {" "}
-          <label style={{ marginTop: "12px", height: "48px", borderRadius: "24px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", padding: "0 16px" }}>
-            <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
-              <circle cx={"11"} cy={"11"} r={"6.5"}></circle>
-              <path d={"M16 16l4.5 4.5"}></path>
-            </svg>
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 16px" }}>
+            {(v.isError) ? (
+              <>
+                <div className={"pw-banner off"} role={"alert"} style={{ marginTop: "12px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                    <path d={"M3 3l18 18"}></path>
+                    <path d={"M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.6M2 9.5a15 15 0 0 1 4.3-2.7M12 6a15 15 0 0 1 10 3.5"}></path>
+                    <path d={"M12 20h.01"}></path>
+                  </svg>
+                  {" "}
+                  <span>
+                    <b>
+                      {"You’re offline."}
+                    </b>
+                    {" Your bag is saved on this phone and syncs when you’re back."}
+                  </span>
+                </div>
+                {" "}
+                <div className={"st"} style={{ paddingTop: "56px" }}>
+                  <span className={"st-ic err"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M5 8h14l-1.2 12.5H6.2z"}></path>
+                      <path d={"M9 8V6.5a3 3 0 0 1 6 0V8"}></path>
+                      <path d={"M12 12v3.5M12 18h.01"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"We couldn’t load the shop"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Prices and stock need a connection. Try again in a moment — nothing in your bag is lost."}
+                  </p>
+                  {" "}
+                  <button className={"st-btn"} onClick={v.retry}>
+                    {v.retryLabel}
+                  </button>
+                </div>
+              </>
+            ) : null}
             {" "}
-            <input type={"search"} aria-label={"Search the shop"} placeholder={"Food, medicine, beds, clinic kit…"} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px" }} />
-          </label>
+            {(v.showSearch) ? (
+              <>
+                <label style={{ marginTop: "12px", height: "48px", borderRadius: "24px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", padding: "0 16px" }}>
+                  <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                    <circle cx={"11"} cy={"11"} r={"6.5"}></circle>
+                    <path d={"M16 16l4.5 4.5"}></path>
+                  </svg>
+                  {" "}
+                  <input type={"search"} aria-label={"Search the shop"} placeholder={"Food, medicine, beds, clinic kit…"} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px" }} />
+                </label>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <div aria-busy={"true"} aria-label={"Loading the shop"}>
+                  <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "26px", padding: "16px" }}>
+                    <span className={"sk-w"} style={{ height: "10px", width: "46%" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ height: "20px", width: "84%", marginTop: "10px" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ height: "20px", width: "52%", marginTop: "6px" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ height: "8px", width: "100%", marginTop: "14px", borderRadius: "4px" }}></span>
+                    {" "}
+                    <span style={{ marginTop: "12px", display: "flex", alignItems: "center", gap: "10px" }}>
+                      <span className={"sk-w"} style={{ width: "44px", height: "44px", borderRadius: "12px", flex: "none" }}></span>
+                      <span style={{ flex: "1", minWidth: "0" }}>
+                        <span className={"sk-w"} style={{ height: "12px", width: "70%" }}></span>
+                        <span className={"sk-w"} style={{ height: "10px", width: "48%", marginTop: "6px" }}></span>
+                      </span>
+                      <span className={"sk-w"} style={{ width: "84px", height: "40px", borderRadius: "20px", flex: "none" }}></span>
+                    </span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "repeat(5,minmax(0,1fr))", gap: "6px" }}>
+                    {(v.skCats || []).map((_c, i0) => (
+                      <React.Fragment key={i0}>
+                        <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+                          <span className={"sk"} style={{ width: "56px", height: "56px", borderRadius: "50%" }}></span>
+                          <span className={"sk"} style={{ height: "10px", width: _c }}></span>
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  {" "}
+                  <span className={"sk"} style={{ height: "14px", width: "140px", marginTop: "22px" }}></span>
+                  {" "}
+                  <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                    {(v.skCards || []).map((_r, i0) => (
+                      <React.Fragment key={i0}>
+                        <span style={{ background: "#FFFFFF", borderRadius: "22px", padding: "8px", display: "block" }}>
+                          <span className={"sk-w"} style={{ height: "118px", borderRadius: "16px" }}></span>
+                          {" "}
+                          <span className={"sk-w"} style={{ height: "12px", width: _r, margin: "12px 6px 0" }}></span>
+                          {" "}
+                          <span style={{ margin: "12px 6px 4px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                            <span className={"sk-w"} style={{ height: "12px", width: "48px" }}></span>
+                            <span className={"sk-w"} style={{ width: "32px", height: "32px", borderRadius: "50%" }}></span>
+                          </span>
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.isEmpty) ? (
+              <>
+                <div className={"st"} style={{ padding: "36px 16px 8px" }}>
+                  <span className={"st-ic care"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M3 11.5h18a9 9 0 0 1-18 0z"}></path>
+                      <path d={"M8.5 8.5c0-1.5 1-2 1-3.5M12 8.5c0-1.5 1-2 1-3.5M15.5 8.5c0-1.5 1-2 1-3.5"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"Nothing running low"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Log Mishti’s meals and we’ll tell you before her food runs out — with picks that fit her."}
+                  </p>
+                  {" "}
+                  <PLink to="Category" className={"st-btn"}>
+                    {"Browse cat food"}
+                  </PLink>
+                </div>
+                {" "}
+                <p className={"m"} style={{ margin: "22px 4px 0", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Browse by category"}
+                </p>
+              </>
+            ) : null}
+            {" "}
+            {(v.hasData) ? (
+              <>
+                <section style={{ marginTop: "12px", background: "#F3B33D", borderRadius: "26px", padding: "16px" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
+                    {"Running low · from her journal"}
+                  </span>
+                  {" "}
+                  <h2 className={"d"} style={{ margin: "6px 0 0", fontSize: "23px", lineHeight: "1.05", fontWeight: "750", letterSpacing: "-.03em" }}>
+                    {"Dry food runs out in about 6 days"}
+                  </h2>
+                  {" "}
+                  <div style={{ marginTop: "12px", height: "8px", borderRadius: "4px", background: "rgba(16,38,31,.16)", overflow: "hidden" }}>
+                    <div style={{ width: "12%", height: "8px", borderRadius: "4px", background: "#10261F" }}></div>
+                  </div>
+                  {" "}
+                  <div className={"m"} style={{ marginTop: "6px", display: "flex", justifyContent: "space-between", fontSize: "11px" }}>
+                    <span>
+                      {"~200 g left"}
+                    </span>
+                    <span>
+                      {"40 g a day"}
+                    </span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "18px", padding: "8px", display: "flex", alignItems: "center", gap: "10px" }}>
+                    <img src={"/photos/product-kibble.jpg"} alt={"Salmon and pea dry food"} style={{ width: "44px", height: "44px", borderRadius: "12px", objectFit: "cover", display: "block", flex: "none" }} />
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "13.5px", fontWeight: "600" }}>
+                        {"Salmon & Pea Adult · 2 kg"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"৳2,205 · arrives Tue 1 Dec"}
+                      </span>
+                    </span>
+                    {" "}
+                    <PLink to="Product" style={{ height: "44px", padding: "0 16px", borderRadius: "22px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", flex: "none", fontSize: "13.5px", fontWeight: "600" }}>
+                      {"Reorder"}
+                    </PLink>
+                  </div>
+                </section>
+              </>
+            ) : null}
+            {" "}
+            {(v.showCats) ? (
+              <>
+                <nav aria-label={"Categories"} style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "repeat(5,minmax(0,1fr))", gap: "6px" }}>
+                  <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", textAlign: "center" }}>
+                    <img src={"/photos/product-kibble.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
+                    {"Food"}
+                  </PLink>
+                  {" "}
+                  <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", textAlign: "center" }}>
+                    <img src={"/photos/product-pills.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
+                    {"Health"}
+                  </PLink>
+                  {" "}
+                  <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", textAlign: "center" }}>
+                    <img src={"/photos/groom-brush.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", objectPosition: "60% 40%", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
+                    {"Groom"}
+                  </PLink>
+                  {" "}
+                  <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", textAlign: "center" }}>
+                    <img src={"/photos/play-scratch.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
+                    {"Play"}
+                  </PLink>
+                  {" "}
+                  <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", textAlign: "center" }}>
+                    <img src={"/photos/product-firstaid.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
+                    {"Clinic kit"}
+                  </PLink>
+                </nav>
+              </>
+            ) : null}
+            {" "}
+            {(v.hasData) ? (
+              <>
+                <div style={{ marginTop: "18px", display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "10px" }}>
+                  <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                    {"Picked for Mishti"}
+                  </h2>
+                  {" "}
+                  <span className={"m"} style={{ minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: "10.5px", color: "#4F5E57" }}>
+                    {"Adult · chicken-free · 4–5 kg"}
+                  </span>
+                </div>
+                {" "}
+                <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                  <PLink to="Product" style={{ background: "#FFFFFF", borderRadius: "22px", padding: "8px", display: "flex", flexDirection: "column", minWidth: "0" }}>
+                    <span style={{ position: "relative", height: "118px", borderRadius: "16px", overflow: "hidden", display: "block", background: "#E3E8DF" }}>
+                      <img src={"/photos/product-dental-b.jpg"} alt={"Enzymatic dental gel tube"} style={{ width: "100%", height: "118px", objectFit: "cover", objectPosition: "50% 55%", display: "block" }} />
+                      {" "}
+                      <span style={{ position: "absolute", left: "8px", top: "8px", height: "22px", padding: "0 8px", borderRadius: "11px", background: "#10261F", color: "#FFFFFF", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center" }}>
+                        {"From vet note"}
+                      </span>
+                    </span>
+                    {" "}
+                    <span style={{ display: "block", margin: "10px 6px 0", fontSize: "14px", fontWeight: "600", lineHeight: "1.3" }}>
+                      {"Enzymatic Dental Gel, 70 g"}
+                    </span>
+                    {" "}
+                    <span style={{ margin: "8px 6px 4px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <span className={"m"} style={{ fontSize: "14px", fontWeight: "500" }}>
+                        {"৳850"}
+                      </span>
+                      <span aria-hidden={"true"} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.8"} strokeLinecap={"round"}>
+                          <path d={"M12 5v14M5 12h14"}></path>
+                        </svg>
+                      </span>
+                    </span>
+                  </PLink>
+                  {" "}
+                  <PLink to="Product" style={{ background: "#FFFFFF", borderRadius: "22px", padding: "8px", display: "flex", flexDirection: "column", minWidth: "0" }}>
+                    <span style={{ position: "relative", height: "118px", borderRadius: "16px", overflow: "hidden", display: "block", background: "#E3E8DF" }}>
+                      <img src={"/photos/product-bed.jpg"} alt={"Cat asleep in a fluffy donut bed"} style={{ width: "100%", height: "118px", objectFit: "cover", display: "block" }} />
+                      {" "}
+                      <span style={{ position: "absolute", left: "8px", top: "8px", height: "22px", padding: "0 8px", borderRadius: "11px", background: "#FFFFFF", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px" }}>
+                        <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                        </svg>
+                        {"Fits Mishti"}
+                      </span>
+                    </span>
+                    {" "}
+                    <span style={{ display: "block", margin: "10px 6px 0", fontSize: "14px", fontWeight: "600", lineHeight: "1.3" }}>
+                      {"Calming Donut Bed, 60 cm"}
+                    </span>
+                    {" "}
+                    <span style={{ margin: "8px 6px 4px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <span className={"m"} style={{ fontSize: "14px", fontWeight: "500" }}>
+                        {"৳2,800"}
+                      </span>
+                      <span aria-hidden={"true"} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.8"} strokeLinecap={"round"}>
+                          <path d={"M12 5v14M5 12h14"}></path>
+                        </svg>
+                      </span>
+                    </span>
+                  </PLink>
+                </div>
+              </>
+            ) : null}
+          </div>
           {" "}
-          <section style={{ marginTop: "12px", background: "#F3B33D", borderRadius: "26px", padding: "16px" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
-              {"Running low · from her journal"}
-            </span>
-            {" "}
-            <h2 className={"d"} style={{ margin: "6px 0 0", fontSize: "23px", lineHeight: "1.05", fontWeight: "750", letterSpacing: "-.03em" }}>
-              {"Dry food runs out in about 5 days"}
-            </h2>
-            {" "}
-            <div style={{ marginTop: "12px", height: "8px", borderRadius: "4px", background: "rgba(16,38,31,.16)", overflow: "hidden" }}>
-              <div style={{ width: "12%", height: "8px", borderRadius: "4px", background: "#10261F" }}></div>
-            </div>
-            {" "}
-            <div className={"m"} style={{ marginTop: "6px", display: "flex", justifyContent: "space-between", fontSize: "11px" }}>
-              <span>
-                {"~200 g left"}
-              </span>
-              <span>
-                {"40 g a day"}
-              </span>
-            </div>
-            {" "}
-            <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "18px", padding: "8px 8px 8px 8px", display: "flex", alignItems: "center", gap: "10px" }}>
-              <img src={"/photos/product-kibble.jpg"} alt={"Salmon and pea dry food"} style={{ width: "44px", height: "44px", borderRadius: "12px", objectFit: "cover", display: "block", flex: "none" }} />
-              {" "}
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "13.5px", fontWeight: "600" }}>
-                  {"Salmon & Pea Adult · 2 kg"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"৳2,205 · arrives Tue 1 Dec"}
-                </span>
-              </span>
-              {" "}
-              <PLink to="Product" style={{ height: "40px", padding: "0 16px", borderRadius: "20px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", fontSize: "13.5px", fontWeight: "600" }}>
-                {"Reorder"}
+          <div style={{ flex: "none", boxSizing: "border-box", padding: "10px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))" }}>
+            <nav aria-label={"Main"} style={{ height: "66px", borderRadius: "33px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9px", boxSizing: "border-box", boxShadow: "0 14px 30px rgba(16,38,31,.25)" }}>
+              <PLink to="Today" aria-label={"Today"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
+                  <path d={"M12 7.5V12l3 2"}></path>
+                </svg>
               </PLink>
-            </div>
-          </section>
-          {" "}
-          <nav aria-label={"Categories"} style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "repeat(5,minmax(0,1fr))", gap: "6px" }}>
-            <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600" }}>
-              <img src={"/photos/product-kibble.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
-              {"Food"}
-            </PLink>
-            {" "}
-            <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600" }}>
-              <img src={"/photos/product-pills.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
-              {"Health"}
-            </PLink>
-            {" "}
-            <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600" }}>
-              <img src={"/photos/groom-brush.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", objectPosition: "60% 40%", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
-              {"Groom"}
-            </PLink>
-            {" "}
-            <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600" }}>
-              <img src={"/photos/play-scratch.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
-              {"Play"}
-            </PLink>
-            {" "}
-            <PLink to="Category" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600" }}>
-              <img src={"/photos/product-firstaid.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", display: "block", boxShadow: "0 0 0 2px #FFFFFF" }} />
-              {"Clinic kit"}
-            </PLink>
-          </nav>
-          {" "}
-          <div style={{ marginTop: "18px", display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-            <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600" }}>
-              {"Picked for Mishti"}
-            </h2>
-            {" "}
-            <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
-              {"Adult · chicken-free · 4–5 kg"}
-            </span>
+              {" "}
+              <PLink to="Journal" aria-label={"Journal"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"}></path>
+                  <path d={"M8.5 8h6M8.5 12h4"}></path>
+                </svg>
+              </PLink>
+              {" "}
+              <PLink to="Sense" aria-label={"Sense"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M12 21v-9"}></path>
+                  <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                  <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                </svg>
+              </PLink>
+              {" "}
+              <PLink to="Vets" aria-label={"Vets"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M4 3v5a5.5 5.5 0 0 0 11 0V3"}></path>
+                  <path d={"M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"}></path>
+                  <circle cx={"19.5"} cy={"10.8"} r={"2"}></circle>
+                </svg>
+              </PLink>
+              {" "}
+              <PLink to="Shop" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
+                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M5 8h14l-1.2 12.5H6.2z"}></path>
+                  <path d={"M9 8V6.5a3 3 0 0 1 6 0V8"}></path>
+                </svg>
+                {"Shop"}
+              </PLink>
+            </nav>
           </div>
-          {" "}
-          <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
-            <PLink to="Product" style={{ background: "#FFFFFF", borderRadius: "22px", padding: "8px", display: "flex", flexDirection: "column" }}>
-              <span style={{ position: "relative", height: "118px", borderRadius: "16px", overflow: "hidden", display: "block", background: "#E3E8DF" }}>
-                <img src={"/photos/product-dental-b.jpg"} alt={"Enzymatic dental gel tube"} style={{ width: "100%", height: "118px", objectFit: "cover", objectPosition: "50% 55%", display: "block" }} />
-                {" "}
-                <span style={{ position: "absolute", left: "8px", top: "8px", height: "22px", padding: "0 8px", borderRadius: "11px", background: "#10261F", color: "#FFFFFF", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center" }}>
-                  {"From vet note"}
-                </span>
-              </span>
-              {" "}
-              <span style={{ display: "block", margin: "10px 6px 0", fontSize: "14px", fontWeight: "600", lineHeight: "1.3" }}>
-                {"Enzymatic Dental Gel, 70 g"}
-              </span>
-              {" "}
-              <span style={{ margin: "8px 6px 4px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <span className={"m"} style={{ fontSize: "14px", fontWeight: "500" }}>
-                  {"৳850"}
-                </span>
-                <span aria-hidden={"true"} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.8"} strokeLinecap={"round"}>
-                    <path d={"M12 5v14M5 12h14"}></path>
-                  </svg>
-                </span>
-              </span>
-            </PLink>
-            {" "}
-            <PLink to="Product" style={{ background: "#FFFFFF", borderRadius: "22px", padding: "8px", display: "flex", flexDirection: "column" }}>
-              <span style={{ position: "relative", height: "118px", borderRadius: "16px", overflow: "hidden", display: "block", background: "#E3E8DF" }}>
-                <img src={"/photos/product-bed.jpg"} alt={"Cat asleep in a fluffy donut bed"} style={{ width: "100%", height: "118px", objectFit: "cover", display: "block" }} />
-                {" "}
-                <span style={{ position: "absolute", left: "8px", top: "8px", height: "22px", padding: "0 8px", borderRadius: "11px", background: "#FFFFFF", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px" }}>
-                  <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                  </svg>
-                  {"Fits Mishti"}
-                </span>
-              </span>
-              {" "}
-              <span style={{ display: "block", margin: "10px 6px 0", fontSize: "14px", fontWeight: "600", lineHeight: "1.3" }}>
-                {"Calming Donut Bed, 60 cm"}
-              </span>
-              {" "}
-              <span style={{ margin: "8px 6px 4px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <span className={"m"} style={{ fontSize: "14px", fontWeight: "500" }}>
-                  {"৳2,800"}
-                </span>
-                <span aria-hidden={"true"} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.8"} strokeLinecap={"round"}>
-                    <path d={"M12 5v14M5 12h14"}></path>
-                  </svg>
-                </span>
-              </span>
-            </PLink>
-          </div>
-          {" "}
-          <nav aria-label={"Main"} style={{ position: "absolute", left: "16px", right: "16px", bottom: "22px", height: "66px", borderRadius: "33px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9px", boxSizing: "border-box", boxShadow: "0 14px 30px rgba(16,38,31,.25)" }}>
-            <PLink to="Today" aria-label={"Today"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
-              <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
-                <path d={"M12 7.5V12l3 2"}></path>
-              </svg>
-            </PLink>
-            {" "}
-            <PLink to="Journal" aria-label={"Journal"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
-              <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"}></path>
-                <path d={"M8.5 8h6M8.5 12h4"}></path>
-              </svg>
-            </PLink>
-            {" "}
-            <PLink to="Sense" aria-label={"Sense"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
-              <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M12 21v-9"}></path>
-                <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
-                <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
-              </svg>
-            </PLink>
-            {" "}
-            <PLink to="Vets" aria-label={"Vets"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
-              <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M4 3v5a5.5 5.5 0 0 0 11 0V3"}></path>
-                <path d={"M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"}></path>
-                <circle cx={"19.5"} cy={"10.8"} r={"2"}></circle>
-              </svg>
-            </PLink>
-            {" "}
-            <PLink to="Shop" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-              <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 8h14l-1.2 12.5H6.2z"}></path>
-                <path d={"M9 8V6.5a3 3 0 0 1 6 0V8"}></path>
-              </svg>
-              {"Shop"}
-            </PLink>
-          </nav>
         </div>
       </div>
     );

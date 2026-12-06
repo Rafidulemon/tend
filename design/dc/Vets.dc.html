@@ -19,60 +19,123 @@ input{font:inherit;color:inherit}
 input::placeholder{color:#5E6D66}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <header style="display:flex;align-items:center;justify-content:space-between;height:46px">
-    <h1 class="d" style="margin:0;font-size:36px;line-height:1;font-weight:750;letter-spacing:-.04em">Vets</h1>
-    <a href="Membership.dc.html" style="height:34px;padding:0 12px;border-radius:17px;background:#FBE7BC;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><span class="m" style="font-size:10.5px;letter-spacing:.1em">PLUS</span>2 live consults left</a>
-  </header>
+  <div style="flex:none;padding:2px 20px 0">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px">
+      <h1 class="d" style="margin:0;font-size:36px;line-height:1;font-weight:750;letter-spacing:-.04em">Vets</h1>
+      <a href="Membership.dc.html" style="height:34px;padding:0 12px;border-radius:17px;background:#FBE7BC;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap"><span class="m" style="font-size:10.5px;letter-spacing:.1em">PLUS</span>2 chat consults left</a>
+    </header>
 
-  <label style="margin-top:12px;height:50px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
-    <input type="search" aria-label="Search vets" placeholder="Symptom, specialty or clinic" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px">
-  </label>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <label style="flex:1;min-width:0;height:50px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input type="search" aria-label="Search vets" placeholder="Symptom, specialty or clinic" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;text-overflow:ellipsis">
+      </label>
+      <a href="VetsMap.dc.html" aria-label="Show vets on a map" style="flex:none;height:50px;padding:0 16px 0 14px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5l-5.5 2.5-6-2.5-5.5 2.5z"></path><path d="M9 4v13.5M15 6.5V20"></path></svg>Map</a>
+    </div>
 
-  <div style="margin-top:10px;display:flex;gap:8px;overflow:hidden">
-    <button aria-pressed="true" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D"></span>Available now</button>
-    <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Feline</button>
-    <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Behaviour</button>
-    <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Nutrition</button>
+    <div data-scroll role="group" aria-label="Filters" style="margin:10px -20px 0;padding:0 20px;display:flex;gap:8px;overflow-x:auto">
+      <button aria-pressed="true" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D"></span>Available now</button>
+      <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Feline</button>
+      <button aria-pressed="{{ behOn }}" onClick="{{ toggleBeh }}" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:{{ behBg }};color:{{ behFg }};font-size:13.5px;font-weight:{{ behWeight }};display:flex;align-items:center;gap:6px">Behaviour<sc-if value="{{ behOn }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if></button>
+      <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Nutrition</button>
+      <button aria-pressed="false" style="flex:none;height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500">Clinic</button>
+    </div>
   </div>
 
-  <section style="margin-top:14px;background:#10261F;color:#F1F4EE;border-radius:26px;padding:18px">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#F3B33D;display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 4px rgba(243,179,61,.25)"></span>Live in about 3 min</span>
-      <span style="height:26px;padding:0 10px;border-radius:13px;background:#1D3B30;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;color:#DDE6E0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saw Mishti in Aug</span>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:12px 20px 16px">
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading vets">
+      <span class="sk" style="width:210px;height:10px;margin:4px 4px 12px"></span>
+      <div style="background:#10261F;border-radius:26px;padding:18px">
+        <span style="display:flex;justify-content:space-between"><span class="sk-d" style="width:132px;height:10px"></span><span class="sk-d" style="width:110px;height:26px;border-radius:13px"></span></span>
+        <span style="margin-top:14px;display:flex;align-items:center;gap:14px">
+          <span class="sk-d" style="width:66px;height:66px;flex:none;border-radius:22px"></span>
+          <span style="flex:1;min-width:0"><span class="sk-d" style="width:72%;height:14px"></span><span class="sk-d" style="width:54%;height:10px;margin-top:9px"></span><span class="sk-d" style="width:40%;height:10px;margin-top:8px"></span></span>
+        </span>
+        <span style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><span class="sk-d" style="height:38px;border-radius:12px"></span><span class="sk-d" style="height:38px;border-radius:12px"></span><span class="sk-d" style="height:38px;border-radius:12px"></span><span class="sk-d" style="height:38px;border-radius:12px"></span></span>
+        <span class="sk-d" style="margin-top:12px;height:52px;border-radius:26px"></span>
+      </div>
+      <span style="margin-top:20px;display:flex;justify-content:space-between"><span class="sk" style="width:56px;height:14px"></span><span class="sk" style="width:150px;height:10px"></span></span>
+      <sc-for list="{{ skRows }}" as="r">
+        <div style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
+          <span class="sk-w" style="width:56px;height:56px;flex:none;border-radius:18px"></span>
+          <span style="flex:1;min-width:0"><span class="sk-w" style="height:13px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span>
+          <span style="flex:none;display:flex;flex-direction:column;align-items:flex-end"><span class="sk-w" style="height:12px;width:40px"></span><span class="sk-w" style="height:10px;width:56px;margin-top:7px"></span></span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isError }}">
+    <div class="st" style="padding-top:44px">
+      <span class="st-ic err"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"></path><path d="M5.8 12.6a9 9 0 0 1 12.4 0"></path><path d="M9.2 16.1a4 4 0 0 1 5.6 0"></path><path d="M12 19.5h.01"></path><path d="M3.5 3.5l17 17"></path></svg></span>
+      <h2 class="st-t">We couldn’t load vets</h2>
+      <p class="st-b">Check your connection and try again. Your bookings and Mishti’s passport are saved on this phone.</p>
+      <button class="st-btn" onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showEmpty }}">
+    <div class="st" style="padding-top:32px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17l-6.5 7.5v6l-4 2v-8z"></path></svg></span>
+      <h2 class="st-t">No vets match these filters</h2>
+      <p class="st-b">No BVC-verified behaviour vet is free right now near Dhanmondi.</p>
+      <button class="st-btn" onClick="{{ clearFilters }}">Clear filters</button>
+    </div>
+    <p class="m" style="margin:4px 4px 8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Closest match</p>
+    <a href="VetProfile.dc.html" style="background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
+      <img src="/_blob/677d3a269ee8eb59e6f1588843fb214e" alt="Dr. Sadia Karim" style="width:56px;height:56px;flex:none;border-radius:18px;object-fit:cover;object-position:50% 18%;display:block">
+      <span style="flex:1;min-width:0">
+        <span style="display:flex;align-items:center;gap:5px;font-size:15.5px;font-weight:600">Dr. Sadia Karim<svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Behaviour · chat</span>
+      </span>
+      <span style="flex:none;text-align:right">
+        <span class="m" style="display:block;font-size:13px;font-weight:500">10:00</span>
+        <span style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">Tomorrow</span>
+      </span>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{ showList }}">
+  <p style="margin:0 4px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#4F5E57"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Only BVC-verified vets · near Dhanmondi</p>
+
+  <section style="margin-top:10px;background:#10261F;color:#F1F4EE;border-radius:26px;padding:18px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#F3B33D;display:flex;align-items:center;gap:7px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 4px rgba(243,179,61,.25)"></span>Live in about 3 min</span>
+      <span style="min-width:0;height:26px;padding:0 10px;border-radius:13px;background:#1D3B30;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;color:#DDE6E0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Saw Mishti in Aug</span></span>
     </div>
     <a href="VetProfile.dc.html" style="margin-top:14px;display:flex;align-items:center;gap:14px;color:#F1F4EE">
       <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Dr. Farhana Rahman" style="width:66px;height:66px;flex:none;border-radius:22px;object-fit:cover;object-position:50% 15%;display:block">
       <span style="min-width:0">
-        <span style="display:block;font-size:18px;font-weight:600">Dr. Farhana Rahman</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:18px;font-weight:600">Dr. Farhana Rahman<svg width="17" height="17" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#DBE8DF"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#10261F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
         <span style="display:block;margin-top:2px;font-size:13px;color:#A9BDB3">Feline medicine · 11 yrs</span>
         <span class="m" style="margin-top:5px;font-size:11.5px;display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.9 <span style="color:#A9BDB3">· 312 reviews</span></span>
       </span>
     </a>
-    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
-      <button aria-pressed="true" style="height:38px;border-radius:12px;background:#F3B33D;color:#10261F;font-size:13.5px;font-weight:600">Now</button>
-      <button aria-pressed="false" class="m" style="height:38px;border-radius:12px;box-shadow:inset 0 0 0 1px #3A584C;color:#F1F4EE;font-size:13px">18:20</button>
-      <button aria-pressed="false" class="m" style="height:38px;border-radius:12px;box-shadow:inset 0 0 0 1px #3A584C;color:#F1F4EE;font-size:13px">18:40</button>
-      <button aria-pressed="false" class="m" style="height:38px;border-radius:12px;box-shadow:inset 0 0 0 1px #3A584C;color:#F1F4EE;font-size:13px">19:00</button>
+    <div role="radiogroup" aria-label="Chat time" style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+      <sc-for list="{{ slots }}" as="s">
+        <button role="radio" aria-checked="{{ s.on }}" onClick="{{ s.pick }}" class="{{ s.cls }}" style="height:38px;border-radius:12px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13px;font-weight:{{ s.weight }};transition:background .2s">{{ s.t }}</button>
+      </sc-for>
     </div>
-    <a href="WaitingRoom.dc.html" style="margin-top:12px;height:52px;border-radius:26px;background:#FFFFFF;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="M16 10.5l5-3v9l-5-3z"></path></svg>Start video consult</a>
-    <p style="margin:8px 0 0;text-align:center;font-size:12px;color:#A9BDB3"><span style="text-decoration:line-through">৳600</span> Included in Plus · passport shared when you join</p>
+    <a href="WaitingRoom.dc.html" style="margin-top:12px;height:52px;border-radius:26px;background:#FFFFFF;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"></path><path d="M8.5 10h7M8.5 13h4.5"></path></svg>{{ chatLabel }}</a>
+    <p style="margin:8px 0 0;text-align:center;font-size:12px;color:#A9BDB3"><span style="text-decoration:line-through">৳800</span> Included in Plus · passport shared when you join</p>
   </section>
 
-  <div style="margin-top:18px;display:flex;align-items:baseline;justify-content:space-between">
+  <div style="margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
     <h2 style="margin:0;font-size:17px;font-weight:600">Later</h2>
-    <span class="m" style="font-size:11px;color:#4F5E57">Video ৳600 · clinic ৳1,000</span>
+    <span class="m" style="font-size:11px;color:#4F5E57;white-space:nowrap">Chat ৳800 · clinic ৳1,200</span>
   </div>
 
   <a href="VetProfile.dc.html" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
     <img src="/_blob/fdd9d93399732253d9ca35bb6fc6d81d" alt="Dr. Tanvir Hossain" style="width:56px;height:56px;flex:none;border-radius:18px;object-fit:cover;object-position:50% 20%;display:block">
     <span style="flex:1;min-width:0">
-      <span style="display:block;font-size:15.5px;font-weight:600">Dr. Tanvir Hossain</span>
-      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Nutrition · video or clinic</span>
+      <span style="display:flex;align-items:center;gap:5px;font-size:15.5px;font-weight:600">Dr. Tanvir Hossain<svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Nutrition · chat or clinic</span>
     </span>
-    <span style="text-align:right">
+    <span style="flex:none;text-align:right">
       <span class="m" style="display:block;font-size:13px;font-weight:500">19:30</span>
       <span style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">Today</span>
     </span>
@@ -81,28 +144,80 @@ input::placeholder{color:#5E6D66}
   <a href="VetProfile.dc.html" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
     <img src="/_blob/677d3a269ee8eb59e6f1588843fb214e" alt="Dr. Sadia Karim" style="width:56px;height:56px;flex:none;border-radius:18px;object-fit:cover;object-position:50% 18%;display:block">
     <span style="flex:1;min-width:0">
-      <span style="display:block;font-size:15.5px;font-weight:600">Dr. Sadia Karim</span>
-      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Behaviour · video</span>
+      <span style="display:flex;align-items:center;gap:5px;font-size:15.5px;font-weight:600">Dr. Sadia Karim<svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Behaviour · chat</span>
     </span>
-    <span style="text-align:right">
+    <span style="flex:none;text-align:right">
       <span class="m" style="display:block;font-size:13px;font-weight:500">10:00</span>
       <span style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">Tomorrow</span>
     </span>
   </a>
 
-  <nav aria-label="Main" style="position:absolute;left:16px;right:16px;bottom:22px;height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+  <a href="VetProfile.dc.html" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px">
+    <img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="Dr. Imran Chowdhury" style="width:56px;height:56px;flex:none;border-radius:18px;object-fit:cover;object-position:50% 20%;display:block">
+    <span style="flex:1;min-width:0">
+      <span style="display:flex;align-items:center;gap:5px;font-size:15.5px;font-weight:600;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Imran Chowdhury</span><svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Surgery &amp; dental · clinic</span>
+    </span>
+    <span style="flex:none;text-align:right">
+      <span class="m" style="display:block;font-size:13px;font-weight:500">11:00</span>
+      <span style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">Mon 7 Dec</span>
+    </span>
+  </a>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;padding:8px 16px max(10px, calc(var(--safe-bottom, 34px) - 12px))">
+  <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
     <a href="Today.dc.html" aria-label="Today" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></a>
     <a href="Journal.dc.html" aria-label="Journal" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"></path><path d="M8.5 8h6M8.5 12h4"></path></svg></a>
     <a href="Sense.dc.html" aria-label="Sense" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></a>
     <a href="Vets.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a5.5 5.5 0 0 0 11 0V3"></path><path d="M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"></path><circle cx="19.5" cy="10.8" r="2"></circle></svg>Vets</a>
     <a href="Shop.dc.html" aria-label="Shop" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></a>
   </nav>
+  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    // Empty = the filters (Available now + Behaviour) match nobody; "Clear filters" brings the list back.
+    const beh = st.beh === undefined ? variant === 'empty' : st.beh;
+    const hasData = variant === 'default' || variant === 'empty';
+    const showEmpty = hasData && beh;
+    const slot = st.slot || 'Now';
+    const slots = ['Now', '18:20', '18:40', '19:00'].map((t) => {
+      const on = t === slot;
+      return {
+        t: t, on: on,
+        cls: t === 'Now' ? '' : 'm',
+        bg: on ? '#F3B33D' : 'transparent',
+        fg: on ? '#10261F' : '#F1F4EE',
+        ring: on ? 'none' : 'inset 0 0 0 1px #3A584C',
+        weight: on ? 600 : 400,
+        pick: () => this.setState({ slot: t })
+      };
+    });
+    return {
+      isLoading: variant === 'loading',
+      isError: variant === 'error',
+      showEmpty: showEmpty,
+      showList: hasData && !beh,
+      behOn: beh,
+      behBg: beh ? '#10261F' : '#FFFFFF',
+      behFg: beh ? '#FFFFFF' : '#10261F',
+      behWeight: beh ? 600 : 500,
+      toggleBeh: () => this.setState({ beh: !beh }),
+      clearFilters: () => this.setState({ beh: false }),
+      slots: slots,
+      chatLabel: slot === 'Now' ? 'Start chat consult' : 'Book chat at ' + slot,
+      skRows: [{ a: '62%', b: '48%' }, { a: '56%', b: '40%' }, { a: '68%', b: '52%' }],
+      retryLabel: st.retrying ? 'Trying again…' : 'Try again',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 }
 </script>

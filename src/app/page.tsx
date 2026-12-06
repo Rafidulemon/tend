@@ -38,23 +38,23 @@ const FEATURES = [
   {
     screen: 'Live',
     eyebrow: 'Live vets',
-    title: 'A vet in minutes, included in Plus',
-    body: 'Book a clinic visit priced in ৳ or start a video consult. The vet’s notes become routine tasks and a shopping list while you talk.',
-    points: ['Passport and journal shared automatically', 'Summary, plan and re-check after the call'],
+    title: 'A vet in minutes, included in Pet Plus',
+    body: 'Book a clinic visit priced in ৳ or start a chat consult, and the vet can switch to video for a closer look. Her notes become routine tasks and a shopping list while you talk.',
+    points: ['Passport and journal shared automatically', 'Prescription, plan and follow-up after the consult'],
   },
   {
     screen: 'Product',
     eyebrow: 'Shop',
     title: 'A shop that knows what she eats',
     body: 'Running-low alerts come from the meal log, and every product is checked against the pet’s age, allergies and weight before you buy.',
-    points: ['Auto-replenish timed to real portions', 'Member prices for Plus'],
+    points: ['Auto-replenish timed to real portions', 'Member prices with Pet Plus'],
   },
   {
     screen: 'Checkout',
     eyebrow: 'Made for Bangladesh',
     title: 'Pay the way people actually pay',
-    body: 'Phone sign-up with +880, prices in ৳, bKash, Nagad, card or cash on delivery, and Dhaka delivery slots.',
-    points: ['Bangladeshi names, places and vets', 'Member prices for Plus, all in Taka (৳)'],
+    body: 'A +880 phone number on every account, prices in ৳, bKash, Nagad, card or cash on delivery, and Dhaka delivery slots.',
+    points: ['Bangladeshi names, places and vets', 'Member prices with Pet Plus, all in Taka (৳)'],
   },
 ];
 
@@ -74,6 +74,7 @@ export default function Home() {
         <nav className={s.navLinks} aria-label="Sections">
           <a href="#features">Features</a>
           <a href="#flows">All screens</a>
+          <Link href="/screens">Screen states</Link>
           <Link href="/flows">User flows</Link>
           <Link href="/design-system">Design system</Link>
         </nav>
@@ -183,7 +184,7 @@ export default function Home() {
       <section id="flows" className={s.flows}>
         <div className={s.sectionHead}>
           <p className={s.eyebrowDark}>All screens</p>
-          <h2 className={s.sectionTitle}>Five flows, {ORDER.length} screens</h2>
+          <h2 className={s.sectionTitle}>Six flows, {ORDER.length} screens</h2>
         </div>
         {FLOWS.map((f) => (
           <div key={f.id} className={s.flow}>

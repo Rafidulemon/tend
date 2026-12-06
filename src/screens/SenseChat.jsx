@@ -5,11 +5,43 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-SenseChat{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-SenseChat a{color:#10261F;text-decoration:none}\n.scr-SenseChat a:hover{color:#1D3B30}\n.scr-SenseChat .d{font-family:var(--font-display),sans-serif}\n.scr-SenseChat .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-SenseChat button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-SenseChat input{font:inherit;color:inherit}\n.scr-SenseChat input::placeholder{color:#5E6D66}";
+const css = ".scr-SenseChat{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-SenseChat a{color:#10261F;text-decoration:none}\n.scr-SenseChat a:hover{color:#1D3B30}\n.scr-SenseChat .d{font-family:var(--font-display),sans-serif}\n.scr-SenseChat .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-SenseChat button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-SenseChat button:disabled{cursor:default}\n.scr-SenseChat input{font:inherit;color:inherit}\n.scr-SenseChat input::placeholder{color:#5E6D66}";
 
 class SenseChatScreen extends React.Component {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    // Empty = a new conversation; tapping a suggestion asks it and Sense starts typing.
+    const isEmpty = variant === 'empty';
+    const asked = isEmpty && st.asked ? st.asked : '';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error' && !st.retrying;
+    const typing = isLoading || !!asked || (variant === 'error' && !!st.retrying);
+    const qs = ['Is tuna safe for her?', 'What about ilish?', 'What should she weigh?', 'Why is she drinking more water?'];
+    return {
+      showIntro: isEmpty && !asked,
+      showAsked: !!asked,
+      asked: asked,
+      showThread: !isEmpty,
+      showAnswer2: variant === 'default',
+      showTyping: typing,
+      isError: isError,
+      q2Opacity: isError ? 0.55 : 1,
+      suggestions: qs.map((q) => ({ q: q, ask: () => this.setState({ asked: q }) })),
+      retryLabel: 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      treatAdded: !!st.treat,
+      treatTodo: !st.treat,
+      treatLabel: st.treat ? 'Added to treats' : 'Add as a treat',
+      treatBg: st.treat ? '#DBE8DF' : '#10261F',
+      treatFg: st.treat ? '#10261F' : '#FFFFFF',
+      addTreat: () => this.setState({ treat: !st.treat }),
+      placeholder: isEmpty && !asked ? 'Ask anything about Mishti…' : 'Ask a follow-up…',
+      sendOff: typing,
+      sendBg: typing ? '#E3E8DF' : '#10261F',
+      sendFg: typing ? '#74827B' : '#FFFFFF'
+    };
   }
 
   render() {
@@ -17,8 +49,8 @@ class SenseChatScreen extends React.Component {
     return (
       <div className="scr scr-SenseChat">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 16px 0" }}>
-          <header style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", display: "flex", alignItems: "center", gap: "10px", padding: "2px 16px 0" }}>
             <PLink to="Sense" aria-label={"Back to Sense"} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M15 5l-7 7 7 7"}></path>
@@ -39,117 +71,227 @@ class SenseChatScreen extends React.Component {
               </h1>
             </div>
             {" "}
-            <span style={{ height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "7px", fontSize: "13px", fontWeight: "600" }}>
+            <span style={{ flex: "none", height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "7px", fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap" }}>
               <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
               {"About Mishti\n    "}
             </span>
           </header>
           {" "}
-          <p className={"m"} style={{ margin: "16px 0 0", textAlign: "center", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
-            {"Today · 17:44"}
-          </p>
-          {" "}
-          <div style={{ marginTop: "10px", display: "flex", justifyContent: "flex-end" }}>
-            <p style={{ margin: "0", maxWidth: "250px", background: "#10261F", color: "#FFFFFF", borderRadius: "20px 20px 6px 20px", padding: "11px 15px", fontSize: "15px", lineHeight: "1.35" }}>
-              {"Is tuna safe for her?"}
-            </p>
+          <div data-scroll={""} role={"log"} aria-live={"polite"} aria-label={"Conversation with Sense"} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "16px 16px 16px" }}>
+            {(v.showIntro) ? (
+              <>
+                <div className={"st"} style={{ paddingTop: "28px", paddingBottom: "20px" }}>
+                  <span className={"st-ic ai"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M12 21v-9"}></path>
+                      <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                      <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"Ask Sense about Mishti"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Answers come from her passport and journal — her chicken allergy, weight, meals and more."}
+                  </p>
+                </div>
+                {" "}
+                <p className={"m"} style={{ margin: "0 4px 8px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Try asking"}
+                </p>
+                {" "}
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {(v.suggestions || []).map((_s, i0) => (
+                    <React.Fragment key={i0}>
+                      <button onClick={_s?.ask} style={{ width: "100%", minHeight: "50px", boxSizing: "border-box", padding: "12px 14px 12px 16px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", textAlign: "left", fontSize: "14.5px", fontWeight: "500" }}>
+                        <span style={{ flex: "1", minWidth: "0" }}>
+                          {_s?.q}
+                        </span>
+                        {" "}
+                        <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                          <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                        </svg>
+                      </button>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showAsked) ? (
+              <>
+                <p className={"m"} style={{ margin: "0", textAlign: "center", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Today · 17:46"}
+                </p>
+                {" "}
+                <div style={{ marginTop: "10px", display: "flex", justifyContent: "flex-end" }}>
+                  <p style={{ margin: "0", maxWidth: "72%", background: "#10261F", color: "#FFFFFF", borderRadius: "20px 20px 6px 20px", padding: "11px 15px", fontSize: "15px", lineHeight: "1.35" }}>
+                    {v.asked}
+                  </p>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showThread) ? (
+              <>
+                <p className={"m"} style={{ margin: "0", textAlign: "center", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Today · 17:44"}
+                </p>
+                {" "}
+                <div style={{ marginTop: "10px", display: "flex", justifyContent: "flex-end" }}>
+                  <p style={{ margin: "0", maxWidth: "72%", background: "#10261F", color: "#FFFFFF", borderRadius: "20px 20px 6px 20px", padding: "11px 15px", fontSize: "15px", lineHeight: "1.35" }}>
+                    {"Is tuna safe for her?"}
+                  </p>
+                </div>
+                {" "}
+                <section style={{ marginTop: "10px", maxWidth: "90%", boxSizing: "border-box", background: "#ECE7FC", borderRadius: "20px 20px 20px 6px", padding: "14px 16px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M12 21v-9"}></path>
+                      <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                      <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                    </svg>
+                    <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
+                      {"Sense"}
+                    </span>
+                  </span>
+                  {" "}
+                  <p style={{ margin: "8px 0 0", fontSize: "16px", fontWeight: "600", lineHeight: "1.3" }}>
+                    {"Yes — as a small treat, not a meal."}
+                  </p>
+                  {" "}
+                  <ul style={{ margin: "8px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "6px" }}>
+                    <li style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", fontSize: "14px", lineHeight: "1.4" }}>
+                      <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10261F", marginTop: "7px" }}></span>
+                      {"Up to 1 tsp of plain tuna in water, twice a week at most."}
+                    </li>
+                    <li style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", fontSize: "14px", lineHeight: "1.4" }}>
+                      <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10261F", marginTop: "7px" }}></span>
+                      {"Never tuna in oil or brine — too salty and fatty."}
+                    </li>
+                    <li style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", fontSize: "14px", lineHeight: "1.4" }}>
+                      <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10261F", marginTop: "7px" }}></span>
+                      {"Her chicken allergy doesn't affect fish."}
+                    </li>
+                  </ul>
+                  {" "}
+                  <p className={"m"} style={{ margin: "10px 0 0", fontSize: "10.5px", letterSpacing: ".03em", color: "#2B2550" }}>
+                    {"Based on: Passport › Allergies · Journal › Diet"}
+                  </p>
+                  {" "}
+                  <div style={{ marginTop: "12px", display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    <button onClick={v.addTreat} aria-pressed={v.treatAdded} style={{ height: "38px", padding: "0 14px", borderRadius: "19px", background: v.treatBg, color: v.treatFg, fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "5px" }}>
+                      {(v.treatTodo) ? (
+                        <>
+                          <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
+                            <path d={"M12 5v14M5 12h14"}></path>
+                          </svg>
+                        </>
+                      ) : null}
+                      {(v.treatAdded) ? (
+                        <>
+                          <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                          </svg>
+                        </>
+                      ) : null}
+                      {v.treatLabel}
+                    </button>
+                    {" "}
+                    <PLink to="Vets" style={{ height: "38px", padding: "0 14px", borderRadius: "19px", boxShadow: "inset 0 0 0 1.5px #10261F", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center" }}>
+                      {"Ask a vet"}
+                    </PLink>
+                  </div>
+                </section>
+                {" "}
+                <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+                  <p style={{ margin: "0", maxWidth: "72%", background: "#10261F", color: "#FFFFFF", borderRadius: "20px 20px 6px 20px", padding: "11px 15px", fontSize: "15px", lineHeight: "1.35", opacity: v.q2Opacity }}>
+                    {"What about ilish?"}
+                  </p>
+                  {" "}
+                  {(v.isError) ? (
+                    <>
+                      <p className={"pw-err-text"} role={"alert"} style={{ marginTop: "6px", flexWrap: "wrap", justifyContent: "flex-end", textAlign: "right" }}>
+                        <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                          <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                          <path d={"M12 7.5v5M12 16h.01"}></path>
+                        </svg>
+                        {"Not sent — we couldn’t reach Sense."}
+                        <button onClick={v.retry} style={{ minHeight: "44px", padding: "0 2px", fontWeight: "600", color: "#10261F", textDecoration: "underline", textUnderlineOffset: "2px" }}>
+                          {v.retryLabel}
+                        </button>
+                      </p>
+                    </>
+                  ) : null}
+                </div>
+                {" "}
+                {(v.showAnswer2) ? (
+                  <>
+                    <section style={{ marginTop: "10px", maxWidth: "90%", boxSizing: "border-box", background: "#ECE7FC", borderRadius: "20px 20px 20px 6px", padding: "14px 16px" }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                        <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M12 21v-9"}></path>
+                          <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                          <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                        </svg>
+                        <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
+                          {"Sense"}
+                        </span>
+                      </span>
+                      {" "}
+                      <p style={{ margin: "8px 0 0", fontSize: "16px", fontWeight: "600", lineHeight: "1.3" }}>
+                        {"Better to skip ilish."}
+                      </p>
+                      {" "}
+                      <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.42" }}>
+                        {"Its fine bones are a choking risk, and it's often salted or spiced. Plain cooked rui or tilapia flakes, fully deboned, are fine as an occasional treat."}
+                      </p>
+                    </section>
+                  </>
+                ) : null}
+              </>
+            ) : null}
+            {" "}
+            {(v.showTyping) ? (
+              <>
+                <div role={"status"} aria-label={"Sense is typing"} style={{ marginTop: "10px", display: "inline-flex", alignItems: "center", gap: "10px", background: "#ECE7FC", borderRadius: "20px 20px 20px 6px", padding: "14px 16px" }}>
+                  <span aria-hidden={"true"} style={{ display: "flex", gap: "5px" }}>
+                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10261F", opacity: ".3" }}></span>
+                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10261F", opacity: ".55" }}></span>
+                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10261F", opacity: ".85" }}></span>
+                  </span>
+                  {" "}
+                  <span className={"m"} aria-hidden={"true"} style={{ fontSize: "10.5px", letterSpacing: ".04em", color: "#2B2550" }}>
+                    {"Checking her passport…"}
+                  </span>
+                </div>
+              </>
+            ) : null}
           </div>
           {" "}
-          <section style={{ marginTop: "10px", maxWidth: "322px", background: "#ECE7FC", borderRadius: "20px 20px 20px 6px", padding: "14px 16px" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M12 21v-9"}></path>
-                <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
-                <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
-              </svg>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
-                {"Sense"}
-              </span>
-            </span>
-            {" "}
-            <p style={{ margin: "8px 0 0", fontSize: "16px", fontWeight: "600", lineHeight: "1.3" }}>
-              {"Yes — as a small treat, not a meal."}
+          <div style={{ flex: "none", boxSizing: "border-box", padding: "8px 16px max(12px, var(--safe-bottom, 34px))" }}>
+            <p style={{ margin: "0 0 8px", textAlign: "center", fontSize: "11.5px", color: "#4F5E57" }}>
+              {"Sense guides — it doesn't diagnose."}
             </p>
             {" "}
-            <ul style={{ margin: "8px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "6px" }}>
-              <li style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", fontSize: "14px", lineHeight: "1.4" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10261F", marginTop: "7px" }}></span>
-                {"Up to 1 tsp of plain tuna in water, twice a week at most."}
-              </li>
-              <li style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", fontSize: "14px", lineHeight: "1.4" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10261F", marginTop: "7px" }}></span>
-                {"Never tuna in oil or brine — too salty and fatty."}
-              </li>
-              <li style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", fontSize: "14px", lineHeight: "1.4" }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10261F", marginTop: "7px" }}></span>
-                {"Her chicken allergy doesn't affect fish."}
-              </li>
-            </ul>
-            {" "}
-            <p className={"m"} style={{ margin: "10px 0 0", fontSize: "10.5px", letterSpacing: ".03em", color: "#2B2550" }}>
-              {"Based on: Passport › Allergies · Journal › Diet"}
-            </p>
-            {" "}
-            <div style={{ marginTop: "12px", display: "flex", gap: "8px" }}>
-              <button style={{ height: "38px", padding: "0 14px", borderRadius: "19px", background: "#10261F", color: "#FFFFFF", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "5px" }}>
-                <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
-                  <path d={"M12 5v14M5 12h14"}></path>
+            <div style={{ height: "54px", borderRadius: "27px", background: "#FFFFFF", display: "flex", alignItems: "center", padding: "0 7px 0 18px", gap: "6px", boxShadow: "0 8px 22px rgba(16,38,31,.08)" }}>
+              <input type={"text"} aria-label={"Ask a follow-up about Mishti"} placeholder={v.placeholder} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px", textOverflow: "ellipsis" }} />
+              {" "}
+              <button aria-label={"Voice input"} style={{ width: "40px", height: "40px", flex: "none", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
+                <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <rect x={"9"} y={"3"} width={"6"} height={"11"} rx={"3"}></rect>
+                  <path d={"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"}></path>
                 </svg>
-                {"Add as a treat"}
               </button>
               {" "}
-              <PLink to="Vets" style={{ height: "38px", padding: "0 14px", borderRadius: "19px", boxShadow: "inset 0 0 0 1.5px #10261F", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center" }}>
-                {"Ask a vet"}
-              </PLink>
+              <button aria-label={"Send"} disabled={v.sendOff} style={{ width: "40px", height: "40px", flex: "none", borderRadius: "50%", background: v.sendBg, color: v.sendFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M12 19V5M6 11l6-6 6 6"}></path>
+                </svg>
+              </button>
             </div>
-          </section>
-          {" "}
-          <div style={{ marginTop: "12px", display: "flex", justifyContent: "flex-end" }}>
-            <p style={{ margin: "0", maxWidth: "250px", background: "#10261F", color: "#FFFFFF", borderRadius: "20px 20px 6px 20px", padding: "11px 15px", fontSize: "15px", lineHeight: "1.35" }}>
-              {"What about ilish?"}
-            </p>
-          </div>
-          {" "}
-          <section style={{ marginTop: "10px", maxWidth: "322px", background: "#ECE7FC", borderRadius: "20px 20px 20px 6px", padding: "14px 16px" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M12 21v-9"}></path>
-                <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
-                <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
-              </svg>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
-                {"Sense"}
-              </span>
-            </span>
-            {" "}
-            <p style={{ margin: "8px 0 0", fontSize: "16px", fontWeight: "600", lineHeight: "1.3" }}>
-              {"Better to skip ilish."}
-            </p>
-            {" "}
-            <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.42" }}>
-              {"Its fine bones are a choking risk, and it's often salted or spiced. Plain cooked rui or tilapia flakes, fully deboned, are fine as an occasional treat."}
-            </p>
-          </section>
-          {" "}
-          <p style={{ position: "absolute", left: "16px", right: "16px", bottom: "94px", margin: "0", textAlign: "center", fontSize: "11.5px", color: "#4F5E57" }}>
-            {"Sense guides — it doesn't diagnose."}
-          </p>
-          {" "}
-          <div style={{ position: "absolute", left: "16px", right: "16px", bottom: "30px", height: "54px", borderRadius: "27px", background: "#FFFFFF", display: "flex", alignItems: "center", padding: "0 7px 0 18px", gap: "6px", boxShadow: "0 8px 22px rgba(16,38,31,.08)" }}>
-            <input type={"text"} aria-label={"Ask a follow-up about Mishti"} placeholder={"Ask a follow-up…"} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px" }} />
-            {" "}
-            <button aria-label={"Voice input"} style={{ width: "40px", height: "40px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
-              <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <rect x={"9"} y={"3"} width={"6"} height={"11"} rx={"3"}></rect>
-                <path d={"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"}></path>
-              </svg>
-            </button>
-            {" "}
-            <button aria-label={"Send"} style={{ width: "40px", height: "40px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M12 19V5M6 11l6-6 6 6"}></path>
-              </svg>
-            </button>
           </div>
         </div>
       </div>

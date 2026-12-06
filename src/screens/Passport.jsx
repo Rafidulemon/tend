@@ -5,11 +5,27 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Passport{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Passport a{color:#10261F;text-decoration:none}\n.scr-Passport a:hover{color:#1D3B30}\n.scr-Passport .d{font-family:var(--font-display),sans-serif}\n.scr-Passport .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Passport button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Passport{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Passport a{color:#10261F;text-decoration:none}\n.scr-Passport a:hover{color:#1D3B30}\n.scr-Passport .d{font-family:var(--font-display),sans-serif}\n.scr-Passport .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Passport button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-Passport .dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3}\n.scr-Passport .stamp{width:98px;height:98px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}";
 
 class PassportScreen extends React.Component {
   renderVals() {
-    return {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = no vaccines on file yet; loading = passport loading; error = offline (saved copy + QR).
+    const variant = (this.props && this.props.variant) || 'default';
+    const loading = variant === 'loading';
+    return {
+      isLoading: loading,
+      isEmpty: variant === 'empty',
+      isError: variant === 'error',
+      showPassport: !loading,
+      hasStamps: variant === 'default' || variant === 'error',
+      stampCount: variant === 'empty' ? 'Nothing on file yet' : '4 of 5 current',
+      canShare: variant === 'default' || variant === 'empty',
+      shareOff: loading || variant === 'error',
+      shareOffLabel: loading ? 'Share with a vet' : 'Share when online',
+      qrBg: loading ? '#E3E8DF' : '#F3B33D',
+      qrFg: loading ? '#74827B' : '#10261F'
+    };
   }
 
   render() {
@@ -17,8 +33,8 @@ class PassportScreen extends React.Component {
     return (
       <div className="scr scr-Passport">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 16px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", padding: "2px 16px 0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <PLink to="Today" aria-label={"Back to Today"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M15 5l-7 7 7 7"}></path>
@@ -35,237 +51,383 @@ class PassportScreen extends React.Component {
                 <path d={"M13.5 6.5l4 4"}></path>
               </svg>
             </button>
+          </header>
+          {" "}
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 16px 16px" }}>
+            {(v.isError) ? (
+              <>
+                <div className={"pw-banner off"} role={"alert"} style={{ marginTop: "14px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                    <path d={"M2.5 9a14 14 0 0 1 19 0"}></path>
+                    <path d={"M5.8 12.5a9 9 0 0 1 12.4 0"}></path>
+                    <path d={"M9.2 16a4 4 0 0 1 5.6 0"}></path>
+                    <path d={"M12 19.5h.01"}></path>
+                    <path d={"M3 3l18 18"}></path>
+                  </svg>
+                  {" "}
+                  <span>
+                    <b>
+                      {"You’re offline."}
+                    </b>
+                    {" Her passport is saved on this phone, and the QR code still works. Sharing waits until you’re back."}
+                  </span>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <div aria-busy={"true"} aria-label={"Loading Mishti’s passport"}>
+                  <div style={{ marginTop: "14px", background: "#10261F", borderRadius: "28px", padding: "20px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                      <span className={"sk-d"} style={{ width: "80px", height: "80px", flex: "none", borderRadius: "50%" }}></span>
+                      {" "}
+                      <span style={{ flex: "1", minWidth: "0", display: "block" }}>
+                        <span className={"sk-d"} style={{ width: "62%", height: "10px" }}></span>
+                        {" "}
+                        <span className={"sk-d"} style={{ width: "54%", height: "34px", marginTop: "8px" }}></span>
+                        {" "}
+                        <span className={"sk-d"} style={{ width: "80%", height: "12px", marginTop: "8px" }}></span>
+                      </span>
+                    </div>
+                    {" "}
+                    <div style={{ marginTop: "18px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "12px" }}>
+                      <span className={"sk-d"} style={{ height: "32px" }}></span>
+                      <span className={"sk-d"} style={{ height: "32px" }}></span>
+                      {" "}
+                      <span className={"sk-d"} style={{ height: "32px" }}></span>
+                      <span className={"sk-d"} style={{ height: "32px" }}></span>
+                    </div>
+                    {" "}
+                    <span className={"sk-d"} style={{ marginTop: "16px", height: "44px", borderRadius: "12px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "14px", padding: "14px" }}>
+                    <span className={"sk-w"} style={{ height: "52px" }}></span>
+                    <span className={"sk-w"} style={{ height: "52px" }}></span>
+                    <span className={"sk-w"} style={{ height: "52px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "18px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4px" }}>
+                    <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600" }}>
+                      {"Health stamps"}
+                    </h2>
+                    {" "}
+                    <span className={"sk"} style={{ width: "84px", height: "10px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "18px 14px 14px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", gap: "6px" }}>
+                      <span className={"sk-w"} style={{ width: "98px", height: "98px", borderRadius: "50%", flex: "none" }}></span>
+                      {" "}
+                      <span className={"sk-w"} style={{ width: "98px", height: "98px", borderRadius: "50%", flex: "none" }}></span>
+                      {" "}
+                      <span className={"sk-w"} style={{ width: "98px", height: "98px", borderRadius: "50%", flex: "none" }}></span>
+                    </div>
+                    {" "}
+                    <span className={"sk-w"} style={{ marginTop: "16px", height: "12px", width: "70%" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "6px 16px" }}>
+                    <span className={"sk-w"} style={{ margin: "14px 0", height: "14px", width: "80%" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ margin: "14px 0", height: "14px", width: "64%" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ margin: "14px 0", height: "14px", width: "72%" }}></span>
+                  </div>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showPassport) ? (
+              <>
+                <section style={{ marginTop: "14px", background: "#10261F", color: "#F1F4EE", borderRadius: "28px", padding: "20px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                    <img src={"/photos/pet-mishti.jpg"} alt={"Mishti, a grey British Shorthair with copper eyes"} style={{ width: "80px", height: "80px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block", boxShadow: "0 0 0 3px #1D3B30,0 0 0 4.5px #F3B33D" }} />
+                    {" "}
+                    <div style={{ minWidth: "0" }}>
+                      <p className={"m"} style={{ margin: "0", fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#A9BDB3" }}>
+                        {"Pawly passport · Feline"}
+                      </p>
+                      {" "}
+                      <h1 className={"d"} style={{ margin: "2px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+                        {"Mishti"}
+                      </h1>
+                      {" "}
+                      <p style={{ margin: "4px 0 0", fontSize: "13.5px", color: "#A9BDB3" }}>
+                        {"British Shorthair · Female · Spayed"}
+                      </p>
+                    </div>
+                  </div>
+                  {" "}
+                  <dl style={{ margin: "18px 0 0", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", rowGap: "12px", columnGap: "12px" }}>
+                    <div>
+                      <dt className={"m dt"}>
+                        {"Born"}
+                      </dt>
+                      <dd style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
+                        {"12 Mar 2023"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className={"m dt"}>
+                        {"Age"}
+                      </dt>
+                      <dd style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
+                        {"3 yrs 8 mo"}
+                      </dd>
+                    </div>
+                    <div style={{ minWidth: "0" }}>
+                      <dt className={"m dt"}>
+                        {"Microchip"}
+                      </dt>
+                      <dd className={"m"} style={{ margin: "3px 0 0", fontSize: "13.5px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"985 112 004 337 219"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className={"m dt"}>
+                        {"Guardian"}
+                      </dt>
+                      <dd style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
+                        {"Nusrat Jahan"}
+                      </dd>
+                    </div>
+                  </dl>
+                  {" "}
+                  <div className={"m"} aria-hidden={"true"} style={{ marginTop: "16px", background: "#1D3B30", borderRadius: "12px", padding: "9px 12px", fontSize: "10px", lineHeight: "1.6", letterSpacing: ".09em", color: "#A9BDB3", whiteSpace: "nowrap", overflow: "hidden" }}>
+                    {"P<PWLMISHTI<<BRITISH<SHORTHAIR<<<<<"}
+                    <br />
+                    {"985112004337219<F<230312<FEL<<<<<04"}
+                  </div>
+                </section>
+                {" "}
+                <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", padding: "14px 0" }}>
+                  <div style={{ padding: "0 14px", minWidth: "0" }}>
+                    <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Weight"}
+                    </p>
+                    {" "}
+                    <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
+                      {"4.6"}
+                      <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                        {" kg"}
+                      </span>
+                    </p>
+                    {" "}
+                    <p style={{ margin: "1px 0 0", fontSize: "12px", color: "#4F5E57" }}>
+                      {"+0.2 since Aug"}
+                    </p>
+                  </div>
+                  {" "}
+                  <div style={{ padding: "0 14px", minWidth: "0", borderLeft: "1px solid #E3E8DF" }}>
+                    <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Body"}
+                    </p>
+                    {" "}
+                    <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
+                      {"5"}
+                      <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                        {" / 9"}
+                      </span>
+                    </p>
+                    {" "}
+                    <p style={{ margin: "1px 0 0", fontSize: "12px", color: "#4F5E57" }}>
+                      {"Ideal"}
+                    </p>
+                  </div>
+                  {" "}
+                  <div style={{ padding: "0 14px", minWidth: "0", borderLeft: "1px solid #E3E8DF" }}>
+                    <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Coat"}
+                    </p>
+                    {" "}
+                    <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
+                      {"Blue"}
+                    </p>
+                    {" "}
+                    <p style={{ margin: "1px 0 0", fontSize: "12px", color: "#4F5E57" }}>
+                      {"Short, dense"}
+                    </p>
+                  </div>
+                </div>
+                {" "}
+                <div style={{ marginTop: "18px", display: "flex", alignItems: "baseline", justifyContent: "space-between", padding: "0 4px" }}>
+                  <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600" }}>
+                    {"Health stamps"}
+                  </h2>
+                  {" "}
+                  <span className={"m"} style={{ fontSize: "11px", color: "#4F5E57" }}>
+                    {v.stampCount}
+                  </span>
+                </div>
+                {" "}
+                {(v.hasStamps) ? (
+                  <>
+                    <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "18px 14px 14px" }}>
+                      <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", gap: "6px" }}>
+                        <div className={"stamp"} style={{ boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #10261F", transform: "rotate(-8deg)" }}>
+                          <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
+                            {"VACCINATED"}
+                          </span>
+                          {" "}
+                          <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
+                            {"FVRCP"}
+                          </span>
+                          {" "}
+                          <span className={"m"} style={{ fontSize: "9px" }}>
+                            {"03 JAN 26"}
+                          </span>
+                        </div>
+                        {" "}
+                        <div className={"stamp"} style={{ boxShadow: "inset 0 0 0 2px #C2441F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #C2441F", color: "#C2441F", transform: "rotate(5deg)" }}>
+                          <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
+                            {"DUE IN 9 DAYS"}
+                          </span>
+                          {" "}
+                          <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
+                            {"RABIES"}
+                          </span>
+                          {" "}
+                          <span className={"m"} style={{ fontSize: "9px" }}>
+                            {"07 DEC 26"}
+                          </span>
+                        </div>
+                        {" "}
+                        <div className={"stamp"} style={{ boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #10261F", transform: "rotate(-3deg)" }}>
+                          <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
+                            {"VACCINATED"}
+                          </span>
+                          {" "}
+                          <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
+                            {"FeLV"}
+                          </span>
+                          {" "}
+                          <span className={"m"} style={{ fontSize: "9px" }}>
+                            {"14 FEB 26"}
+                          </span>
+                        </div>
+                      </div>
+                      {" "}
+                      <div style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px dashed #C9D2C5", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 12px", fontSize: "13px", color: "#4F5E57" }}>
+                        <span>
+                          <span style={{ color: "#10261F", fontWeight: "600" }}>
+                            {"Deworm"}
+                          </span>
+                          {" · 02 Nov"}
+                        </span>
+                        {" "}
+                        <span>
+                          <span style={{ color: "#10261F", fontWeight: "600" }}>
+                            {"Flea & tick"}
+                          </span>
+                          {" · 15 Nov"}
+                        </span>
+                      </div>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                {(v.isEmpty) ? (
+                  <>
+                    <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px" }}>
+                      <div className={"st"} style={{ padding: "24px 18px 20px" }}>
+                        <span className={"st-ic care"}>
+                          <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <rect x={"4.5"} y={"3.5"} width={"15"} height={"17"} rx={"2.5"}></rect>
+                            <circle cx={"12"} cy={"10"} r={"2.8"}></circle>
+                            <path d={"M8.5 16.5h7"}></path>
+                          </svg>
+                        </span>
+                        {" "}
+                        <h2 className={"st-t"}>
+                          {"No vaccines yet"}
+                        </h2>
+                        {" "}
+                        <p className={"st-b"}>
+                          {"Add her vaccine card and Sense stamps each one in, with reminders before the next is due."}
+                        </p>
+                        {" "}
+                        <button className={"st-btn"}>
+                          <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M4 8h3l2-2.5h6L17 8h3v11H4z"}></path>
+                            <circle cx={"12"} cy={"13"} r={"3.5"}></circle>
+                          </svg>
+                          {"Add her vaccine card"}
+                        </button>
+                        {" "}
+                        <button className={"st-btn2"}>
+                          {"Add by hand"}
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 16px" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px", borderBottom: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Diet"}
+                    </span>
+                    {" "}
+                    <span style={{ fontSize: "14px", fontWeight: "500", textAlign: "right" }}>
+                      {"Wet AM · dry PM · 40 g"}
+                    </span>
+                  </div>
+                  {" "}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px", borderBottom: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Allergy"}
+                    </span>
+                    {" "}
+                    <span style={{ fontSize: "14px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+                      <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#C2441F" }}></span>
+                      {"Chicken protein"}
+                    </span>
+                  </div>
+                  {" "}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "56px" }}>
+                    <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Vet"}
+                    </span>
+                    {" "}
+                    <span style={{ fontSize: "14px", fontWeight: "500", display: "flex", alignItems: "center", gap: "8px" }}>
+                      <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 15%", display: "block" }} />
+                      {"Dr. Farhana Rahman"}
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : null}
           </div>
           {" "}
-          <section style={{ marginTop: "14px", background: "#10261F", color: "#F1F4EE", borderRadius: "28px", padding: "20px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-              <img src={"/photos/pet-mishti.jpg"} alt={"Mishti, a grey British Shorthair with copper eyes"} style={{ width: "80px", height: "80px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block", boxShadow: "0 0 0 3px #1D3B30,0 0 0 4.5px #F3B33D" }} />
-              {" "}
-              <div style={{ minWidth: "0" }}>
-                <p className={"m"} style={{ margin: "0", fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                  {"Pawly passport · Feline"}
-                </p>
-                {" "}
-                <h1 className={"d"} style={{ margin: "2px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-                  {"Mishti"}
-                </h1>
-                {" "}
-                <p style={{ margin: "4px 0 0", fontSize: "13.5px", color: "#A9BDB3" }}>
-                  {"British Shorthair · Female · Spayed"}
-                </p>
-              </div>
-            </div>
+          <div style={{ flex: "none", padding: "12px 16px max(12px, var(--safe-bottom, 34px))", display: "flex", gap: "10px" }}>
+            {(v.canShare) ? (
+              <>
+                <PLink to="Vets" style={{ flex: "1", minWidth: "0", height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+                  <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M12 3v12M7 8l5-5 5 5"}></path>
+                    <path d={"M5 13v7h14v-7"}></path>
+                  </svg>
+                  {"Share with a vet"}
+                </PLink>
+              </>
+            ) : null}
             {" "}
-            <dl style={{ margin: "18px 0 0", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", rowGap: "12px", columnGap: "12px" }}>
-              <div>
-                <dt className={"m"} style={{ fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                  {"Born"}
-                </dt>
-                <dd style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
-                  {"12 Mar 2023"}
-                </dd>
-              </div>
-              <div>
-                <dt className={"m"} style={{ fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                  {"Age"}
-                </dt>
-                <dd style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
-                  {"3 yrs 8 mo"}
-                </dd>
-              </div>
-              <div>
-                <dt className={"m"} style={{ fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                  {"Microchip"}
-                </dt>
-                <dd className={"m"} style={{ margin: "3px 0 0", fontSize: "13.5px" }}>
-                  {"985 112 004 337 219"}
-                </dd>
-              </div>
-              <div>
-                <dt className={"m"} style={{ fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                  {"Guardian"}
-                </dt>
-                <dd style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "500" }}>
-                  {"Nusrat Jahan"}
-                </dd>
-              </div>
-            </dl>
+            {(v.shareOff) ? (
+              <>
+                <span aria-disabled={"true"} style={{ flex: "1", minWidth: "0", height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+                  {(v.isLoading) ? (
+                    <>
+                      <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                    </>
+                  ) : null}
+                  {v.shareOffLabel}
+                </span>
+              </>
+            ) : null}
             {" "}
-            <div className={"m"} aria-hidden={"true"} style={{ marginTop: "16px", background: "#1D3B30", borderRadius: "12px", padding: "9px 12px", fontSize: "10px", lineHeight: "1.6", letterSpacing: ".09em", color: "#A9BDB3", whiteSpace: "nowrap", overflow: "hidden" }}>
-              {"P<PWLMISHTI<<BRITISH<SHORTHAIR<<<<<"}
-              <br />
-              {"985112004337219<F<230312<FEL<<<<<04"}
-            </div>
-          </section>
-          {" "}
-          <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", padding: "14px 0" }}>
-            <div style={{ padding: "0 14px" }}>
-              <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Weight"}
-              </p>
-              {" "}
-              <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                {"4.6"}
-                <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                  {" kg"}
-                </span>
-              </p>
-              {" "}
-              <p style={{ margin: "1px 0 0", fontSize: "12px", color: "#4F5E57" }}>
-                {"+0.2 since Aug"}
-              </p>
-            </div>
-            {" "}
-            <div style={{ padding: "0 14px", borderLeft: "1px solid #E3E8DF" }}>
-              <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Body"}
-              </p>
-              {" "}
-              <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                {"5"}
-                <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                  {" / 9"}
-                </span>
-              </p>
-              {" "}
-              <p style={{ margin: "1px 0 0", fontSize: "12px", color: "#4F5E57" }}>
-                {"Ideal"}
-              </p>
-            </div>
-            {" "}
-            <div style={{ padding: "0 14px", borderLeft: "1px solid #E3E8DF" }}>
-              <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Coat"}
-              </p>
-              {" "}
-              <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                {"Blue"}
-              </p>
-              {" "}
-              <p style={{ margin: "1px 0 0", fontSize: "12px", color: "#4F5E57" }}>
-                {"Short, dense"}
-              </p>
-            </div>
-          </div>
-          {" "}
-          <div style={{ marginTop: "18px", display: "flex", alignItems: "baseline", justifyContent: "space-between", padding: "0 4px" }}>
-            <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600" }}>
-              {"Health stamps"}
-            </h2>
-            {" "}
-            <span className={"m"} style={{ fontSize: "11px", color: "#4F5E57" }}>
-              {"4 of 5 current"}
-            </span>
-          </div>
-          {" "}
-          <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "18px 14px 14px" }}>
-            <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center" }}>
-              <div style={{ width: "98px", height: "98px", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #10261F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(-8deg)", textAlign: "center" }}>
-                <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
-                  {"VACCINATED"}
-                </span>
-                {" "}
-                <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
-                  {"FVRCP"}
-                </span>
-                {" "}
-                <span className={"m"} style={{ fontSize: "9px" }}>
-                  {"03 JAN 26"}
-                </span>
-              </div>
-              {" "}
-              <div style={{ width: "98px", height: "98px", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #C2441F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #C2441F", color: "#C2441F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(5deg)", textAlign: "center" }}>
-                <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
-                  {"DUE IN 9 DAYS"}
-                </span>
-                {" "}
-                <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
-                  {"RABIES"}
-                </span>
-                {" "}
-                <span className={"m"} style={{ fontSize: "9px" }}>
-                  {"07 DEC 26"}
-                </span>
-              </div>
-              {" "}
-              <div style={{ width: "98px", height: "98px", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #10261F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(-3deg)", textAlign: "center" }}>
-                <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
-                  {"VACCINATED"}
-                </span>
-                {" "}
-                <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
-                  {"FeLV"}
-                </span>
-                {" "}
-                <span className={"m"} style={{ fontSize: "9px" }}>
-                  {"14 FEB 26"}
-                </span>
-              </div>
-            </div>
-            {" "}
-            <div style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px dashed #C9D2C5", display: "flex", justifyContent: "space-between", fontSize: "13px", color: "#4F5E57" }}>
-              <span>
-                <span style={{ color: "#10261F", fontWeight: "600" }}>
-                  {"Deworm"}
-                </span>
-                {" · 02 Nov"}
-              </span>
-              {" "}
-              <span>
-                <span style={{ color: "#10261F", fontWeight: "600" }}>
-                  {"Flea & tick"}
-                </span>
-                {" · 15 Nov"}
-              </span>
-            </div>
-          </div>
-          {" "}
-          <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 16px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", borderBottom: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Diet"}
-              </span>
-              {" "}
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"Wet AM · dry PM · 40 g"}
-              </span>
-            </div>
-            {" "}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", borderBottom: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Allergy"}
-              </span>
-              {" "}
-              <span style={{ fontSize: "14px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
-                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#C2441F" }}></span>
-                {"Chicken protein"}
-              </span>
-            </div>
-            {" "}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Vet"}
-              </span>
-              {" "}
-              <span style={{ fontSize: "14px", fontWeight: "500", display: "flex", alignItems: "center", gap: "8px" }}>
-                <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 15%", display: "block" }} />
-                {"Dr. Farhana Rahman"}
-              </span>
-            </div>
-          </div>
-          {" "}
-          <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "130px", background: "linear-gradient(to bottom,rgba(232,236,228,0),#E8ECE4 45%)" }}></div>
-          {" "}
-          <div style={{ position: "absolute", left: "16px", right: "16px", bottom: "30px", display: "flex", gap: "10px" }}>
-            <PLink to="Vets" style={{ flex: "1", height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
-              <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M12 3v12M7 8l5-5 5 5"}></path>
-                <path d={"M5 13v7h14v-7"}></path>
-              </svg>
-              {"Share with a vet"}
-            </PLink>
-            {" "}
-            <button aria-label={"Show passport QR code"} style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <button aria-label={"Show passport QR code"} disabled={v.isLoading} style={{ width: "56px", height: "56px", flex: "none", borderRadius: "50%", background: v.qrBg, color: v.qrFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <rect x={"4"} y={"4"} width={"6"} height={"6"} rx={"1"}></rect>
                 <rect x={"14"} y={"4"} width={"6"} height={"6"} rx={"1"}></rect>

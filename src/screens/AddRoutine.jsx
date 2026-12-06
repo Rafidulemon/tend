@@ -10,14 +10,22 @@ const css = ".scr-AddRoutine{margin:0;font-family:var(--font-sans),system-ui,san
 class AddRoutineScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
-    const type = st.type || 'Grooming';
-    const h = st.h === undefined ? 20 : st.h;
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = the untouched form; loading = saving; error = the time clashes with a task she already has.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+
+    const type = st.type !== undefined ? st.type : (isEmpty ? null : 'Grooming');
+    const timeSet = !isEmpty || st.h !== undefined || st.mi !== undefined;
+    const h = st.h === undefined ? (isError ? 21 : 20) : st.h;
     const mi = st.mi === undefined ? 0 : st.mi;
     const seg = st.seg || 'h';
     const rep = st.rep || 'Custom';
-    const cd = st.cd || [false, true, false, true, false, true, false];
+    const cd = st.cd || (isEmpty ? [false, false, false, false, false, false, false] : [false, true, false, true, false, true, false]);
     const lead = st.lead === undefined ? 15 : st.lead;
-    const wn = st.wn === undefined ? true : st.wn;
+    const wn = st.wn === undefined ? !isEmpty : st.wn;
     const wa = st.wa === undefined ? false : st.wa;
     const sug = st.sug || [false, false, false];
 
@@ -32,7 +40,7 @@ class AddRoutineScreen extends React.Component {
       ['Grooming', 'Brushing', 'M3.5 6.5h17v4h-17zM5.5 10.5v7M8.8 10.5v7M12 10.5v7M15.2 10.5v7M18.5 10.5v7'],
       ['Custom', 'Custom task', 'M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8zM13.5 7.3l3.2 3.2']
     ];
-    let name = 'Brushing';
+    let name = 'New routine';
     const types = TYPES.map((t) => {
       const on = t[0] === type;
       if (on) name = t[1];
@@ -48,18 +56,43 @@ class AddRoutineScreen extends React.Component {
 
     const pad = (n) => (n < 10 ? '0' + n : String(n));
     const step = (dir) => () => {
+      if (!timeSet) { this.setState({ h: 20, mi: 0 }); return; }
       if (seg === 'h') this.setState({ h: (h + dir + 24) % 24 });
       else this.setState({ mi: (mi + dir * 15 + 60) % 60 });
     };
+
+    // Tasks already in Mishti's routine: a new one can't share their time.
+    const EXIST = { '07:30': 'Breakfast', '09:00': 'Litter', '10:00': 'Fresh water', '12:00': 'Play', '14:30': 'Litter', '18:30': 'Dinner', '21:00': 'Dental gel', '22:30': 'Litter' };
+    const hhmm = (hh, mm) => pad(hh) + ':' + pad(mm);
+    const now = hhmm(h, mi);
+    const clashWith = timeSet ? EXIST[now] : undefined;
+    let alt = null;
+    if (clashWith) {
+      for (let k = 1; k <= 8 && !alt; k++) {
+        const t = (h * 60 + mi - k * 15 + 1440) % 1440;
+        const c = hhmm(Math.floor(t / 60), t % 60);
+        if (!EXIST[c]) alt = { h: Math.floor(t / 60), mi: t % 60, label: c };
+      }
+    }
+    const clash = {
+      on: !!clashWith,
+      msg: clashWith ? clashWith + ' is already at ' + now + '. Two tasks at once are easy to miss.' : '',
+      alt: alt ? alt.label : '',
+      fix: () => { if (alt) this.setState({ h: alt.h, mi: alt.mi }); }
+    };
+
     const tm = {
-      hh: pad(h),
-      mm: pad(mi),
+      hh: timeSet ? pad(h) : '--',
+      mm: timeSet ? pad(mi) : '--',
+      aria: timeSet ? 'Time ' + now : 'Time not set',
+      col: clashWith ? '#B23D1B' : (timeSet ? '#10261F' : '#8C9A93'),
+      errCls: clashWith ? 'pw-field-err' : '',
       hOn: seg === 'h',
       mOn: seg === 'm',
       hBg: seg === 'h' ? '#FBE7BC' : 'transparent',
       mBg: seg === 'm' ? '#FBE7BC' : 'transparent',
-      pickH: () => this.setState({ seg: 'h' }),
-      pickM: () => this.setState({ seg: 'm' }),
+      pickH: () => this.setState(timeSet ? { seg: 'h' } : { seg: 'h', h: 20, mi: 0 }),
+      pickM: () => this.setState(timeSet ? { seg: 'm' } : { seg: 'm', h: 20, mi: 0 }),
       dec: step(-1),
       inc: step(1),
       decLabel: seg === 'h' ? 'One hour earlier' : '15 minutes earlier',
@@ -143,18 +176,37 @@ class AddRoutineScreen extends React.Component {
       };
     });
 
+    // The save button needs a task, a time that doesn't clash, a day and someone to remind.
+    const missing = [];
+    if (!type) missing.push('a task');
+    if (!timeSet) missing.push('a time');
+    if (nOn === 0) missing.push('a day');
+    if (nWho === 0) missing.push('who’s on it');
+    let hint = '';
+    if (!isLoading && missing.length) hint = 'Pick ' + (missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0]) + ' to save';
+    else if (!isLoading && clashWith) hint = 'Pick a free time to save';
+    const ready = !missing.length && !clashWith;
+
     return {
+      isLoading: isLoading,
       types: types,
       name: name,
+      nameCol: type ? '#10261F' : '#4F5E57',
       when: when,
       tm: tm,
+      clash: clash,
       reps: reps,
       dayBtns: dayBtns,
       leads: leads,
       wN: person(wn, 'wn'),
       wA: person(wa, 'wa'),
       whoSub: whoSub,
-      sugs: sugs
+      sugs: sugs,
+      formOp: isLoading ? 0.55 : 1,
+      formPe: isLoading ? 'none' : 'auto',
+      hint: hint,
+      canSave: !isLoading && ready,
+      cantSave: !isLoading && !ready
     };
   }
 
@@ -163,15 +215,15 @@ class AddRoutineScreen extends React.Component {
     return (
       <div className="scr scr-AddRoutine">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <header style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", display: "flex", alignItems: "center", gap: "12px", height: "44px", padding: "2px 20px 0" }}>
             <PLink to="Today" aria-label={"Back to Today"} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M15 5l-7 7 7 7"}></path>
               </svg>
             </PLink>
             {" "}
-            <h1 className={"d"} style={{ flex: "1", minWidth: "0", margin: "0", fontSize: "27px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em", whiteSpace: "nowrap" }}>
+            <h1 className={"d"} style={{ flex: "1", minWidth: "0", margin: "0", fontSize: "27px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {"Add a routine"}
             </h1>
             {" "}
@@ -184,226 +236,281 @@ class AddRoutineScreen extends React.Component {
             </button>
           </header>
           {" "}
-          <div style={{ margin: "16px 4px 0", display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Task"}
-            </span>
-            {" "}
-            <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
-              {"Pick one"}
-            </span>
-          </div>
-          {" "}
-          <div role={"radiogroup"} aria-label={"Task type"} style={{ marginTop: "8px", display: "flex", flexWrap: "wrap", gap: "8px 6px" }}>
-            {(v.types || []).map((_c, i0) => (
-              <React.Fragment key={i0}>
-                <button role={"radio"} aria-checked={_c?.on} onClick={_c?.pick} style={{ height: "36px", padding: "0 11px 0 9px", borderRadius: "18px", background: _c?.bg, color: _c?.fg, display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", transition: "background .2s" }}>
-                  <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={_c?.d}></path>
-                  </svg>
-                  {_c?.label}
-                </button>
-              </React.Fragment>
-            ))}
-          </div>
-          {" "}
-          <section aria-label={"Schedule"} style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "12px 14px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "52px" }}>
-              <div style={{ minWidth: "0" }}>
-                <p style={{ margin: "0", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {v.name}
-                </p>
+          <div data-scroll={""} aria-busy={v.isLoading} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 16px" }}>
+            <div style={{ opacity: v.formOp, pointerEvents: v.formPe }}>
+              <div style={{ margin: "16px 4px 0", display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
+                <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Task"}
+                </span>
                 {" "}
-                <p className={"m"} style={{ margin: "3px 0 0", fontSize: "10.5px", letterSpacing: ".08em", textTransform: "uppercase", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {v.when}
-                </p>
+                <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
+                  {"Pick one"}
+                </span>
               </div>
               {" "}
-              <div role={"group"} aria-label={`Time ${(v.tm?.hh) ?? ""}:${(v.tm?.mm) ?? ""}`} style={{ flex: "none", display: "flex", alignItems: "center", gap: "6px" }}>
-                <button aria-label={v.tm?.decLabel} onClick={v.tm?.dec} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <path d={"M5 12h14"}></path>
-                  </svg>
-                </button>
-                {" "}
-                <div className={"m"} style={{ display: "flex", alignItems: "center", fontSize: "26px", fontWeight: "500", letterSpacing: "-.02em" }}>
-                  <button aria-label={`Hour, ${(v.tm?.hh) ?? ""}`} aria-pressed={v.tm?.hOn} onClick={v.tm?.pickH} style={{ height: "42px", minWidth: "44px", padding: "0 4px", borderRadius: "12px", background: v.tm?.hBg, transition: "background .2s" }}>
-                    {v.tm?.hh}
-                  </button>
+              <div role={"radiogroup"} aria-label={"Task type"} style={{ marginTop: "8px", display: "flex", flexWrap: "wrap", gap: "8px 6px" }}>
+                {(v.types || []).map((_c, i0) => (
+                  <React.Fragment key={i0}>
+                    <button role={"radio"} aria-checked={_c?.on} onClick={_c?.pick} style={{ height: "36px", padding: "0 11px 0 9px", borderRadius: "18px", background: _c?.bg, color: _c?.fg, display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", transition: "background .2s" }}>
+                      <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={_c?.d}></path>
+                      </svg>
+                      {_c?.label}
+                    </button>
+                  </React.Fragment>
+                ))}
+              </div>
+              {" "}
+              <section aria-label={"Schedule"} style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "12px 14px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "52px" }}>
+                  <div style={{ minWidth: "0" }}>
+                    <p style={{ margin: "0", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: v.nameCol }}>
+                      {v.name}
+                    </p>
+                    {" "}
+                    <p className={"m"} style={{ margin: "3px 0 0", fontSize: "10.5px", letterSpacing: ".08em", textTransform: "uppercase", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {v.when}
+                    </p>
+                  </div>
                   {" "}
-                  <span aria-hidden={"true"} style={{ color: "#8C9A93" }}>
-                    {":"}
-                  </span>
-                  {" "}
-                  <button aria-label={`Minutes, ${(v.tm?.mm) ?? ""}`} aria-pressed={v.tm?.mOn} onClick={v.tm?.pickM} style={{ height: "42px", minWidth: "44px", padding: "0 4px", borderRadius: "12px", background: v.tm?.mBg, transition: "background .2s" }}>
-                    {v.tm?.mm}
-                  </button>
+                  <div role={"group"} aria-label={v.tm?.aria} style={{ flex: "none", display: "flex", alignItems: "center", gap: "6px" }}>
+                    <button aria-label={v.tm?.decLabel} onClick={v.tm?.dec} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M5 12h14"}></path>
+                      </svg>
+                    </button>
+                    {" "}
+                    <div className={`m ${(v.tm?.errCls) ?? ""}`} style={{ display: "flex", alignItems: "center", fontSize: "26px", fontWeight: "500", letterSpacing: "-.02em", borderRadius: "14px", color: v.tm?.col }}>
+                      <button aria-label={`Hour, ${(v.tm?.hh) ?? ""}`} aria-pressed={v.tm?.hOn} onClick={v.tm?.pickH} style={{ height: "42px", minWidth: "44px", padding: "0 4px", borderRadius: "12px", background: v.tm?.hBg, transition: "background .2s" }}>
+                        {v.tm?.hh}
+                      </button>
+                      {" "}
+                      <span aria-hidden={"true"} style={{ color: "#8C9A93" }}>
+                        {":"}
+                      </span>
+                      {" "}
+                      <button aria-label={`Minutes, ${(v.tm?.mm) ?? ""}`} aria-pressed={v.tm?.mOn} onClick={v.tm?.pickM} style={{ height: "42px", minWidth: "44px", padding: "0 4px", borderRadius: "12px", background: v.tm?.mBg, transition: "background .2s" }}>
+                        {v.tm?.mm}
+                      </button>
+                    </div>
+                    {" "}
+                    <button aria-label={v.tm?.incLabel} onClick={v.tm?.inc} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M12 5v14M5 12h14"}></path>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
                 {" "}
-                <button aria-label={v.tm?.incLabel} onClick={v.tm?.inc} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <path d={"M12 5v14M5 12h14"}></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            {" "}
-            <div style={{ height: "1px", background: "#E3E8DF", marginTop: "10px" }}></div>
-            {" "}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginTop: "10px" }}>
-              <span style={{ fontSize: "14.5px", fontWeight: "600" }}>
-                {"Repeat"}
-              </span>
-              {" "}
-              <div role={"radiogroup"} aria-label={"Repeat"} style={{ flex: "none", width: "240px", height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "3px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
-                {(v.reps || []).map((_r, i0) => (
-                  <React.Fragment key={i0}>
-                    <button role={"radio"} aria-checked={_r?.on} onClick={_r?.pick} style={{ borderRadius: "16px", fontSize: "13px", fontWeight: "600", background: _r?.bg, color: _r?.fg, transition: "background .2s" }}>
-                      {_r?.label}
-                    </button>
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-            {" "}
-            <div role={"group"} aria-label={"Days"} style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(7,minmax(0,1fr))", gap: "6px" }}>
-              {(v.dayBtns || []).map((_dy, i0) => (
-                <React.Fragment key={i0}>
-                  <button aria-pressed={_dy?.on} aria-label={_dy?.name} onClick={_dy?.tog} className={"m"} style={{ height: "36px", borderRadius: "12px", background: _dy?.bg, color: _dy?.fg, fontSize: "12.5px", fontWeight: "500", transition: "background .2s" }}>
-                    {_dy?.l}
-                  </button>
-                </React.Fragment>
-              ))}
-            </div>
-            {" "}
-            <div style={{ height: "1px", background: "#E3E8DF", marginTop: "12px" }}></div>
-            {" "}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginTop: "10px" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "14.5px", fontWeight: "600", whiteSpace: "nowrap" }}>
-                <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"}></path>
-                  <path d={"M10 20.5a2 2 0 0 0 4 0"}></path>
-                </svg>
-                {"Remind"}
-              </span>
-              {" "}
-              <div role={"radiogroup"} aria-label={"Remind me before"} style={{ flex: "none", width: "240px", height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "3px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))" }}>
-                {(v.leads || []).map((_ld, i0) => (
-                  <React.Fragment key={i0}>
-                    <button role={"radio"} aria-checked={_ld?.on} onClick={_ld?.pick} style={{ borderRadius: "16px", fontSize: "12.5px", fontWeight: _ld?.fw, background: _ld?.bg, color: _ld?.fg, whiteSpace: "nowrap", transition: "background .2s" }}>
-                      {_ld?.label}
-                    </button>
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-          </section>
-          {" "}
-          <section aria-label={"Assigned to"} style={{ marginTop: "10px", height: "60px", boxSizing: "border-box", background: "#FFFFFF", borderRadius: "22px", padding: "0 10px 0 14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
-            <span style={{ minWidth: "0" }}>
-              <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600", whiteSpace: "nowrap" }}>
-                {"Assigned to"}
-              </span>
-              {" "}
-              <span className={"m"} style={{ display: "block", marginTop: "2px", fontSize: "10.5px", color: "#4F5E57", whiteSpace: "nowrap" }}>
-                {v.whoSub}
-              </span>
-            </span>
-            {" "}
-            <span role={"group"} aria-label={"People to remind"} style={{ flex: "none", display: "flex", gap: "6px" }}>
-              <button aria-pressed={v.wN?.on} onClick={v.wN?.tog} style={{ height: "40px", padding: "0 12px 0 4px", borderRadius: "20px", background: v.wN?.bg, color: v.wN?.fg, display: "flex", alignItems: "center", gap: "7px", fontSize: "13.5px", fontWeight: "600", transition: "background .2s" }}>
-                <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
-                {"Nusrat"}
-                {(v.wN?.on) ? (
+                {(v.clash?.on) ? (
                   <>
-                    <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                      <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-              {" "}
-              <button aria-pressed={v.wA?.on} onClick={v.wA?.tog} style={{ height: "40px", padding: "0 12px 0 4px", borderRadius: "20px", background: v.wA?.bg, color: v.wA?.fg, display: "flex", alignItems: "center", gap: "7px", fontSize: "13.5px", fontWeight: "600", transition: "background .2s" }}>
-                <img src={"/photos/member-arif.jpg"} alt={""} style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
-                {"Arif"}
-                {(v.wA?.on) ? (
-                  <>
-                    <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                      <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-            </span>
-          </section>
-          {" "}
-          <section aria-label={"Suggested by Sense"} style={{ marginTop: "10px", background: "#C3B4F4", borderRadius: "22px", padding: "12px 14px 4px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "16px", marginBottom: "6px" }}>
-              <span className={"m"} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase" }}>
-                <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M12 21v-9"}></path>
-                  <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
-                  <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
-                </svg>
-                {"Suggested by Sense"}
-              </span>
-              {" "}
-              <span className={"m"} style={{ fontSize: "10.5px", color: "#1D3B30" }}>
-                {"From her log & breed"}
-              </span>
-            </div>
-            {" "}
-            {(v.sugs || []).map((_sg, i0) => (
-              <React.Fragment key={i0}>
-                <div style={{ display: "grid", gridTemplateColumns: "30px minmax(0,1fr) auto", columnGap: "10px", alignItems: "center", height: "44px", borderTop: "1px solid rgba(16,38,31,.12)" }}>
-                  <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#10261F", color: "#C3B4F4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                      <path d={_sg?.d}></path>
-                    </svg>
-                  </span>
-                  {" "}
-                  <span style={{ minWidth: "0" }}>
-                    <span style={{ display: "block", fontSize: "14px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {_sg?.title}
-                    </span>
-                    {" "}
-                    <span className={"m"} style={{ display: "block", marginTop: "1px", fontSize: "10.5px", color: "#1D3B30", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {_sg?.sub}
-                    </span>
-                  </span>
-                  {" "}
-                  <button aria-pressed={_sg?.on} aria-label={_sg?.aria} onClick={_sg?.tog} style={{ height: "30px", padding: "0 11px 0 9px", borderRadius: "15px", background: _sg?.bg, color: _sg?.fg, fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px", transition: "background .2s" }}>
-                    {(_sg?.off) ? (
-                      <>
-                        <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} aria-hidden={"true"}>
-                          <path d={"M12 5v14M5 12h14"}></path>
+                    <div role={"alert"} style={{ marginTop: "8px", padding: "10px 10px 10px 12px", borderRadius: "14px", background: "#F8E1D8", display: "flex", alignItems: "center", gap: "10px" }}>
+                      <p className={"pw-err-text"} style={{ flex: "1", minWidth: "0", margin: "0", alignItems: "flex-start", lineHeight: "1.35" }}>
+                        <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                          <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                          <path d={"M12 7.5v5M12 16h.01"}></path>
                         </svg>
-                      </>
-                    ) : null}
-                    {" "}
-                    {(_sg?.on) ? (
+                        <span>
+                          {v.clash?.msg}
+                        </span>
+                      </p>
+                      {" "}
+                      <button onClick={v.clash?.fix} style={{ flex: "none", height: "34px", padding: "0 12px", borderRadius: "17px", background: "#10261F", color: "#FFFFFF", fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                        {"Use "}{v.clash?.alt}
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                <div style={{ height: "1px", background: "#E3E8DF", marginTop: "10px" }}></div>
+                {" "}
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginTop: "10px" }}>
+                  <span style={{ flex: "none", fontSize: "14.5px", fontWeight: "600" }}>
+                    {"Repeat"}
+                  </span>
+                  {" "}
+                  <div role={"radiogroup"} aria-label={"Repeat"} style={{ flex: "0 1 240px", minWidth: "0", height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "3px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
+                    {(v.reps || []).map((_r, i0) => (
+                      <React.Fragment key={i0}>
+                        <button role={"radio"} aria-checked={_r?.on} onClick={_r?.pick} style={{ minWidth: "0", borderRadius: "16px", fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", background: _r?.bg, color: _r?.fg, transition: "background .2s" }}>
+                          {_r?.label}
+                        </button>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                {" "}
+                <div role={"group"} aria-label={"Days"} style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(7,minmax(0,1fr))", gap: "6px" }}>
+                  {(v.dayBtns || []).map((_dy, i0) => (
+                    <React.Fragment key={i0}>
+                      <button aria-pressed={_dy?.on} aria-label={_dy?.name} onClick={_dy?.tog} className={"m"} style={{ height: "36px", borderRadius: "12px", background: _dy?.bg, color: _dy?.fg, fontSize: "12.5px", fontWeight: "500", transition: "background .2s" }}>
+                        {_dy?.l}
+                      </button>
+                    </React.Fragment>
+                  ))}
+                </div>
+                {" "}
+                <div style={{ height: "1px", background: "#E3E8DF", marginTop: "12px" }}></div>
+                {" "}
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginTop: "10px" }}>
+                  <span style={{ flex: "none", display: "flex", alignItems: "center", gap: "5px", fontSize: "14.5px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                    <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"}></path>
+                      <path d={"M10 20.5a2 2 0 0 0 4 0"}></path>
+                    </svg>
+                    {"Remind"}
+                  </span>
+                  {" "}
+                  <div role={"radiogroup"} aria-label={"Remind me before"} style={{ flex: "0 1 240px", minWidth: "0", height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "3px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))" }}>
+                    {(v.leads || []).map((_ld, i0) => (
+                      <React.Fragment key={i0}>
+                        <button role={"radio"} aria-checked={_ld?.on} onClick={_ld?.pick} style={{ minWidth: "0", borderRadius: "16px", fontSize: "12.5px", fontWeight: _ld?.fw, background: _ld?.bg, color: _ld?.fg, whiteSpace: "nowrap", transition: "background .2s" }}>
+                          {_ld?.label}
+                        </button>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </section>
+              {" "}
+              <section aria-label={"Assigned to"} style={{ marginTop: "10px", minHeight: "60px", boxSizing: "border-box", background: "#FFFFFF", borderRadius: "22px", padding: "0 10px 0 14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                <span style={{ minWidth: "0" }}>
+                  <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {"Assigned to"}
+                  </span>
+                  {" "}
+                  <span className={"m"} style={{ display: "block", marginTop: "2px", fontSize: "10.5px", color: "#4F5E57", whiteSpace: "nowrap" }}>
+                    {v.whoSub}
+                  </span>
+                </span>
+                {" "}
+                <span role={"group"} aria-label={"People to remind"} style={{ flex: "none", display: "flex", gap: "6px" }}>
+                  <button aria-pressed={v.wN?.on} onClick={v.wN?.tog} style={{ height: "40px", padding: "0 10px 0 5px", borderRadius: "20px", background: v.wN?.bg, color: v.wN?.fg, display: "flex", alignItems: "center", gap: "6px", fontSize: "13.5px", fontWeight: "600", transition: "background .2s" }}>
+                    <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "30px", height: "30px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                    {"Nusrat"}
+                    {(v.wN?.on) ? (
                       <>
-                        <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                           <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
                         </svg>
                       </>
                     ) : null}
-                    {" "}
-                    <span>
-                      {_sg?.btn}
-                    </span>
                   </button>
+                  {" "}
+                  <button aria-pressed={v.wA?.on} onClick={v.wA?.tog} style={{ height: "40px", padding: "0 10px 0 5px", borderRadius: "20px", background: v.wA?.bg, color: v.wA?.fg, display: "flex", alignItems: "center", gap: "6px", fontSize: "13.5px", fontWeight: "600", transition: "background .2s" }}>
+                    <img src={"/photos/member-arif.jpg"} alt={""} style={{ width: "30px", height: "30px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+                    {"Arif"}
+                    {(v.wA?.on) ? (
+                      <>
+                        <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                        </svg>
+                      </>
+                    ) : null}
+                  </button>
+                </span>
+              </section>
+              {" "}
+              <section aria-label={"Suggested by Sense"} style={{ marginTop: "10px", background: "#C3B4F4", borderRadius: "22px", padding: "12px 14px 4px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", height: "16px", marginBottom: "6px" }}>
+                  <span className={"m"} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+                    <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M12 21v-9"}></path>
+                      <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                      <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                    </svg>
+                    {"Suggested by Sense"}
+                  </span>
+                  {" "}
+                  <span className={"m"} style={{ minWidth: "0", fontSize: "10.5px", color: "#1D3B30", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {"From her log & breed"}
+                  </span>
                 </div>
-              </React.Fragment>
-            ))}
-          </section>
+                {" "}
+                {(v.sugs || []).map((_sg, i0) => (
+                  <React.Fragment key={i0}>
+                    <div style={{ display: "grid", gridTemplateColumns: "30px minmax(0,1fr) auto", columnGap: "10px", alignItems: "center", height: "44px", borderTop: "1px solid rgba(16,38,31,.12)" }}>
+                      <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#10261F", color: "#C3B4F4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={_sg?.d}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span style={{ minWidth: "0" }}>
+                        <span style={{ display: "block", fontSize: "14px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {_sg?.title}
+                        </span>
+                        {" "}
+                        <span className={"m"} style={{ display: "block", marginTop: "1px", fontSize: "10.5px", color: "#1D3B30", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {_sg?.sub}
+                        </span>
+                      </span>
+                      {" "}
+                      <button aria-pressed={_sg?.on} aria-label={_sg?.aria} onClick={_sg?.tog} style={{ height: "30px", padding: "0 11px 0 9px", borderRadius: "15px", background: _sg?.bg, color: _sg?.fg, fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px", transition: "background .2s" }}>
+                        {(_sg?.off) ? (
+                          <>
+                            <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} aria-hidden={"true"}>
+                              <path d={"M12 5v14M5 12h14"}></path>
+                            </svg>
+                          </>
+                        ) : null}
+                        {" "}
+                        {(_sg?.on) ? (
+                          <>
+                            <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                            </svg>
+                          </>
+                        ) : null}
+                        {" "}
+                        <span>
+                          {_sg?.btn}
+                        </span>
+                      </button>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </section>
+            </div>
+          </div>
           {" "}
-          <PLink to="Routine" style={{ position: "absolute", left: "20px", right: "20px", bottom: "30px", height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "16px", fontWeight: "600" }}>
-            <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-            </svg>
-            {"Save routine"}
-          </PLink>
+          <div style={{ flex: "none", boxSizing: "border-box", padding: "12px 20px max(12px, var(--safe-bottom, 34px))" }}>
+            {(v.hint) ? (
+              <>
+                <p style={{ margin: "0 0 8px", textAlign: "center", fontSize: "12.5px", color: "#4F5E57" }}>
+                  {v.hint}
+                </p>
+              </>
+            ) : null}
+            {" "}
+            {(v.canSave) ? (
+              <>
+                <PLink to="Routine" style={{ height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "16px", fontWeight: "600" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                  </svg>
+                  {"Save routine"}
+                </PLink>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <span aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "16px", fontWeight: "600" }}>
+                  <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                  {"Saving routine…"}
+                </span>
+              </>
+            ) : null}
+            {" "}
+            {(v.cantSave) ? (
+              <>
+                <span aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "16px", fontWeight: "600" }}>
+                  {"Save routine"}
+                </span>
+              </>
+            ) : null}
+          </div>
         </div>
       </div>
     );

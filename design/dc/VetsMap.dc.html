@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find a vet — map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:0;display:flex;flex-direction:column">
+
+  <div style="flex:1;min-height:0;position:relative;overflow:hidden;background:#E2E8DB">
+
+    <div style="position:absolute;left:0;right:0;top:0;z-index:0">
+      <svg viewBox="0 0 400 840" width="100%" role="img" aria-label="Map of Dhanmondi with Dhanmondi Lake, Road 27, Mirpur Road and Satmasjid Road" style="display:block;width:100%;height:auto">
+        <rect width="400" height="840" fill="#E2E8DB"></rect>
+        <g stroke="#F6F8F2" stroke-width="6" fill="none">
+          <path d="M0 70H400M0 130H400M0 270H400M0 330H400M0 395H400M0 460H400M0 530H400M0 600H400M0 670H400M0 740H400M0 800H400"></path>
+          <path d="M102 0V840M222 0V840M284 0V840"></path>
+        </g>
+        <rect x="200" y="476" width="38" height="50" rx="10" fill="#D0E0C6"></rect>
+        <rect x="64" y="404" width="30" height="48" rx="9" fill="#D0E0C6"></rect>
+        <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360C194 410 150 430 152 480C154 530 198 560 194 610C190 660 150 690 156 740C160 790 186 820 182 860" fill="none" stroke="#D0E0C6" stroke-width="46" stroke-linecap="round"></path>
+        <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360C194 410 150 430 152 480C154 530 198 560 194 610C190 660 150 690 156 740C160 790 186 820 182 860" fill="none" stroke="#BBD3D1" stroke-width="24" stroke-linecap="round"></path>
+        <ellipse cx="166" cy="478" rx="26" ry="15" fill="#BBD3D1"></ellipse>
+        <g fill="none" stroke-linecap="butt">
+          <path d="M330 -10L312 850M44 -10L58 850M-10 208L410 200" stroke="#D2DACB" stroke-width="17"></path>
+          <path d="M330 -10L312 850M44 -10L58 850M-10 208L410 200" stroke="#FFFFFF" stroke-width="13"></path>
+        </g>
+        <text x="196" y="205" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Road 27</text>
+        <text x="0" y="0" transform="translate(324 290) rotate(91)" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Mirpur Rd</text>
+        <text x="0" y="0" transform="translate(47 150) rotate(-89)" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Satmasjid Rd</text>
+        <text x="198" y="152" font-family="Instrument Sans, sans-serif" font-size="11" font-style="italic" font-weight="500" fill="#4E7A78" stroke="#E2E8DB" stroke-width="3" paint-order="stroke">Dhanmondi Lake</text>
+        <text x="262" y="386" font-family="DM Mono, monospace" font-size="10" letter-spacing="3" fill="#9AA89F">DHANMONDI</text>
+      </svg>
+
+      <sc-if value="{{ showRing }}">
+        <span aria-hidden="true" style="position:absolute;left:53.75%;top:29.524%;width:27.5%;aspect-ratio:1 / 1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(243,179,61,.14);box-shadow:inset 0 0 0 2px rgba(16,38,31,.45)"></span>
+        <span class="m" aria-hidden="true" style="position:absolute;left:53.75%;top:29.524%;transform:translate(-50%,-64px);height:20px;padding:0 7px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:10.5px;display:flex;align-items:center">1 km</span>
+      </sc-if>
+
+      <sc-if value="{{ showMe }}">
+        <span role="img" aria-label="Your location" style="position:absolute;left:53.75%;top:29.524%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#10261F;box-shadow:0 0 0 4px #FFFFFF,0 0 0 18px rgba(16,38,31,.12)"></span>
+      </sc-if>
+
+      <sc-if value="{{ showPins }}">
+        <button onClick="{{ pickT }}" aria-pressed="{{ selT }}" aria-label="Dr. Tanvir Hossain, rated 4.8, 2.4 km" style="position:absolute;left:20%;top:34.524%;transform:translate(-50%,-26px);z-index:{{ zT }};display:flex;flex-direction:column;align-items:center;gap:3px">
+          <span style="width:52px;height:52px;box-sizing:border-box;border-radius:50%;padding:3px;background:{{ ringT }};box-shadow:0 6px 16px rgba(16,38,31,.25)"><img src="/_blob/fdd9d93399732253d9ca35bb6fc6d81d" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block"></span>
+          <span class="m" style="height:22px;padding:0 8px;border-radius:11px;background:{{ chipBgT }};color:{{ chipFgT }};font-size:11px;font-weight:500;display:flex;align-items:center;gap:3px;box-shadow:0 3px 8px rgba(16,38,31,.18)"><svg width="10" height="10" viewBox="0 0 24 24" fill="{{ starT }}" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.8</span>
+        </button>
+        <button onClick="{{ pickI }}" aria-pressed="{{ selI }}" aria-label="Dr. Imran Chowdhury, rated 4.7, 3.0 km" style="position:absolute;left:90%;top:20.238%;transform:translate(-50%,-26px);z-index:{{ zI }};display:flex;flex-direction:column;align-items:center;gap:3px">
+          <span style="width:52px;height:52px;box-sizing:border-box;border-radius:50%;padding:3px;background:{{ ringI }};box-shadow:0 6px 16px rgba(16,38,31,.25)"><img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block"></span>
+          <span class="m" style="height:22px;padding:0 8px;border-radius:11px;background:{{ chipBgI }};color:{{ chipFgI }};font-size:11px;font-weight:500;display:flex;align-items:center;gap:3px;box-shadow:0 3px 8px rgba(16,38,31,.18)"><svg width="10" height="10" viewBox="0 0 24 24" fill="{{ starI }}" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.7</span>
+        </button>
+        <button onClick="{{ pickF }}" aria-pressed="{{ selF }}" aria-label="Dr. Farhana Rahman, rated 4.9, Pawly Partner Clinic, Road 27" style="position:absolute;left:65.5%;top:24.167%;transform:translate(-50%,-26px);z-index:{{ zF }};display:flex;flex-direction:column;align-items:center;gap:3px">
+          <span style="width:52px;height:52px;box-sizing:border-box;border-radius:50%;padding:3px;background:{{ ringF }};box-shadow:0 6px 16px rgba(16,38,31,.25)"><img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block"></span>
+          <span class="m" style="height:22px;padding:0 8px;border-radius:11px;background:{{ chipBgF }};color:{{ chipFgF }};font-size:11px;font-weight:500;display:flex;align-items:center;gap:3px;box-shadow:0 3px 8px rgba(16,38,31,.18)"><svg width="10" height="10" viewBox="0 0 24 24" fill="{{ starF }}" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.9</span>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{ isLoading }}">
+        <span class="sk" aria-hidden="true" style="position:absolute;inset:0;border-radius:0;opacity:.6"></span>
+        <span class="sk-w" aria-hidden="true" style="position:absolute;left:20%;top:34.524%;width:50px;height:50px;border-radius:50%;transform:translate(-50%,-50%)"></span>
+        <span class="sk-w" aria-hidden="true" style="position:absolute;left:65.5%;top:24.167%;width:50px;height:50px;border-radius:50%;transform:translate(-50%,-50%)"></span>
+        <span class="sk-w" aria-hidden="true" style="position:absolute;left:90%;top:20.238%;width:50px;height:50px;border-radius:50%;transform:translate(-50%,-50%)"></span>
+      </sc-if>
+    </div>
+
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:calc(var(--safe-top, 54px) + 76px);background:linear-gradient(rgba(226,232,219,.96), rgba(226,232,219,0));pointer-events:none"></div>
+
+    <div style="position:absolute;left:0;right:0;top:0;padding:calc(var(--safe-top, 54px) + 2px) 16px 0">
+      <div style="display:flex;gap:8px">
+        <label style="flex:1;min-width:0;height:50px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 6px 18px rgba(16,38,31,.12)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+          <input type="search" aria-label="Search an area or clinic" placeholder="{{ searchHint }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;text-overflow:ellipsis">
+        </label>
+        <a href="Vets.dc.html" aria-label="Show vets as a list" style="flex:none;height:50px;padding:0 16px 0 14px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(16,38,31,.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"></path><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"></path></svg>List</a>
+      </div>
+
+      <sc-if value="{{ isLoading }}">
+        <p style="margin:10px auto 0;width:max-content;max-width:100%;height:34px;padding:0 14px;box-sizing:border-box;border-radius:17px;background:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;box-shadow:0 6px 18px rgba(16,38,31,.12)"><span class="pw-spin" style="width:14px;height:14px"></span>Loading the map and vets…</p>
+      </sc-if>
+
+      <sc-if value="{{ isError }}">
+        <div class="pw-banner" role="alert" style="margin-top:10px;box-shadow:0 6px 18px rgba(16,38,31,.12)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 9.6-5.7"></path><path d="M18.3 7.6c.1.8.2 1.6.2 2.4 0 2-1 4.1-2.3 5.9"></path><path d="M3.5 3.5l17 17"></path></svg>
+          <span><b>Location is off.</b> Showing Dhanmondi, your home area. Turn it on to see distances, or search an area.</span>
+          <button onClick="{{ turnOn }}">Turn on</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <button onClick="{{ turnOn }}" aria-label="{{ locateLabel }}" style="position:absolute;right:16px;bottom:calc({{ sheetH }} + 12px);width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(16,38,31,.16)">
+      <sc-if value="{{ showMe }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5l-7 17-2.6-7-6.9-2.6z"></path></svg></sc-if>
+      <sc-if value="{{ hideMe }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5l-4.6 11.2"></path><path d="M14.3 18.6l-.8 1.9-2.6-7-6.9-2.6 2-.8"></path><path d="M3.5 3.5l17 17"></path></svg></sc-if>
+    </button>
+
+    <section aria-label="Nearest verified vets" style="position:absolute;left:0;right:0;bottom:0;height:{{ sheetH }};background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px rgba(16,38,31,.12);display:flex;flex-direction:column;overflow:hidden;transition:height .25s">
+      <button onClick="{{ toggleSheet }}" aria-expanded="{{ expanded }}" aria-label="{{ handleLabel }}" style="flex:none;height:44px;margin-bottom:-6px;display:flex;align-items:flex-start;justify-content:center;padding-top:9px;box-sizing:border-box"><span style="width:40px;height:5px;border-radius:3px;background:#C9D2C5"></span></button>
+
+      <sc-if value="{{ showPins }}">
+      <div style="flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 20px 8px">
+        <h2 style="margin:0;font-size:17px;font-weight:600">{{ sheetTitle }}</h2>
+        <span class="m" style="font-size:11px;color:#4F5E57;white-space:nowrap;display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>BVC verified</span>
+      </div>
+      <ul data-scroll style="flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:0 8px 12px;display:flex;flex-direction:column;gap:2px">
+        <li>
+          <a href="VetProfile.dc.html" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:18px;background:{{ rowF }}">
+            <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:46px;height:46px;flex:none;border-radius:15px;object-fit:cover;object-position:50% 15%;display:block">
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Farhana Rahman</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Pawly Partner Clinic, Road 27</span></span>
+            <span style="flex:none;text-align:right"><sc-if value="{{ showMe }}"><span class="m" style="display:block;font-size:12.5px;font-weight:500">1.1 km</span></sc-if><span class="m" style="display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;color:#4F5E57;margin-top:2px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.9</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="VetProfile.dc.html" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:18px;background:{{ rowT }}">
+            <img src="/_blob/fdd9d93399732253d9ca35bb6fc6d81d" alt="" style="width:46px;height:46px;flex:none;border-radius:15px;object-fit:cover;object-position:50% 20%;display:block">
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Tanvir Hossain</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Nutrition · Satmasjid Road</span></span>
+            <span style="flex:none;text-align:right"><sc-if value="{{ showMe }}"><span class="m" style="display:block;font-size:12.5px;font-weight:500">2.4 km</span></sc-if><span class="m" style="display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;color:#4F5E57;margin-top:2px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.8</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="VetProfile.dc.html" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:18px;background:{{ rowI }}">
+            <img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="" style="width:46px;height:46px;flex:none;border-radius:15px;object-fit:cover;object-position:50% 20%;display:block">
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Imran Chowdhury</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Surgery &amp; dental · Mirpur Road</span></span>
+            <span style="flex:none;text-align:right"><sc-if value="{{ showMe }}"><span class="m" style="display:block;font-size:12.5px;font-weight:500">3.0 km</span></sc-if><span class="m" style="display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;color:#4F5E57;margin-top:2px"><svg width="11" height="11" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.7</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="Vets.dc.html" style="display:flex;align-items:center;justify-content:center;gap:6px;height:44px;font-size:14px;font-weight:600;color:#4F5E57">See all vets as a list<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </li>
+      </ul>
+      </sc-if>
+
+      <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading nearby vets" style="padding:6px 20px 0">
+        <span style="display:flex;justify-content:space-between;align-items:center"><span class="sk-w" style="width:170px;height:14px"></span><span class="sk-w" style="width:80px;height:10px"></span></span>
+        <sc-for list="{{ skRows }}" as="r">
+          <span style="margin-top:14px;display:flex;align-items:center;gap:12px">
+            <span class="sk-w" style="width:46px;height:46px;flex:none;border-radius:15px"></span>
+            <span style="flex:1;min-width:0"><span class="sk-w" style="height:13px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span>
+            <span class="sk-w" style="flex:none;width:40px;height:12px"></span>
+          </span>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ showEmpty }}">
+      <div data-scroll style="flex:1;min-height:0;overflow-y:auto">
+        <div class="st" style="padding:4px 20px 16px">
+          <span class="st-ic care" style="width:52px;height:52px;margin-bottom:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg></span>
+          <h2 class="st-t" style="font-size:20px">No verified vets within 1 km</h2>
+          <p class="st-b" style="margin-top:6px">The nearest is Dr. Farhana Rahman, 1.1 km away on Road 27.</p>
+          <button class="st-btn" onClick="{{ widen }}" style="margin-top:14px">Widen to 3 km</button>
+        </div>
+      </div>
+      </sc-if>
+    </section>
+  </div>
+
+  <div style="flex:none;background:#FFFFFF;padding:8px 16px max(10px, calc(var(--safe-bottom, 34px) - 12px))">
+  <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+    <a href="Today.dc.html" aria-label="Today" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></a>
+    <a href="Journal.dc.html" aria-label="Journal" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"></path><path d="M8.5 8h6M8.5 12h4"></path></svg></a>
+    <a href="Sense.dc.html" aria-label="Sense" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></a>
+    <a href="Vets.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a5.5 5.5 0 0 0 11 0V3"></path><path d="M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"></path><circle cx="19.5" cy="10.8" r="2"></circle></svg>Vets</a>
+    <a href="Shop.dc.html" aria-label="Shop" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></a>
+  </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    // Error = location is off (no dot, no distances) until "Turn on" is tapped.
+    const locOff = variant === 'error' && !st.locOn;
+    // Empty = nothing verified within 1 km of her; "Widen to 3 km" shows the pins.
+    const showEmpty = variant === 'empty' && !st.widened;
+    const showPins = !isLoading && !showEmpty;
+    const sel = st.sel || 'F';
+    const pin = (k) => {
+      const on = k === sel;
+      return {
+        ring: on ? '#F3B33D' : '#FFFFFF',
+        chipBg: on ? '#F3B33D' : '#10261F',
+        chipFg: on ? '#10261F' : '#FFFFFF',
+        row: on ? '#E8ECE4' : 'transparent',
+        z: on ? 3 : 2
+      };
+    };
+    const F = pin('F'), T = pin('T'), I = pin('I');
+    const expanded = !!st.expanded;
+    return {
+      isLoading: isLoading,
+      isError: locOff,
+      showEmpty: showEmpty,
+      showPins: showPins,
+      showRing: showEmpty,
+      showMe: !locOff,
+      hideMe: locOff,
+      searchHint: locOff ? 'Search an area' : 'Search an area or clinic',
+      sheetTitle: locOff ? 'Verified vets in Dhanmondi' : 'Nearest verified vets',
+      selF: sel === 'F', selT: sel === 'T', selI: sel === 'I',
+      ringF: F.ring, ringT: T.ring, ringI: I.ring,
+      chipBgF: F.chipBg, chipBgT: T.chipBg, chipBgI: I.chipBg,
+      chipFgF: F.chipFg, chipFgT: T.chipFg, chipFgI: I.chipFg,
+      starF: sel === 'F' ? '#10261F' : '#F3B33D',
+      starT: sel === 'T' ? '#10261F' : '#F3B33D',
+      starI: sel === 'I' ? '#10261F' : '#F3B33D',
+      rowF: F.row, rowT: T.row, rowI: I.row,
+      zF: F.z, zT: T.z, zI: I.z,
+      pickF: () => this.setState({ sel: 'F' }),
+      pickT: () => this.setState({ sel: 'T' }),
+      pickI: () => this.setState({ sel: 'I' }),
+      expanded: expanded,
+      sheetH: expanded ? 'min(80%, 620px)' : 'min(44%, 300px)',
+      handleLabel: expanded ? 'Show less of the list' : 'Show more of the list',
+      toggleSheet: () => this.setState({ expanded: !expanded }),
+      locateLabel: locOff ? 'Turn on location' : 'Show my location',
+      turnOn: () => { if (variant === 'error') this.setState({ locOn: true }); },
+      widen: () => this.setState({ widened: true }),
+      skRows: [{ a: '58%', b: '72%' }, { a: '52%', b: '64%' }, { a: '62%', b: '56%' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -15,101 +15,119 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 .d{font-family:'Bricolage Grotesque',sans-serif}
 .m{font-family:'DM Mono',ui-monospace,monospace}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
 input{font:inherit;color:inherit}
-input::placeholder{color:#5E6D66}
+input::placeholder{color:#5E6D66;letter-spacing:0}
+input:disabled{color:#4F5E57;-webkit-text-fill-color:#4F5E57;opacity:1}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
-    <a href="SignUp.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
-    <span class="m" style="font-size:12px;letter-spacing:.08em">02 <span style="color:#4F5E57">/ 02</span></span>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px">
-    <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Account</p></div>
-    <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">Security &amp; location</p></div>
-  </div>
-
-  <h1 class="d" style="margin:18px 0 0;font-size:32px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Secure your account</h1>
-  <p style="margin:4px 0 0;font-size:14.5px;color:#4F5E57">A password, where you live, and a quick check.</p>
-
-  <label for="ss-pw" class="m" style="display:block;margin-top:16px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Password</label>
-  <div style="position:relative;margin-top:6px;height:54px;border-radius:18px;background:#FFFFFF">
-    <input id="ss-pw" type="{{ pwType }}" autocomplete="new-password" value="Mishti-Lalu-26!" style="width:100%;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0 54px 0 16px;font-size:16px;letter-spacing:{{ pwSpacing }}">
-    <button onClick="{{ togglePw }}" aria-label="{{ pwEyeLabel }}" aria-pressed="{{ showPw }}" style="position:absolute;top:5px;right:5px;width:44px;height:44px;border-radius:50%;color:#4F5E57;display:flex;align-items:center;justify-content:center">
-      <sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
-      <sc-if value="{{ hidePw }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
-    </button>
-  </div>
-  <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
-    <div aria-hidden="true" style="flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">
-      <span style="height:4px;border-radius:2px;background:#10261F"></span>
-      <span style="height:4px;border-radius:2px;background:#10261F"></span>
-      <span style="height:4px;border-radius:2px;background:#10261F"></span>
-      <span style="height:4px;border-radius:2px;background:#10261F"></span>
+  <div style="flex:none;padding:2px 20px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+      <a href="SignUp.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <span class="m" style="font-size:12px;letter-spacing:.08em">02 <span style="color:#4F5E57">/ 02</span></span>
     </div>
-    <span style="flex:none;font-size:12.5px;color:#4F5E57"><strong style="color:#10261F;font-weight:600">Strong</strong> · 15 characters</span>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px">
+      <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Account</p></div>
+      <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">Security &amp; location</p></div>
+    </div>
   </div>
 
-  <label for="ss-pw2" class="m" style="display:block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Confirm password</label>
-  <div style="position:relative;margin-top:6px;height:54px;border-radius:18px;background:#FFFFFF">
-    <input id="ss-pw2" type="{{ cfType }}" autocomplete="new-password" value="Mishti-Lalu-26!" style="width:100%;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0 54px 0 16px;font-size:16px;letter-spacing:{{ cfSpacing }}">
-    <button onClick="{{ toggleCf }}" aria-label="{{ cfEyeLabel }}" aria-pressed="{{ showCf }}" style="position:absolute;top:5px;right:5px;width:44px;height:44px;border-radius:50%;color:#4F5E57;display:flex;align-items:center;justify-content:center">
-      <sc-if value="{{ showCf }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
-      <sc-if value="{{ hideCf }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
-    </button>
-  </div>
-  <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#1D3B30"><span style="width:16px;height:16px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Passwords match</p>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 20px 16px">
+    <h1 class="d" style="margin:18px 0 0;font-size:32px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Secure your account</h1>
+    <p style="margin:4px 0 0;font-size:14.5px;color:#4F5E57">A password, where you live, and a quick check.</p>
 
-  <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">
-    <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Location</span>
-    <span style="height:22px;padding:0 9px 0 7px;border-radius:11px;background:#FBE7BC;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a5.5 5.5 0 0 0 11 0V3"></path><path d="M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"></path><circle cx="19.5" cy="10.8" r="2"></circle></svg>Required for vet services</span>
-  </div>
-  <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-    <button aria-label="Country: Bangladesh. Change" style="height:58px;border-radius:18px;background:#FFFFFF;padding:0 12px 0 14px;box-sizing:border-box;display:flex;align-items:center;gap:8px;text-align:left">
-      <span style="flex:1;min-width:0;display:block">
-        <span class="m" style="display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Country</span>
-        <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Bangladesh</span>
+    <label for="ss-pw" class="m" style="display:block;margin-top:16px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Password</label>
+    <div style="position:relative;margin-top:6px;height:54px;border-radius:18px;background:#FFFFFF">
+      <input id="ss-pw" type="{{ pwType }}" autocomplete="new-password" value="{{ pwVal }}" disabled="{{ busy }}" placeholder="At least 8 characters" style="width:100%;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0 54px 0 16px;font-size:16px;letter-spacing:{{ pwSpacing }}">
+      <button onClick="{{ togglePw }}" aria-label="{{ pwEyeLabel }}" aria-pressed="{{ showPw }}" style="position:absolute;top:5px;right:5px;width:44px;height:44px;border-radius:50%;color:#4F5E57;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+        <sc-if value="{{ hidePw }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+      </button>
+    </div>
+    <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+      <div aria-hidden="true" style="flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">
+        <span style="height:4px;border-radius:2px;background:{{ barBg }}"></span>
+        <span style="height:4px;border-radius:2px;background:{{ barBg }}"></span>
+        <span style="height:4px;border-radius:2px;background:{{ barBg }}"></span>
+        <span style="height:4px;border-radius:2px;background:{{ barBg }}"></span>
+      </div>
+      <sc-if value="{{ hasPw }}"><span style="flex:none;font-size:12.5px;color:#4F5E57"><strong style="color:#10261F;font-weight:600">Strong</strong> · 15 characters</span></sc-if>
+      <sc-if value="{{ isEmpty }}"><span style="flex:none;font-size:12.5px;color:#4F5E57">Use 8 or more characters</span></sc-if>
+    </div>
+
+    <label for="ss-pw2" class="m" style="display:block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Confirm password</label>
+    <div class="{{ cfCls }}" style="position:relative;margin-top:6px;height:54px;border-radius:18px;background:#FFFFFF">
+      <input id="ss-pw2" type="{{ cfType }}" autocomplete="new-password" value="{{ cfVal }}" disabled="{{ busy }}" aria-invalid="{{ mismatch }}" placeholder="Type it again" style="width:100%;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0 54px 0 16px;font-size:16px;letter-spacing:{{ cfSpacing }}">
+      <button onClick="{{ toggleCf }}" aria-label="{{ cfEyeLabel }}" aria-pressed="{{ showCf }}" style="position:absolute;top:5px;right:5px;width:44px;height:44px;border-radius:50%;color:#4F5E57;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ showCf }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+        <sc-if value="{{ hideCf }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+      </button>
+    </div>
+    <sc-if value="{{ matchOk }}">
+      <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#1D3B30"><span style="width:16px;height:16px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Passwords match</p>
+    </sc-if>
+    <sc-if value="{{ mismatch }}">
+      <p class="pw-err-text" role="alert"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Passwords don’t match. Check the last few characters.</p>
+    </sc-if>
+
+    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Location</span>
+      <span style="height:22px;padding:0 9px 0 7px;border-radius:11px;background:#FBE7BC;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a5.5 5.5 0 0 0 11 0V3"></path><path d="M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"></path><circle cx="19.5" cy="10.8" r="2"></circle></svg>Required for vet services</span>
+    </div>
+    <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <button disabled="{{ busy }}" aria-label="Country: Bangladesh. Change" style="height:58px;min-width:0;border-radius:18px;background:#FFFFFF;padding:0 12px 0 14px;box-sizing:border-box;display:flex;align-items:center;gap:8px;text-align:left">
+        <span style="flex:1;min-width:0;display:block">
+          <span class="m" style="display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Country</span>
+          <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Bangladesh</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <button onClick="{{ nextDivision }}" disabled="{{ busy }}" aria-label="State or division: {{ division }}. Change" style="height:58px;min-width:0;border-radius:18px;background:#FFFFFF;padding:0 12px 0 14px;box-sizing:border-box;display:flex;align-items:center;gap:8px;text-align:left">
+        <span style="flex:1;min-width:0;display:block">
+          <span class="m" style="display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">State / Division</span>
+          <span style="display:block;margin-top:3px;font-size:15px;font-weight:600;color:{{ divFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ division }}</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+
+    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Human check</span>
+      <span style="font-size:11.5px;color:#4F5E57">No puzzles, no tracking</span>
+    </div>
+    <button onClick="{{ toggleVerify }}" disabled="{{ busy }}" role="switch" aria-checked="{{ verified }}" aria-invalid="{{ checkBad }}" aria-label="Slide the paw to the bowl to show you're human" class="{{ checkCls }}" style="position:relative;display:block;margin-top:8px;width:100%;height:56px;border-radius:28px;background:#FFFFFF;overflow:hidden">
+      <span style="position:absolute;top:4px;left:4px;bottom:4px;width:{{ fillW }};border-radius:24px;background:#10261F;transition:width .55s cubic-bezier(.2,.8,.2,1)"></span>
+      <span style="position:absolute;top:4px;right:4px;width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:1.5px dashed #C9D2C5;color:#8C9A93;display:flex;align-items:center;justify-content:center;opacity:{{ bowlOp }};transition:opacity .3s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5h18a9 9 0 0 1-18 0z"></path></svg></span>
+      <span style="position:absolute;top:0;left:56px;right:56px;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:{{ capFg }};transition:color .3s">{{ capLabel }}<sc-if value="{{ notVerified }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 7l5 5-5 5"></path><path d="M13 7l5 5-5 5"></path></svg></sc-if></span>
+      <span style="position:absolute;top:4px;left:{{ knobLeft }};width:48px;height:48px;border-radius:50%;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;transition:left .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 10px rgba(16,38,31,.18)">
+        <sc-if value="{{ verified }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+        <sc-if value="{{ notVerified }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#10261F" stroke="none" aria-hidden="true"><circle cx="6.5" cy="10" r="2"></circle><circle cx="10" cy="5.8" r="2"></circle><circle cx="14.5" cy="5.8" r="2"></circle><circle cx="18" cy="10" r="2"></circle><path d="M7.5 17.5c0-3 2.2-5.5 4.5-5.5s4.5 2.5 4.5 5.5c0 1.6-1.2 2.5-2.6 2.5-1 0-1.3-.5-1.9-.5s-.9.5-1.9.5c-1.4 0-2.6-.9-2.6-2.5z"></path></svg></sc-if>
       </span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
-    <button onClick="{{ nextDivision }}" aria-label="State or division: {{ division }}. Change" style="height:58px;border-radius:18px;background:#FFFFFF;padding:0 12px 0 14px;box-sizing:border-box;display:flex;align-items:center;gap:8px;text-align:left">
-      <span style="flex:1;min-width:0;display:block">
-        <span class="m" style="display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">State / Division</span>
-        <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">{{ division }}</span>
-      </span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
+    <sc-if value="{{ checkBad }}">
+      <p class="pw-err-text" role="alert"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>The check timed out. Slide the paw again.</p>
+    </sc-if>
+
+    <div style="margin-top:16px;display:flex;align-items:flex-start;gap:12px">
+      <button role="checkbox" aria-checked="{{ agreed }}" aria-label="I agree to Pawly's Terms and Privacy Policy" onClick="{{ toggleAgree }}" disabled="{{ busy }}" style="width:24px;height:24px;flex:none;margin-top:1px;border-radius:8px;background:{{ boxBg }};box-shadow:{{ boxRing }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:background .2s">
+        <sc-if value="{{ agreed }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+      </button>
+      <p style="margin:0;font-size:13px;line-height:1.45;color:#4F5E57">I agree to Pawly's <a href="#terms" style="color:#10261F;font-weight:600;text-decoration:underline">Terms</a> and <a href="#privacy" style="color:#10261F;font-weight:600;text-decoration:underline">Privacy Policy</a>, and to sharing records with vets I book.</p>
+    </div>
   </div>
 
-  <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">
-    <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Human check</span>
-    <span style="font-size:11.5px;color:#4F5E57">No puzzles, no tracking</span>
-  </div>
-  <button onClick="{{ toggleVerify }}" role="switch" aria-checked="{{ verified }}" aria-label="Slide the paw to the bowl to show you're human" style="position:relative;display:block;margin-top:8px;width:100%;height:56px;border-radius:28px;background:#FFFFFF;overflow:hidden">
-    <span style="position:absolute;top:4px;left:4px;bottom:4px;width:{{ fillW }};border-radius:24px;background:#10261F;transition:width .55s cubic-bezier(.2,.8,.2,1)"></span>
-    <span style="position:absolute;top:4px;right:4px;width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:1.5px dashed #C9D2C5;color:#8C9A93;display:flex;align-items:center;justify-content:center;opacity:{{ bowlOp }};transition:opacity .3s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5h18a9 9 0 0 1-18 0z"></path></svg></span>
-    <span style="position:absolute;top:0;left:56px;right:56px;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:{{ capFg }};transition:color .3s">{{ capLabel }}<sc-if value="{{ notVerified }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7l5 5-5 5"></path><path d="M13 7l5 5-5 5"></path></svg></sc-if></span>
-    <span style="position:absolute;top:4px;left:4px;width:48px;height:48px;border-radius:50%;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;transform:translateX({{ knobX }});transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 10px rgba(16,38,31,.18)">
-      <sc-if value="{{ verified }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
-      <sc-if value="{{ notVerified }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#10261F" stroke="none" aria-hidden="true"><circle cx="6.5" cy="10" r="2"></circle><circle cx="10" cy="5.8" r="2"></circle><circle cx="14.5" cy="5.8" r="2"></circle><circle cx="18" cy="10" r="2"></circle><path d="M7.5 17.5c0-3 2.2-5.5 4.5-5.5s4.5 2.5 4.5 5.5c0 1.6-1.2 2.5-2.6 2.5-1 0-1.3-.5-1.9-.5s-.9.5-1.9.5c-1.4 0-2.6-.9-2.6-2.5z"></path></svg></sc-if>
-    </span>
-  </button>
-
-  <div style="margin-top:16px;display:flex;align-items:flex-start;gap:12px">
-    <button role="checkbox" aria-checked="{{ agreed }}" aria-label="I agree to Pawly's Terms and Privacy Policy" onClick="{{ toggleAgree }}" style="width:24px;height:24px;flex:none;margin-top:1px;border-radius:8px;background:{{ boxBg }};box-shadow:{{ boxRing }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:background .2s">
-      <sc-if value="{{ agreed }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
-    </button>
-    <p style="margin:0;font-size:13px;line-height:1.45;color:#4F5E57">I agree to Pawly's <a href="#terms" style="color:#10261F;font-weight:600;text-decoration:underline">Terms</a> and <a href="#privacy" style="color:#10261F;font-weight:600;text-decoration:underline">Privacy Policy</a>, and to sharing records with vets I book.</p>
-  </div>
-
-  <p style="position:absolute;left:20px;right:20px;bottom:96px;margin:0;text-align:center;font-size:12.5px;color:#4F5E57">{{ ctaHint }}</p>
-  <div style="position:absolute;left:20px;right:20px;bottom:30px;height:56px">
+  <div style="flex:none;padding:12px 20px max(12px, var(--safe-bottom, 34px))">
+    <p style="margin:0 0 12px;text-align:center;font-size:12.5px;color:{{ hintFg }}">{{ ctaHint }}</p>
     <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
-      <a href="Onboarding.dc.html" style="position:absolute;inset:0;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Create account<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="Onboarding.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Create account<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </sc-if>
     <sc-if value="{{ notReady }}" hint-placeholder-val="{{ true }}">
-      <button disabled aria-disabled="true" style="position:absolute;inset:0;border-radius:28px;background:#C9D2C5;color:#4F5E57;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;cursor:not-allowed">Create account</button>
+      <button disabled aria-disabled="true" style="width:100%;height:56px;border-radius:28px;background:#C9D2C5;color:#4F5E57;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;cursor:not-allowed">Create account</button>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+      <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><span class="pw-spin" style="width:16px;height:16px"></span>Creating your account…</span>
     </sc-if>
   </div>
 </div>
@@ -118,37 +136,60 @@ input::placeholder{color:#5E6D66}
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = untouched form; loading = creating the account; error = passwords differ + the check timed out.
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    const loading = variant === 'loading';
+    const bad = variant === 'error';
     const showPw = !!st.showPw;
     const showCf = !!st.showCf;
-    const verified = !!st.verified;
-    const agreed = !!st.agreed;
+    const verified = loading ? true : !!st.verified;
+    const agreed = loading ? true : (st.agreed === undefined ? bad : !!st.agreed);
     const divisions = ['Dhaka', 'Chattogram', 'Rajshahi', 'Khulna', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
+    const noDiv = empty && st.div === undefined;
     const d = st.div || 0;
-    const ready = verified && agreed;
+    const ready = variant === 'default' && verified && agreed;
     let ctaHint = 'Next: add your first pet';
     if (!verified && !agreed) ctaHint = 'Slide the paw and accept the terms to continue';
     else if (!verified) ctaHint = 'Slide the paw to the bowl to continue';
     else if (!agreed) ctaHint = 'Accept the terms to continue';
+    if (empty) ctaHint = 'Add a password, then slide the paw and accept the terms';
+    if (bad) ctaHint = verified ? 'Fix the password to continue' : 'Fix the 2 things above to continue';
+    if (loading) ctaHint = 'This takes a few seconds';
     return {
+      isEmpty: empty,
+      isLoading: loading,
+      busy: loading,
+      pwVal: empty ? '' : 'Mishti-Lalu-26!',
+      cfVal: empty ? '' : (bad ? 'Mishti-Lalu-62!' : 'Mishti-Lalu-26!'),
+      hasPw: !empty,
+      barBg: empty ? '#C9D2C5' : '#10261F',
+      matchOk: variant === 'default' || loading,
+      mismatch: bad,
+      cfCls: bad ? 'pw-field-err' : '',
       showPw: showPw,
       hidePw: !showPw,
       pwType: showPw ? 'text' : 'password',
-      pwSpacing: showPw ? '.01em' : '.12em',
+      pwSpacing: showPw || empty ? '.01em' : '.12em',
       pwEyeLabel: showPw ? 'Hide password' : 'Show password',
       togglePw: () => this.setState({ showPw: !showPw }),
       showCf: showCf,
       hideCf: !showCf,
       cfType: showCf ? 'text' : 'password',
-      cfSpacing: showCf ? '.01em' : '.12em',
+      cfSpacing: showCf || empty ? '.01em' : '.12em',
       cfEyeLabel: showCf ? 'Hide password' : 'Show password',
       toggleCf: () => this.setState({ showCf: !showCf }),
-      division: divisions[d],
-      nextDivision: () => this.setState({ div: (d + 1) % divisions.length }),
+      division: noDiv ? 'Choose' : divisions[d],
+      divFg: noDiv ? '#5E6D66' : '#10261F',
+      nextDivision: () => this.setState({ div: noDiv ? 0 : (d + 1) % divisions.length }),
       verified: verified,
       notVerified: !verified,
+      checkBad: bad && !verified,
+      checkCls: bad && !verified ? 'pw-field-err' : '',
       toggleVerify: () => this.setState({ verified: !verified }),
-      fillW: verified ? '342px' : '48px',
-      knobX: verified ? '294px' : '0px',
+      fillW: verified ? 'calc(100% - 8px)' : '48px',
+      knobLeft: verified ? 'calc(100% - 52px)' : '4px',
       bowlOp: verified ? '0' : '1',
       capLabel: verified ? 'Verified, you’re human' : 'Slide the paw to the bowl',
       capFg: verified ? '#FFFFFF' : '#4F5E57',
@@ -157,7 +198,8 @@ class Component extends DCLogic {
       boxBg: agreed ? '#10261F' : '#FFFFFF',
       boxRing: agreed ? 'none' : 'inset 0 0 0 1.5px #8C9A93',
       ready: ready,
-      notReady: !ready,
+      notReady: !ready && !loading,
+      hintFg: bad ? '#B23D1B' : '#4F5E57',
       ctaHint: ctaHint
     };
   }

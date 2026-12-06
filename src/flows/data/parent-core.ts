@@ -323,6 +323,11 @@ const parentSignup: Flow = {
       question: 'Which channel verifies a new account: email OTP (client MVP doc, hi-fi SignUp) or phone OTP (KAN-96)?',
       why: 'It changes the sign-up order, the OTP provider (email service vs SMS gateway, with a cost per SMS) and which identifier logs in. The phone is also what SMS reminders use.',
       proposal: 'Wireframes verify email with a 6-digit code, as in the MVP doc. Phone (+880) is collected now and verified by SMS only when she turns on SMS reminders or books a vet.',
+      decision: {
+        answer: 'Email OTP. New accounts verify their email with a 6-digit code, as in the hi-fi SignUp; the phone number is collected at sign-up but not verified there.',
+        by: 'Rafidul',
+        date: 'Sun 6 Dec 2026',
+      },
     },
     {
       ticket: 'KAN-130',

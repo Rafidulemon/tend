@@ -15,23 +15,79 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 .d{font-family:'Bricolage Grotesque',sans-serif}
 .m{font-family:'DM Mono',ui-monospace,monospace}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 16px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <div style="display:flex;align-items:center;justify-content:space-between">
-    <a href="Today.dc.html" aria-label="Close summary" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+  <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 16px 0">
+    <a href="Today.dc.html" aria-label="Close summary" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
     <span class="m" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">Consult summary</span>
-    <button aria-label="Share summary" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v7h14v-7"></path></svg></button>
-  </div>
+    <button aria-label="Share summary" disabled="{{ noShare }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;color:{{ shareColor }};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v7h14v-7"></path></svg></button>
+  </header>
 
-  <p class="m" style="margin:16px 4px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Sat 28 Nov · 12 min · video</p>
-  <h1 class="d" style="margin:4px 4px 0;font-size:32px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti's consult</h1>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px calc(var(--safe-bottom, 34px) + 16px)">
+
+  <p class="m" style="margin:16px 4px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">{{ meta }}</p>
+  <h1 class="d" style="margin:4px 4px 0;font-size:32px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti’s consult</h1>
   <div style="margin:10px 4px 0;display:flex;align-items:center;gap:10px">
-    <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Dr. Farhana Rahman" style="width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
-    <span><span style="display:block;font-size:15px;font-weight:600">Dr. Farhana Rahman</span><span style="display:block;font-size:12.5px;color:#4F5E57">Feline medicine</span></span>
+    <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Dr. Farhana Rahman" style="width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
+    <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600">Dr. Farhana Rahman</span><span style="display:block;font-size:12.5px;color:#4F5E57">Feline medicine · BVC verified</span></span>
   </div>
 
+  <sc-if value="{{ isLoading }}">
+    <div role="status" style="margin-top:14px;background:#FBE7BC;border-radius:20px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px">
+      <span class="pw-spin" style="margin-top:2px"></span>
+      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Dr. Farhana is finishing your summary</span><span style="display:block;font-size:13px;line-height:1.4;color:#4F5E57;margin-top:2px">It usually takes a few minutes. We’ll send a notification when it’s ready.</span></span>
+    </div>
+    <div aria-busy="true" aria-label="Loading the summary">
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:16px">
+        <span class="sk-w" style="width:72px;height:10px"></span>
+        <span class="sk-w" style="width:82%;height:20px;margin-top:10px"></span>
+        <span class="sk-w" style="width:94%;height:11px;margin-top:10px"></span>
+        <span class="sk-w" style="width:60%;height:11px;margin-top:7px"></span>
+      </div>
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px 6px">
+        <span class="sk-w" style="width:44px;height:10px"></span>
+        <sc-for list="{{ skRows }}" as="r">
+          <div style="display:flex;align-items:center;gap:12px;height:56px;border-bottom:{{ r.line }}">
+            <span class="sk-w" style="width:38px;height:38px;border-radius:50%;flex:none"></span>
+            <span style="flex:1;min-width:0"><span class="sk-w" style="height:12px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span>
+            <span class="sk-w" style="width:84px;height:30px;border-radius:15px;flex:none"></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px 16px;display:flex;align-items:center;gap:12px">
+        <span class="sk-w" style="width:44px;height:52px;border-radius:10px;flex:none"></span>
+        <span style="flex:1;min-width:0"><span class="sk-w" style="height:10px;width:46%"></span><span class="sk-w" style="height:13px;width:76%;margin-top:8px"></span><span class="sk-w" style="height:10px;width:58%;margin-top:8px"></span></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding:28px 16px 18px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.6 12 20 12 20z"></path><path d="M9 12.2l2 2 4-4"></path></svg></span>
+      <h2 class="st-t">Nothing to treat</h2>
+      <p class="st-b">Dr. Farhana found no sign of gum disease, so there’s no plan or prescription this time.</p>
+      <a href="Health.dc.html" class="st-btn">See her health records</a>
+    </div>
+    <section style="background:#FFFFFF;border-radius:22px;padding:14px 16px 16px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Note from Dr. Farhana</span>
+      <p style="margin:6px 0 0;font-size:14px;line-height:1.45">Her gums look healthy. The redness in the photo was the light. Book a chat if she stops eating or chews on one side.</p>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isError }}">
+    <div class="st" style="padding:36px 16px 20px">
+      <span class="st-ic err"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M12 11.5v3.5M12 18h.01"></path></svg></span>
+      <h2 class="st-t">We couldn’t load the summary</h2>
+      <p class="st-b">Check your connection and try again. It’s also saved in Mishti’s health records.</p>
+      <button class="st-btn" onClick="{{ retry }}">{{ retryLabel }}</button>
+      <a href="Health.dc.html" class="st-btn2">Open health records</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showSummary }}">
   <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:16px">
     <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Diagnosis</span>
     <h2 class="d" style="margin:6px 0 0;font-size:21px;line-height:1.1;font-weight:700;letter-spacing:-.025em">Early gingivitis — upper gums</h2>
@@ -40,15 +96,31 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 
   <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px 6px">
     <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Plan</span>
-    <div style="display:flex;align-items:center;gap:12px;height:56px;border-bottom:1px solid #E3E8DF">
+    <div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #E3E8DF">
       <span style="width:38px;height:38px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 13H9z"></path><rect x="9.5" y="16" width="5" height="5" rx="1.2"></rect></svg></span>
-      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Dental gel nightly · 21:00</span><span style="display:block;font-size:12.5px;color:#4F5E57">4 weeks · until 26 Dec</span></span>
-      <span style="height:28px;padding:0 10px;border-radius:14px;background:#E8ECE4;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>In routine</span>
+      <span style="flex:1;min-width:0;padding:8px 0"><span style="display:block;font-size:14.5px;font-weight:600">Dental gel nightly · 21:00</span><span style="display:block;font-size:12.5px;color:#4F5E57">4 weeks · until 26 Dec</span></span>
+      <span style="flex:none;height:28px;padding:0 10px;border-radius:14px;background:#E8ECE4;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>In routine</span>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;height:56px">
+    <div style="display:flex;align-items:center;gap:12px;min-height:56px">
       <span style="width:38px;height:38px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg></span>
-      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Re-check 03 Jan</span><span style="display:block;font-size:12.5px;color:#4F5E57">Video or clinic</span></span>
-      <a href="VetProfile.dc.html" style="height:34px;padding:0 13px;border-radius:17px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center">Book re-check</a>
+      <span style="flex:1;min-width:0;padding:8px 0"><span style="display:block;font-size:14.5px;font-weight:600">Re-check Sun 3 Jan</span><span style="display:block;font-size:12.5px;color:#4F5E57">Chat or clinic</span></span>
+      <a href="VetProfile.dc.html" style="flex:none;height:36px;padding:0 13px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center">Book follow-up</a>
+    </div>
+  </section>
+
+  <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px 16px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="position:relative;width:44px;height:52px;flex:none;border-radius:10px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 16.5h4"></path></svg><span class="m" style="position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);height:16px;padding:0 5px;border-radius:5px;background:#C2441F;color:#FFFFFF;font-size:9px;letter-spacing:.06em;display:flex;align-items:center">PDF</span></span>
+      <span style="flex:1;min-width:0">
+        <span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Prescription</span>
+        <span style="display:block;margin-top:2px;font-size:14.5px;font-weight:600;line-height:1.25">Enzymatic Dental Gel, 70 g</span>
+        <span style="display:block;margin-top:2px;font-size:12.5px;color:#4F5E57">Dr. Farhana Rahman · BVC-04217</span>
+      </span>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;line-height:1.42;color:#4F5E57">Pea-sized amount on the upper gums, nightly for 4 weeks. Signed 28 Nov, 18:54.</p>
+    <div style="margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+      <button onClick="{{ download }}" style="height:44px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #10261F;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"></path><path d="M5 19h14"></path></svg>Download</button>
+      <button style="height:44px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #10261F;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v7h14v-7"></path></svg>Share</button>
     </div>
   </section>
 
@@ -57,32 +129,67 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
     <span style="flex:1;min-width:0">
       <span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Prescribed</span>
       <span style="display:block;margin-top:2px;font-size:14.5px;font-weight:600;line-height:1.25">Enzymatic Dental Gel, 70 g</span>
-      <span style="margin-top:3px;display:flex;align-items:baseline;gap:6px"><span class="d" style="font-size:17px;font-weight:700">৳765</span><span class="m" style="font-size:11.5px;color:#4F5E57;text-decoration:line-through">৳850</span><span style="font-size:11.5px;color:#4F5E57">member</span></span>
+      <span style="margin-top:3px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px"><span class="d" style="font-size:17px;font-weight:700">৳765</span><span class="m" style="font-size:11.5px;color:#4F5E57;text-decoration:line-through">৳850</span><span style="font-size:11.5px;color:#4F5E57">member</span></span>
     </span>
-    <a href="Cart.dc.html" style="height:42px;padding:0 14px;border-radius:21px;background:#F3B33D;font-size:13.5px;font-weight:600;display:flex;align-items:center">Order gel</a>
+    <a href="Cart.dc.html" style="flex:none;height:44px;padding:0 14px;border-radius:22px;background:#F3B33D;font-size:13.5px;font-weight:600;display:flex;align-items:center">Order gel</a>
   </section>
+  </sc-if>
 
-  <div style="margin-top:10px;height:52px;background:#FFFFFF;border-radius:20px;padding:0 10px 0 16px;display:flex;align-items:center;justify-content:space-between">
+  <sc-if value="{{ showRate }}">
+  <a href="ConsultReview.dc.html" style="margin-top:10px;min-height:56px;background:#FFFFFF;border-radius:20px;padding:0 14px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
     <span style="font-size:14px;font-weight:600">How was Dr. Farhana?</span>
-    <span role="group" aria-label="Rate the consult" style="display:flex">
-      <button aria-label="1 star" style="width:36px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></button>
-      <button aria-label="2 stars" style="width:36px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></button>
-      <button aria-label="3 stars" style="width:36px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></button>
-      <button aria-label="4 stars" style="width:36px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></button>
-      <button aria-label="5 stars" style="width:36px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></button>
+    <span aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:2px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px"><path d="M9 5l7 7-7 7"></path></svg>
     </span>
+  </a>
+  </sc-if>
+
+  <sc-if value="{{ showFooter }}">
+    <p class="m" style="margin:16px 0 0;text-align:center;font-size:11px;letter-spacing:.04em;color:#4F5E57">Covered by Pet Plus · 1 chat consult left this month</p>
+    <button disabled="{{ isLoading }}" style="margin-top:10px;width:100%;height:52px;border-radius:26px;box-shadow:{{ pdfRing }};background:{{ pdfBg }};color:{{ pdfFg }};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"></path><path d="M5 19h14"></path></svg>Download summary PDF</button>
+  </sc-if>
   </div>
 
-  <div style="position:absolute;left:16px;right:16px;bottom:30px;display:flex;flex-direction:column;gap:10px">
-    <p class="m" style="margin:0;text-align:center;font-size:11px;letter-spacing:.04em;color:#4F5E57">Covered by Plus · 1 consult left this month</p>
-    <button style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #10261F;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"></path><path d="M5 19h14"></path></svg>Download PDF</button>
-  </div>
+  <sc-if value="{{ showToast }}">
+    <div class="pw-toast" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved to your phone · PWL-RX-2811.pdf</div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const loading = variant === 'loading';
+    const failed = variant === 'error';
+    return {
+      isLoading: loading,
+      isEmpty: variant === 'empty',
+      isError: failed,
+      showSummary: variant === 'default',
+      showRate: !failed,
+      showFooter: !failed,
+      noShare: loading || failed,
+      shareColor: loading || failed ? '#9AA69F' : '#10261F',
+      meta: variant === 'empty' ? 'Sat 28 Nov · 6 min · chat' : 'Sat 28 Nov · 12 min · chat + video',
+      pdfRing: loading ? 'none' : 'inset 0 0 0 1.5px #10261F',
+      pdfBg: loading ? '#E3E8DF' : 'transparent',
+      pdfFg: loading ? '#74827B' : '#10261F',
+      skRows: [
+        { a: '58%', b: '40%', line: '1px solid #E3E8DF' },
+        { a: '46%', b: '52%', line: '0' }
+      ],
+      retryLabel: st.retrying ? 'Trying again…' : 'Try again',
+      retry: () => this.setState({ retrying: true }),
+      showToast: !!st.saved,
+      download: () => this.setState({ saved: true })
+    };
   }
 }
 </script>

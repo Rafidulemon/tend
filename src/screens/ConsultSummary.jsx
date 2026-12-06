@@ -5,11 +5,37 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-ConsultSummary{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-ConsultSummary a{color:#10261F;text-decoration:none}\n.scr-ConsultSummary a:hover{color:#1D3B30}\n.scr-ConsultSummary .d{font-family:var(--font-display),sans-serif}\n.scr-ConsultSummary .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-ConsultSummary button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-ConsultSummary{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-ConsultSummary a{color:#10261F;text-decoration:none}\n.scr-ConsultSummary a:hover{color:#1D3B30}\n.scr-ConsultSummary .d{font-family:var(--font-display),sans-serif}\n.scr-ConsultSummary .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-ConsultSummary button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-ConsultSummary button:disabled{cursor:default}";
 
 class ConsultSummaryScreen extends React.Component {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const loading = variant === 'loading';
+    const failed = variant === 'error';
+    return {
+      isLoading: loading,
+      isEmpty: variant === 'empty',
+      isError: failed,
+      showSummary: variant === 'default',
+      showRate: !failed,
+      showFooter: !failed,
+      noShare: loading || failed,
+      shareColor: loading || failed ? '#9AA69F' : '#10261F',
+      meta: variant === 'empty' ? 'Sat 28 Nov · 6 min · chat' : 'Sat 28 Nov · 12 min · chat + video',
+      pdfRing: loading ? 'none' : 'inset 0 0 0 1.5px #10261F',
+      pdfBg: loading ? '#E3E8DF' : 'transparent',
+      pdfFg: loading ? '#74827B' : '#10261F',
+      skRows: [
+        { a: '58%', b: '40%', line: '1px solid #E3E8DF' },
+        { a: '46%', b: '52%', line: '0' }
+      ],
+      retryLabel: st.retrying ? 'Trying again…' : 'Try again',
+      retry: () => this.setState({ retrying: true }),
+      showToast: !!st.saved,
+      download: () => this.setState({ saved: true })
+    };
   }
 
   render() {
@@ -17,9 +43,9 @@ class ConsultSummaryScreen extends React.Component {
     return (
       <div className="scr scr-ConsultSummary">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 16px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <PLink to="Today" aria-label={"Close summary"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "2px 16px 0" }}>
+            <PLink to="Today" aria-label={"Close summary"} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
                 <path d={"M6 6l12 12M18 6L6 18"}></path>
               </svg>
@@ -29,183 +55,374 @@ class ConsultSummaryScreen extends React.Component {
               {"Consult summary"}
             </span>
             {" "}
-            <button aria-label={"Share summary"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <button aria-label={"Share summary"} disabled={v.noShare} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", color: v.shareColor, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M12 3v12M7 8l5-5 5 5"}></path>
                 <path d={"M5 13v7h14v-7"}></path>
               </svg>
             </button>
-          </div>
+          </header>
           {" "}
-          <p className={"m"} style={{ margin: "16px 4px 0", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
-            {"Sat 28 Nov · 12 min · video"}
-          </p>
-          {" "}
-          <h1 className={"d"} style={{ margin: "4px 4px 0", fontSize: "32px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-            {"Mishti's consult"}
-          </h1>
-          {" "}
-          <div style={{ margin: "10px 4px 0", display: "flex", alignItems: "center", gap: "10px" }}>
-            <img src={"/photos/vet-farhana.jpg"} alt={"Dr. Farhana Rahman"} style={{ width: "40px", height: "40px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 15%", display: "block" }} />
-            {" "}
-            <span>
-              <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                {"Dr. Farhana Rahman"}
-              </span>
-              <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
-                {"Feline medicine"}
-              </span>
-            </span>
-          </div>
-          {" "}
-          <section style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "16px" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Diagnosis"}
-            </span>
-            {" "}
-            <h2 className={"d"} style={{ margin: "6px 0 0", fontSize: "21px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-.025em" }}>
-              {"Early gingivitis — upper gums"}
-            </h2>
-            {" "}
-            <p style={{ margin: "6px 0 0", fontSize: "13.5px", lineHeight: "1.42", color: "#4F5E57" }}>
-              {"Mild redness along the gum line. Teeth intact, no pain on touch."}
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 16px calc(var(--safe-bottom, 34px) + 16px)" }}>
+            <p className={"m"} style={{ margin: "16px 4px 0", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
+              {v.meta}
             </p>
-          </section>
-          {" "}
-          <section style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "14px 16px 6px" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Plan"}
-            </span>
             {" "}
-            <div style={{ display: "flex", alignItems: "center", gap: "12px", height: "56px", borderBottom: "1px solid #E3E8DF" }}>
-              <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M8 3h8l-1 13H9z"}></path>
-                  <rect x={"9.5"} y={"16"} width={"5"} height={"5"} rx={"1.2"}></rect>
-                </svg>
-              </span>
+            <h1 className={"d"} style={{ margin: "4px 4px 0", fontSize: "32px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+              {"Mishti’s consult"}
+            </h1>
+            {" "}
+            <div style={{ margin: "10px 4px 0", display: "flex", alignItems: "center", gap: "10px" }}>
+              <img src={"/photos/vet-farhana.jpg"} alt={"Dr. Farhana Rahman"} style={{ width: "40px", height: "40px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 15%", display: "block" }} />
               {" "}
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Dental gel nightly · 21:00"}
+              <span style={{ minWidth: "0" }}>
+                <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                  {"Dr. Farhana Rahman"}
                 </span>
                 <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
-                  {"4 weeks · until 26 Dec"}
+                  {"Feline medicine · BVC verified"}
                 </span>
               </span>
-              {" "}
-              <span style={{ height: "28px", padding: "0 10px", borderRadius: "14px", background: "#E8ECE4", fontSize: "12px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px" }}>
-                <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+            </div>
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <div role={"status"} style={{ marginTop: "14px", background: "#FBE7BC", borderRadius: "20px", padding: "14px 16px", display: "flex", alignItems: "flex-start", gap: "12px" }}>
+                  <span className={"pw-spin"} style={{ marginTop: "2px" }}></span>
+                  {" "}
+                  <span style={{ minWidth: "0" }}>
+                    <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                      {"Dr. Farhana is finishing your summary"}
+                    </span>
+                    <span style={{ display: "block", fontSize: "13px", lineHeight: "1.4", color: "#4F5E57", marginTop: "2px" }}>
+                      {"It usually takes a few minutes. We’ll send a notification when it’s ready."}
+                    </span>
+                  </span>
+                </div>
+                {" "}
+                <div aria-busy={"true"} aria-label={"Loading the summary"}>
+                  <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "16px" }}>
+                    <span className={"sk-w"} style={{ width: "72px", height: "10px" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ width: "82%", height: "20px", marginTop: "10px" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ width: "94%", height: "11px", marginTop: "10px" }}></span>
+                    {" "}
+                    <span className={"sk-w"} style={{ width: "60%", height: "11px", marginTop: "7px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "14px 16px 6px" }}>
+                    <span className={"sk-w"} style={{ width: "44px", height: "10px" }}></span>
+                    {" "}
+                    {(v.skRows || []).map((_r, i0) => (
+                      <React.Fragment key={i0}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "12px", height: "56px", borderBottom: _r?.line }}>
+                          <span className={"sk-w"} style={{ width: "38px", height: "38px", borderRadius: "50%", flex: "none" }}></span>
+                          {" "}
+                          <span style={{ flex: "1", minWidth: "0" }}>
+                            <span className={"sk-w"} style={{ height: "12px", width: _r?.a }}></span>
+                            <span className={"sk-w"} style={{ height: "10px", width: _r?.b, marginTop: "8px" }}></span>
+                          </span>
+                          {" "}
+                          <span className={"sk-w"} style={{ width: "84px", height: "30px", borderRadius: "15px", flex: "none" }}></span>
+                        </div>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "14px 16px 16px", display: "flex", alignItems: "center", gap: "12px" }}>
+                    <span className={"sk-w"} style={{ width: "44px", height: "52px", borderRadius: "10px", flex: "none" }}></span>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span className={"sk-w"} style={{ height: "10px", width: "46%" }}></span>
+                      <span className={"sk-w"} style={{ height: "13px", width: "76%", marginTop: "8px" }}></span>
+                      <span className={"sk-w"} style={{ height: "10px", width: "58%", marginTop: "8px" }}></span>
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.isEmpty) ? (
+              <>
+                <div className={"st"} style={{ padding: "28px 16px 18px" }}>
+                  <span className={"st-ic care"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M12 20s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.6 12 20 12 20z"}></path>
+                      <path d={"M9 12.2l2 2 4-4"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"Nothing to treat"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Dr. Farhana found no sign of gum disease, so there’s no plan or prescription this time."}
+                  </p>
+                  {" "}
+                  <PLink to="Health" className={"st-btn"}>
+                    {"See her health records"}
+                  </PLink>
+                </div>
+                {" "}
+                <section style={{ background: "#FFFFFF", borderRadius: "22px", padding: "14px 16px 16px" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {"Note from Dr. Farhana"}
+                  </span>
+                  {" "}
+                  <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.45" }}>
+                    {"Her gums look healthy. The redness in the photo was the light. Book a chat if she stops eating or chews on one side."}
+                  </p>
+                </section>
+              </>
+            ) : null}
+            {" "}
+            {(v.isError) ? (
+              <>
+                <div className={"st"} style={{ padding: "36px 16px 20px" }}>
+                  <span className={"st-ic err"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"}></path>
+                      <path d={"M14 3v5h5"}></path>
+                      <path d={"M12 11.5v3.5M12 18h.01"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"We couldn’t load the summary"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Check your connection and try again. It’s also saved in Mishti’s health records."}
+                  </p>
+                  {" "}
+                  <button className={"st-btn"} onClick={v.retry}>
+                    {v.retryLabel}
+                  </button>
+                  {" "}
+                  <PLink to="Health" className={"st-btn2"}>
+                    {"Open health records"}
+                  </PLink>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showSummary) ? (
+              <>
+                <section style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "16px" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {"Diagnosis"}
+                  </span>
+                  {" "}
+                  <h2 className={"d"} style={{ margin: "6px 0 0", fontSize: "21px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-.025em" }}>
+                    {"Early gingivitis — upper gums"}
+                  </h2>
+                  {" "}
+                  <p style={{ margin: "6px 0 0", fontSize: "13.5px", lineHeight: "1.42", color: "#4F5E57" }}>
+                    {"Mild redness along the gum line. Teeth intact, no pain on touch."}
+                  </p>
+                </section>
+                {" "}
+                <section style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "14px 16px 6px" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {"Plan"}
+                  </span>
+                  {" "}
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "56px", borderBottom: "1px solid #E3E8DF" }}>
+                    <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M8 3h8l-1 13H9z"}></path>
+                        <rect x={"9.5"} y={"16"} width={"5"} height={"5"} rx={"1.2"}></rect>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0", padding: "8px 0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Dental gel nightly · 21:00"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
+                        {"4 weeks · until 26 Dec"}
+                      </span>
+                    </span>
+                    {" "}
+                    <span style={{ flex: "none", height: "28px", padding: "0 10px", borderRadius: "14px", background: "#E8ECE4", fontSize: "12px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px" }}>
+                      <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                      </svg>
+                      {"In routine"}
+                    </span>
+                  </div>
+                  {" "}
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "56px" }}>
+                    <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <rect x={"4"} y={"5"} width={"16"} height={"15"} rx={"2.5"}></rect>
+                        <path d={"M4 10h16M8.5 3v4M15.5 3v4"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0", padding: "8px 0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Re-check Sun 3 Jan"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
+                        {"Chat or clinic"}
+                      </span>
+                    </span>
+                    {" "}
+                    <PLink to="VetProfile" style={{ flex: "none", height: "36px", padding: "0 13px", borderRadius: "18px", background: "#10261F", color: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center" }}>
+                      {"Book follow-up"}
+                    </PLink>
+                  </div>
+                </section>
+                {" "}
+                <section style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "14px 16px 16px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <span style={{ position: "relative", width: "44px", height: "52px", flex: "none", borderRadius: "10px", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"}></path>
+                        <path d={"M14 3v5h5"}></path>
+                        <path d={"M9 13h6M9 16.5h4"}></path>
+                      </svg>
+                      <span className={"m"} style={{ position: "absolute", left: "50%", bottom: "-6px", transform: "translateX(-50%)", height: "16px", padding: "0 5px", borderRadius: "5px", background: "#C2441F", color: "#FFFFFF", fontSize: "9px", letterSpacing: ".06em", display: "flex", alignItems: "center" }}>
+                        {"PDF"}
+                      </span>
+                    </span>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span className={"m"} style={{ display: "block", fontSize: "10px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
+                        {"Prescription"}
+                      </span>
+                      {" "}
+                      <span style={{ display: "block", marginTop: "2px", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.25" }}>
+                        {"Enzymatic Dental Gel, 70 g"}
+                      </span>
+                      {" "}
+                      <span style={{ display: "block", marginTop: "2px", fontSize: "12.5px", color: "#4F5E57" }}>
+                        {"Dr. Farhana Rahman · BVC-04217"}
+                      </span>
+                    </span>
+                  </div>
+                  {" "}
+                  <p style={{ margin: "12px 0 0", fontSize: "13px", lineHeight: "1.42", color: "#4F5E57" }}>
+                    {"Pea-sized amount on the upper gums, nightly for 4 weeks. Signed 28 Nov, 18:54."}
+                  </p>
+                  {" "}
+                  <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: "8px" }}>
+                    <button onClick={v.download} style={{ height: "44px", borderRadius: "22px", boxShadow: "inset 0 0 0 1.5px #10261F", fontSize: "14px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px" }}>
+                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M12 4v11M7 10l5 5 5-5"}></path>
+                        <path d={"M5 19h14"}></path>
+                      </svg>
+                      {"Download"}
+                    </button>
+                    {" "}
+                    <button style={{ height: "44px", borderRadius: "22px", boxShadow: "inset 0 0 0 1.5px #10261F", fontSize: "14px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px" }}>
+                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M12 3v12M7 8l5-5 5 5"}></path>
+                        <path d={"M5 13v7h14v-7"}></path>
+                      </svg>
+                      {"Share"}
+                    </button>
+                  </div>
+                </section>
+                {" "}
+                <section style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "12px", display: "flex", alignItems: "center", gap: "12px" }}>
+                  <img src={"/photos/product-dental-b.jpg"} alt={"Enzymatic Dental Gel tube"} style={{ width: "72px", height: "72px", flex: "none", borderRadius: "16px", objectFit: "cover", display: "block" }} />
+                  {" "}
+                  <span style={{ flex: "1", minWidth: "0" }}>
+                    <span className={"m"} style={{ display: "block", fontSize: "10px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Prescribed"}
+                    </span>
+                    {" "}
+                    <span style={{ display: "block", marginTop: "2px", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.25" }}>
+                      {"Enzymatic Dental Gel, 70 g"}
+                    </span>
+                    {" "}
+                    <span style={{ marginTop: "3px", display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "0 6px" }}>
+                      <span className={"d"} style={{ fontSize: "17px", fontWeight: "700" }}>
+                        {"৳765"}
+                      </span>
+                      <span className={"m"} style={{ fontSize: "11.5px", color: "#4F5E57", textDecoration: "line-through" }}>
+                        {"৳850"}
+                      </span>
+                      <span style={{ fontSize: "11.5px", color: "#4F5E57" }}>
+                        {"member"}
+                      </span>
+                    </span>
+                  </span>
+                  {" "}
+                  <PLink to="Cart" style={{ flex: "none", height: "44px", padding: "0 14px", borderRadius: "22px", background: "#F3B33D", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center" }}>
+                    {"Order gel"}
+                  </PLink>
+                </section>
+              </>
+            ) : null}
+            {" "}
+            {(v.showRate) ? (
+              <>
+                <PLink to="ConsultReview" style={{ marginTop: "10px", minHeight: "56px", background: "#FFFFFF", borderRadius: "20px", padding: "0 14px 0 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                  <span style={{ fontSize: "14px", fontWeight: "600" }}>
+                    {"How was Dr. Farhana?"}
+                  </span>
+                  {" "}
+                  <span aria-hidden={"true"} style={{ flex: "none", display: "flex", alignItems: "center", gap: "2px" }}>
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"}>
+                      <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
+                    </svg>
+                    {" "}
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"}>
+                      <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
+                    </svg>
+                    {" "}
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"}>
+                      <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
+                    </svg>
+                    {" "}
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"}>
+                      <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
+                    </svg>
+                    {" "}
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"}>
+                      <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
+                    </svg>
+                    {" "}
+                    <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{ marginLeft: "4px" }}>
+                      <path d={"M9 5l7 7-7 7"}></path>
+                    </svg>
+                  </span>
+                </PLink>
+              </>
+            ) : null}
+            {" "}
+            {(v.showFooter) ? (
+              <>
+                <p className={"m"} style={{ margin: "16px 0 0", textAlign: "center", fontSize: "11px", letterSpacing: ".04em", color: "#4F5E57" }}>
+                  {"Covered by Pet Plus · 1 chat consult left this month"}
+                </p>
+                {" "}
+                <button disabled={v.isLoading} style={{ marginTop: "10px", width: "100%", height: "52px", borderRadius: "26px", boxShadow: v.pdfRing, background: v.pdfBg, color: v.pdfFg, fontSize: "15px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M12 4v11M7 10l5 5 5-5"}></path>
+                    <path d={"M5 19h14"}></path>
+                  </svg>
+                  {"Download summary PDF"}
+                </button>
+              </>
+            ) : null}
+          </div>
+          {" "}
+          {(v.showToast) ? (
+            <>
+              <div className={"pw-toast"} role={"status"}>
+                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
                   <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
                 </svg>
-                {"In routine"}
-              </span>
-            </div>
-            {" "}
-            <div style={{ display: "flex", alignItems: "center", gap: "12px", height: "56px" }}>
-              <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <rect x={"4"} y={"5"} width={"16"} height={"15"} rx={"2.5"}></rect>
-                  <path d={"M4 10h16M8.5 3v4M15.5 3v4"}></path>
-                </svg>
-              </span>
-              {" "}
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Re-check 03 Jan"}
-                </span>
-                <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
-                  {"Video or clinic"}
-                </span>
-              </span>
-              {" "}
-              <PLink to="VetProfile" style={{ height: "34px", padding: "0 13px", borderRadius: "17px", background: "#10261F", color: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center" }}>
-                {"Book re-check"}
-              </PLink>
-            </div>
-          </section>
-          {" "}
-          <section style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "12px", display: "flex", alignItems: "center", gap: "12px" }}>
-            <img src={"/photos/product-dental-b.jpg"} alt={"Enzymatic Dental Gel tube"} style={{ width: "72px", height: "72px", flex: "none", borderRadius: "16px", objectFit: "cover", display: "block" }} />
-            {" "}
-            <span style={{ flex: "1", minWidth: "0" }}>
-              <span className={"m"} style={{ display: "block", fontSize: "10px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Prescribed"}
-              </span>
-              {" "}
-              <span style={{ display: "block", marginTop: "2px", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.25" }}>
-                {"Enzymatic Dental Gel, 70 g"}
-              </span>
-              {" "}
-              <span style={{ marginTop: "3px", display: "flex", alignItems: "baseline", gap: "6px" }}>
-                <span className={"d"} style={{ fontSize: "17px", fontWeight: "700" }}>
-                  {"৳765"}
-                </span>
-                <span className={"m"} style={{ fontSize: "11.5px", color: "#4F5E57", textDecoration: "line-through" }}>
-                  {"৳850"}
-                </span>
-                <span style={{ fontSize: "11.5px", color: "#4F5E57" }}>
-                  {"member"}
-                </span>
-              </span>
-            </span>
-            {" "}
-            <PLink to="Cart" style={{ height: "42px", padding: "0 14px", borderRadius: "21px", background: "#F3B33D", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center" }}>
-              {"Order gel"}
-            </PLink>
-          </section>
-          {" "}
-          <div style={{ marginTop: "10px", height: "52px", background: "#FFFFFF", borderRadius: "20px", padding: "0 10px 0 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: "14px", fontWeight: "600" }}>
-              {"How was Dr. Farhana?"}
-            </span>
-            {" "}
-            <span role={"group"} aria-label={"Rate the consult"} style={{ display: "flex" }}>
-              <button aria-label={"1 star"} style={{ width: "36px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
-                </svg>
-              </button>
-              {" "}
-              <button aria-label={"2 stars"} style={{ width: "36px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
-                </svg>
-              </button>
-              {" "}
-              <button aria-label={"3 stars"} style={{ width: "36px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
-                </svg>
-              </button>
-              {" "}
-              <button aria-label={"4 stars"} style={{ width: "36px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
-                </svg>
-              </button>
-              {" "}
-              <button aria-label={"5 stars"} style={{ width: "36px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.6"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"}></path>
-                </svg>
-              </button>
-            </span>
-          </div>
-          {" "}
-          <div style={{ position: "absolute", left: "16px", right: "16px", bottom: "30px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <p className={"m"} style={{ margin: "0", textAlign: "center", fontSize: "11px", letterSpacing: ".04em", color: "#4F5E57" }}>
-              {"Covered by Plus · 1 consult left this month"}
-            </p>
-            {" "}
-            <button style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", fontSize: "15px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M12 4v11M7 10l5 5 5-5"}></path>
-                <path d={"M5 19h14"}></path>
-              </svg>
-              {"Download PDF"}
-            </button>
-          </div>
+                {"Saved to your phone · PWL-RX-2811.pdf"}
+              </div>
+            </>
+          ) : null}
         </div>
       </div>
     );

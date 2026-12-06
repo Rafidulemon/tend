@@ -9,6 +9,10 @@ const css = ".scr-Journal{margin:0;font-family:var(--font-sans),system-ui,sans-s
 
 class JournalScreen extends React.Component {
   renderVals() {
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isError = variant === 'error';
     const D = {
       0: { s: 4, bg: '#C9D2C5', sh: 'none' },
       1: { s: 12, bg: '#6F8A7D', sh: 'none' },
@@ -31,7 +35,19 @@ class JournalScreen extends React.Component {
         })
       };
     });
-    return { rows: rows };
+    return {
+      rows: rows,
+      isLoading: variant === 'loading',
+      isEmpty: variant === 'empty',
+      isError: isError,
+      showData: variant === 'default' || isError,
+      showHealth: variant !== 'loading',
+      predNote: isError ? 'As of 17:20' : 'Updated 17:42',
+      skPred: [{ a: '54%', b: '86%' }, { a: '62%', b: '78%' }, { a: '48%', b: '70%' }],
+      skRows: [{ a: '30%', b: '52%' }, { a: '24%', b: '60%' }, { a: '34%', b: '48%' }],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 
   render() {
@@ -39,265 +55,521 @@ class JournalScreen extends React.Component {
     return (
       <div className="scr scr-Journal">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "46px" }}>
-            <h1 className={"d"} style={{ margin: "0", fontSize: "36px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-              {"Journal"}
-            </h1>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <div style={{ flex: "none", padding: "2px 20px 0" }}>
+            <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", height: "46px" }}>
+              <h1 className={"d"} style={{ margin: "0", fontSize: "36px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+                {"Journal"}
+              </h1>
+              {" "}
+              <button aria-label={"Showing Mishti. Change pet"} style={{ flex: "none", height: "40px", padding: "0 12px 0 4px", borderRadius: "20px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "600" }}>
+                <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+                {"\n        Mishti\n        "}
+                <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M6 9l6 6 6-6"}></path>
+                </svg>
+              </button>
+            </header>
             {" "}
-            <button aria-label={"Showing Mishti. Change pet"} style={{ height: "40px", padding: "0 12px 0 4px", borderRadius: "20px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "600" }}>
-              <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
-              {"\n      Mishti\n      "}
-              <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M6 9l6 6 6-6"}></path>
-              </svg>
-            </button>
-          </header>
-          {" "}
-          <div role={"tablist"} aria-label={"Range"} style={{ marginTop: "14px", height: "42px", borderRadius: "21px", background: "#FFFFFF", padding: "4px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
-            <button role={"tab"} aria-selected={"false"} style={{ borderRadius: "17px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
-              {"Day"}
-            </button>
-            {" "}
-            <button role={"tab"} aria-selected={"true"} style={{ borderRadius: "17px", fontSize: "14px", fontWeight: "600", background: "#10261F", color: "#FFFFFF" }}>
-              {"Week"}
-            </button>
-            {" "}
-            <button role={"tab"} aria-selected={"false"} style={{ borderRadius: "17px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
-              {"Month"}
-            </button>
+            <div role={"tablist"} aria-label={"Range"} style={{ marginTop: "14px", height: "42px", borderRadius: "21px", background: "#FFFFFF", padding: "4px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
+              <button role={"tab"} aria-selected={"false"} style={{ borderRadius: "17px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
+                {"Day"}
+              </button>
+              {" "}
+              <button role={"tab"} aria-selected={"true"} style={{ borderRadius: "17px", fontSize: "14px", fontWeight: "600", background: "#10261F", color: "#FFFFFF" }}>
+                {"Week"}
+              </button>
+              {" "}
+              <button role={"tab"} aria-selected={"false"} style={{ borderRadius: "17px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
+                {"Month"}
+              </button>
+            </div>
           </div>
           {" "}
-          <section style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "16px 16px 14px" }}>
-            <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-              <h2 style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>
-                {"Litter rhythm"}
-              </h2>
-              {" "}
-              <span className={"m"} style={{ fontSize: "11px", color: "#4F5E57" }}>
-                {"Steady · about 4 a day"}
-              </span>
-            </div>
-            {" "}
-            <div className={"m"} style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "44px repeat(7,minmax(0,1fr))", fontSize: "10.5px", color: "#4F5E57", textAlign: "center" }}>
-              <span></span>
-              <span>
-                {"M"}
-              </span>
-              <span>
-                {"T"}
-              </span>
-              <span>
-                {"W"}
-              </span>
-              <span>
-                {"T"}
-              </span>
-              <span>
-                {"F"}
-              </span>
-              <span style={{ justifySelf: "center", width: "22px", height: "18px", borderRadius: "9px", background: "#F3B33D", color: "#10261F", lineHeight: "18px" }}>
-                {"S"}
-              </span>
-              <span>
-                {"S"}
-              </span>
-            </div>
-            {" "}
-            {(v.rows || []).map((_row, i0) => (
-              <React.Fragment key={i0}>
-                <div style={{ display: "grid", gridTemplateColumns: "44px repeat(7,minmax(0,1fr))", alignItems: "center" }}>
-                  <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57", textTransform: "uppercase", letterSpacing: ".06em" }}>
-                    {_row?.label}
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px max(92px, calc(var(--safe-bottom, 34px) + 70px))" }}>
+            {(v.isError) ? (
+              <>
+                <div className={"pw-banner"} role={"alert"} style={{ marginTop: "12px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#B23D1B"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                    <path d={"M12 3l9.5 16.5h-19z"}></path>
+                    <path d={"M12 10v4M12 17.5h.01"}></path>
+                  </svg>
+                  {" "}
+                  <span>
+                    <b>
+                      {"Couldn’t load new trends."}
+                    </b>
+                    {" Showing Mishti’s journal as of 17:20."}
                   </span>
                   {" "}
-                  {(_row?.cells || []).map((_c, i1) => (
-                    <React.Fragment key={i1}>
-                      <div style={{ height: "24px", display: "flex", alignItems: "center", justifyContent: "center", background: _c?.col }}>
-                        <span style={{ width: `${(_c?.s) ?? ""}px`, height: `${(_c?.s) ?? ""}px`, borderRadius: "50%", background: _c?.bg, boxShadow: _c?.sh }}></span>
-                      </div>
+                  <button onClick={v.retry}>
+                    {v.retryLabel}
+                  </button>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <div aria-busy={"true"} aria-label={"Loading Mishti’s journal"}>
+                  <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <span className={"sk-w"} style={{ width: "24px", height: "24px", borderRadius: "50%" }}></span>
+                      <span className={"sk-w"} style={{ width: "140px", height: "13px" }}></span>
+                    </span>
+                    {" "}
+                    {(v.skPred || []).map((_p, i0) => (
+                      <React.Fragment key={i0}>
+                        <span style={{ display: "grid", gridTemplateColumns: "34px minmax(0,1fr) 56px", gap: "10px", alignItems: "start", padding: "12px 0 2px" }}>
+                          <span className={"sk-w"} style={{ width: "34px", height: "34px", borderRadius: "50%" }}></span>
+                          {" "}
+                          <span style={{ display: "block", minWidth: "0" }}>
+                            <span className={"sk-w"} style={{ height: "12px", width: _p?.a }}></span>
+                            <span className={"sk-w"} style={{ height: "9px", width: _p?.b, marginTop: "8px" }}></span>
+                          </span>
+                          {" "}
+                          <span className={"sk-w"} style={{ width: "56px", height: "22px", borderRadius: "11px" }}></span>
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "16px" }}>
+                    <span style={{ display: "flex", justifyContent: "space-between" }}>
+                      <span className={"sk-w"} style={{ width: "96px", height: "13px" }}></span>
+                      <span className={"sk-w"} style={{ width: "110px", height: "10px" }}></span>
+                    </span>
+                    {" "}
+                    <span className={"sk-w"} style={{ height: "96px", marginTop: "16px", borderRadius: "12px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                    <div style={{ background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
+                      <span className={"sk-w"} style={{ width: "70%", height: "9px" }}></span>
+                      <span className={"sk-w"} style={{ width: "52px", height: "22px", marginTop: "8px" }}></span>
+                      <span className={"sk-w"} style={{ height: "56px", marginTop: "10px", borderRadius: "10px" }}></span>
+                    </div>
+                    {" "}
+                    <div style={{ background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
+                      <span className={"sk-w"} style={{ width: "76%", height: "9px" }}></span>
+                      <span className={"sk-w"} style={{ width: "44px", height: "22px", marginTop: "8px" }}></span>
+                      <span className={"sk-w"} style={{ height: "56px", marginTop: "10px", borderRadius: "10px" }}></span>
+                    </div>
+                  </div>
+                  {" "}
+                  <span className={"sk"} style={{ width: "64px", height: "14px", margin: "18px 0 12px" }}></span>
+                  {" "}
+                  {(v.skRows || []).map((_r, i0) => (
+                    <React.Fragment key={i0}>
+                      <span style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", columnGap: "8px", alignItems: "start", height: "54px" }}>
+                        <span className={"sk"} style={{ width: "38px", height: "10px", marginTop: "3px" }}></span>
+                        {" "}
+                        <span className={"sk"} style={{ width: "10px", height: "10px", borderRadius: "50%", margin: "3px auto 0" }}></span>
+                        {" "}
+                        <span style={{ display: "block" }}>
+                          <span className={"sk"} style={{ height: "12px", width: _r?.a }}></span>
+                          <span className={"sk"} style={{ height: "10px", width: _r?.b, marginTop: "7px" }}></span>
+                        </span>
+                      </span>
                     </React.Fragment>
                   ))}
                 </div>
-              </React.Fragment>
-            ))}
-          </section>
-          {" "}
-          <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
-            <section style={{ background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
-              <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Weight · 6 mo"}
-              </p>
-              {" "}
-              <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                {"4.6"}
-                <span style={{ fontSize: "13px", fontWeight: "500" }}>
-                  {" kg"}
-                </span>
-              </p>
-              {" "}
-              <svg width={"140"} height={"56"} viewBox={"0 0 140 56"} role={"img"} aria-label={"Weight rose from 4.2 to 4.6 kilograms, inside the ideal 4.2 to 4.8 band"} style={{ display: "block", marginTop: "8px" }}>
-                <rect x={"0"} y={"8"} width={"140"} height={"36"} rx={"7"} fill={"#EEF1EA"}></rect>
-                <path d={"M4 44 30 38 56 32 82 32 108 26 134 20"} fill={"none"} stroke={"#10261F"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}></path>
-                <circle cx={"134"} cy={"20"} r={"4.5"} fill={"#F3B33D"} stroke={"#10261F"} strokeWidth={"1.5"}></circle>
-              </svg>
-              {" "}
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10px", color: "#4F5E57" }}>
-                {"Ideal band 4.2–4.8"}
-              </p>
-            </section>
+              </>
+            ) : null}
             {" "}
-            <section style={{ background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
-              <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Meals finished"}
-              </p>
-              {" "}
-              <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                {"95"}
-                <span style={{ fontSize: "13px", fontWeight: "500" }}>
-                  {" %"}
-                </span>
-              </p>
-              {" "}
-              <div aria-hidden={"true"} style={{ marginTop: "8px", height: "56px", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
-                <span style={{ width: "11px", height: "56px", borderRadius: "6px", background: "#10261F" }}></span>
+            {(v.isEmpty) ? (
+              <>
+                <div className={"st"} style={{ paddingTop: "40px" }}>
+                  <span className={"st-ic ai"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M12 21v-9"}></path>
+                      <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                      <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"Sense is still getting to know Mishti"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Trends and predictions start after 7 days of logs. Keep logging — her rhythm shows up here."}
+                  </p>
+                  {" "}
+                  <div role={"img"} aria-label={"Day 1 of 7"} style={{ marginTop: "16px", width: "100%", maxWidth: "260px", display: "grid", gridTemplateColumns: "repeat(7,minmax(0,1fr))", gap: "5px" }}>
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#C3B4F4" }}></span>
+                    {" "}
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#FFFFFF" }}></span>
+                    {" "}
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#FFFFFF" }}></span>
+                    {" "}
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#FFFFFF" }}></span>
+                    {" "}
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#FFFFFF" }}></span>
+                    {" "}
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#FFFFFF" }}></span>
+                    {" "}
+                    <span style={{ height: "8px", borderRadius: "4px", background: "#FFFFFF" }}></span>
+                  </div>
+                  {" "}
+                  <p className={"m"} style={{ margin: "8px 0 0", fontSize: "11px", color: "#4F5E57" }}>
+                    {"Day 1 of 7"}
+                  </p>
+                  {" "}
+                  <PLink to="QuickLog" className={"st-btn"}>
+                    {"Log something"}
+                  </PLink>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showData) ? (
+              <>
+                <section aria-label={"What Sense expects"} style={{ marginTop: "12px", background: "#ECE7FC", borderRadius: "22px", padding: "14px 14px 4px" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                    <h2 style={{ margin: "0", display: "flex", alignItems: "center", gap: "8px", fontSize: "15px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                      <span style={{ width: "24px", height: "24px", flex: "none", borderRadius: "50%", background: "#C3B4F4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M12 21v-9"}></path>
+                          <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                          <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                        </svg>
+                      </span>
+                      {"What Sense expects"}
+                    </h2>
+                    {" "}
+                    <span className={"m"} style={{ minWidth: "0", fontSize: "10.5px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {v.predNote}
+                    </span>
+                  </div>
+                  {" "}
+                  <ul style={{ listStyle: "none", margin: "6px 0 0", padding: "0" }}>
+                    <li style={{ display: "grid", gridTemplateColumns: "34px minmax(0,1fr) auto", gap: "10px", alignItems: "start", padding: "10px 0", borderTop: "1px solid rgba(16,38,31,.1)" }}>
+                      <span style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"17"} height={"17"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M3 10h18l-1.6 8.6a1.2 1.2 0 0 1-1.2 1H5.8a1.2 1.2 0 0 1-1.2-1z"}></path>
+                          <path d={"M8 13.8h.01M12 15.2h.01M16 13.8h.01"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span style={{ minWidth: "0" }}>
+                        <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.3" }}>
+                          {"Litter change due"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", marginTop: "2px", fontSize: "12.5px", lineHeight: "1.38", color: "#4F5E57" }}>
+                          <b style={{ fontWeight: "600", color: "#1D3B30" }}>
+                            {"Why:"}
+                          </b>
+                          {" about 4 visits a day all week, and Arif last scooped at 14:31."}
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"m"} style={{ height: "24px", padding: "0 9px", borderRadius: "12px", background: "#C3B4F4", fontSize: "11.5px", display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                        {"≈ 22:30"}
+                      </span>
+                    </li>
+                    <li style={{ display: "grid", gridTemplateColumns: "34px minmax(0,1fr) auto", gap: "10px", alignItems: "start", padding: "10px 0", borderTop: "1px solid rgba(16,38,31,.1)" }}>
+                      <span style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"17"} height={"17"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M3 11.5h18a9 9 0 0 1-18 0z"}></path>
+                          <path d={"M8.5 8c0-1.3 1-1.8 1-3M12.5 8c0-1.3 1-1.8 1-3M16.5 8c0-1.3 1-1.8 1-3"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span style={{ minWidth: "0" }}>
+                        <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.3" }}>
+                          {"Salmon & Pea runs out"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", marginTop: "2px", fontSize: "12.5px", lineHeight: "1.38", color: "#4F5E57" }}>
+                          <b style={{ fontWeight: "600", color: "#1D3B30" }}>
+                            {"Why:"}
+                          </b>
+                          {" she eats 40 g of dry a day and about 240 g is left in the 2 kg bag."}
+                        </span>
+                        {" "}
+                        <PLink to="Product" style={{ marginTop: "8px", height: "32px", padding: "0 12px", borderRadius: "16px", background: "#10261F", color: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                          {"Reorder"}
+                          <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M9 6l6 6-6 6"}></path>
+                          </svg>
+                        </PLink>
+                      </span>
+                      {" "}
+                      <span className={"m"} style={{ height: "24px", padding: "0 9px", borderRadius: "12px", background: "#C3B4F4", fontSize: "11.5px", display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                        {"≈ 6 days"}
+                      </span>
+                    </li>
+                    <li style={{ display: "grid", gridTemplateColumns: "34px minmax(0,1fr) auto", gap: "10px", alignItems: "start", padding: "10px 0", borderTop: "1px solid rgba(16,38,31,.1)" }}>
+                      <span style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"17"} height={"17"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"}></path>
+                          <path d={"M8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.4-1.8"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span style={{ minWidth: "0" }}>
+                        <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.3" }}>
+                          {"Weight holding steady"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", marginTop: "2px", fontSize: "12.5px", lineHeight: "1.38", color: "#4F5E57" }}>
+                          <b style={{ fontWeight: "600", color: "#1D3B30" }}>
+                            {"Why:"}
+                          </b>
+                          {" up 0.1 kg in 6 weeks, inside her 4.2–4.8 kg band."}
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"m"} style={{ height: "24px", padding: "0 9px", borderRadius: "12px", background: "#C3B4F4", fontSize: "11.5px", display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                        {"4.6 kg"}
+                      </span>
+                    </li>
+                  </ul>
+                </section>
                 {" "}
-                <span style={{ width: "11px", height: "53px", borderRadius: "6px", background: "#10261F" }}></span>
+                <section style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "16px 16px 14px" }}>
+                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "10px" }}>
+                    <h2 style={{ margin: "0", fontSize: "15px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                      {"Litter rhythm"}
+                    </h2>
+                    {" "}
+                    <span className={"m"} style={{ minWidth: "0", fontSize: "11px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {"Steady · about 4 a day"}
+                    </span>
+                  </div>
+                  {" "}
+                  <div className={"m"} style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "44px repeat(7,minmax(0,1fr))", fontSize: "10.5px", color: "#4F5E57", textAlign: "center" }}>
+                    <span></span>
+                    <span>
+                      {"M"}
+                    </span>
+                    <span>
+                      {"T"}
+                    </span>
+                    <span>
+                      {"W"}
+                    </span>
+                    <span>
+                      {"T"}
+                    </span>
+                    <span>
+                      {"F"}
+                    </span>
+                    <span style={{ justifySelf: "center", width: "22px", height: "18px", borderRadius: "9px", background: "#F3B33D", color: "#10261F", lineHeight: "18px" }}>
+                      {"S"}
+                    </span>
+                    <span>
+                      {"S"}
+                    </span>
+                  </div>
+                  {" "}
+                  {(v.rows || []).map((_row, i0) => (
+                    <React.Fragment key={i0}>
+                      <div style={{ display: "grid", gridTemplateColumns: "44px repeat(7,minmax(0,1fr))", alignItems: "center" }}>
+                        <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                          {_row?.label}
+                        </span>
+                        {" "}
+                        {(_row?.cells || []).map((_c, i1) => (
+                          <React.Fragment key={i1}>
+                            <div style={{ height: "24px", display: "flex", alignItems: "center", justifyContent: "center", background: _c?.col }}>
+                              <span style={{ width: `${(_c?.s) ?? ""}px`, height: `${(_c?.s) ?? ""}px`, borderRadius: "50%", background: _c?.bg, boxShadow: _c?.sh }}></span>
+                            </div>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </section>
                 {" "}
-                <span style={{ width: "11px", height: "56px", borderRadius: "6px", background: "#10261F" }}></span>
+                <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                  <section style={{ minWidth: "0", background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
+                    <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Weight · 6 mo"}
+                    </p>
+                    {" "}
+                    <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
+                      {"4.6"}
+                      <span style={{ fontSize: "13px", fontWeight: "500" }}>
+                        {" kg"}
+                      </span>
+                    </p>
+                    {" "}
+                    <svg viewBox={"0 0 140 56"} role={"img"} aria-label={"Weight rose from 4.2 to 4.6 kilograms, inside the ideal 4.2 to 4.8 band"} style={{ display: "block", width: "100%", maxWidth: "140px", height: "auto", marginTop: "8px" }}>
+                      <rect x={"0"} y={"8"} width={"140"} height={"36"} rx={"7"} fill={"#EEF1EA"}></rect>
+                      <path d={"M4 44 30 38 56 32 82 32 108 26 134 20"} fill={"none"} stroke={"#10261F"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}></path>
+                      <circle cx={"134"} cy={"20"} r={"4.5"} fill={"#F3B33D"} stroke={"#10261F"} strokeWidth={"1.5"}></circle>
+                    </svg>
+                    {" "}
+                    <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10px", color: "#4F5E57" }}>
+                      {"Ideal band 4.2–4.8"}
+                    </p>
+                  </section>
+                  {" "}
+                  <section style={{ minWidth: "0", background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
+                    <p className={"m"} style={{ margin: "0", fontSize: "10px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Meals finished"}
+                    </p>
+                    {" "}
+                    <p className={"d"} style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: "700", letterSpacing: "-.03em" }}>
+                      {"95"}
+                      <span style={{ fontSize: "13px", fontWeight: "500" }}>
+                        {" %"}
+                      </span>
+                    </p>
+                    {" "}
+                    <div aria-hidden={"true"} style={{ marginTop: "8px", height: "56px", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+                      <span style={{ width: "11px", height: "56px", borderRadius: "6px", background: "#10261F" }}></span>
+                      {" "}
+                      <span style={{ width: "11px", height: "53px", borderRadius: "6px", background: "#10261F" }}></span>
+                      {" "}
+                      <span style={{ width: "11px", height: "56px", borderRadius: "6px", background: "#10261F" }}></span>
+                      {" "}
+                      <span style={{ width: "11px", height: "45px", borderRadius: "6px", background: "#10261F" }}></span>
+                      {" "}
+                      <span style={{ width: "11px", height: "56px", borderRadius: "6px", background: "#10261F" }}></span>
+                      {" "}
+                      <span style={{ width: "11px", height: "28px", borderRadius: "6px", background: "#F3B33D" }}></span>
+                      {" "}
+                      <span style={{ width: "11px", height: "6px", borderRadius: "6px", background: "#E3E8DF" }}></span>
+                    </div>
+                    {" "}
+                    <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10px", color: "#4F5E57" }}>
+                      {"Today: 1 of 2 so far"}
+                    </p>
+                  </section>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showHealth) ? (
+              <>
+                <PLink to="Health" style={{ marginTop: "10px", height: "54px", borderRadius: "20px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "12px", padding: "0 12px 0 10px" }}>
+                  <span style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M7 3h7l5 5v13H7z"}></path>
+                      <path d={"M14 3v5h5M10 14h6M13 11v6"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <span style={{ flex: "1", minWidth: "0" }}>
+                    <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                      {"Health records"}
+                    </span>
+                    <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#4F5E57", marginTop: "1px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {"Vaccines · meds · documents"}
+                    </span>
+                  </span>
+                  {" "}
+                  <span className={"m"} style={{ flex: "none", height: "22px", padding: "0 8px", borderRadius: "11px", background: "#FBE7BC", fontSize: "10.5px", display: "flex", alignItems: "center" }}>
+                    {"1 due"}
+                  </span>
+                  {" "}
+                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                    <path d={"M9 6l6 6-6 6"}></path>
+                  </svg>
+                </PLink>
+              </>
+            ) : null}
+            {" "}
+            {(v.showData) ? (
+              <>
+                <div style={{ marginTop: "16px", display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "10px" }}>
+                  <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600" }}>
+                    {"Today"}
+                  </h2>
+                  {" "}
+                  <span className={"m"} style={{ fontSize: "11px", color: "#4F5E57", display: "flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}>
+                    <img src={"/photos/member-arif.jpg"} alt={""} style={{ width: "18px", height: "18px", borderRadius: "50%", objectFit: "cover", display: "block" }} />
+                    {"Shared with Arif"}
+                  </span>
+                </div>
                 {" "}
-                <span style={{ width: "11px", height: "45px", borderRadius: "6px", background: "#10261F" }}></span>
-                {" "}
-                <span style={{ width: "11px", height: "56px", borderRadius: "6px", background: "#10261F" }}></span>
-                {" "}
-                <span style={{ width: "11px", height: "28px", borderRadius: "6px", background: "#F3B33D" }}></span>
-                {" "}
-                <span style={{ width: "11px", height: "6px", borderRadius: "6px", background: "#E3E8DF" }}></span>
-              </div>
-              {" "}
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10px", color: "#4F5E57" }}>
-                {"Today: 1 of 2 so far"}
-              </p>
-            </section>
+                <ol style={{ listStyle: "none", margin: "8px 0 0", padding: "0" }}>
+                  <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
+                      {"14:30"}
+                    </span>
+                    {" "}
+                    <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
+                      <span style={{ position: "absolute", top: "8px", bottom: "0", width: "1.5px", background: "#C9D2C5" }}></span>
+                      <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                        {"Litter"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "13px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Normal · logged by Arif"}
+                      </span>
+                    </span>
+                  </li>
+                  <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
+                      {"12:00"}
+                    </span>
+                    {" "}
+                    <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
+                      <span style={{ position: "absolute", top: "0", bottom: "0", width: "1.5px", background: "#C9D2C5" }}></span>
+                      <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                        {"Play"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "13px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"18 min · wand toy · Nusrat"}
+                      </span>
+                    </span>
+                  </li>
+                  <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
+                      {"09:00"}
+                    </span>
+                    {" "}
+                    <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
+                      <span style={{ position: "absolute", top: "0", bottom: "0", width: "1.5px", background: "#C9D2C5" }}></span>
+                      <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                        {"Litter"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "13px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Normal · logged by Arif"}
+                      </span>
+                    </span>
+                  </li>
+                  <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
+                      {"07:30"}
+                    </span>
+                    {" "}
+                    <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
+                      <span style={{ position: "absolute", top: "0", height: "8px", width: "1.5px", background: "#C9D2C5" }}></span>
+                      <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                        {"Breakfast"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "13px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Wet pouch · finished · Nusrat"}
+                      </span>
+                    </span>
+                  </li>
+                </ol>
+              </>
+            ) : null}
           </div>
           {" "}
-          <PLink to="Health" style={{ marginTop: "10px", height: "54px", borderRadius: "20px", background: "#FFFFFF", display: "flex", alignItems: "center", gap: "12px", padding: "0 12px 0 10px" }}>
-            <span style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M7 3h7l5 5v13H7z"}></path>
-                <path d={"M14 3v5h5M10 14h6M13 11v6"}></path>
-              </svg>
-            </span>
-            {" "}
-            <span style={{ flex: "1", minWidth: "0" }}>
-              <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                {"Health records"}
-              </span>
-              <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#4F5E57", marginTop: "1px" }}>
-                {"Vaccines · meds · documents"}
-              </span>
-            </span>
-            {" "}
-            <span className={"m"} style={{ height: "22px", padding: "0 8px", borderRadius: "11px", background: "#FBE7BC", fontSize: "10.5px", display: "flex", alignItems: "center" }}>
-              {"1 due"}
-            </span>
-            {" "}
-            <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-              <path d={"M9 6l6 6-6 6"}></path>
-            </svg>
-          </PLink>
-          {" "}
-          <div style={{ marginTop: "16px", display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-            <h2 style={{ margin: "0", fontSize: "17px", fontWeight: "600" }}>
-              {"Today"}
-            </h2>
-            {" "}
-            <span className={"m"} style={{ fontSize: "11px", color: "#4F5E57", display: "flex", alignItems: "center", gap: "6px" }}>
-              <img src={"/photos/member-arif.jpg"} alt={""} style={{ width: "18px", height: "18px", borderRadius: "50%", objectFit: "cover", display: "block" }} />
-              {"Shared with Arif"}
-            </span>
-          </div>
-          {" "}
-          <ol style={{ listStyle: "none", margin: "8px 0 0", padding: "0" }}>
-            <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
-                {"14:30"}
-              </span>
-              {" "}
-              <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
-                <span style={{ position: "absolute", top: "8px", bottom: "0", width: "1.5px", background: "#C9D2C5" }}></span>
-                <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
-              </span>
-              {" "}
-              <span>
-                <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                  {"Litter"}
-                </span>
-                <span style={{ display: "block", fontSize: "13px", color: "#4F5E57" }}>
-                  {"Normal · logged by Arif"}
-                </span>
-              </span>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
-                {"12:00"}
-              </span>
-              {" "}
-              <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
-                <span style={{ position: "absolute", top: "0", bottom: "0", width: "1.5px", background: "#C9D2C5" }}></span>
-                <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
-              </span>
-              {" "}
-              <span>
-                <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                  {"Play"}
-                </span>
-                <span style={{ display: "block", fontSize: "13px", color: "#4F5E57" }}>
-                  {"18 min · wand toy · Nusrat"}
-                </span>
-              </span>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
-                {"09:00"}
-              </span>
-              {" "}
-              <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
-                <span style={{ position: "absolute", top: "0", bottom: "0", width: "1.5px", background: "#C9D2C5" }}></span>
-                <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
-              </span>
-              {" "}
-              <span>
-                <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                  {"Litter"}
-                </span>
-                <span style={{ display: "block", fontSize: "13px", color: "#4F5E57" }}>
-                  {"Normal · logged by Arif"}
-                </span>
-              </span>
-            </li>
-            <li style={{ display: "grid", gridTemplateColumns: "46px 18px minmax(0,1fr)", alignItems: "start", columnGap: "8px", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12px", paddingTop: "2px" }}>
-                {"07:30"}
-              </span>
-              {" "}
-              <span style={{ position: "relative", height: "54px", display: "flex", justifyContent: "center" }}>
-                <span style={{ position: "absolute", top: "0", height: "8px", width: "1.5px", background: "#C9D2C5" }}></span>
-                <span style={{ position: "relative", marginTop: "4px", width: "10px", height: "10px", borderRadius: "50%", background: "#10261F" }}></span>
-              </span>
-              {" "}
-              <span>
-                <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                  {"Breakfast"}
-                </span>
-                <span style={{ display: "block", fontSize: "13px", color: "#4F5E57" }}>
-                  {"Wet pouch · finished · Nusrat"}
-                </span>
-              </span>
-            </li>
-          </ol>
-          {" "}
-          <nav aria-label={"Main"} style={{ position: "absolute", left: "16px", right: "16px", bottom: "22px", height: "66px", borderRadius: "33px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9px", boxSizing: "border-box", boxShadow: "0 14px 30px rgba(16,38,31,.25)" }}>
+          <nav aria-label={"Main"} style={{ position: "absolute", left: "16px", right: "16px", bottom: "max(10px, calc(var(--safe-bottom, 34px) - 12px))", height: "66px", borderRadius: "33px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9px", boxSizing: "border-box", boxShadow: "0 14px 30px rgba(16,38,31,.25)" }}>
             <PLink to="Today" aria-label={"Today"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
               <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <circle cx={"12"} cy={"12"} r={"8.5"}></circle>

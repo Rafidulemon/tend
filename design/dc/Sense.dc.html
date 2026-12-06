@@ -19,30 +19,82 @@ input{font:inherit;color:inherit}
 input::placeholder{color:#5E6D66}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <header style="display:flex;align-items:center;gap:12px">
+  <header style="flex:none;display:flex;align-items:center;gap:12px;padding:2px 20px 0">
     <span style="width:48px;height:48px;flex:none;border-radius:50%;background:#C3B4F4;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></span>
     <div style="flex:1;min-width:0">
       <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Sense</h1>
-      <p style="margin:3px 0 0;font-size:13px;color:#4F5E57">From Mishti's passport and journal</p>
+      <p style="margin:3px 0 0;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">From Mishti's passport and journal</p>
     </div>
     <a href="Passport.dc.html" aria-label="Mishti's passport" style="width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 2px #E8ECE4,0 0 0 4px #10261F">
       <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti" style="width:44px;height:44px;object-fit:cover;object-position:50% 35%;display:block">
     </a>
   </header>
 
-  <section style="margin-top:14px;background:#C3B4F4;border-radius:26px;padding:18px">
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:14px 20px 16px">
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Sense is reading Mishti’s passport and journal">
+      <p style="margin:0 4px 10px;display:flex;align-items:center;gap:8px;font-size:13px;color:#4F5E57"><span class="pw-spin" style="width:14px;height:14px;border-width:2px;color:#7A68C9"></span>Reading Mishti’s passport and journal…</p>
+      <div style="background:#ECE7FC;border-radius:26px;padding:18px">
+        <span style="display:flex;justify-content:space-between"><span class="sk-w" style="width:120px;height:10px"></span><span class="sk-w" style="width:28px;height:10px"></span></span>
+        <span class="sk-w" style="margin-top:14px;width:78%;height:22px;border-radius:10px"></span>
+        <span class="sk-w" style="margin-top:12px;width:100%;height:11px"></span>
+        <span class="sk-w" style="margin-top:8px;width:86%;height:11px"></span>
+        <span style="margin-top:18px;display:flex;gap:8px"><span class="sk-w" style="flex:1;height:46px;border-radius:23px"></span><span class="sk-w" style="width:110px;height:46px;border-radius:23px"></span></span>
+      </div>
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:16px">
+        <span class="sk-w" style="width:96px;height:10px"></span>
+        <span class="sk-w" style="margin-top:10px;width:60%;height:15px"></span>
+        <span style="margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:14px;align-items:end">
+          <span style="display:block"><span class="sk-w" style="width:100%;height:10px"></span><span class="sk-w" style="margin-top:8px;width:90%;height:10px"></span><span class="sk-w" style="margin-top:8px;width:70%;height:10px"></span></span>
+          <span class="sk-w" style="height:52px;border-radius:10px"></span>
+        </span>
+      </div>
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:20px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px">
+        <span class="sk-w" style="width:40px;height:40px;flex:none;border-radius:50%"></span>
+        <span style="flex:1;min-width:0"><span class="sk-w" style="width:55%;height:13px"></span><span class="sk-w" style="margin-top:8px;width:72%;height:10px"></span></span>
+        <span class="sk-w" style="width:66px;height:38px;flex:none;border-radius:19px"></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:24px">
+      <span class="st-ic ai"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></span>
+      <h2 class="st-t">Sense is getting to know Mishti</h2>
+      <p class="st-b">After about a week of logs, Sense spots patterns and tells you what’s due. Keep logging her meals, water and litter.</p>
+      <div style="margin-top:16px;width:100%;max-width:260px">
+        <span style="display:flex;justify-content:space-between;font-size:12px;color:#4F5E57"><span>Days logged</span><span class="m">3 of 7</span></span>
+        <span role="progressbar" aria-label="Days logged" aria-valuemin="0" aria-valuemax="7" aria-valuenow="3" style="margin-top:6px;display:block;height:8px;border-radius:4px;background:#FFFFFF;overflow:hidden"><span style="display:block;width:43%;height:100%;border-radius:4px;background:#C3B4F4"></span></span>
+      </div>
+      <a href="Today.dc.html" class="st-btn">Log today’s care</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isError }}">
+    <div class="st" style="padding-top:40px">
+      <span class="st-ic err"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.3-1.6A4.8 4.8 0 0 0 7 18.5z"></path><path d="M3.5 3.5l17 17"></path></svg></span>
+      <h2 class="st-t">Sense is unavailable right now</h2>
+      <p class="st-b">We couldn’t reach Sense. Reminders and logging still work. If something seems urgent, talk to a vet.</p>
+      <button class="st-btn" onClick="{{ retry }}">{{ retryLabel }}</button>
+      <a href="Vets.dc.html" class="st-btn2">Talk to a vet</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showCards }}">
+  <section style="background:#C3B4F4;border-radius:26px;padding:18px">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase">Due soon · vaccine</span>
       <span class="m" style="font-size:10.5px">1 / 3</span>
     </div>
     <h2 class="d" style="margin:8px 0 0;font-size:26px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Rabies booster in 9 days</h2>
-    <p style="margin:6px 0 0;font-size:14px;line-height:1.42">Her one-year dose from 07 Dec 2025 runs out soon. It's a clinic visit — Dr. Farhana has Sat 6 Dec open.</p>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.42">Her one-year dose from 07 Dec 2025 runs out soon. It's a clinic visit — Dr. Farhana has Sat 5 Dec open.</p>
     <p class="m" style="margin:10px 0 0;font-size:10.5px;letter-spacing:.04em;color:#2B2550">Why: Passport › Health stamps › Rabies</p>
     <div style="margin-top:14px;display:flex;gap:8px">
-      <a href="VetProfile.dc.html" style="flex:1;height:46px;border-radius:23px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">Book Sat 6 Dec · 10:30</a>
-      <button style="height:46px;padding:0 16px;border-radius:23px;box-shadow:inset 0 0 0 1.5px #10261F;font-weight:600;font-size:14px">Remind me</button>
+      <a href="VetProfile.dc.html" style="flex:1;min-width:0;height:46px;border-radius:23px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;white-space:nowrap">Book Sat 5 Dec · 10:30</a>
+      <button onClick="{{ remind }}" aria-pressed="{{ reminded }}" style="flex:none;height:46px;padding:0 16px;border-radius:23px;box-shadow:inset 0 0 0 1.5px #10261F;font-weight:600;font-size:14px;white-space:nowrap">{{ remindLabel }}</button>
     </div>
   </section>
 
@@ -63,42 +115,70 @@ input::placeholder{color:#5E6D66}
       </div>
     </div>
     <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
-      <button style="font-size:14px;font-weight:600;color:#4F5E57;padding:6px 0">Keep watching</button>
-      <a href="Vets.dc.html" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;padding:6px 0">Ask a vet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <button style="font-size:14px;font-weight:600;color:#4F5E57;min-height:44px">Keep watching</button>
+      <a href="Vets.dc.html" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;min-height:44px">Ask a vet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
   </section>
 
   <div style="margin-top:10px;background:#FFFFFF;border-radius:20px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px">
     <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6" rx="2"></rect><path d="M6.5 10v4M10 10v5M13.5 10v4M17 10v5"></path><path d="M12 10v10"></path></svg></span>
     <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Brush 3× a week</span><span style="display:block;font-size:12.5px;color:#4F5E57">Her winter coat change is starting</span></span>
-    <button style="height:38px;padding:0 14px;border-radius:19px;background:#F3B33D;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+    <button onClick="{{ addBrush }}" aria-pressed="{{ brushAdded }}" style="flex:none;height:38px;padding:0 14px;border-radius:19px;background:{{ brushBg }};font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:4px"><sc-if value="{{ brushTodo }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if><sc-if value="{{ brushAdded }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ brushLabel }}</button>
   </div>
 
-  <div style="margin-top:14px;display:flex;gap:8px;overflow:hidden">
+  <div data-scroll style="margin:14px -20px 0;padding:0 20px;display:flex;gap:8px;overflow-x:auto">
     <a href="SenseChat.dc.html" style="flex:none;height:34px;padding:0 14px;border-radius:17px;box-shadow:inset 0 0 0 1px #C9D2C5;font-size:13px;font-weight:500;display:flex;align-items:center">Is tuna safe for her?</a>
     <a href="SenseChat.dc.html" style="flex:none;height:34px;padding:0 14px;border-radius:17px;box-shadow:inset 0 0 0 1px #C9D2C5;font-size:13px;font-weight:500;display:flex;align-items:center">What about ilish?</a>
     <a href="SenseChat.dc.html" style="flex:none;height:34px;padding:0 14px;border-radius:17px;box-shadow:inset 0 0 0 1px #C9D2C5;font-size:13px;font-weight:500;display:flex;align-items:center">Ideal weight?</a>
   </div>
+  </sc-if>
+
+  <sc-if value="{{ showAsk }}">
   <a href="SenseChat.dc.html" aria-label="Ask Sense about Mishti" style="margin-top:8px;height:52px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;padding:0 6px 0 18px;gap:6px">
-    <span style="flex:1;min-width:0;font-size:15px;color:#5E6D66">Ask anything about Mishti…</span>
-    <span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span>
-    <span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+    <span style="flex:1;min-width:0;font-size:15px;color:#5E6D66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ask anything about Mishti…</span>
+    <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span>
+    <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
   </a>
   <p style="margin:8px 0 0;text-align:center;font-size:11.5px;color:#4F5E57">Sense guides — it doesn't diagnose. Urgent? <a href="Vets.dc.html" style="color:#10261F;font-weight:600;text-decoration:underline">Talk to a vet now</a></p>
+  </sc-if>
+  </div>
 
-  <nav aria-label="Main" style="position:absolute;left:16px;right:16px;bottom:22px;height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+  <div style="flex:none;padding:8px 16px max(10px, calc(var(--safe-bottom, 34px) - 12px))">
+  <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
     <a href="Today.dc.html" aria-label="Today" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></a>
     <a href="Journal.dc.html" aria-label="Journal" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"></path><path d="M8.5 8h6M8.5 12h4"></path></svg></a>
     <a href="Sense.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg>Sense</a>
     <a href="Vets.dc.html" aria-label="Vets" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a5.5 5.5 0 0 0 11 0V3"></path><path d="M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"></path><circle cx="19.5" cy="10.8" r="2"></circle></svg></a>
     <a href="Shop.dc.html" aria-label="Shop" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></a>
   </nav>
+  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    return {
+      isLoading: variant === 'loading',
+      // Empty = not enough logs yet for Sense to suggest anything.
+      isEmpty: variant === 'empty',
+      // Error = Sense (the AI service) can't be reached.
+      isError: variant === 'error',
+      showCards: variant === 'default',
+      showAsk: variant === 'default' || variant === 'empty',
+      reminded: !!st.reminded,
+      remindLabel: st.reminded ? 'Snoozed' : 'Remind me',
+      remind: () => this.setState({ reminded: !st.reminded }),
+      brushAdded: !!st.brush,
+      brushTodo: !st.brush,
+      brushLabel: st.brush ? 'Added' : 'Add',
+      brushBg: st.brush ? '#DBE8DF' : '#F3B33D',
+      addBrush: () => this.setState({ brush: !st.brush }),
+      retryLabel: st.retrying ? 'Trying again…' : 'Try again',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 }
 </script>

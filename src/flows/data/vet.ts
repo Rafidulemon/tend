@@ -1144,6 +1144,11 @@ const vetConsult: Flow = {
       question: 'Chat-only consults (KAN-125) or video, as the hi-fi demo shows?',
       why: 'Video needs WebRTC / a media server, more bandwidth and recording consent, and a different room UI. The parent hi-fi (WaitingRoom, Live) shows video.',
       proposal: 'Chat with photos and files for MVP, as wireframed; video as a later add-on, and the parent hi-fi is updated to chat.',
+      decision: {
+        answer: 'Chat with a video option. The consult is a real-time chat by default, and the vet can offer to switch to video during it.',
+        by: 'Rafidul',
+        date: 'Sun 6 Dec 2026',
+      },
     },
     {
       ticket: 'KAN-124',

@@ -10,9 +10,16 @@ const css = ".scr-NotificationSettings{margin:0;font-family:var(--font-sans),sys
 class NotificationSettingsScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
-    const defaults = { routine: true, sense: true, vet: true, orders: true, household: false, offers: false, quiet: true, push: true, sms: true, email: false };
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const defaults = isEmpty
+      ? { routine: false, sense: false, vet: false, orders: false, household: false, offers: false, quiet: false, push: false, sms: false, email: false }
+      : { routine: true, sense: true, vet: true, orders: true, household: false, offers: false, quiet: true, push: true, sms: true, email: false };
+    const val = (k) => (st[k] === undefined ? defaults[k] : st[k]);
     const sw = (k) => {
-      const on = st[k] === undefined ? defaults[k] : st[k];
+      const on = val(k);
       return {
         on: on,
         bg: on ? '#10261F' : '#C9D2C5',
@@ -27,7 +34,25 @@ class NotificationSettingsScreen extends React.Component {
     };
     const out = {};
     Object.keys(defaults).forEach((k) => { out[k] = sw(k); });
-    return out;
+    const kinds = ['routine', 'sense', 'vet', 'orders', 'household', 'offers'];
+    const channels = ['push', 'sms', 'email'];
+    // Error: turning off "Orders & delivery" failed to save, so it was put back on.
+    // Retry applies the change; touching the switch again also clears the error.
+    const showErr = isError && !st.saved && st.orders === undefined;
+    return Object.assign(out, {
+      isLoading: variant === 'loading',
+      showSettings: variant !== 'loading',
+      showErr: showErr,
+      ordersPad: showErr ? '8px 0' : '0',
+      allOff: variant !== 'loading' && kinds.every((k) => !val(k)) && channels.every((k) => !val(k)),
+      turnOnKey: () => this.setState({ routine: true, vet: true, orders: true, push: true }),
+      retry: () => this.setState({ saved: true, orders: false }),
+      skRows: [
+        { a: '46%', b: '38%', line: '0 1px 0 #E3E8DF' }, { a: '38%', b: '30%', line: '0 1px 0 #E3E8DF' },
+        { a: '34%', b: '52%', line: '0 1px 0 #E3E8DF' }, { a: '42%', b: '58%', line: '0 1px 0 #E3E8DF' },
+        { a: '48%', b: '62%', line: '0 1px 0 #E3E8DF' }, { a: '22%', b: '44%', line: 'none' }
+      ]
+    });
   }
 
   render() {
@@ -35,157 +60,273 @@ class NotificationSettingsScreen extends React.Component {
     return (
       <div className="scr scr-NotificationSettings">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 16px 0" }}>
-          <header style={{ display: "flex", alignItems: "center", gap: "12px", height: "46px" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", display: "flex", alignItems: "center", gap: "12px", height: "46px", padding: "2px 16px 0" }}>
             <PLink to="Profile" aria-label={"Back to account"} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M15 5l-7 7 7 7"}></path>
               </svg>
             </PLink>
             {" "}
-            <h1 className={"d"} style={{ margin: "0", fontSize: "32px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+            <h1 className={"d"} style={{ flex: "1", minWidth: "0", margin: "0", fontSize: "32px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
               {"Notifications"}
             </h1>
           </header>
           {" "}
-          <p style={{ margin: "10px 4px 0", fontSize: "13.5px", color: "#4F5E57" }}>
-            {"For Mishti, Lalu and Tia on this phone."}
-          </p>
-          {" "}
-          <section style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 14px" }}>
-            <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Routine reminders"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"15 min before each task"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.routine?.on} aria-label={"Routine reminders"} onClick={v.routine?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.routine?.bg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.routine?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14.5px", fontWeight: "600" }}>
-                  <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#C3B4F4" }}></span>
-                  {"Sense insights"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Only important ones"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.sense?.on} aria-label={"Sense insights"} onClick={v.sense?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.sense?.bg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.sense?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Vet & bookings"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Reminders, notes, prescriptions"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.vet?.on} aria-label={"Vet and bookings"} onClick={v.vet?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.vet?.bg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.vet?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Orders & delivery"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Dispatch, rider on the way, arrival"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.orders?.on} aria-label={"Orders and delivery"} onClick={v.orders?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.orders?.bg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.orders?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Household activity"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"When Arif logs a task or books a vet"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.household?.on} aria-label={"Household activity"} onClick={v.household?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.household?.bg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.household?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px" }}>
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Offers"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Member deals, at most weekly"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.offers?.on} aria-label={"Offers"} onClick={v.offers?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.offers?.bg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.offers?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-          </section>
-          {" "}
-          <section style={{ marginTop: "12px", background: "#10261F", color: "#F1F4EE", borderRadius: "22px", padding: "14px 16px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"}></path>
-              </svg>
-              {" "}
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Quiet hours"}
-                </span>
-                <span className={"m"} style={{ display: "block", fontSize: "13px", marginTop: "2px" }}>
-                  {"23:00 – 07:00"}
-                </span>
-              </span>
-              {" "}
-              <button role={"switch"} aria-checked={v.quiet?.on} aria-label={"Quiet hours"} onClick={v.quiet?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.quiet?.darkBg, transition: "background .2s", flex: "none" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: v.quiet?.knob, transform: `translateX(${(v.quiet?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <p style={{ margin: "10px 0 0", fontSize: "12.5px", color: "#A9BDB3" }}>
-              {"Urgent health alerts still come through."}
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 16px calc(var(--safe-bottom, 34px) + 16px)" }}>
+            <p style={{ margin: "10px 4px 0", fontSize: "13.5px", color: "#4F5E57" }}>
+              {"For Mishti, Lalu and Tia on this phone."}
             </p>
-          </section>
-          {" "}
-          <p className={"m"} style={{ margin: "16px 4px 0", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-            {"Send them by"}
-          </p>
-          {" "}
-          <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "8px" }}>
-            <button aria-pressed={v.push?.on} onClick={v.push?.toggle} style={{ height: "46px", borderRadius: "23px", background: v.push?.chipBg, color: v.push?.chipFg, boxShadow: v.push?.ring, fontSize: "14px", fontWeight: "600", transition: "background .2s" }}>
-              {"Push"}
-            </button>
             {" "}
-            <button aria-pressed={v.sms?.on} onClick={v.sms?.toggle} style={{ height: "46px", borderRadius: "23px", background: v.sms?.chipBg, color: v.sms?.chipFg, boxShadow: v.sms?.ring, fontSize: "14px", fontWeight: "600", transition: "background .2s" }}>
-              {"SMS"}
-            </button>
+            {(v.showErr) ? (
+              <>
+                <div className={"pw-banner"} role={"alert"} style={{ marginTop: "12px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#B23D1B"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                    <path d={"M12 3l9.5 16.5h-19z"}></path>
+                    <path d={"M12 10v4M12 17.5h.01"}></path>
+                  </svg>
+                  {" "}
+                  <span>
+                    <b>
+                      {"Couldn’t save that change."}
+                    </b>
+                    {" Orders & delivery is back on, as it was. Check your connection and try again."}
+                  </span>
+                  {" "}
+                  <button onClick={v.retry}>
+                    {"Retry"}
+                  </button>
+                </div>
+              </>
+            ) : null}
             {" "}
-            <button aria-pressed={v.email?.on} onClick={v.email?.toggle} style={{ height: "46px", borderRadius: "23px", background: v.email?.chipBg, color: v.email?.chipFg, boxShadow: v.email?.ring, fontSize: "14px", fontWeight: "600", transition: "background .2s" }}>
-              {"Email"}
-            </button>
+            {(v.allOff) ? (
+              <>
+                <section style={{ marginTop: "12px", background: "#FBE7BC", borderRadius: "22px", padding: "16px" }}>
+                  <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                    <span style={{ width: "40px", height: "40px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M8.5 5.5A6 6 0 0 1 18 11v5l1.5 2H9"}></path>
+                        <path d={"M6 9.5V16l-1.5 2H6"}></path>
+                        <path d={"M10 20.5a2 2 0 0 0 4 0"}></path>
+                        <path d={"M3.5 3.5l17 17"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span className={"d"} style={{ display: "block", fontSize: "19px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-.02em" }}>
+                        {"All notifications are off"}
+                      </span>
+                      {" "}
+                      <span style={{ display: "block", marginTop: "4px", fontSize: "13.5px", lineHeight: "1.45", color: "#4F5E57" }}>
+                        {"You won’t hear about Mishti’s meals, the rabies booster on Sat 5 Dec or a rider at the door."}
+                      </span>
+                    </span>
+                  </div>
+                  {" "}
+                  <button onClick={v.turnOnKey} style={{ marginTop: "14px", width: "100%", height: "48px", borderRadius: "24px", background: "#10261F", color: "#FFFFFF", fontSize: "15px", fontWeight: "600" }}>
+                    {"Turn on the important ones"}
+                  </button>
+                  {" "}
+                  <p className={"m"} style={{ margin: "8px 0 0", textAlign: "center", fontSize: "10.5px", color: "#4F5E57" }}>
+                    {"Routines, vet & bookings, orders · by push"}
+                  </p>
+                </section>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <div aria-busy={"true"} aria-label={"Loading your notification settings"}>
+                  <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 14px" }}>
+                    {(v.skRows || []).map((_r, i0) => (
+                      <React.Fragment key={i0}>
+                        <div style={{ height: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: _r?.line }}>
+                          <span style={{ flex: "1", minWidth: "0" }}>
+                            <span className={"sk-w"} style={{ height: "13px", width: _r?.a }}></span>
+                            <span className={"sk-w"} style={{ height: "10px", width: _r?.b, marginTop: "7px" }}></span>
+                          </span>
+                          {" "}
+                          <span className={"sk-w"} style={{ width: "48px", height: "28px", borderRadius: "14px", flex: "none" }}></span>
+                        </div>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  {" "}
+                  <div style={{ marginTop: "12px", background: "#10261F", borderRadius: "22px", padding: "14px 16px" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                      <span className={"sk-d"} style={{ width: "20px", height: "20px", borderRadius: "50%", flex: "none" }}></span>
+                      <span style={{ flex: "1", minWidth: "0" }}>
+                        <span className={"sk-d"} style={{ height: "13px", width: "40%" }}></span>
+                        <span className={"sk-d"} style={{ height: "11px", width: "30%", marginTop: "7px" }}></span>
+                      </span>
+                      <span className={"sk-d"} style={{ width: "48px", height: "28px", borderRadius: "14px", flex: "none" }}></span>
+                    </span>
+                    {" "}
+                    <span className={"sk-d"} style={{ height: "10px", width: "62%", marginTop: "14px" }}></span>
+                  </div>
+                  {" "}
+                  <span className={"sk"} style={{ height: "10px", width: "96px", margin: "18px 4px 0" }}></span>
+                  {" "}
+                  <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "8px" }}>
+                    <span className={"sk"} style={{ height: "46px", borderRadius: "23px" }}></span>
+                    <span className={"sk"} style={{ height: "46px", borderRadius: "23px" }}></span>
+                    <span className={"sk"} style={{ height: "46px", borderRadius: "23px" }}></span>
+                  </div>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showSettings) ? (
+              <>
+                <section style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 14px" }}>
+                  <div style={{ minHeight: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Routine reminders"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"15 min before each task"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.routine?.on} aria-label={"Routine reminders"} onClick={v.routine?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.routine?.bg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.routine?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ minHeight: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14.5px", fontWeight: "600" }}>
+                        <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#C3B4F4" }}></span>
+                        {"Sense insights"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"Only important ones"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.sense?.on} aria-label={"Sense insights"} onClick={v.sense?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.sense?.bg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.sense?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ minHeight: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Vet & bookings"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"Reminders, notes, prescriptions"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.vet?.on} aria-label={"Vet and bookings"} onClick={v.vet?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.vet?.bg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.vet?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ minHeight: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF", padding: v.ordersPad }}>
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Orders & delivery"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"Dispatch, rider on the way, arrival"}
+                      </span>
+                      {(v.showErr) ? (
+                        <>
+                          <span className={"pw-err-text"} style={{ marginTop: "4px" }}>
+                            <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                              <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                              <path d={"M12 7.5v5M12 16h.01"}></path>
+                            </svg>
+                            {"Not saved — still on"}
+                          </span>
+                        </>
+                      ) : null}
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.orders?.on} aria-label={"Orders and delivery"} onClick={v.orders?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.orders?.bg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.orders?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ minHeight: "60px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 1px 0 #E3E8DF" }}>
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Household activity"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"When Arif logs a task or books a vet"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.household?.on} aria-label={"Household activity"} onClick={v.household?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.household?.bg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.household?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ minHeight: "60px", display: "flex", alignItems: "center", gap: "12px" }}>
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Offers"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"Member deals, at most weekly"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.offers?.on} aria-label={"Offers"} onClick={v.offers?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.offers?.bg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.offers?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                </section>
+                {" "}
+                <section style={{ marginTop: "12px", background: "#10261F", color: "#F1F4EE", borderRadius: "22px", padding: "14px 16px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                      <path d={"M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"}></path>
+                    </svg>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Quiet hours"}
+                      </span>
+                      <span className={"m"} style={{ display: "block", fontSize: "13px", marginTop: "2px" }}>
+                        {"23:00 – 07:00"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button role={"switch"} aria-checked={v.quiet?.on} aria-label={"Quiet hours"} onClick={v.quiet?.toggle} style={{ position: "relative", width: "48px", height: "28px", borderRadius: "14px", background: v.quiet?.darkBg, transition: "background .2s", flex: "none" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: v.quiet?.knob, transform: `translateX(${(v.quiet?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <p style={{ margin: "10px 0 0", fontSize: "12.5px", color: "#A9BDB3" }}>
+                    {"Urgent health alerts still come through."}
+                  </p>
+                </section>
+                {" "}
+                <p className={"m"} style={{ margin: "16px 4px 0", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Send them by"}
+                </p>
+                {" "}
+                <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "8px" }}>
+                  <button aria-pressed={v.push?.on} onClick={v.push?.toggle} style={{ height: "46px", borderRadius: "23px", background: v.push?.chipBg, color: v.push?.chipFg, boxShadow: v.push?.ring, fontSize: "14px", fontWeight: "600", transition: "background .2s" }}>
+                    {"Push"}
+                  </button>
+                  {" "}
+                  <button aria-pressed={v.sms?.on} onClick={v.sms?.toggle} style={{ height: "46px", borderRadius: "23px", background: v.sms?.chipBg, color: v.sms?.chipFg, boxShadow: v.sms?.ring, fontSize: "14px", fontWeight: "600", transition: "background .2s" }}>
+                    {"SMS"}
+                  </button>
+                  {" "}
+                  <button aria-pressed={v.email?.on} onClick={v.email?.toggle} style={{ height: "46px", borderRadius: "23px", background: v.email?.chipBg, color: v.email?.chipFg, boxShadow: v.email?.ring, fontSize: "14px", fontWeight: "600", transition: "background .2s" }}>
+                    {"Email"}
+                  </button>
+                </div>
+              </>
+            ) : null}
           </div>
         </div>
       </div>

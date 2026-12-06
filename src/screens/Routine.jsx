@@ -10,6 +10,14 @@ const css = ".scr-Routine{margin:0;font-family:var(--font-sans),system-ui,sans-s
 class RoutineScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    // Empty = no routine for this pet yet; "Use Sense's starter routine" fills it in.
+    const isEmptyView = variant === 'empty' && !st.starter;
+    const showList = variant === 'default' || isError || (variant === 'empty' && !!st.starter);
+
     const val = (k, d) => (st[k] === undefined ? d : st[k]);
     const sw = (k, d) => {
       const on = val(k, d);
@@ -20,7 +28,34 @@ class RoutineScreen extends React.Component {
         toggle: () => this.setState({ [k]: !on })
       };
     };
-    return { a: sw('a', false), b: sw('b', true), c: sw('c', false) };
+    // Error = turning the 22:30 litter reminder on didn't save.
+    const c = sw('c', isError);
+    const failed = isError && !st.retrying;
+    c.failed = failed;
+    c.ring = failed ? '0 0 0 2px #FFFFFF, 0 0 0 3.5px #C2441F' : 'none';
+    c.pad = failed ? '10px 0' : '0';
+
+    const row = (a, b, first) => ({ a: a, b: b, line: first ? '0' : '1px solid #E3E8DF' });
+    return {
+      a: sw('a', false),
+      b: sw('b', true),
+      c: c,
+      isLoading: isLoading,
+      isError: isError,
+      isEmptyView: isEmptyView,
+      showList: showList,
+      showDock: !isEmptyView,
+      canAdd: !isLoading,
+      useStarter: () => this.setState({ starter: true }),
+      skDays: [1, 2, 3, 4, 5, 6, 7],
+      skGroups: [
+        { rows: [row('46%', '62%', true), row('34%', '50%'), row('52%', '58%')] },
+        { rows: [row('30%', '64%', true), row('38%', '48%')] },
+        { rows: [row('40%', '56%', true), row('50%', '66%')] }
+      ],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 
   render() {
@@ -28,303 +63,462 @@ class RoutineScreen extends React.Component {
     return (
       <div className="scr scr-Routine">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 16px 0" }}>
-          <header style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <PLink to="Today" aria-label={"Back to Today"} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M15 5l-7 7 7 7"}></path>
-              </svg>
-            </PLink>
-            {" "}
-            <h1 className={"d"} style={{ flex: "1", margin: "0", fontSize: "29px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-              {"Mishti's routine"}
-            </h1>
-            {" "}
-            <button style={{ fontSize: "14px", fontWeight: "600", padding: "10px 0 10px 8px" }}>
-              {"Edit"}
-            </button>
-          </header>
-          {" "}
-          <div role={"tablist"} aria-label={"Pet"} style={{ marginTop: "12px", display: "flex", gap: "8px" }}>
-            <button role={"tab"} aria-selected={"true"} style={{ height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#10261F", color: "#FFFFFF", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "7px" }}>
-              <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
-              {"Mishti"}
-            </button>
-            {" "}
-            <button role={"tab"} aria-selected={"false"} style={{ height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#FFFFFF", fontSize: "13.5px", fontWeight: "500", display: "flex", alignItems: "center", gap: "7px" }}>
-              <img src={"/photos/pet-lalu.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
-              {"Lalu"}
-            </button>
-            {" "}
-            <button role={"tab"} aria-selected={"false"} style={{ height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#FFFFFF", fontSize: "13.5px", fontWeight: "500", display: "flex", alignItems: "center", gap: "7px" }}>
-              <img src={"/photos/pet-tia.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
-              {"Tia"}
-            </button>
-          </div>
-          {" "}
-          <div className={"m"} aria-label={"This week"} style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(7,minmax(0,1fr))", gap: "4px", background: "#FFFFFF", borderRadius: "20px", padding: "6px" }}>
-            <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#4F5E57" }}>
-                {"MON"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"23"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
-            </div>
-            {" "}
-            <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#4F5E57" }}>
-                {"TUE"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"24"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
-            </div>
-            {" "}
-            <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#4F5E57" }}>
-                {"WED"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"25"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
-            </div>
-            {" "}
-            <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#4F5E57" }}>
-                {"THU"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"26"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#F3B33D" }}></span>
-            </div>
-            {" "}
-            <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#4F5E57" }}>
-                {"FRI"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"27"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
-            </div>
-            {" "}
-            <div aria-current={"date"} style={{ height: "48px", borderRadius: "14px", background: "#10261F", color: "#FFFFFF", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#F3B33D" }}>
-                {"SAT"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                {"28"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#F3B33D" }}></span>
-            </div>
-            {" "}
-            <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
-              <span style={{ fontSize: "10px", color: "#4F5E57" }}>
-                {"SUN"}
-              </span>
-              <span style={{ fontSize: "14px", fontWeight: "500", color: "#4F5E57" }}>
-                {"29"}
-              </span>
-              <span style={{ width: "4px", height: "4px", borderRadius: "50%", boxShadow: "inset 0 0 0 1px #8C9A93" }}></span>
-            </div>
-          </div>
-          {" "}
-          <div style={{ margin: "16px 4px 6px", display: "flex", justifyContent: "space-between" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Morning"}
-            </span>
-            <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
-              {"2 tasks"}
-            </span>
-          </div>
-          {" "}
-          <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12.5px" }}>
-                {"07:30"}
-              </span>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <div style={{ flex: "none", padding: "2px 16px 0" }}>
+            <header style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <PLink to="Today" aria-label={"Back to Today"} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M15 5l-7 7 7 7"}></path>
+                </svg>
+              </PLink>
               {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Breakfast"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Wet food · 1 pouch"}
-                </span>
-              </span>
+              <h1 className={"d"} style={{ flex: "1", minWidth: "0", margin: "0", fontSize: "29px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {"Mishti's routine"}
+              </h1>
               {" "}
-              <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={"true"} aria-label={"Reminder"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+              {(v.showList) ? (
+                <>
+                  <button style={{ flex: "none", fontSize: "14px", fontWeight: "600", padding: "10px 0 10px 8px" }}>
+                    {"Edit"}
+                  </button>
+                </>
+              ) : null}
+            </header>
+            {" "}
+            <div role={"tablist"} aria-label={"Pet"} style={{ marginTop: "12px", display: "flex", gap: "8px", overflow: "hidden" }}>
+              <button role={"tab"} aria-selected={"true"} style={{ flex: "none", height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#10261F", color: "#FFFFFF", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "7px" }}>
+                <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+                {"Mishti"}
               </button>
-            </div>
-            {" "}
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "12.5px" }}>
-                {"09:00"}
-              </span>
               {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Litter"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Scoop & check"}
-                </span>
-              </span>
+              <button role={"tab"} aria-selected={"false"} style={{ flex: "none", height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#FFFFFF", fontSize: "13.5px", fontWeight: "500", display: "flex", alignItems: "center", gap: "7px" }}>
+                <img src={"/photos/pet-lalu.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+                {"Lalu"}
+              </button>
               {" "}
-              <img src={"/photos/member-arif.jpg"} alt={"Arif"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={"true"} aria-label={"Reminder"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+              <button role={"tab"} aria-selected={"false"} style={{ flex: "none", height: "36px", padding: "0 12px 0 4px", borderRadius: "18px", background: "#FFFFFF", fontSize: "13.5px", fontWeight: "500", display: "flex", alignItems: "center", gap: "7px" }}>
+                <img src={"/photos/pet-tia.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+                {"Tia"}
               </button>
             </div>
           </div>
           {" "}
-          <div style={{ margin: "14px 4px 6px", display: "flex", justifyContent: "space-between" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Afternoon"}
-            </span>
-            <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
-              {"2 tasks"}
-            </span>
-          </div>
-          {" "}
-          <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12.5px" }}>
-                {"12:00"}
-              </span>
-              {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Play"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"15–20 min · wand toy"}
-                </span>
-              </span>
-              {" "}
-              <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={"true"} aria-label={"Reminder"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
-              </button>
-            </div>
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 16px 16px" }}>
+            {(v.isError) ? (
+              <>
+                <div className={"pw-banner"} role={"alert"} style={{ marginTop: "12px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#B23D1B"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                    <path d={"M12 3l9.5 16.5h-19z"}></path>
+                    <path d={"M12 10v4M12 17.5h.01"}></path>
+                  </svg>
+                  {" "}
+                  <span>
+                    <b>
+                      {"Couldn’t save the 22:30 reminder."}
+                    </b>
+                    {" Arif may still get the old one until it does."}
+                  </span>
+                  {" "}
+                  <button onClick={v.retry}>
+                    {v.retryLabel}
+                  </button>
+                </div>
+              </>
+            ) : null}
             {" "}
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "12.5px" }}>
-                {"14:30"}
-              </span>
-              {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Litter"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Scoop & check"}
-                </span>
-              </span>
-              {" "}
-              <img src={"/photos/member-arif.jpg"} alt={"Arif"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={v.a?.on} aria-label={"Reminder for 14:30 litter"} onClick={v.a?.toggle} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: v.a?.track, transition: "background .2s" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.a?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-          </div>
-          {" "}
-          <div style={{ margin: "14px 4px 6px", display: "flex", justifyContent: "space-between" }}>
-            <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Evening"}
-            </span>
-            <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
-              {"3 tasks"}
-            </span>
-          </div>
-          {" "}
-          <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
-              <span className={"m"} style={{ fontSize: "12.5px" }}>
-                {"18:30"}
-              </span>
-              {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Dinner"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Dry · 40 g"}
-                </span>
-              </span>
-              {" "}
-              <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={"true"} aria-label={"Reminder"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
-              </button>
-            </div>
+            {(v.isLoading) ? (
+              <>
+                <div aria-busy={"true"} aria-label={"Loading Mishti’s routine"}>
+                  <div style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(7,minmax(0,1fr))", gap: "4px", background: "#FFFFFF", borderRadius: "20px", padding: "6px" }}>
+                    {(v.skDays || []).map((_k, i0) => (
+                      <React.Fragment key={i0}>
+                        <span style={{ height: "48px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "5px" }}>
+                          <span className={"sk-w"} style={{ width: "24px", height: "8px" }}></span>
+                          <span className={"sk-w"} style={{ width: "18px", height: "12px" }}></span>
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  {" "}
+                  {(v.skGroups || []).map((_g, i0) => (
+                    <React.Fragment key={i0}>
+                      <span className={"sk"} style={{ width: "84px", height: "10px", margin: "18px 4px 8px" }}></span>
+                      {" "}
+                      <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
+                        {(_g?.rows || []).map((_r, i1) => (
+                          <React.Fragment key={i1}>
+                            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: _r?.line }}>
+                              <span className={"sk-w"} style={{ width: "38px", height: "10px" }}></span>
+                              {" "}
+                              <span style={{ display: "block", minWidth: "0" }}>
+                                <span className={"sk-w"} style={{ height: "12px", width: _r?.a }}></span>
+                                <span className={"sk-w"} style={{ height: "9px", width: _r?.b, marginTop: "7px" }}></span>
+                              </span>
+                              {" "}
+                              <span className={"sk-w"} style={{ width: "28px", height: "28px", borderRadius: "50%" }}></span>
+                              {" "}
+                              <span className={"sk-w"} style={{ width: "44px", height: "26px", borderRadius: "13px" }}></span>
+                            </div>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </>
+            ) : null}
             {" "}
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", padding: "11px 0", borderTop: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "12.5px", alignSelf: "start", paddingTop: "2px" }}>
-                {"21:00"}
-              </span>
-              {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Dental gel"}
-                </span>
+            {(v.isEmptyView) ? (
+              <>
+                <div className={"st"} style={{ paddingTop: "56px" }}>
+                  <span className={"st-ic care"}>
+                    <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <rect x={"3.5"} y={"5"} width={"17"} height={"15.5"} rx={"2.5"}></rect>
+                      <path d={"M3.5 10h17M8 3v4M16 3v4"}></path>
+                      <path d={"M12 13v4M10 15h4"}></path>
+                    </svg>
+                  </span>
+                  {" "}
+                  <h2 className={"st-t"}>
+                    {"No routine for Mishti yet"}
+                  </h2>
+                  {" "}
+                  <p className={"st-b"}>
+                    {"Add tasks one at a time, or start from Sense’s routine for a 3-year-old British Shorthair and adjust it."}
+                  </p>
+                  {" "}
+                  <PLink to="AddRoutine" className={"st-btn"}>
+                    {"Add the first task"}
+                  </PLink>
+                  {" "}
+                  <button onClick={v.useStarter} className={"st-btn2"}>
+                    {"Use Sense’s starter routine"}
+                  </button>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showList) ? (
+              <>
+                <div className={"m"} aria-label={"This week"} style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(7,minmax(0,1fr))", gap: "4px", background: "#FFFFFF", borderRadius: "20px", padding: "6px" }}>
+                  <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#4F5E57" }}>
+                      {"MON"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                      {"23"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#4F5E57" }}>
+                      {"TUE"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                      {"24"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#4F5E57" }}>
+                      {"WED"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                      {"25"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#4F5E57" }}>
+                      {"THU"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                      {"26"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#F3B33D" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#4F5E57" }}>
+                      {"FRI"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                      {"27"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#10261F" }}></span>
+                  </div>
+                  {" "}
+                  <div aria-current={"date"} style={{ height: "48px", borderRadius: "14px", background: "#10261F", color: "#FFFFFF", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#F3B33D" }}>
+                      {"SAT"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                      {"28"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#F3B33D" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+                    <span style={{ fontSize: "10px", color: "#4F5E57" }}>
+                      {"SUN"}
+                    </span>
+                    <span style={{ fontSize: "14px", fontWeight: "500", color: "#4F5E57" }}>
+                      {"29"}
+                    </span>
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", boxShadow: "inset 0 0 0 1px #8C9A93" }}></span>
+                  </div>
+                </div>
                 {" "}
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Pea-sized, upper gums"}
-                </span>
+                <div style={{ margin: "16px 4px 6px", display: "flex", justifyContent: "space-between" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {"Morning"}
+                  </span>
+                  <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
+                    {"3 tasks"}
+                  </span>
+                </div>
                 {" "}
-                <span className={"m"} style={{ marginTop: "5px", display: "inline-flex", alignItems: "center", height: "20px", padding: "0 8px", borderRadius: "10px", background: "#FBE7BC", fontSize: "10px", letterSpacing: ".02em" }}>
-                  {"New · from Dr. Farhana · 4 weeks"}
-                </span>
-              </span>
-              {" "}
-              <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={v.b?.on} aria-label={"Reminder for 21:00 dental gel"} onClick={v.b?.toggle} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: v.b?.track, transition: "background .2s" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.b?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
-            {" "}
-            <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "12.5px" }}>
-                {"22:30"}
-              </span>
-              {" "}
-              <span style={{ minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                  {"Litter"}
-                </span>
-                <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
-                  {"Last check of the day"}
-                </span>
-              </span>
-              {" "}
-              <img src={"/photos/member-arif.jpg"} alt={"Arif"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
-              {" "}
-              <button role={"switch"} aria-checked={v.c?.on} aria-label={"Reminder for 22:30 litter"} onClick={v.c?.toggle} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: v.c?.track, transition: "background .2s" }}>
-                <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.c?.x) ?? ""})`, transition: "transform .2s" }}></span>
-              </button>
-            </div>
+                <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"07:30"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Breakfast"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Wet food · 1 pouch"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={"true"} aria-label={"Reminder for 07:30 breakfast"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"09:00"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Litter"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Scoop & check"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/member-arif.jpg"} alt={"Arif"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={"true"} aria-label={"Reminder for 09:00 litter"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"10:00"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Fresh water"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Wash the bowl · refill"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={"true"} aria-label={"Reminder for 10:00 fresh water"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+                    </button>
+                  </div>
+                </div>
+                {" "}
+                <div style={{ margin: "14px 4px 6px", display: "flex", justifyContent: "space-between" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {"Afternoon"}
+                  </span>
+                  <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
+                    {"2 tasks"}
+                  </span>
+                </div>
+                {" "}
+                <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"12:00"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Play"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"15–20 min · wand toy"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={"true"} aria-label={"Reminder for 12:00 play"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"14:30"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Litter"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Scoop & check"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/member-arif.jpg"} alt={"Arif"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={v.a?.on} aria-label={"Reminder for 14:30 litter"} onClick={v.a?.toggle} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: v.a?.track, transition: "background .2s" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.a?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                </div>
+                {" "}
+                <div style={{ margin: "14px 4px 6px", display: "flex", justifyContent: "space-between" }}>
+                  <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {"Evening"}
+                  </span>
+                  <span className={"m"} style={{ fontSize: "10.5px", color: "#4F5E57" }}>
+                    {"3 tasks"}
+                  </span>
+                </div>
+                {" "}
+                <div style={{ background: "#FFFFFF", borderRadius: "20px", padding: "0 14px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"18:30"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Dinner"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Dry · 40 g"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={"true"} aria-label={"Reminder for 18:30 dinner"} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "#10261F" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: "translateX(18px)" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", padding: "11px 0", borderTop: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px", alignSelf: "start", paddingTop: "2px" }}>
+                      {"21:00"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Dental gel"}
+                      </span>
+                      {" "}
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57" }}>
+                        {"Pea-sized, upper gums"}
+                      </span>
+                      {" "}
+                      <span className={"m"} style={{ marginTop: "5px", display: "inline-flex", alignItems: "center", maxWidth: "100%", height: "20px", padding: "0 8px", borderRadius: "10px", background: "#FBE7BC", fontSize: "10px", letterSpacing: ".02em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", boxSizing: "border-box" }}>
+                        {"New · from Dr. Farhana · 4 weeks"}
+                      </span>
+                    </span>
+                    {" "}
+                    <img src={"/photos/owner-nusrat.jpg"} alt={"Nusrat"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={v.b?.on} aria-label={"Reminder for 21:00 dental gel"} onClick={v.b?.toggle} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: v.b?.track, transition: "background .2s" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.b?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 28px 44px", gap: "10px", alignItems: "center", minHeight: "54px", padding: v.c?.pad, boxSizing: "border-box", borderTop: "1px solid #E3E8DF" }}>
+                    <span className={"m"} style={{ fontSize: "12.5px" }}>
+                      {"22:30"}
+                    </span>
+                    {" "}
+                    <span style={{ minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                        {"Litter"}
+                      </span>
+                      <span style={{ display: "block", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {"Last check of the day"}
+                      </span>
+                      {(v.c?.failed) ? (
+                        <>
+                          <span className={"pw-err-text"} style={{ marginTop: "3px", fontSize: "12px" }}>
+                            <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                              <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                              <path d={"M12 7.5v5M12 16h.01"}></path>
+                            </svg>
+                            {"Not saved yet"}
+                          </span>
+                        </>
+                      ) : null}
+                    </span>
+                    {" "}
+                    <img src={"/photos/member-arif.jpg"} alt={"Arif"} style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+                    {" "}
+                    <button role={"switch"} aria-checked={v.c?.on} aria-label={"Reminder for 22:30 litter"} onClick={v.c?.toggle} style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: v.c?.track, boxShadow: v.c?.ring, transition: "background .2s" }}>
+                      <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.c?.x) ?? ""})`, transition: "transform .2s" }}></span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : null}
           </div>
           {" "}
-          <button style={{ marginTop: "12px", width: "100%", height: "52px", borderRadius: "26px", background: "#10261F", color: "#FFFFFF", fontSize: "15px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-            <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-              <path d={"M12 5v14M5 12h14"}></path>
-            </svg>
-            {"Add to routine"}
-          </button>
+          {(v.showDock) ? (
+            <>
+              <div style={{ flex: "none", boxSizing: "border-box", padding: "12px 16px max(12px, var(--safe-bottom, 34px))" }}>
+                {(v.canAdd) ? (
+                  <>
+                    <PLink to="AddRoutine" style={{ height: "52px", borderRadius: "26px", background: "#10261F", color: "#FFFFFF", fontSize: "15px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M12 5v14M5 12h14"}></path>
+                      </svg>
+                      {"Add to routine"}
+                    </PLink>
+                  </>
+                ) : null}
+                {" "}
+                {(v.isLoading) ? (
+                  <>
+                    <span aria-disabled={"true"} style={{ height: "52px", borderRadius: "26px", background: "#E3E8DF", color: "#74827B", fontSize: "15px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M12 5v14M5 12h14"}></path>
+                      </svg>
+                      {"Add to routine"}
+                    </span>
+                  </>
+                ) : null}
+              </div>
+            </>
+          ) : null}
         </div>
       </div>
     );

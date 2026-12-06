@@ -1,10 +1,6 @@
 .device {
   position: relative;
-  width: 414px;
-  height: 868px;
   box-sizing: border-box;
-  padding: 12px;
-  border-radius: 64px;
   background: #0a0e0c;
   box-shadow:
     inset 0 0 0 1.5px #2c3430,
@@ -17,9 +13,6 @@
 
 .screen {
   position: relative;
-  width: 390px;
-  height: 844px;
-  border-radius: 52px;
   overflow: hidden;
   background: #e8ecE4;
   isolation: isolate;
@@ -40,7 +33,6 @@
 .status {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 54px;
   padding: 0 30px 0 44px;
   display: flex;
   align-items: center;
@@ -85,4 +77,79 @@
 
 .home[data-tone='light'] {
   background: #ffffff;
+}
+
+/* iPhone SE: thin status bar, no cut-out */
+.status[data-kind='none'] {
+  padding: 0 8px 0 10px;
+}
+.status[data-kind='none'] .time {
+  font-size: 12.5px;
+  padding-top: 0;
+}
+.status[data-kind='none'] .icons {
+  gap: 4px;
+  padding-top: 0;
+  transform: scale(0.82);
+  transform-origin: right center;
+}
+
+/* Android: punch-hole camera, time on the left */
+.status[data-kind='punch'] {
+  padding: 0 20px 0 26px;
+}
+.status[data-kind='punch'] .time {
+  font-size: 14px;
+  padding-top: 0;
+}
+.status[data-kind='punch'] .icons {
+  padding-top: 0;
+}
+
+.punch {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px #0f1412;
+  z-index: 60;
+}
+
+.gesture {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 110px;
+  height: 4px;
+  margin-left: -55px;
+  border-radius: 2px;
+  background: #10261f;
+  opacity: 0.7;
+  z-index: 50;
+  pointer-events: none;
+}
+.gesture[data-tone='light'] {
+  background: #ffffff;
+}
+
+.homeButton {
+  position: absolute;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #2c3430;
+}
+.speaker {
+  position: absolute;
+  left: 50%;
+  width: 54px;
+  height: 6px;
+  margin-left: -27px;
+  border-radius: 3px;
+  background: #1b221f;
 }

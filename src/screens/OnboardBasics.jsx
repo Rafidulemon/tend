@@ -5,14 +5,18 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-OnboardBasics{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-OnboardBasics a{color:#10261F;text-decoration:none}\n.scr-OnboardBasics a:hover{color:#1D3B30}\n.scr-OnboardBasics .d{font-family:var(--font-display),sans-serif}\n.scr-OnboardBasics .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-OnboardBasics button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-OnboardBasics input{font:inherit;color:inherit}";
+const css = ".scr-OnboardBasics{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-OnboardBasics a{color:#10261F;text-decoration:none}\n.scr-OnboardBasics a:hover{color:#1D3B30}\n.scr-OnboardBasics .d{font-family:var(--font-display),sans-serif}\n.scr-OnboardBasics .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-OnboardBasics button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-OnboardBasics input{font:inherit;color:inherit}\n.scr-OnboardBasics input::placeholder{color:#5E6D66;font-weight:500}\n.scr-OnboardBasics .stp{margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.scr-OnboardBasics .opt{height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center}\n.scr-OnboardBasics .lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}";
 
 class OnboardBasicsScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
-    const g = st.g || 'f';
-    const months = st.months === undefined ? 44 : st.months;
-    const w = st.w === undefined ? 4.6 : st.w;
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = untouched form; loading = Sense detecting the breed from her photo; error = breed not recognised.
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    const g = st.g || (empty ? null : 'f');
+    const months = st.months === undefined ? (empty ? null : 44) : st.months;
+    const w = st.w === undefined ? (empty ? null : 4.6) : st.w;
     const seg = (k) => {
       const on = g === k;
       return {
@@ -22,28 +26,46 @@ class OnboardBasicsScreen extends React.Component {
         pick: () => this.setState({ g: k })
       };
     };
-    const yrs = Math.floor(months / 12);
-    const mos = months % 12;
+    const m0 = months === null ? 0 : months;
+    const w0 = w === null ? 4.0 : w;
+    const yrs = Math.floor(m0 / 12);
+    const mos = m0 % 12;
     const setMonths = (v) => this.setState({ months: Math.max(0, Math.min(359, v)) });
     const clampW = (v) => Math.max(0.1, Math.min(99.9, Math.round(v * 10) / 10));
+    let ctaHint = '';
+    if (empty) ctaHint = 'Add her name and breed to continue';
+    if (variant === 'error') ctaHint = 'Pick a breed to continue';
+    if (variant === 'loading') ctaHint = 'Sense needs a few seconds';
     return {
+      isEmpty: empty,
+      isLoading: variant === 'loading',
+      isError: variant === 'error',
+      nameVal: empty ? '' : 'Mishti',
+      breedKnown: variant === 'default',
+      breedPick: empty || variant === 'error',
+      breedCls: variant === 'error' ? 'pw-field-err' : '',
+      breedAria: variant === 'default' ? 'Breed: British Shorthair, detected from photo. Change' : 'Choose breed',
+      hasPhoto: !empty,
       female: seg('f'),
       male: seg('m'),
       unsure: seg('u'),
       age: {
-        y: String(yrs),
-        yUnit: yrs === 1 ? ' yr' : ' yrs',
-        m: String(mos),
-        decY: () => setMonths(months >= 12 ? months - 12 : months),
-        incY: () => setMonths(months + 12),
-        decM: () => setMonths(months - 1),
-        incM: () => setMonths(months + 1)
+        y: months === null ? '–' : String(yrs),
+        yUnit: months === null ? '' : (yrs === 1 ? ' yr' : ' yrs'),
+        m: months === null ? '–' : String(mos),
+        decY: () => setMonths(m0 >= 12 ? m0 - 12 : m0),
+        incY: () => setMonths(m0 + 12),
+        decM: () => setMonths(m0 - 1),
+        incM: () => setMonths(m0 + 1)
       },
       weight: {
-        val: w.toFixed(1),
-        dec: () => this.setState({ w: clampW(w - 0.1) }),
-        inc: () => this.setState({ w: clampW(w + 0.1) })
-      }
+        val: w === null ? '–' : w.toFixed(1),
+        dec: () => this.setState({ w: clampW(w0 - 0.1) }),
+        inc: () => this.setState({ w: clampW(w === null ? w0 : w0 + 0.1) })
+      },
+      ctaHint: ctaHint,
+      canGo: variant === 'default',
+      cantGo: variant !== 'default'
     };
   }
 
@@ -52,244 +74,340 @@ class OnboardBasicsScreen extends React.Component {
     return (
       <div className="scr scr-OnboardBasics">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "36px" }}>
-            <PLink to="Onboarding" style={{ display: "flex", alignItems: "center", gap: "4px", height: "36px", paddingRight: "8px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M15 5l-7 7 7 7"}></path>
-              </svg>
-              {"Back"}
-            </PLink>
-            {" "}
-            <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".08em" }}>
-              {"02 "}
-              <span style={{ color: "#4F5E57" }}>
-                {"/ 03"}
-              </span>
-            </span>
-          </div>
-          {" "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "6px", marginTop: "8px" }}>
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Category"}
-              </p>
-            </div>
-            {" "}
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase" }}>
-                {"Basics"}
-              </p>
-            </div>
-            {" "}
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Health"}
-              </p>
-            </div>
-          </div>
-          {" "}
-          <h1 className={"d"} style={{ margin: "22px 0 0", fontSize: "34px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
-            {"Tell us the basics"}
-          </h1>
-          {" "}
-          <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.4", color: "#4F5E57" }}>
-            {"Name and breed to start. The rest can wait."}
-          </p>
-          {" "}
-          <div style={{ marginTop: "18px", background: "#FFFFFF", borderRadius: "22px", padding: "0 16px" }}>
-            <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", height: "56px", borderBottom: "1px solid #E3E8DF" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Name"}
-              </span>
-              {" "}
-              <input type={"text"} defaultValue={"Mishti"} aria-required={"true"} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", padding: "0", textAlign: "right", fontSize: "16px", fontWeight: "600" }} />
-            </label>
-            {" "}
-            <button style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", height: "68px", textAlign: "right" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Breed"}
-              </span>
-              {" "}
-              <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}>
-                  <span style={{ fontSize: "15.5px", fontWeight: "600" }}>
-                    {"British Shorthair"}
-                  </span>
-                  {" "}
-                  <span style={{ height: "20px", padding: "0 8px", borderRadius: "10px", background: "#C3B4F4", color: "#10261F", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px" }}>
-                    <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                      <path d={"M12 21v-9"}></path>
-                      <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
-                      <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
-                    </svg>
-                    {"Detected from photo"}
-                  </span>
-                </span>
-                {" "}
-                <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M9 5l7 7-7 7"}></path>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <div style={{ flex: "none", padding: "2px 20px 0" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "36px" }}>
+              <PLink to="Onboarding" style={{ display: "flex", alignItems: "center", gap: "4px", height: "36px", paddingRight: "8px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
+                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <path d={"M15 5l-7 7 7 7"}></path>
                 </svg>
-              </span>
-            </button>
-          </div>
-          {" "}
-          <div role={"group"} aria-label={"Photo, optional"} style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "12px 12px 12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-            <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Photo"}
-              </span>
+                {"Back"}
+              </PLink>
               {" "}
-              <span className={"m"} style={{ height: "18px", padding: "0 7px", borderRadius: "9px", background: "#E8ECE4", fontSize: "9.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57", display: "inline-flex", alignItems: "center" }}>
-                {"Optional"}
-              </span>
-            </span>
-            {" "}
-            <button aria-label={"Change photo"} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <span style={{ fontSize: "13.5px", fontWeight: "600", color: "#4F5E57" }}>
-                {"Change"}
-              </span>
-              {" "}
-              <span style={{ position: "relative", width: "62px", height: "62px", flex: "none", display: "block" }}>
-                <img src={"/photos/pet-mishti.jpg"} alt={"Mishti, a grey British Shorthair"} style={{ width: "62px", height: "62px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
-                {" "}
-                <span style={{ position: "absolute", right: "-4px", bottom: "-2px", width: "26px", height: "26px", borderRadius: "50%", background: "#F3B33D", boxShadow: "0 0 0 3px #FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M4 8h3l2-2.5h6L17 8h3v11H4z"}></path>
-                    <circle cx={"12"} cy={"13"} r={"3.5"}></circle>
-                  </svg>
-                </span>
-              </span>
-            </button>
-          </div>
-          {" "}
-          <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 12px 0 16px" }}>
-            <div role={"group"} aria-label={"Age, optional"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "68px", borderBottom: "1px solid #E3E8DF" }}>
-              <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
-                <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                  {"Age"}
-                </span>
-                {" "}
-                <span className={"m"} style={{ height: "18px", padding: "0 7px", borderRadius: "9px", background: "#E8ECE4", fontSize: "9.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57", display: "inline-flex", alignItems: "center" }}>
-                  {"Optional"}
-                </span>
-              </span>
-              {" "}
-              <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <span style={{ height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "0 4px", display: "flex", alignItems: "center" }}>
-                  <button aria-label={"One year less"} onClick={v.age?.decY} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M5 12h14"}></path>
-                    </svg>
-                  </button>
-                  {" "}
-                  <span className={"d"} aria-live={"polite"} style={{ minWidth: "44px", textAlign: "center", fontSize: "16px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                    {v.age?.y}
-                    <span style={{ fontSize: "12px", fontWeight: "500" }}>
-                      {v.age?.yUnit}
-                    </span>
-                  </span>
-                  {" "}
-                  <button aria-label={"One year more"} onClick={v.age?.incY} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M12 5v14M5 12h14"}></path>
-                    </svg>
-                  </button>
-                </span>
-                {" "}
-                <span style={{ height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "0 4px", display: "flex", alignItems: "center" }}>
-                  <button aria-label={"One month less"} onClick={v.age?.decM} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M5 12h14"}></path>
-                    </svg>
-                  </button>
-                  {" "}
-                  <span className={"d"} aria-live={"polite"} style={{ minWidth: "44px", textAlign: "center", fontSize: "16px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                    {v.age?.m}
-                    <span style={{ fontSize: "12px", fontWeight: "500" }}>
-                      {" mo"}
-                    </span>
-                  </span>
-                  {" "}
-                  <button aria-label={"One month more"} onClick={v.age?.incM} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M12 5v14M5 12h14"}></path>
-                    </svg>
-                  </button>
+              <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".08em" }}>
+                {"02 "}
+                <span style={{ color: "#4F5E57" }}>
+                  {"/ 04"}
                 </span>
               </span>
             </div>
             {" "}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "66px", borderBottom: "1px solid #E3E8DF" }}>
-              <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
-                <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                  {"Gender"}
-                </span>
-                {" "}
-                <span className={"m"} style={{ height: "18px", padding: "0 7px", borderRadius: "9px", background: "#E8ECE4", fontSize: "9.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57", display: "inline-flex", alignItems: "center" }}>
-                  {"Optional"}
-                </span>
-              </span>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "6px", marginTop: "8px" }}>
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
+                <p className={"m stp"} style={{ color: "#4F5E57" }}>
+                  {"Category"}
+                </p>
+              </div>
               {" "}
-              <div role={"radiogroup"} aria-label={"Gender, optional"} style={{ width: "216px", height: "40px", borderRadius: "20px", background: "#E8ECE4", padding: "3px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
-                <button role={"radio"} aria-checked={v.female?.on} onClick={v.female?.pick} style={{ borderRadius: "17px", fontSize: "13.5px", fontWeight: "600", background: v.female?.bg, color: v.female?.fg, transition: "background .2s,color .2s" }}>
-                  {"Female"}
-                </button>
-                {" "}
-                <button role={"radio"} aria-checked={v.male?.on} onClick={v.male?.pick} style={{ borderRadius: "17px", fontSize: "13.5px", fontWeight: "600", background: v.male?.bg, color: v.male?.fg, transition: "background .2s,color .2s" }}>
-                  {"Male"}
-                </button>
-                {" "}
-                <button role={"radio"} aria-checked={v.unsure?.on} onClick={v.unsure?.pick} style={{ borderRadius: "17px", fontSize: "13.5px", fontWeight: "600", background: v.unsure?.bg, color: v.unsure?.fg, transition: "background .2s,color .2s" }}>
-                  {"Not sure"}
-                </button>
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
+                <p className={"m stp"}>
+                  {"Basics"}
+                </p>
+              </div>
+              {" "}
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
+                <p className={"m stp"} style={{ color: "#4F5E57" }}>
+                  {"Health"}
+                </p>
+              </div>
+              {" "}
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
+                <p className={"m stp"} style={{ color: "#4F5E57" }}>
+                  {"Rhythm"}
+                </p>
               </div>
             </div>
+          </div>
+          {" "}
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 16px" }}>
+            <h1 className={"d"} style={{ margin: "22px 0 0", fontSize: "34px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
+              {"Tell us the basics"}
+            </h1>
             {" "}
-            <div role={"group"} aria-label={"Weight, optional"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "68px" }}>
-              <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
-                <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                  {"Weight"}
+            <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.4", color: "#4F5E57" }}>
+              {"Name and breed to start. The rest can wait."}
+            </p>
+            {" "}
+            <div style={{ marginTop: "18px", background: "#FFFFFF", borderRadius: "22px", padding: "0 16px" }}>
+              <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", height: "56px", borderBottom: "1px solid #E3E8DF" }}>
+                <span className={"m lbl"}>
+                  {"Name"}
                 </span>
                 {" "}
-                <span className={"m"} style={{ height: "18px", padding: "0 7px", borderRadius: "9px", background: "#E8ECE4", fontSize: "9.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57", display: "inline-flex", alignItems: "center" }}>
+                <input type={"text"} defaultValue={v.nameVal} placeholder={"Her name"} aria-required={"true"} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", padding: "0", textAlign: "right", fontSize: "16px", fontWeight: "600" }} />
+              </label>
+              {" "}
+              <button aria-label={v.breedAria} className={v.breedCls} style={{ width: "calc(100% + 32px)", margin: "0 -16px", padding: "0 16px", boxSizing: "border-box", borderRadius: "0 0 22px 22px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", height: "68px", textAlign: "right" }}>
+                <span className={"m lbl"}>
+                  {"Breed"}
+                </span>
+                {" "}
+                <span style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: "0" }}>
+                  {(v.breedKnown) ? (
+                    <>
+                      <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px", minWidth: "0" }}>
+                        <span style={{ fontSize: "15.5px", fontWeight: "600" }}>
+                          {"British Shorthair"}
+                        </span>
+                        {" "}
+                        <span style={{ height: "20px", padding: "0 8px", borderRadius: "10px", background: "#C3B4F4", color: "#10261F", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center", gap: "4px" }}>
+                          <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M12 21v-9"}></path>
+                            <path d={"M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"}></path>
+                            <path d={"M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"}></path>
+                          </svg>
+                          {"Detected from photo"}
+                        </span>
+                      </span>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.isLoading) ? (
+                    <>
+                      <span aria-busy={"true"} aria-label={"Sense is detecting the breed from her photo"} style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "7px" }}>
+                        <span className={"sk-w"} style={{ width: "128px", height: "14px" }}></span>
+                        {" "}
+                        <span style={{ height: "20px", padding: "0 8px", borderRadius: "10px", background: "#ECE7FC", color: "#10261F", fontSize: "11px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
+                          <span className={"pw-spin"} style={{ width: "10px", height: "10px", borderWidth: "1.8px" }}></span>
+                          {"Sense is looking at the photo"}
+                        </span>
+                      </span>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.breedPick) ? (
+                    <>
+                      <span style={{ fontSize: "15.5px", fontWeight: "600", color: "#5E6D66" }}>
+                        {"Choose breed"}
+                      </span>
+                    </>
+                  ) : null}
+                  {" "}
+                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                    <path d={"M9 5l7 7-7 7"}></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            {" "}
+            {(v.isError) ? (
+              <>
+                <p className={"pw-err-text"} role={"alert"} style={{ alignItems: "flex-start", lineHeight: "1.35" }}>
+                  <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "2px" }}>
+                    <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                    <path d={"M12 7.5v5M12 16h.01"}></path>
+                  </svg>
+                  <span>
+                    {"Sense couldn’t tell her breed from this photo. Pick it from the list, or try a clearer photo."}
+                  </span>
+                </p>
+              </>
+            ) : null}
+            {" "}
+            <div role={"group"} aria-label={"Photo, optional"} style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "12px 12px 12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
+              <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
+                <span className={"m lbl"}>
+                  {"Photo"}
+                </span>
+                {" "}
+                <span className={"m opt"}>
                   {"Optional"}
                 </span>
               </span>
               {" "}
-              <span style={{ height: "42px", borderRadius: "21px", background: "#E8ECE4", padding: "0 4px", display: "flex", alignItems: "center" }}>
-                <button aria-label={"Decrease weight"} onClick={v.weight?.dec} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <path d={"M5 12h14"}></path>
-                  </svg>
-                </button>
-                {" "}
-                <span className={"d"} aria-live={"polite"} style={{ minWidth: "76px", textAlign: "center", fontSize: "22px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                  {v.weight?.val}
-                  <span style={{ fontSize: "13px", fontWeight: "500" }}>
-                    {" kg"}
+              {(v.hasPhoto) ? (
+                <>
+                  <button aria-label={"Change photo"} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <span style={{ fontSize: "13.5px", fontWeight: "600", color: "#4F5E57" }}>
+                      {"Change"}
+                    </span>
+                    {" "}
+                    <span style={{ position: "relative", width: "62px", height: "62px", flex: "none", display: "block" }}>
+                      <img src={"/photos/pet-mishti.jpg"} alt={"Mishti, a grey British Shorthair"} style={{ width: "62px", height: "62px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+                      {" "}
+                      <span style={{ position: "absolute", right: "-4px", bottom: "-2px", width: "26px", height: "26px", borderRadius: "50%", background: "#F3B33D", boxShadow: "0 0 0 3px #FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M4 8h3l2-2.5h6L17 8h3v11H4z"}></path>
+                          <circle cx={"12"} cy={"13"} r={"3.5"}></circle>
+                        </svg>
+                      </span>
+                    </span>
+                  </button>
+                </>
+              ) : null}
+              {" "}
+              {(v.isEmpty) ? (
+                <>
+                  <button aria-label={"Add a photo"} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <span style={{ fontSize: "13.5px", fontWeight: "600", color: "#4F5E57" }}>
+                      {"Add photo"}
+                    </span>
+                    {" "}
+                    <span style={{ width: "62px", height: "62px", flex: "none", boxSizing: "border-box", borderRadius: "50%", border: "1.5px dashed #8C9A93", color: "#4F5E57", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M4 8h3l2-2.5h6L17 8h3v11H4z"}></path>
+                        <circle cx={"12"} cy={"13"} r={"3.5"}></circle>
+                      </svg>
+                    </span>
+                  </button>
+                </>
+              ) : null}
+            </div>
+            {" "}
+            <div style={{ marginTop: "12px", background: "#FFFFFF", borderRadius: "22px", padding: "0 12px 0 16px" }}>
+              <div role={"group"} aria-label={"Age, optional"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "68px", borderBottom: "1px solid #E3E8DF" }}>
+                <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
+                  <span className={"m lbl"}>
+                    {"Age"}
+                  </span>
+                  {" "}
+                  <span className={"m opt"}>
+                    {"Optional"}
                   </span>
                 </span>
                 {" "}
-                <button aria-label={"Increase weight"} onClick={v.weight?.inc} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <path d={"M12 5v14M5 12h14"}></path>
-                  </svg>
-                </button>
-              </span>
+                <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "0 4px", display: "flex", alignItems: "center" }}>
+                    <button aria-label={"One year less"} onClick={v.age?.decY} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M5 12h14"}></path>
+                      </svg>
+                    </button>
+                    {" "}
+                    <span className={"d"} aria-live={"polite"} style={{ minWidth: "44px", textAlign: "center", fontSize: "16px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                      {v.age?.y}
+                      <span style={{ fontSize: "12px", fontWeight: "500" }}>
+                        {v.age?.yUnit}
+                      </span>
+                    </span>
+                    {" "}
+                    <button aria-label={"One year more"} onClick={v.age?.incY} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M12 5v14M5 12h14"}></path>
+                      </svg>
+                    </button>
+                  </span>
+                  {" "}
+                  <span style={{ height: "38px", borderRadius: "19px", background: "#E8ECE4", padding: "0 4px", display: "flex", alignItems: "center" }}>
+                    <button aria-label={"One month less"} onClick={v.age?.decM} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M5 12h14"}></path>
+                      </svg>
+                    </button>
+                    {" "}
+                    <span className={"d"} aria-live={"polite"} style={{ minWidth: "44px", textAlign: "center", fontSize: "16px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                      {v.age?.m}
+                      <span style={{ fontSize: "12px", fontWeight: "500" }}>
+                        {" mo"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button aria-label={"One month more"} onClick={v.age?.incM} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M12 5v14M5 12h14"}></path>
+                      </svg>
+                    </button>
+                  </span>
+                </span>
+              </div>
+              {" "}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "66px", borderBottom: "1px solid #E3E8DF" }}>
+                <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
+                  <span className={"m lbl"}>
+                    {"Gender"}
+                  </span>
+                  {" "}
+                  <span className={"m opt"}>
+                    {"Optional"}
+                  </span>
+                </span>
+                {" "}
+                <div role={"radiogroup"} aria-label={"Gender, optional"} style={{ flex: "0 1 216px", minWidth: "0", height: "40px", borderRadius: "20px", background: "#E8ECE4", padding: "3px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
+                  <button role={"radio"} aria-checked={v.female?.on} onClick={v.female?.pick} style={{ borderRadius: "17px", fontSize: "13.5px", fontWeight: "600", background: v.female?.bg, color: v.female?.fg, transition: "background .2s,color .2s" }}>
+                    {"Female"}
+                  </button>
+                  {" "}
+                  <button role={"radio"} aria-checked={v.male?.on} onClick={v.male?.pick} style={{ borderRadius: "17px", fontSize: "13.5px", fontWeight: "600", background: v.male?.bg, color: v.male?.fg, transition: "background .2s,color .2s" }}>
+                    {"Male"}
+                  </button>
+                  {" "}
+                  <button role={"radio"} aria-checked={v.unsure?.on} onClick={v.unsure?.pick} style={{ borderRadius: "17px", fontSize: "13.5px", fontWeight: "600", whiteSpace: "nowrap", background: v.unsure?.bg, color: v.unsure?.fg, transition: "background .2s,color .2s" }}>
+                    {"Not sure"}
+                  </button>
+                </div>
+              </div>
+              {" "}
+              <div role={"group"} aria-label={"Weight, optional"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", height: "68px" }}>
+                <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px" }}>
+                  <span className={"m lbl"}>
+                    {"Weight"}
+                  </span>
+                  {" "}
+                  <span className={"m opt"}>
+                    {"Optional"}
+                  </span>
+                </span>
+                {" "}
+                <span style={{ height: "42px", borderRadius: "21px", background: "#E8ECE4", padding: "0 4px", display: "flex", alignItems: "center" }}>
+                  <button aria-label={"Decrease weight"} onClick={v.weight?.dec} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                      <path d={"M5 12h14"}></path>
+                    </svg>
+                  </button>
+                  {" "}
+                  <span className={"d"} aria-live={"polite"} style={{ minWidth: "76px", textAlign: "center", fontSize: "22px", fontWeight: "700", letterSpacing: "-.03em" }}>
+                    {v.weight?.val}
+                    <span style={{ fontSize: "13px", fontWeight: "500" }}>
+                      {" kg"}
+                    </span>
+                  </span>
+                  {" "}
+                  <button aria-label={"Increase weight"} onClick={v.weight?.inc} style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                      <path d={"M12 5v14M5 12h14"}></path>
+                    </svg>
+                  </button>
+                </span>
+              </div>
             </div>
           </div>
           {" "}
-          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "30px" }}>
-            <PLink to="OnboardHealth" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
-              {"Continue"}
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 12h14M13 6l6 6-6 6"}></path>
-              </svg>
-            </PLink>
+          <div style={{ flex: "none", padding: "12px 20px max(12px, var(--safe-bottom, 34px))" }}>
+            {(v.ctaHint) ? (
+              <>
+                <p style={{ margin: "0 0 12px", textAlign: "center", fontSize: "12.5px", color: "#4F5E57" }}>
+                  {v.ctaHint}
+                </p>
+              </>
+            ) : null}
+            {" "}
+            {(v.canGo) ? (
+              <>
+                <PLink to="OnboardHealth" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+                  {"Continue"}
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                  </svg>
+                </PLink>
+              </>
+            ) : null}
+            {" "}
+            {(v.cantGo) ? (
+              <>
+                <button disabled={true} aria-disabled={"true"} style={{ width: "100%", height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px", cursor: "not-allowed" }}>
+                  {(v.isLoading) ? (
+                    <>
+                      <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                    </>
+                  ) : null}
+                  {"Continue"}
+                </button>
+              </>
+            ) : null}
           </div>
         </div>
       </div>

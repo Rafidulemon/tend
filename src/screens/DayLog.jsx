@@ -10,6 +10,11 @@ const css = ".scr-DayLog{margin:0;font-family:var(--font-sans),system-ui,sans-se
 class DayLogScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
     const f = st.f || 'all';
 
     const N = { name: 'Nusrat', n: true, a: false };
@@ -31,12 +36,15 @@ class DayLogScreen extends React.Component {
       const p = r[4];
       const isDone = k === 'done';
       const isMissed = k === 'missed';
+      // Error state: the 12:10 play log is still waiting to sync.
+      const unsynced = isError && r[0] === '12:00';
       return {
         t: r[0],
         task: r[1],
         sub: r[2],
         done: isDone,
         missed: isMissed,
+        unsynced: unsynced,
         later: k === 'next' || k === 'later',
         next: k === 'next',
         hasWho: !!p,
@@ -49,9 +57,9 @@ class DayLogScreen extends React.Component {
         icBg: isDone ? '#10261F' : (k === 'next' ? '#F3B33D' : '#FFFFFF'),
         icFg: isDone ? '#FFFFFF' : (k === 'next' ? '#10261F' : '#4F5E57'),
         icRing: isMissed ? 'inset 0 0 0 1.5px #C2441F' : (k === 'later' ? 'inset 0 0 0 1.5px #C9D2C5' : 'none'),
-        bg: isMissed ? '#FFFFFF' : 'transparent',
-        edge: isMissed ? 'inset 0 0 0 1.5px #C2441F' : 'none',
-        my: isMissed ? '3px' : '0px'
+        bg: isMissed || unsynced ? '#FFFFFF' : 'transparent',
+        edge: isMissed ? 'inset 0 0 0 1.5px #C2441F' : (unsynced ? 'inset 0 0 0 1.5px #F3B33D' : 'none'),
+        my: isMissed || unsynced ? '3px' : '0px'
       };
     });
 
@@ -71,7 +79,7 @@ class DayLogScreen extends React.Component {
       if (on && d[0] === 'later') { dot = 'transparent'; ring = 'inset 0 0 0 1.5px #FFFFFF'; }
       return {
         label: d[1],
-        n: COUNTS[d[0]],
+        n: isLoading ? '' : COUNTS[d[0]],
         on: on,
         bg: on ? '#10261F' : '#E8ECE4',
         fg: on ? '#FFFFFF' : '#10261F',
@@ -83,7 +91,25 @@ class DayLogScreen extends React.Component {
       };
     });
 
-    return { rows: rows, chips: chips, line: rows.length > 1 ? 1 : 0 };
+    return {
+      rows: rows,
+      chips: chips,
+      line: rows.length > 1 ? 1 : 0,
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showList: variant === 'default' || isError,
+      showChips: !isEmpty,
+      showLogBtn: !isEmpty,
+      hasKick: !isLoading,
+      kick: isEmpty ? 'nothing logged yet' : '4 of 8 done',
+      skRows: [
+        { a: '58%', b: '74%' }, { a: '44%', b: '62%' }, { a: '66%', b: '48%' },
+        { a: '40%', b: '70%' }, { a: '52%', b: '58%' }, { a: '48%', b: '66%' }
+      ],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 
   render() {
@@ -91,8 +117,8 @@ class DayLogScreen extends React.Component {
     return (
       <div className="scr scr-DayLog">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4" }}>
-          <div aria-hidden={"true"} style={{ position: "absolute", inset: "0", padding: "56px 20px 0", boxSizing: "border-box" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <div aria-hidden={"true"} style={{ position: "absolute", inset: "0", padding: "calc(var(--safe-top, 54px) + 2px) 20px 0", boxSizing: "border-box" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span style={{ width: "46px", height: "46px", borderRadius: "50%", overflow: "hidden", display: "block", boxShadow: "0 0 0 2px #E8ECE4,0 0 0 4px #10261F" }}>
@@ -128,157 +154,281 @@ class DayLogScreen extends React.Component {
           {" "}
           <PLink to="Today" aria-label={"Close and go back to Today"} style={{ position: "absolute", inset: "0", background: "rgba(16,38,31,.55)" }}></PLink>
           {" "}
-          <section role={"dialog"} aria-label={"Log for Saturday 28 November"} style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "680px", background: "#FFFFFF", borderRadius: "30px 30px 0 0", padding: "10px 20px 0", boxSizing: "border-box" }}>
-            <div style={{ width: "40px", height: "4px", borderRadius: "2px", background: "#C9D2C5", margin: "0 auto" }}></div>
-            {" "}
-            <div style={{ marginTop: "12px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span className={"m"} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "24px", height: "24px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
-                {"Mishti · 4 of 8 done"}
-              </span>
+          <section role={"dialog"} aria-label={"Log for Saturday 28 November"} style={{ position: "relative", flex: "none", marginTop: "auto", height: "680px", maxHeight: "calc(100% - 56px)", background: "#FFFFFF", borderRadius: "30px 30px 0 0", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+            <div style={{ flex: "none", padding: "10px 20px 0" }}>
+              <div style={{ width: "40px", height: "4px", borderRadius: "2px", background: "#C9D2C5", margin: "0 auto" }}></div>
               {" "}
-              <PLink to="Today" aria-label={"Close"} style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                  <path d={"M6 6l12 12M18 6L6 18"}></path>
-                </svg>
-              </PLink>
+              <div style={{ marginTop: "12px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                <span className={"m"} style={{ minWidth: "0", display: "flex", alignItems: "center", gap: "8px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57", whiteSpace: "nowrap" }}>
+                  <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "24px", height: "24px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+                  {"Mishti"}
+                  {(v.isLoading) ? (
+                    <>
+                      <span className={"sk-w"} style={{ width: "80px", height: "10px" }}></span>
+                    </>
+                  ) : null}
+                  {(v.hasKick) ? (
+                    <>
+                      <span>
+                        {"· "}{v.kick}
+                      </span>
+                    </>
+                  ) : null}
+                </span>
+                {" "}
+                <PLink to="Today" aria-label={"Close"} style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <path d={"M6 6l12 12M18 6L6 18"}></path>
+                  </svg>
+                </PLink>
+              </div>
+              {" "}
+              <h1 className={"d"} style={{ margin: "4px 0 0", fontSize: "30px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.035em" }}>
+                {"Log · Sat 28 Nov"}
+              </h1>
+              {" "}
+              {(v.showChips) ? (
+                <>
+                  <div data-scroll={""} role={"tablist"} aria-label={"Filter the log"} style={{ margin: "14px -20px 0", padding: "0 20px", display: "flex", gap: "6px", overflowX: "auto", overflowY: "hidden" }}>
+                    {(v.chips || []).map((_c, i0) => (
+                      <React.Fragment key={i0}>
+                        <button role={"tab"} aria-selected={_c?.on} onClick={_c?.pick} style={{ flex: "none", height: "34px", padding: "0 12px 0 11px", borderRadius: "17px", background: _c?.bg, color: _c?.fg, display: "flex", alignItems: "center", gap: "7px", fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", transition: "background .2s" }}>
+                          <span style={{ display: _c?.dd, width: "8px", height: "8px", borderRadius: "50%", background: _c?.dot, boxShadow: _c?.ring }}></span>
+                          {" "}
+                          <span>
+                            {_c?.label}
+                          </span>
+                          {" "}
+                          <span className={"m"} style={{ fontSize: "11px", fontWeight: "500", color: _c?.nc }}>
+                            {_c?.n}
+                          </span>
+                        </button>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </>
+              ) : null}
             </div>
             {" "}
-            <h1 className={"d"} style={{ margin: "4px 0 0", fontSize: "30px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.035em" }}>
-              {"Log · Sat 28 Nov"}
-            </h1>
-            {" "}
-            <div role={"tablist"} aria-label={"Filter the log"} style={{ marginTop: "14px", display: "flex", gap: "6px" }}>
-              {(v.chips || []).map((_c, i0) => (
-                <React.Fragment key={i0}>
-                  <button role={"tab"} aria-selected={_c?.on} onClick={_c?.pick} style={{ height: "34px", padding: "0 12px 0 11px", borderRadius: "17px", background: _c?.bg, color: _c?.fg, display: "flex", alignItems: "center", gap: "7px", fontSize: "13px", fontWeight: "600", transition: "background .2s" }}>
-                    <span style={{ display: _c?.dd, width: "8px", height: "8px", borderRadius: "50%", background: _c?.dot, boxShadow: _c?.ring }}></span>
+            <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 10px" }}>
+              {(v.isError) ? (
+                <>
+                  <div className={"pw-banner"} role={"alert"} style={{ marginTop: "10px" }}>
+                    <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#B23D1B"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                      <path d={"M12 3l9.5 16.5h-19z"}></path>
+                      <path d={"M12 10v4M12 17.5h.01"}></path>
+                    </svg>
                     {" "}
                     <span>
-                      {_c?.label}
+                      <b>
+                        {"Your 12:10 play log didn’t sync."}
+                      </b>
+                      {" It’s safe on this phone — Arif won’t see it until it does."}
                     </span>
                     {" "}
-                    <span className={"m"} style={{ fontSize: "11px", fontWeight: "500", color: _c?.nc }}>
-                      {_c?.n}
-                    </span>
-                  </button>
-                </React.Fragment>
-              ))}
-            </div>
-            {" "}
-            <div style={{ position: "relative", marginTop: "10px" }}>
-              <span aria-hidden={"true"} style={{ position: "absolute", left: "75px", top: "26px", bottom: "26px", width: "1.5px", background: "#E3E8DF", opacity: v.line }}></span>
+                    <button onClick={v.retry}>
+                      {v.retryLabel}
+                    </button>
+                  </div>
+                </>
+              ) : null}
               {" "}
-              <ol aria-label={"Time log"} style={{ position: "relative", listStyle: "none", margin: "0", padding: "0" }}>
-                {(v.rows || []).map((_r, i0) => (
-                  <React.Fragment key={i0}>
-                    <li style={{ display: "grid", gridTemplateColumns: "42px 28px minmax(0,1fr) auto", columnGap: "10px", alignItems: "center", height: "52px", margin: `${(_r?.my) ?? ""} 0`, padding: "0 10px", borderRadius: "16px", background: _r?.bg, boxShadow: _r?.edge }}>
-                      <span className={"m"} style={{ fontSize: "12.5px", color: _r?.tCol }}>
-                        {_r?.t}
-                      </span>
-                      {" "}
-                      <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: _r?.icBg, boxShadow: _r?.icRing, color: _r?.icFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        {(_r?.done) ? (
-                          <>
-                            <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-label={"Done"} role={"img"}>
-                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                            </svg>
-                          </>
-                        ) : null}
-                        {" "}
-                        {(_r?.missed) ? (
-                          <>
-                            <span role={"img"} aria-label={"Missed, sad cat"} style={{ fontSize: "16px", lineHeight: "1" }}>
-                              {"😿"}
-                            </span>
-                          </>
-                        ) : null}
-                        {" "}
-                        {(_r?.later) ? (
-                          <>
-                            <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-label={"Later"} role={"img"}>
-                              <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
-                              <path d={"M12 7.5V12l3 2"}></path>
-                            </svg>
-                          </>
-                        ) : null}
-                      </span>
-                      {" "}
-                      <span style={{ minWidth: "0" }}>
-                        <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.25" }}>
-                          <span>
-                            {_r?.task}
+              {(v.isLoading) ? (
+                <>
+                  <div aria-busy={"true"} aria-label={"Loading the day’s log"} style={{ marginTop: "10px" }}>
+                    {(v.skRows || []).map((_k, i0) => (
+                      <React.Fragment key={i0}>
+                        <div style={{ display: "grid", gridTemplateColumns: "42px 28px minmax(0,1fr) 54px", columnGap: "10px", alignItems: "center", height: "52px", padding: "0 10px" }}>
+                          <span className={"sk-w"} style={{ width: "36px", height: "10px" }}></span>
+                          {" "}
+                          <span className={"sk-w"} style={{ width: "28px", height: "28px", borderRadius: "50%" }}></span>
+                          {" "}
+                          <span style={{ display: "block", minWidth: "0" }}>
+                            <span className={"sk-w"} style={{ height: "12px", width: _k?.a }}></span>
+                            <span className={"sk-w"} style={{ height: "9px", width: _k?.b, marginTop: "7px" }}></span>
                           </span>
-                          {(_r?.next) ? (
-                            <>
-                              <span className={"m"} style={{ height: "18px", padding: "0 7px", borderRadius: "9px", background: "#FBE7BC", fontSize: "10px", fontWeight: "500", letterSpacing: ".04em", display: "flex", alignItems: "center" }}>
-                                {"Next"}
+                          {" "}
+                          <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "6px" }}>
+                            <span className={"sk-w"} style={{ width: "24px", height: "24px", borderRadius: "50%" }}></span>
+                          </span>
+                        </div>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+              {" "}
+              {(v.isEmpty) ? (
+                <>
+                  <div className={"st"} style={{ paddingTop: "44px" }}>
+                    <span className={"st-ic care"}>
+                      <svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z"}></path>
+                        <path d={"M9 8h6M9 12h6M9 16h3"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <h2 className={"st-t"}>
+                      {"Nothing logged yet today"}
+                    </h2>
+                    {" "}
+                    <p className={"st-b"}>
+                      {"Tap a task when it’s done, or log anything else — water, litter, a walk. Arif’s logs land here too."}
+                    </p>
+                    {" "}
+                    <PLink to="QuickLog" className={"st-btn"}>
+                      {"Log something"}
+                    </PLink>
+                    {" "}
+                    <PLink to="Routine" className={"st-btn2"}>
+                      {"See today’s routine"}
+                    </PLink>
+                  </div>
+                </>
+              ) : null}
+              {" "}
+              {(v.showList) ? (
+                <>
+                  <div style={{ position: "relative", marginTop: "10px" }}>
+                    <span aria-hidden={"true"} style={{ position: "absolute", left: "75px", top: "26px", bottom: "26px", width: "1.5px", background: "#E3E8DF", opacity: v.line }}></span>
+                    {" "}
+                    <ol aria-label={"Time log"} style={{ position: "relative", listStyle: "none", margin: "0", padding: "0" }}>
+                      {(v.rows || []).map((_r, i0) => (
+                        <React.Fragment key={i0}>
+                          <li style={{ display: "grid", gridTemplateColumns: "42px 28px minmax(0,1fr) auto", columnGap: "10px", alignItems: "center", height: "52px", margin: `${(_r?.my) ?? ""} 0`, padding: "0 10px", borderRadius: "16px", background: _r?.bg, boxShadow: _r?.edge }}>
+                            <span className={"m"} style={{ fontSize: "12.5px", color: _r?.tCol }}>
+                              {_r?.t}
+                            </span>
+                            {" "}
+                            <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: _r?.icBg, boxShadow: _r?.icRing, color: _r?.icFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                              {(_r?.done) ? (
+                                <>
+                                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-label={"Done"} role={"img"}>
+                                    <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                                  </svg>
+                                </>
+                              ) : null}
+                              {" "}
+                              {(_r?.missed) ? (
+                                <>
+                                  <span role={"img"} aria-label={"Missed, sad cat"} style={{ fontSize: "16px", lineHeight: "1" }}>
+                                    {"😿"}
+                                  </span>
+                                </>
+                              ) : null}
+                              {" "}
+                              {(_r?.later) ? (
+                                <>
+                                  <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-label={"Later"} role={"img"}>
+                                    <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
+                                    <path d={"M12 7.5V12l3 2"}></path>
+                                  </svg>
+                                </>
+                              ) : null}
+                            </span>
+                            {" "}
+                            <span style={{ minWidth: "0" }}>
+                              <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14.5px", fontWeight: "600", lineHeight: "1.25" }}>
+                                <span style={{ minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                  {_r?.task}
+                                </span>
+                                {(_r?.next) ? (
+                                  <>
+                                    <span className={"m"} style={{ flex: "none", height: "18px", padding: "0 7px", borderRadius: "9px", background: "#FBE7BC", fontSize: "10px", fontWeight: "500", letterSpacing: ".04em", display: "flex", alignItems: "center" }}>
+                                      {"Next"}
+                                    </span>
+                                  </>
+                                ) : null}
                               </span>
-                            </>
-                          ) : null}
-                        </span>
-                        {" "}
-                        <span style={{ display: "block", marginTop: "1px", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                          {(_r?.missed) ? (
-                            <>
-                              <strong style={{ color: "#C2441F", fontWeight: "600" }}>
-                                {"Missed"}
-                              </strong>
-                              {" · "}
-                            </>
-                          ) : null}
-                          {_r?.sub}
-                        </span>
-                      </span>
-                      {" "}
-                      <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
-                        {(_r?.missed) ? (
-                          <>
-                            <PLink to="LogMeal" style={{ height: "30px", padding: "0 12px 0 10px", borderRadius: "15px", background: "#10261F", color: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "5px" }}>
-                              <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} aria-hidden={"true"}>
-                                <path d={"M12 5v14M5 12h14"}></path>
-                              </svg>
-                              {"Log now"}
-                            </PLink>
-                          </>
-                        ) : null}
-                        {" "}
-                        {(_r?.hasWho) ? (
-                          <>
-                            <span title={_r?.whoTip} style={{ display: "flex", alignItems: "center", gap: "6px", opacity: _r?.whoOp }}>
-                              {(_r?.byN) ? (
-                                <>
-                                  <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "24px", height: "24px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
-                                </>
-                              ) : null}
                               {" "}
-                              {(_r?.byA) ? (
-                                <>
-                                  <img src={"/photos/member-arif.jpg"} alt={""} style={{ width: "24px", height: "24px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
-                                </>
-                              ) : null}
-                              {" "}
-                              <span style={{ fontSize: "12.5px", fontWeight: "600" }}>
-                                {_r?.who}
+                              <span style={{ display: "block", marginTop: "1px", fontSize: "12px", color: "#4F5E57", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                {(_r?.missed) ? (
+                                  <>
+                                    <strong style={{ color: "#C2441F", fontWeight: "600" }}>
+                                      {"Missed"}
+                                    </strong>
+                                    {" · "}
+                                  </>
+                                ) : null}
+                                {(_r?.unsynced) ? (
+                                  <>
+                                    <strong style={{ color: "#B23D1B", fontWeight: "600" }}>
+                                      {"Not synced"}
+                                    </strong>
+                                    {" · "}
+                                  </>
+                                ) : null}
+                                {_r?.sub}
                               </span>
                             </span>
-                          </>
-                        ) : null}
-                      </span>
-                    </li>
-                  </React.Fragment>
-                ))}
-              </ol>
+                            {" "}
+                            <span style={{ display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+                              {(_r?.missed) ? (
+                                <>
+                                  <PLink to="QuickLog" style={{ height: "30px", padding: "0 12px 0 10px", borderRadius: "15px", background: "#10261F", color: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "5px", whiteSpace: "nowrap" }}>
+                                    <svg width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} aria-hidden={"true"}>
+                                      <path d={"M12 5v14M5 12h14"}></path>
+                                    </svg>
+                                    {"Log now"}
+                                  </PLink>
+                                </>
+                              ) : null}
+                              {" "}
+                              {(_r?.hasWho) ? (
+                                <>
+                                  <span title={_r?.whoTip} style={{ display: "flex", alignItems: "center", gap: "6px", opacity: _r?.whoOp }}>
+                                    {(_r?.byN) ? (
+                                      <>
+                                        <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "24px", height: "24px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                                      </>
+                                    ) : null}
+                                    {" "}
+                                    {(_r?.byA) ? (
+                                      <>
+                                        <img src={"/photos/member-arif.jpg"} alt={""} style={{ width: "24px", height: "24px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+                                      </>
+                                    ) : null}
+                                    {" "}
+                                    <span style={{ fontSize: "12.5px", fontWeight: "600" }}>
+                                      {_r?.who}
+                                    </span>
+                                  </span>
+                                </>
+                              ) : null}
+                            </span>
+                          </li>
+                        </React.Fragment>
+                      ))}
+                    </ol>
+                  </div>
+                </>
+              ) : null}
             </div>
             {" "}
-            <PLink to="AddRoutine" style={{ position: "absolute", left: "20px", right: "20px", bottom: "30px", height: "52px", borderRadius: "26px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "16px", fontWeight: "650", boxShadow: "0 10px 22px rgba(176,120,20,.24)" }}>
-              <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#10261F", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} aria-hidden={"true"}>
-                  <path d={"M12 5v14M5 12h14"}></path>
-                </svg>
-              </span>
-              {"Add routine"}
-            </PLink>
+            <div style={{ flex: "none", display: "flex", gap: "8px", boxSizing: "border-box", padding: "10px 20px max(12px, calc(var(--safe-bottom, 34px) - 4px))" }}>
+              {(v.showLogBtn) ? (
+                <>
+                  <PLink to="QuickLog" style={{ flex: "1 1 0", minWidth: "0", height: "52px", borderRadius: "26px", background: "#E8ECE4", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", padding: "0 4px", boxSizing: "border-box", fontSize: "14.5px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                    <svg width={"17"} height={"17"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none" }}>
+                      <path d={"M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"}></path>
+                      <path d={"M13.5 7.3l3.2 3.2"}></path>
+                    </svg>
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {"Log something else"}
+                    </span>
+                  </PLink>
+                </>
+              ) : null}
+              {" "}
+              <PLink to="AddRoutine" style={{ flex: "1 1 0", minWidth: "0", height: "52px", borderRadius: "26px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", fontSize: "16px", fontWeight: "650", whiteSpace: "nowrap", boxShadow: "0 10px 22px rgba(176,120,20,.24)" }}>
+                <span style={{ width: "28px", height: "28px", flex: "none", borderRadius: "50%", background: "#10261F", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <path d={"M12 5v14M5 12h14"}></path>
+                  </svg>
+                </span>
+                {"Add routine"}
+              </PLink>
+            </div>
           </section>
         </div>
       </div>

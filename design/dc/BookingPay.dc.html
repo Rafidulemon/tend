@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review and pay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+dd{margin:0}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="VetProfile.dc.html" aria-label="Back to Dr. Farhana’s times" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="margin:0;min-width:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Review and pay</h1>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:12px 16px 16px">
+
+    <sc-if value="{{ isError }}">
+      <div class="pw-banner" role="alert" style="margin-bottom:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>Payment didn’t go through.</b> It was cancelled in bKash before you approved it. No money was taken, and your slot is still held. Try again or pick another method.</span>
+      </div>
+    </sc-if>
+
+    <p role="timer" aria-label="{{ holdAria }}" style="margin:0;min-height:38px;padding:0 14px;box-sizing:border-box;border-radius:19px;background:#FBE7BC;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9.5V13l2.5 1.5M9.5 3h5"></path></svg>
+      <span style="flex:1;min-width:0">{{ holdText }} <span class="m" style="font-weight:500">{{ holdTime }}</span></span>
+      <span style="font-size:12px;font-weight:500;color:#4F5E57;white-space:nowrap">{{ holdNote }}</span>
+    </p>
+
+    <section style="margin-top:10px;background:#FFFFFF;border-radius:24px;padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Dr. Farhana Rahman" style="width:52px;height:52px;flex:none;border-radius:16px;object-fit:cover;object-position:50% 15%;display:block">
+        <span style="flex:1;min-width:0">
+          <span style="display:flex;align-items:center;gap:5px;font-size:16px;font-weight:600"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Farhana Rahman</span><svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span style="display:block;font-size:13px;color:#4F5E57;margin-top:1px">Clinic visit · feline medicine</span>
+        </span>
+        <a href="VetProfile.dc.html" style="flex:none;height:44px;display:flex;align-items:center;padding:0 2px 0 8px;font-size:13.5px;font-weight:600;color:#4F5E57;text-decoration:underline;text-underline-offset:2px">Change</a>
+      </div>
+      <dl style="margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;column-gap:12px">
+        <div><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">When</dt><dd class="d" style="margin-top:2px;font-size:19px;font-weight:700;letter-spacing:-.02em">Sat 5 Dec</dd></div>
+        <div><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Time</dt><dd class="m" style="margin-top:2px;font-size:19px;font-weight:500">10:30</dd></div>
+        <div style="grid-column:1 / -1"><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Where</dt><dd style="margin-top:2px;font-size:14.5px;font-weight:500">Pawly Partner Clinic, Road 27, Dhanmondi</dd></div>
+        <div style="grid-column:1 / -1"><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">For</dt><dd style="margin-top:3px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:24px;height:24px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block"><span style="min-width:0">Mishti · Rabies booster + check-up</span></dd></div>
+      </dl>
+    </section>
+
+    <button role="switch" aria-checked="{{ share }}" onClick="{{ toggleShare }}" style="margin-top:10px;width:100%;min-height:64px;box-sizing:border-box;background:#FFFFFF;border-radius:22px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;text-align:left">
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:15px;font-weight:600">Share Mishti’s passport</span>
+        <span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57;margin-top:2px">{{ shareSub }}</span>
+      </span>
+      <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ swBg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ swX }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+    </button>
+
+    <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+      <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M9.5 14.5l2 2 3.5-3.5"></path></svg></span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:15px;font-weight:600">Free cancellation until Fri 4 Dec 22:30</span>
+        <span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57;margin-top:2px">Full refund to the way you paid. After that, you can still move it once for free.</span>
+      </span>
+    </div>
+
+    <div style="margin:18px 4px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">Pay with</h2>
+      <sc-if value="{{ needMethod }}"><span style="font-size:12.5px;color:#4F5E57">Pick one to continue</span></sc-if>
+    </div>
+    <div role="radiogroup" aria-label="Payment method" style="background:#FFFFFF;border-radius:22px;padding:4px">
+      <button role="radio" aria-checked="{{ bk.on }}" onClick="{{ bk.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:10px 12px;border-radius:18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ bk.ring }}">
+        <span aria-hidden="true" class="m" style="width:40px;height:40px;flex:none;border-radius:12px;background:#F8E1D8;color:#B23D1B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">bK</span>
+        <span style="flex:1;min-width:0">
+          <span style="display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600">bKash<sc-if value="{{ bkSaved }}"><span class="m" style="height:18px;padding:0 6px;border-radius:9px;background:#E8ECE4;font-size:10px;font-weight:500;letter-spacing:.06em;display:inline-flex;align-items:center;color:#4F5E57">SAVED</span></sc-if></span>
+          <span class="m" style="display:block;font-size:12px;color:#4F5E57;margin-top:2px">{{ bkSub }}</span>
+          <sc-if value="{{ bkFailed }}"><span class="pw-err-text" style="margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Cancelled in bKash at 17:51</span></sc-if>
+        </span>
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:{{ bk.dot }}"></span>
+      </button>
+      <div style="height:1px;background:#E3E8DF;margin:0 12px"></div>
+      <button role="radio" aria-checked="{{ ng.on }}" onClick="{{ ng.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:10px 12px;border-radius:18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ ng.ring }}">
+        <span aria-hidden="true" class="m" style="width:40px;height:40px;flex:none;border-radius:12px;background:#FBE7BC;color:#10261F;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">N</span>
+        <span style="flex:1;min-width:0">
+          <span style="display:block;font-size:15px;font-weight:600">Nagad</span>
+          <span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:2px">Approve in your Nagad app</span>
+        </span>
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:{{ ng.dot }}"></span>
+      </button>
+      <div style="height:1px;background:#E3E8DF;margin:0 12px"></div>
+      <button role="radio" aria-checked="{{ cd.on }}" onClick="{{ cd.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:10px 12px;border-radius:18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ cd.ring }}">
+        <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg></span>
+        <span style="flex:1;min-width:0">
+          <span style="display:block;font-size:15px;font-weight:600">Card</span>
+          <span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:2px">Visa, Mastercard, Amex · SSLCommerz</span>
+        </span>
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:{{ cd.dot }}"></span>
+      </button>
+    </div>
+
+    <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:28px;font-size:14px;gap:10px"><span style="color:#4F5E57">Clinic visit fee</span><span class="m">৳1,200</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:28px;font-size:14px;gap:10px"><span style="color:#4F5E57">Rabies vaccine</span><span style="color:#4F5E57">Paid at the clinic</span></div>
+      <div style="margin-top:8px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:600">Total now</span><span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em">৳1,200</span></div>
+    </section>
+    <p style="margin:10px 8px 0;text-align:center;font-size:12px;line-height:1.4;color:#4F5E57">You approve the payment in {{ methodName }}. Pawly never sees your PIN or card number.</p>
+  </div>
+
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ canPay }}">
+    <a href="Booked.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>{{ payLabel }}</a>
+    </sc-if>
+    <sc-if value="{{ cantPay }}">
+    <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ payLabel }}</span>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isLoading }}">
+  <div style="position:absolute;inset:0;z-index:20;background:rgba(11,26,21,.45);display:flex;flex-direction:column;justify-content:flex-end">
+    <section role="dialog" aria-modal="true" aria-labelledby="pay-wait-title" aria-busy="true" style="background:#FFFFFF;border-radius:28px 28px 0 0;padding:10px 20px max(16px, var(--safe-bottom, 34px));box-shadow:0 -10px 30px rgba(16,38,31,.2)">
+      <span aria-hidden="true" style="display:block;width:40px;height:5px;border-radius:3px;background:#C9D2C5;margin:0 auto"></span>
+      <div class="st" aria-live="polite" style="padding:22px 4px 4px">
+        <span class="st-ic care"><span class="pw-spin" style="width:30px;height:30px;border-width:3px"></span></span>
+        <h2 class="st-t" id="pay-wait-title">Waiting for bKash to confirm</h2>
+        <p class="st-b">Approve <b style="color:#10261F">৳1,200</b> in the bKash app. Please don’t close Pawly — this can take up to a minute.</p>
+        <p class="m" style="margin:14px 0 0;height:30px;padding:0 12px;border-radius:15px;background:#FBE7BC;display:inline-flex;align-items:center;gap:6px;font-size:12px">Slot held for 9:41</p>
+        <button class="st-btn2" onClick="{{ reopen }}" style="margin-top:16px">{{ reopenLabel }}</button>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    // Empty = no saved payment method yet, so nothing is preselected and Pay waits for a choice.
+    const isEmpty = variant === 'empty';
+    const method = st.method !== undefined ? st.method : (isEmpty ? null : 'bkash');
+    const share = st.share === undefined ? true : st.share;
+    const radio = (k) => {
+      const on = method === k;
+      const failed = isError && k === 'bkash' && on;
+      return {
+        on: on,
+        ring: failed ? 'inset 0 0 0 1.5px #C2441F' : (on ? 'inset 0 0 0 1.5px #10261F' : 'none'),
+        dot: on ? 'inset 0 0 0 7px #10261F' : 'inset 0 0 0 1.5px #8C9A93',
+        pick: () => this.setState({ method: k })
+      };
+    };
+    const names = { bkash: 'bKash', nagad: 'Nagad', card: 'your card' };
+    let payLabel = 'Choose a payment method';
+    if (method === 'bkash') payLabel = isError ? 'Try bKash again · ৳1,200' : 'Pay ৳1,200 with bKash';
+    if (method === 'nagad') payLabel = 'Pay ৳1,200 with Nagad';
+    if (method === 'card') payLabel = 'Pay ৳1,200 by card';
+    if (isLoading) payLabel = 'Waiting for bKash…';
+    const canPay = !isLoading && !!method;
+    return {
+      isLoading: isLoading,
+      isError: isError,
+      needMethod: !method,
+      bk: radio('bkash'),
+      ng: radio('nagad'),
+      cd: radio('card'),
+      bkSaved: !isEmpty,
+      bkSub: isEmpty ? 'Link your bKash wallet' : '017•• •••482',
+      bkFailed: isError && method === 'bkash',
+      methodName: method ? names[method] : 'bKash, Nagad or your bank',
+      holdText: isError ? 'Slot still held for' : 'Slot held for',
+      holdTime: isError ? '7:12' : '9:41',
+      holdNote: isError ? 'Then it’s released' : 'No one else can book it',
+      holdAria: isError ? 'Slot still held for 7 minutes 12 seconds' : 'Slot held for 9 minutes 41 seconds',
+      share: share,
+      toggleShare: () => this.setState({ share: !share }),
+      shareSub: share ? 'Vaccines, allergy (chicken protein), weight and microchip — only with Dr. Farhana' : 'Off — Dr. Farhana sees only the booking',
+      swBg: share ? '#2F5A47' : '#C9D2C5',
+      swX: share ? '23px' : '3px',
+      payLabel: payLabel,
+      canPay: canPay,
+      cantPay: !canPay,
+      reopenLabel: st.reopened ? 'Opening bKash…' : 'Open bKash again',
+      reopen: () => this.setState({ reopened: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

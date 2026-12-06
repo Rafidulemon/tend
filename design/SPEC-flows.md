@@ -50,7 +50,7 @@ design tool is the designer's choice, so the flows are built as code, not in Fig
 - **Seller:** Paws & Claws Pet Shop, Dhanmondi (owner Kamrul Hasan) · trade licence TRAD/DNCC/045812/2026 · payout to bKash
   merchant or bank. Products e.g. "Whiskas Adult Ocean Fish 1.2 kg — ৳1,250", "Enzymatic Dental Gel 70 g — ৳890".
 - **Admin:** Sharmin Akter (operations), Rakib Ahmed (finance) on the Pawly Admin Panel.
-- **Money:** consult fee ৳800 (chat), clinic visit ৳1,200. Pawly Plus ৳499/mo or ৳4,990/yr (15-day free trial, all features).
+- **Money:** consult fee ৳800 (chat), clinic visit ৳1,200. Pet Plus ৳499/mo or ৳4,990/yr (15-day free trial, all features; Free is the other plan).
   Payment methods: bKash, Nagad (tokenised), card via SSLCommerz, cash on delivery for shop orders. Courier: Pawly Express.
   Commission and payout schedule are not decided yet (ask!).
 

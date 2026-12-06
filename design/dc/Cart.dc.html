@@ -19,13 +19,57 @@ input{font:inherit;color:inherit}
 input::placeholder{color:#5E6D66}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 16px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <header style="display:flex;align-items:center;gap:12px;height:46px">
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
     <a href="Shop.dc.html" aria-label="Back to shop" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
     <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Bag</h1>
-    <span class="m" style="margin-top:8px;font-size:12px;color:#4F5E57">· {{ count }} items</span>
+    <sc-if value="{{ hasItems }}"><span class="m" style="margin-top:8px;font-size:12px;color:#4F5E57">· {{ count }} items</span></sc-if>
   </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your bag" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ skRows }}" as="r">
+        <div style="background:#FFFFFF;border-radius:22px;padding:10px;display:flex;gap:12px">
+          <span class="sk-w" style="width:76px;height:76px;border-radius:16px;flex:none"></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0">
+            <span style="display:block"><span class="sk-w" style="height:13px;width:{{ r }}"></span><span class="sk-w" style="height:18px;width:76px;margin-top:8px;border-radius:9px"></span></span>
+            <span style="display:flex;justify-content:space-between;align-items:center"><span class="sk-w" style="height:13px;width:58px"></span><span class="sk-w" style="height:34px;width:100px;border-radius:17px"></span></span>
+          </span>
+        </div>
+      </sc-for>
+      <div style="background:#FFFFFF;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <span style="display:flex;justify-content:space-between"><span class="sk-w" style="height:12px;width:70px"></span><span class="sk-w" style="height:12px;width:56px"></span></span>
+        <span style="display:flex;justify-content:space-between"><span class="sk-w" style="height:12px;width:120px"></span><span class="sk-w" style="height:12px;width:64px"></span></span>
+        <span style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #E3E8DF"><span class="sk-w" style="height:14px;width:44px"></span><span class="sk-w" style="height:20px;width:84px"></span></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:56px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></span>
+      <h2 class="st-t">Your bag is empty</h2>
+      <p class="st-b">Food, treats and medicine that fit Mishti, Lalu and Tia — delivered in Dhaka by Pawly Express.</p>
+      <a href="Shop.dc.html" class="st-btn">Browse the shop</a>
+    </div>
+    <a href="Product.dc.html" style="margin-top:4px;background:#FFFFFF;border-radius:22px;padding:10px;display:flex;gap:12px;align-items:center">
+      <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:56px;height:56px;border-radius:14px;object-fit:cover;display:block;flex:none">
+      <span style="flex:1;min-width:0"><span class="m" style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#C2441F">Running low</span><span style="display:block;font-size:14.5px;font-weight:600;margin-top:2px">Salmon &amp; Pea Dry · 2 kg</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">About 6 days left for Mishti</span></span>
+      <span style="height:36px;padding:0 14px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;flex:none">Reorder</span>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>1 item is out of stock.</b> We left it out of your total. Remove it or save it for later.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasItems }}">
 
   <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
     <div style="background:#FFFFFF;border-radius:22px;padding:10px;display:flex;gap:12px">
@@ -64,20 +108,23 @@ input::placeholder{color:#5E6D66}
       </div>
     </div>
 
-    <div style="background:#FFFFFF;border-radius:22px;padding:10px;display:flex;gap:12px">
+    <div style="background:#FFFFFF;border-radius:22px;padding:10px;display:flex;gap:12px;box-shadow:{{ cRing }}">
       <img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="Cat on a cactus scratching post" style="width:76px;height:76px;border-radius:16px;object-fit:cover;display:block;flex:none">
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between">
         <div>
           <p style="margin:0;font-size:14.5px;font-weight:600;line-height:1.25">Cactus Scratching Post</p>
-          <p style="margin:4px 0 0;display:flex;align-items:center;gap:6px"><span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">For Mishti</span><span class="m" style="font-size:10.5px;color:#4F5E57">72 cm · sisal</span></p>
+          <sc-if value="{{ cOk }}"><p style="margin:4px 0 0;display:flex;align-items:center;gap:6px"><span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">For Mishti</span><span class="m" style="font-size:10.5px;color:#4F5E57">72 cm · sisal</span></p></sc-if><sc-if value="{{ cOut }}"><p class="pw-err-text" style="margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Out of stock at Paws &amp; Claws</p></sc-if>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
-          <span class="m" style="font-size:14px;font-weight:500">{{ c.line }}</span>
+          <span class="m" style="font-size:14px;font-weight:500;color:{{ cPriceColor }};text-decoration:{{ cPriceLine }}">{{ c.line }}</span>
+          <sc-if value="{{ cOut }}"><button style="height:36px;padding:0 14px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600">Remove</button></sc-if>
+          <sc-if value="{{ cOk }}">
           <div style="display:flex;align-items:center;height:36px;border-radius:18px;box-shadow:inset 0 0 0 1px #C9D2C5">
             <button aria-label="One less scratching post" onClick="{{ c.dec }}" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
             <span class="m" style="min-width:18px;text-align:center;font-size:13px">{{ c.q }}</span>
             <button aria-label="One more scratching post" onClick="{{ c.inc }}" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
           </div>
+          </sc-if>
         </div>
       </div>
     </div>
@@ -85,7 +132,7 @@ input::placeholder{color:#5E6D66}
 
   <div style="margin-top:10px;height:44px;border-radius:16px;background:#FBE7BC;display:flex;align-items:center;gap:10px;padding:0 14px">
     <span class="m" style="font-size:10px;letter-spacing:.1em;padding:3px 7px;border-radius:8px;background:#10261F;color:#F3B33D">PLUS</span>
-    <span style="font-size:13.5px;font-weight:600">Plus saved you <span class="m" style="font-weight:500">{{ saved }}</span> on this order</span>
+    <span style="font-size:13.5px;font-weight:600">Pet Plus saved you <span class="m" style="font-weight:500">{{ saved }}</span> on this order</span>
   </div>
 
   <label style="margin-top:10px;height:48px;border-radius:24px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 6px 0 16px">
@@ -100,15 +147,28 @@ input::placeholder{color:#5E6D66}
     <div style="margin-top:8px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:600">Total</span><span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em">{{ total }}</span></div>
   </section>
 
-  <div style="position:absolute;left:0;right:0;bottom:0;height:102px;background:#E8ECE4;box-sizing:border-box;padding:14px 16px 0">
-    <a href="Checkout.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">Checkout · <span class="m" style="font-weight:500">{{ total }}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </sc-if>
   </div>
+
+  <sc-if value="{{ showDock }}">
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ canPay }}">
+    <a href="Checkout.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">{{ payLabel }} · <span class="m" style="font-weight:500">{{ total }}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+    <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><span class="pw-spin" style="width:16px;height:16px"></span>Checkout</span>
+    </sc-if>
+  </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const out = variant === 'error';
     const q = { a: st.qa || 1, b: st.qb || 1, c: st.qc || 1 };
     const P = { a: { p: 2205, w: 2450 }, b: { p: 765, w: 850 }, c: { p: 1950, w: 1950 } };
     const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
@@ -119,15 +179,28 @@ class Component extends DCLogic {
       inc: () => this.setState({ ['q' + k]: q[k] + 1 }),
       dec: () => this.setState({ ['q' + k]: Math.max(1, q[k] - 1) })
     });
-    const subtotal = P.a.p * q.a + P.b.p * q.b + P.c.p * q.c;
+    const subtotal = P.a.p * q.a + P.b.p * q.b + (out ? 0 : P.c.p * q.c);
     const saved = (P.a.w - P.a.p) * q.a + (P.b.w - P.b.p) * q.b;
     const fee = subtotal >= 1500 ? 0 : 60;
     return {
       a: item('a'), b: item('b'), c: item('c'),
       count: q.a + q.b + q.c,
+      isLoading: variant === 'loading',
+      isEmpty: variant === 'empty',
+      isError: out,
+      hasItems: variant === 'default' || out,
+      showDock: variant !== 'empty',
+      canPay: variant === 'default' || out,
+      payLabel: out ? 'Checkout 2 items' : 'Checkout',
+      cOk: !out,
+      cOut: out,
+      cRing: out ? 'inset 0 0 0 1.5px #C2441F' : 'none',
+      cPriceColor: out ? '#74827B' : '#10261F',
+      cPriceLine: out ? 'line-through' : 'none',
+      skRows: ['72%', '64%', '58%'],
       subtotal: fmt(subtotal),
       saved: fmt(saved),
-      delivery: fee === 0 ? 'Free (Plus)' : fmt(fee),
+      delivery: fee === 0 ? 'Free (Pet Plus)' : fmt(fee),
       total: fmt(subtotal + fee)
     };
   }

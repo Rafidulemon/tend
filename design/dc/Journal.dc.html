@@ -17,27 +17,124 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <header style="display:flex;align-items:center;justify-content:space-between;height:46px">
-    <h1 class="d" style="margin:0;font-size:36px;line-height:1;font-weight:750;letter-spacing:-.04em">Journal</h1>
-    <button aria-label="Showing Mishti. Change pet" style="height:40px;padding:0 12px 0 4px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">
-      <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">
-      Mishti
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    </button>
-  </header>
+  <div style="flex:none;padding:2px 20px 0">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px">
+      <h1 class="d" style="margin:0;font-size:36px;line-height:1;font-weight:750;letter-spacing:-.04em">Journal</h1>
+      <button aria-label="Showing Mishti. Change pet" style="flex:none;height:40px;padding:0 12px 0 4px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">
+        <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">
+        Mishti
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </header>
 
-  <div role="tablist" aria-label="Range" style="margin-top:14px;height:42px;border-radius:21px;background:#FFFFFF;padding:4px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
-    <button role="tab" aria-selected="false" style="border-radius:17px;font-size:14px;font-weight:600;color:#4F5E57">Day</button>
-    <button role="tab" aria-selected="true" style="border-radius:17px;font-size:14px;font-weight:600;background:#10261F;color:#FFFFFF">Week</button>
-    <button role="tab" aria-selected="false" style="border-radius:17px;font-size:14px;font-weight:600;color:#4F5E57">Month</button>
+    <div role="tablist" aria-label="Range" style="margin-top:14px;height:42px;border-radius:21px;background:#FFFFFF;padding:4px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <button role="tab" aria-selected="false" style="border-radius:17px;font-size:14px;font-weight:600;color:#4F5E57">Day</button>
+      <button role="tab" aria-selected="true" style="border-radius:17px;font-size:14px;font-weight:600;background:#10261F;color:#FFFFFF">Week</button>
+      <button role="tab" aria-selected="false" style="border-radius:17px;font-size:14px;font-weight:600;color:#4F5E57">Month</button>
+    </div>
   </div>
 
-  <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:16px 16px 14px">
-    <div style="display:flex;align-items:baseline;justify-content:space-between">
-      <h2 style="margin:0;font-size:15px;font-weight:600">Litter rhythm</h2>
-      <span class="m" style="font-size:11px;color:#4F5E57">Steady · about 4 a day</span>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 20px max(92px, calc(var(--safe-bottom, 34px) + 70px))">
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t load new trends.</b> Showing Mishti’s journal as of 17:20.</span>
+      <button onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading Mishti’s journal">
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:14px">
+        <span style="display:flex;align-items:center;gap:8px"><span class="sk-w" style="width:24px;height:24px;border-radius:50%"></span><span class="sk-w" style="width:140px;height:13px"></span></span>
+        <sc-for list="{{ skPred }}" as="p">
+          <span style="display:grid;grid-template-columns:34px minmax(0,1fr) 56px;gap:10px;align-items:start;padding:12px 0 2px">
+            <span class="sk-w" style="width:34px;height:34px;border-radius:50%"></span>
+            <span style="display:block;min-width:0"><span class="sk-w" style="height:12px;width:{{ p.a }}"></span><span class="sk-w" style="height:9px;width:{{ p.b }};margin-top:8px"></span></span>
+            <span class="sk-w" style="width:56px;height:22px;border-radius:11px"></span>
+          </span>
+        </sc-for>
+      </div>
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:16px">
+        <span style="display:flex;justify-content:space-between"><span class="sk-w" style="width:96px;height:13px"></span><span class="sk-w" style="width:110px;height:10px"></span></span>
+        <span class="sk-w" style="height:96px;margin-top:16px;border-radius:12px"></span>
+      </div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <div style="background:#FFFFFF;border-radius:22px;padding:14px"><span class="sk-w" style="width:70%;height:9px"></span><span class="sk-w" style="width:52px;height:22px;margin-top:8px"></span><span class="sk-w" style="height:56px;margin-top:10px;border-radius:10px"></span></div>
+        <div style="background:#FFFFFF;border-radius:22px;padding:14px"><span class="sk-w" style="width:76%;height:9px"></span><span class="sk-w" style="width:44px;height:22px;margin-top:8px"></span><span class="sk-w" style="height:56px;margin-top:10px;border-radius:10px"></span></div>
+      </div>
+      <span class="sk" style="width:64px;height:14px;margin:18px 0 12px"></span>
+      <sc-for list="{{ skRows }}" as="r">
+        <span style="display:grid;grid-template-columns:46px 18px minmax(0,1fr);column-gap:8px;align-items:start;height:54px">
+          <span class="sk" style="width:38px;height:10px;margin-top:3px"></span>
+          <span class="sk" style="width:10px;height:10px;border-radius:50%;margin:3px auto 0"></span>
+          <span style="display:block"><span class="sk" style="height:12px;width:{{ r.a }}"></span><span class="sk" style="height:10px;width:{{ r.b }};margin-top:7px"></span></span>
+        </span>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:40px">
+      <span class="st-ic ai"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></span>
+      <h2 class="st-t">Sense is still getting to know Mishti</h2>
+      <p class="st-b">Trends and predictions start after 7 days of logs. Keep logging — her rhythm shows up here.</p>
+      <div role="img" aria-label="Day 1 of 7" style="margin-top:16px;width:100%;max-width:260px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px">
+        <span style="height:8px;border-radius:4px;background:#C3B4F4"></span>
+        <span style="height:8px;border-radius:4px;background:#FFFFFF"></span>
+        <span style="height:8px;border-radius:4px;background:#FFFFFF"></span>
+        <span style="height:8px;border-radius:4px;background:#FFFFFF"></span>
+        <span style="height:8px;border-radius:4px;background:#FFFFFF"></span>
+        <span style="height:8px;border-radius:4px;background:#FFFFFF"></span>
+        <span style="height:8px;border-radius:4px;background:#FFFFFF"></span>
+      </div>
+      <p class="m" style="margin:8px 0 0;font-size:11px;color:#4F5E57">Day 1 of 7</p>
+      <a href="QuickLog.dc.html" class="st-btn">Log something</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showData }}">
+  <section aria-label="What Sense expects" style="margin-top:12px;background:#ECE7FC;border-radius:22px;padding:14px 14px 4px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <h2 style="margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap"><span style="width:24px;height:24px;flex:none;border-radius:50%;background:#C3B4F4;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></span>What Sense expects</h2>
+      <span class="m" style="min-width:0;font-size:10.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ predNote }}</span>
+    </div>
+    <ul style="list-style:none;margin:6px 0 0;padding:0">
+      <li style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid rgba(16,38,31,.1)">
+        <span style="width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.6 8.6a1.2 1.2 0 0 1-1.2 1H5.8a1.2 1.2 0 0 1-1.2-1z"></path><path d="M8 13.8h.01M12 15.2h.01M16 13.8h.01"></path></svg></span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:14.5px;font-weight:600;line-height:1.3">Litter change due</span>
+          <span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.38;color:#4F5E57"><b style="font-weight:600;color:#1D3B30">Why:</b> about 4 visits a day all week, and Arif last scooped at 14:31.</span>
+        </span>
+        <span class="m" style="height:24px;padding:0 9px;border-radius:12px;background:#C3B4F4;font-size:11.5px;display:flex;align-items:center;white-space:nowrap">≈ 22:30</span>
+      </li>
+      <li style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid rgba(16,38,31,.1)">
+        <span style="width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5h18a9 9 0 0 1-18 0z"></path><path d="M8.5 8c0-1.3 1-1.8 1-3M12.5 8c0-1.3 1-1.8 1-3M16.5 8c0-1.3 1-1.8 1-3"></path></svg></span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:14.5px;font-weight:600;line-height:1.3">Salmon &amp; Pea runs out</span>
+          <span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.38;color:#4F5E57"><b style="font-weight:600;color:#1D3B30">Why:</b> she eats 40 g of dry a day and about 240 g is left in the 2 kg bag.</span>
+          <a href="Product.dc.html" style="margin-top:8px;height:32px;padding:0 12px;border-radius:16px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px">Reorder<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+        </span>
+        <span class="m" style="height:24px;padding:0 9px;border-radius:12px;background:#C3B4F4;font-size:11.5px;display:flex;align-items:center;white-space:nowrap">≈ 6 days</span>
+      </li>
+      <li style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid rgba(16,38,31,.1)">
+        <span style="width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"></path><path d="M8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.4-1.8"></path></svg></span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:14.5px;font-weight:600;line-height:1.3">Weight holding steady</span>
+          <span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.38;color:#4F5E57"><b style="font-weight:600;color:#1D3B30">Why:</b> up 0.1 kg in 6 weeks, inside her 4.2–4.8 kg band.</span>
+        </span>
+        <span class="m" style="height:24px;padding:0 9px;border-radius:12px;background:#C3B4F4;font-size:11.5px;display:flex;align-items:center;white-space:nowrap">4.6 kg</span>
+      </li>
+    </ul>
+  </section>
+
+  <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:16px 16px 14px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <h2 style="margin:0;font-size:15px;font-weight:600;white-space:nowrap">Litter rhythm</h2>
+      <span class="m" style="min-width:0;font-size:11px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Steady · about 4 a day</span>
     </div>
     <div class="m" style="margin-top:12px;display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));font-size:10.5px;color:#4F5E57;text-align:center">
       <span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span style="justify-self:center;width:22px;height:18px;border-radius:9px;background:#F3B33D;color:#10261F;line-height:18px">S</span><span>S</span>
@@ -55,17 +152,17 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
   </section>
 
   <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-    <section style="background:#FFFFFF;border-radius:22px;padding:14px">
+    <section style="min-width:0;background:#FFFFFF;border-radius:22px;padding:14px">
       <p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Weight · 6 mo</p>
       <p class="d" style="margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.03em">4.6<span style="font-size:13px;font-weight:500"> kg</span></p>
-      <svg width="140" height="56" viewBox="0 0 140 56" style="display:block;margin-top:8px" role="img" aria-label="Weight rose from 4.2 to 4.6 kilograms, inside the ideal 4.2 to 4.8 band">
+      <svg viewBox="0 0 140 56" style="display:block;width:100%;max-width:140px;height:auto;margin-top:8px" role="img" aria-label="Weight rose from 4.2 to 4.6 kilograms, inside the ideal 4.2 to 4.8 band">
         <rect x="0" y="8" width="140" height="36" rx="7" fill="#EEF1EA"></rect>
         <path d="M4 44 30 38 56 32 82 32 108 26 134 20" fill="none" stroke="#10261F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
         <circle cx="134" cy="20" r="4.5" fill="#F3B33D" stroke="#10261F" stroke-width="1.5"></circle>
       </svg>
       <p class="m" style="margin:6px 0 0;font-size:10px;color:#4F5E57">Ideal band 4.2–4.8</p>
     </section>
-    <section style="background:#FFFFFF;border-radius:22px;padding:14px">
+    <section style="min-width:0;background:#FFFFFF;border-radius:22px;padding:14px">
       <p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Meals finished</p>
       <p class="d" style="margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.03em">95<span style="font-size:13px;font-weight:500"> %</span></p>
       <div aria-hidden="true" style="margin-top:8px;height:56px;display:flex;align-items:flex-end;justify-content:space-between">
@@ -80,42 +177,48 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
       <p class="m" style="margin:6px 0 0;font-size:10px;color:#4F5E57">Today: 1 of 2 so far</p>
     </section>
   </div>
+  </sc-if>
 
+  <sc-if value="{{ showHealth }}">
   <a href="Health.dc.html" style="margin-top:10px;height:54px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 12px 0 10px">
     <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 14h6M13 11v6"></path></svg></span>
-    <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Health records</span><span class="m" style="display:block;font-size:10.5px;color:#4F5E57;margin-top:1px">Vaccines · meds · documents</span></span>
-    <span class="m" style="height:22px;padding:0 8px;border-radius:11px;background:#FBE7BC;font-size:10.5px;display:flex;align-items:center">1 due</span>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Health records</span><span class="m" style="display:block;font-size:10.5px;color:#4F5E57;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vaccines · meds · documents</span></span>
+    <span class="m" style="flex:none;height:22px;padding:0 8px;border-radius:11px;background:#FBE7BC;font-size:10.5px;display:flex;align-items:center">1 due</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg>
   </a>
+  </sc-if>
 
-  <div style="margin-top:16px;display:flex;align-items:baseline;justify-content:space-between">
+  <sc-if value="{{ showData }}">
+  <div style="margin-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
     <h2 style="margin:0;font-size:17px;font-weight:600">Today</h2>
-    <span class="m" style="font-size:11px;color:#4F5E57;display:flex;align-items:center;gap:6px"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:18px;height:18px;border-radius:50%;object-fit:cover;display:block">Shared with Arif</span>
+    <span class="m" style="font-size:11px;color:#4F5E57;display:flex;align-items:center;gap:6px;white-space:nowrap"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:18px;height:18px;border-radius:50%;object-fit:cover;display:block">Shared with Arif</span>
   </div>
   <ol style="list-style:none;margin:8px 0 0;padding:0">
     <li style="display:grid;grid-template-columns:46px 18px minmax(0,1fr);align-items:start;column-gap:8px;height:54px">
       <span class="m" style="font-size:12px;padding-top:2px">14:30</span>
       <span style="position:relative;height:54px;display:flex;justify-content:center"><span style="position:absolute;top:8px;bottom:0;width:1.5px;background:#C9D2C5"></span><span style="position:relative;margin-top:4px;width:10px;height:10px;border-radius:50%;background:#10261F"></span></span>
-      <span><span style="display:block;font-size:15px;font-weight:600">Litter</span><span style="display:block;font-size:13px;color:#4F5E57">Normal · logged by Arif</span></span>
+      <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600">Litter</span><span style="display:block;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Normal · logged by Arif</span></span>
     </li>
     <li style="display:grid;grid-template-columns:46px 18px minmax(0,1fr);align-items:start;column-gap:8px;height:54px">
       <span class="m" style="font-size:12px;padding-top:2px">12:00</span>
       <span style="position:relative;height:54px;display:flex;justify-content:center"><span style="position:absolute;top:0;bottom:0;width:1.5px;background:#C9D2C5"></span><span style="position:relative;margin-top:4px;width:10px;height:10px;border-radius:50%;background:#10261F"></span></span>
-      <span><span style="display:block;font-size:15px;font-weight:600">Play</span><span style="display:block;font-size:13px;color:#4F5E57">18 min · wand toy · Nusrat</span></span>
+      <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600">Play</span><span style="display:block;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">18 min · wand toy · Nusrat</span></span>
     </li>
     <li style="display:grid;grid-template-columns:46px 18px minmax(0,1fr);align-items:start;column-gap:8px;height:54px">
       <span class="m" style="font-size:12px;padding-top:2px">09:00</span>
       <span style="position:relative;height:54px;display:flex;justify-content:center"><span style="position:absolute;top:0;bottom:0;width:1.5px;background:#C9D2C5"></span><span style="position:relative;margin-top:4px;width:10px;height:10px;border-radius:50%;background:#10261F"></span></span>
-      <span><span style="display:block;font-size:15px;font-weight:600">Litter</span><span style="display:block;font-size:13px;color:#4F5E57">Normal · logged by Arif</span></span>
+      <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600">Litter</span><span style="display:block;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Normal · logged by Arif</span></span>
     </li>
     <li style="display:grid;grid-template-columns:46px 18px minmax(0,1fr);align-items:start;column-gap:8px;height:54px">
       <span class="m" style="font-size:12px;padding-top:2px">07:30</span>
       <span style="position:relative;height:54px;display:flex;justify-content:center"><span style="position:absolute;top:0;height:8px;width:1.5px;background:#C9D2C5"></span><span style="position:relative;margin-top:4px;width:10px;height:10px;border-radius:50%;background:#10261F"></span></span>
-      <span><span style="display:block;font-size:15px;font-weight:600">Breakfast</span><span style="display:block;font-size:13px;color:#4F5E57">Wet pouch · finished · Nusrat</span></span>
+      <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600">Breakfast</span><span style="display:block;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Wet pouch · finished · Nusrat</span></span>
     </li>
   </ol>
+  </sc-if>
+  </div>
 
-  <nav aria-label="Main" style="position:absolute;left:16px;right:16px;bottom:22px;height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+  <nav aria-label="Main" style="position:absolute;left:16px;right:16px;bottom:max(10px, calc(var(--safe-bottom, 34px) - 12px));height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
     <a href="Today.dc.html" aria-label="Today" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></a>
     <a href="Journal.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H18v17H6.5A2 2 0 0 1 4.5 18.5v-13a2 2 0 0 1 2-2z"></path><path d="M8.5 8h6M8.5 12h4"></path></svg>Journal</a>
     <a href="Sense.dc.html" aria-label="Sense" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14.5c0-3.5-2.6-6-6-6 0 3.5 2.5 6 6 6z"></path></svg></a>
@@ -127,6 +230,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isError = variant === 'error';
     const D = {
       0: { s: 4, bg: '#C9D2C5', sh: 'none' },
       1: { s: 12, bg: '#6F8A7D', sh: 'none' },
@@ -149,7 +256,19 @@ class Component extends DCLogic {
         })
       };
     });
-    return { rows: rows };
+    return {
+      rows: rows,
+      isLoading: variant === 'loading',
+      isEmpty: variant === 'empty',
+      isError: isError,
+      showData: variant === 'default' || isError,
+      showHealth: variant !== 'loading',
+      predNote: isError ? 'As of 17:20' : 'Updated 17:42',
+      skPred: [{ a: '54%', b: '86%' }, { a: '62%', b: '78%' }, { a: '48%', b: '70%' }],
+      skRows: [{ a: '30%', b: '52%' }, { a: '24%', b: '60%' }, { a: '34%', b: '48%' }],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 }
 </script>

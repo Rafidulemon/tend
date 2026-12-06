@@ -5,13 +5,23 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-LogMeal{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-LogMeal a{color:#10261F;text-decoration:none}\n.scr-LogMeal a:hover{color:#1D3B30}\n.scr-LogMeal .d{font-family:var(--font-display),sans-serif}\n.scr-LogMeal .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-LogMeal button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-LogMeal input{font:inherit;color:inherit}\n.scr-LogMeal input::placeholder{color:#5E6D66}";
+const css = ".scr-LogMeal{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-LogMeal a{color:#10261F;text-decoration:none}\n.scr-LogMeal a:hover{color:#1D3B30}\n.scr-LogMeal .d{font-family:var(--font-display),sans-serif}\n.scr-LogMeal .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-LogMeal button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-LogMeal button:disabled{cursor:default}\n.scr-LogMeal input{font:inherit;color:inherit}\n.scr-LogMeal input::placeholder{color:#5E6D66}";
 
 class LogMealScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
-    const grams = st.grams === undefined ? 40 : st.grams;
-    const ate = st.ate || 'All';
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+
+    // Empty = no food on her plan yet and nothing chosen: the untouched form.
+    const food = st.food !== undefined ? st.food : !isEmpty;
+    const touched = st.grams !== undefined;
+    const grams = touched ? st.grams : 40;
+    const ate = st.ate !== undefined ? st.ate : (isEmpty ? null : 'All');
+    const showGrams = !isEmpty || touched || food;
     const eats = ['All', 'Most', 'Some', 'None'].map((label) => {
       const on = label === ate;
       return {
@@ -22,12 +32,29 @@ class LogMealScreen extends React.Component {
         pick: () => this.setState({ ate: label })
       };
     });
+    const ready = food && !!ate;
+    let hint = '';
+    if (!isLoading && !ready) hint = !food && !ate ? 'Pick the food and how much she ate' : (!food ? 'Pick the food to save' : 'Pick how much she ate');
     return {
-      grams: grams,
-      kcal: Math.round(grams * 3.7),
+      isLoading: isLoading,
+      isError: isError,
+      hasFood: food,
+      noFood: !food,
+      pickFood: () => this.setState({ food: true }),
+      grams: showGrams ? grams : '—',
+      gramsCol: showGrams ? '#10261F' : '#8C9A93',
+      portionSub: showGrams ? 'Plan 40 g · ≈ ' + Math.round(grams * 3.7) + ' kcal' : 'Set once you pick a food',
       dec: () => this.setState({ grams: Math.max(5, grams - 5) }),
       inc: () => this.setState({ grams: Math.min(120, grams + 5) }),
-      eats: eats
+      eats: eats,
+      formOp: isLoading ? 0.55 : 1,
+      formPe: isLoading ? 'none' : 'auto',
+      hint: hint,
+      canSave: !isLoading && ready,
+      cantSave: !isLoading && !ready,
+      saveLabel: isError ? 'Back to Today · syncs later' : 'Save · marks dinner done',
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
     };
   }
 
@@ -36,8 +63,8 @@ class LogMealScreen extends React.Component {
     return (
       <div className="scr scr-LogMeal">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4" }}>
-          <div aria-hidden={"true"} style={{ position: "absolute", inset: "0", padding: "56px 20px 0", boxSizing: "border-box" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <div aria-hidden={"true"} style={{ position: "absolute", inset: "0", padding: "calc(var(--safe-top, 54px) + 2px) 20px 0", boxSizing: "border-box" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span style={{ width: "46px", height: "46px", borderRadius: "50%", overflow: "hidden", display: "block", boxShadow: "0 0 0 2px #E8ECE4,0 0 0 4px #10261F" }}>
                 <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
@@ -63,132 +90,222 @@ class LogMealScreen extends React.Component {
           {" "}
           <PLink to="Today" aria-label={"Close and go back to Today"} style={{ position: "absolute", inset: "0", background: "rgba(16,38,31,.55)" }}></PLink>
           {" "}
-          <section role={"dialog"} aria-label={"Log dinner"} style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "640px", background: "#FFFFFF", borderRadius: "30px 30px 0 0", padding: "10px 20px 0", boxSizing: "border-box" }}>
-            <div style={{ width: "40px", height: "4px", borderRadius: "2px", background: "#C9D2C5", margin: "0 auto" }}></div>
-            {" "}
-            <div style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Log · Mishti"}
-              </span>
+          <section role={"dialog"} aria-label={"Log dinner"} style={{ position: "relative", flex: "none", marginTop: "auto", height: "640px", maxHeight: "calc(100% - 56px)", background: "#FFFFFF", borderRadius: "30px 30px 0 0", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+            <div style={{ flex: "none", padding: "10px 20px 0" }}>
+              <div style={{ width: "40px", height: "4px", borderRadius: "2px", background: "#C9D2C5", margin: "0 auto" }}></div>
               {" "}
-              <PLink to="Today" aria-label={"Close"} style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                  <path d={"M6 6l12 12M18 6L6 18"}></path>
-                </svg>
-              </PLink>
-            </div>
-            {" "}
-            <h1 className={"d"} style={{ margin: "4px 0 0", fontSize: "30px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.035em" }}>
-              {"Log dinner · "}
-              <span className={"m"} style={{ fontSize: "24px", fontWeight: "500", letterSpacing: "0" }}>
-                {"18:30"}
-              </span>
-            </h1>
-            {" "}
-            <div style={{ marginTop: "14px", background: "#E8ECE4", borderRadius: "18px", padding: "10px", display: "flex", alignItems: "center", gap: "12px" }}>
-              <img src={"/photos/product-kibble.jpg"} alt={"Salmon and Pea dry kibble"} style={{ width: "54px", height: "54px", borderRadius: "14px", objectFit: "cover", display: "block", flex: "none" }} />
-              {" "}
-              <span style={{ flex: "1", minWidth: "0" }}>
-                <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
-                  {"Salmon & Pea Adult Dry"}
-                </span>
-                <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57", marginTop: "1px" }}>
-                  {"Dry · from her plan · chicken-free"}
-                </span>
-              </span>
-              {" "}
-              <button style={{ height: "34px", padding: "0 12px", borderRadius: "17px", background: "#FFFFFF", fontSize: "13px", fontWeight: "600" }}>
-                {"Change"}
-              </button>
-            </div>
-            {" "}
-            <div style={{ marginTop: "16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <div>
-                <p style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>
-                  {"Portion"}
-                </p>
-                {" "}
-                <p className={"m"} style={{ margin: "2px 0 0", fontSize: "11px", color: "#4F5E57" }}>
-                  {"Plan 40 g · ≈ "}{v.kcal}{" kcal"}
-                </p>
-              </div>
-              {" "}
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#E8ECE4", borderRadius: "28px", padding: "5px" }}>
-                <button aria-label={"Less, 5 grams"} onClick={v.dec} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <path d={"M5 12h14"}></path>
-                  </svg>
-                </button>
-                {" "}
-                <span className={"d"} aria-live={"polite"} style={{ minWidth: "74px", textAlign: "center", fontSize: "26px", fontWeight: "700", letterSpacing: "-.03em" }}>
-                  {v.grams}
-                  <span style={{ fontSize: "14px", fontWeight: "500" }}>
-                    {" g"}
-                  </span>
-                </span>
-                {" "}
-                <button aria-label={"More, 5 grams"} onClick={v.inc} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <path d={"M12 5v14M5 12h14"}></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            {" "}
-            <p style={{ margin: "18px 0 0", fontSize: "15px", fontWeight: "600" }}>
-              {"How much did she eat?"}
-            </p>
-            {" "}
-            <div role={"radiogroup"} aria-label={"How much did she eat"} style={{ marginTop: "8px", height: "46px", borderRadius: "23px", background: "#E8ECE4", padding: "4px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))" }}>
-              {(v.eats || []).map((_e, i0) => (
-                <React.Fragment key={i0}>
-                  <button role={"radio"} aria-checked={_e?.on} onClick={_e?.pick} style={{ borderRadius: "19px", fontSize: "14px", fontWeight: "600", background: _e?.bg, color: _e?.fg, transition: "background .2s" }}>
-                    {_e?.label}
-                  </button>
-                </React.Fragment>
-              ))}
-            </div>
-            {" "}
-            <div style={{ marginTop: "16px", display: "grid", gridTemplateColumns: "84px minmax(0,1fr)", gap: "10px" }}>
-              <button style={{ height: "84px", borderRadius: "18px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "4px", fontSize: "12px", fontWeight: "600", color: "#4F5E57", border: "1.5px dashed #8C9A93", boxSizing: "border-box" }}>
-                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M4 8h3l2-2.5h6L17 8h3v11H4z"}></path>
-                  <circle cx={"12"} cy={"13"} r={"3.5"}></circle>
-                </svg>
-                {"Add photo"}
-              </button>
-              {" "}
-              <label style={{ height: "84px", borderRadius: "18px", background: "#E8ECE4", padding: "12px 14px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "4px" }}>
+              <div style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                  {"Note"}
+                  {"Log · Mishti"}
                 </span>
                 {" "}
-                <input type={"text"} placeholder={"Anything unusual? Left some, vomited…"} style={{ border: "0", outline: "0", background: "transparent", fontSize: "14.5px", width: "100%" }} />
-              </label>
+                <PLink to="Today" aria-label={"Close"} style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <path d={"M6 6l12 12M18 6L6 18"}></path>
+                  </svg>
+                </PLink>
+              </div>
+              {" "}
+              <h1 className={"d"} style={{ margin: "4px 0 0", fontSize: "30px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.035em", whiteSpace: "nowrap" }}>
+                {"Log dinner · "}
+                <span className={"m"} style={{ fontSize: "24px", fontWeight: "500", letterSpacing: "0" }}>
+                  {"18:30"}
+                </span>
+              </h1>
             </div>
             {" "}
-            <div style={{ marginTop: "14px", display: "flex", alignItems: "center", gap: "10px" }}>
-              <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "30px", height: "30px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+            <div data-scroll={""} aria-busy={v.isLoading} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 16px" }}>
+              {(v.isError) ? (
+                <>
+                  <div className={"pw-banner off"} role={"alert"} style={{ marginTop: "14px" }}>
+                    <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                      <path d={"M3 3l18 18"}></path>
+                      <path d={"M8.5 5.6A6 6 0 0 1 17.6 9.4 4.5 4.5 0 0 1 19.8 17"}></path>
+                      <path d={"M16.5 18H7a4.5 4.5 0 0 1-1.6-8.7"}></path>
+                    </svg>
+                    {" "}
+                    <span>
+                      <b>
+                        {"Couldn’t reach Pawly."}
+                      </b>
+                      {" Dinner is kept on this phone and syncs when you’re back online."}
+                    </span>
+                    {" "}
+                    <button onClick={v.retry}>
+                      {v.retryLabel}
+                    </button>
+                  </div>
+                </>
+              ) : null}
               {" "}
-              <span style={{ flex: "1", fontSize: "13.5px", color: "#4F5E57" }}>
-                {"Logged by "}
-                <strong style={{ color: "#10261F", fontWeight: "600" }}>
-                  {"Nusrat"}
-                </strong>
-                {" · now, 17:42"}
-              </span>
-              {" "}
-              <button style={{ fontSize: "13.5px", fontWeight: "600", padding: "6px 0" }}>
-                {"Change"}
-              </button>
+              <div style={{ opacity: v.formOp, pointerEvents: v.formPe }}>
+                {(v.hasFood) ? (
+                  <>
+                    <div style={{ marginTop: "14px", background: "#E8ECE4", borderRadius: "18px", padding: "10px", display: "flex", alignItems: "center", gap: "12px" }}>
+                      <img src={"/photos/product-kibble.jpg"} alt={"Salmon and Pea dry kibble"} style={{ width: "54px", height: "54px", borderRadius: "14px", objectFit: "cover", display: "block", flex: "none" }} />
+                      {" "}
+                      <span style={{ flex: "1", minWidth: "0" }}>
+                        <span style={{ display: "block", fontSize: "15px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {"Salmon & Pea Adult Dry"}
+                        </span>
+                        <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57", marginTop: "1px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {"Dry · from her plan · chicken-free"}
+                        </span>
+                      </span>
+                      {" "}
+                      <button disabled={v.isLoading} style={{ flex: "none", height: "34px", padding: "0 12px", borderRadius: "17px", background: "#FFFFFF", fontSize: "13px", fontWeight: "600" }}>
+                        {"Change"}
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                {(v.noFood) ? (
+                  <>
+                    <div style={{ marginTop: "14px", borderRadius: "18px", padding: "10px", display: "flex", alignItems: "center", gap: "12px", border: "1.5px dashed #8C9A93", boxSizing: "border-box" }}>
+                      <span style={{ width: "54px", height: "54px", flex: "none", borderRadius: "14px", background: "#E8ECE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M3 11.5h18a9 9 0 0 1-18 0z"}></path>
+                          <path d={"M8.5 8c0-1.3 1-1.8 1-3M12.5 8c0-1.3 1-1.8 1-3M16.5 8c0-1.3 1-1.8 1-3"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span style={{ flex: "1", minWidth: "0" }}>
+                        <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                          {"Which food?"}
+                        </span>
+                        <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57", marginTop: "1px" }}>
+                          {"No food on her plan yet. We’ll skip chicken."}
+                        </span>
+                      </span>
+                      {" "}
+                      <button onClick={v.pickFood} style={{ flex: "none", height: "34px", padding: "0 12px", borderRadius: "17px", background: "#10261F", color: "#FFFFFF", fontSize: "13px", fontWeight: "600" }}>
+                        {"Choose"}
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                <div style={{ marginTop: "16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                  <div style={{ minWidth: "0" }}>
+                    <p style={{ margin: "0", fontSize: "15px", fontWeight: "600" }}>
+                      {"Portion"}
+                    </p>
+                    {" "}
+                    <p className={"m"} style={{ margin: "2px 0 0", fontSize: "11px", color: "#4F5E57", whiteSpace: "nowrap" }}>
+                      {v.portionSub}
+                    </p>
+                  </div>
+                  {" "}
+                  <div style={{ flex: "none", display: "flex", alignItems: "center", gap: "6px", background: "#E8ECE4", borderRadius: "28px", padding: "5px" }}>
+                    <button aria-label={"Less, 5 grams"} disabled={v.isLoading} onClick={v.dec} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M5 12h14"}></path>
+                      </svg>
+                    </button>
+                    {" "}
+                    <span className={"d"} aria-live={"polite"} style={{ minWidth: "74px", textAlign: "center", fontSize: "26px", fontWeight: "700", letterSpacing: "-.03em", color: v.gramsCol }}>
+                      {v.grams}
+                      <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                        {" g"}
+                      </span>
+                    </span>
+                    {" "}
+                    <button aria-label={"More, 5 grams"} disabled={v.isLoading} onClick={v.inc} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                        <path d={"M12 5v14M5 12h14"}></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                {" "}
+                <p style={{ margin: "18px 0 0", fontSize: "15px", fontWeight: "600" }}>
+                  {"How much did she eat?"}
+                </p>
+                {" "}
+                <div role={"radiogroup"} aria-label={"How much did she eat"} style={{ marginTop: "8px", height: "46px", borderRadius: "23px", background: "#E8ECE4", padding: "4px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))" }}>
+                  {(v.eats || []).map((_e, i0) => (
+                    <React.Fragment key={i0}>
+                      <button role={"radio"} aria-checked={_e?.on} disabled={v.isLoading} onClick={_e?.pick} style={{ borderRadius: "19px", fontSize: "14px", fontWeight: "600", background: _e?.bg, color: _e?.fg, transition: "background .2s" }}>
+                        {_e?.label}
+                      </button>
+                    </React.Fragment>
+                  ))}
+                </div>
+                {" "}
+                <div style={{ marginTop: "16px", display: "grid", gridTemplateColumns: "84px minmax(0,1fr)", gap: "10px" }}>
+                  <button disabled={v.isLoading} style={{ height: "84px", borderRadius: "18px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "4px", fontSize: "12px", fontWeight: "600", color: "#4F5E57", border: "1.5px dashed #8C9A93", boxSizing: "border-box" }}>
+                    <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M4 8h3l2-2.5h6L17 8h3v11H4z"}></path>
+                      <circle cx={"12"} cy={"13"} r={"3.5"}></circle>
+                    </svg>
+                    {"Add photo"}
+                  </button>
+                  {" "}
+                  <label style={{ height: "84px", minWidth: "0", borderRadius: "18px", background: "#E8ECE4", padding: "12px 14px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "4px" }}>
+                    <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                      {"Note"}
+                    </span>
+                    {" "}
+                    <input type={"text"} disabled={v.isLoading} placeholder={"Anything unusual? Left some, vomited…"} style={{ border: "0", outline: "0", background: "transparent", fontSize: "14.5px", width: "100%", minWidth: "0" }} />
+                  </label>
+                </div>
+                {" "}
+                <div style={{ marginTop: "14px", display: "flex", alignItems: "center", gap: "10px" }}>
+                  <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "30px", height: "30px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+                  {" "}
+                  <span style={{ flex: "1", minWidth: "0", fontSize: "13.5px", color: "#4F5E57" }}>
+                    {"Logged by "}
+                    <strong style={{ color: "#10261F", fontWeight: "600" }}>
+                      {"Nusrat"}
+                    </strong>
+                    {" · now, 17:42"}
+                  </span>
+                  {" "}
+                  <button disabled={v.isLoading} style={{ flex: "none", fontSize: "13.5px", fontWeight: "600", padding: "6px 0" }}>
+                    {"Change"}
+                  </button>
+                </div>
+              </div>
             </div>
             {" "}
-            <PLink to="Today" style={{ position: "absolute", left: "20px", right: "20px", bottom: "30px", height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "16px", fontWeight: "600" }}>
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-              </svg>
-              {"Save · marks dinner done"}
-            </PLink>
+            <div style={{ flex: "none", boxSizing: "border-box", padding: "12px 20px max(12px, var(--safe-bottom, 34px))" }}>
+              {(v.hint) ? (
+                <>
+                  <p style={{ margin: "0 0 8px", textAlign: "center", fontSize: "12.5px", color: "#4F5E57" }}>
+                    {v.hint}
+                  </p>
+                </>
+              ) : null}
+              {" "}
+              {(v.canSave) ? (
+                <>
+                  <PLink to="Today" style={{ height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                    <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                    </svg>
+                    {v.saveLabel}
+                  </PLink>
+                </>
+              ) : null}
+              {" "}
+              {(v.isLoading) ? (
+                <>
+                  <span aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "16px", fontWeight: "600" }}>
+                    <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                    {"Saving dinner…"}
+                  </span>
+                </>
+              ) : null}
+              {" "}
+              {(v.cantSave) ? (
+                <>
+                  <span aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "16px", fontWeight: "600" }}>
+                    {"Save · marks dinner done"}
+                  </span>
+                </>
+              ) : null}
+            </div>
           </section>
         </div>
       </div>

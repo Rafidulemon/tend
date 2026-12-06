@@ -2,8 +2,9 @@
 
 A Next.js showcase for **Pawly**, a pet-care app for Bangladesh: a 15-day free trial, pet
 profiles, a dashboard with date-based records and record alerts, Sense (AI guidance), live vet
-consults, a pet shop and a subscription. Every one of the 37 designed screens is live and
-clickable, ready to demo on a laptop, a projector or a phone.
+consults (chat, with video when the vet offers it), a pet shop and the Pet Plus membership. Every
+one of the 43 designed screens is live and clickable, in its default, empty, loading and error
+state, on an iPhone SE, an iPhone 15 or a large Android phone.
 
 ## Run it
 
@@ -16,8 +17,9 @@ Open http://localhost:3000.
 
 - **Home (`/`)** — the showcase: hero, feature stories, every flow as live thumbnails, and the design language.
 - **Prototype (`/prototype/<screen>`)** — the presenter: phone frame, screen list, notes and the guided tour.
-  - `/prototype/welcome?tour=1` starts the 24-step guided demo.
-  - add `?present=1` to start in present mode.
+  - `/prototype/welcome?tour=1` starts the 26-step guided demo.
+  - add `?present=1` to start in present mode, `?device=iphone-se` (or `iphone-15`, `android-large`) for a device, `?state=empty` (or `loading`, `error`) for a screen state.
+- **Screen states (`/screens`)** — every screen in all four states side by side, for any device. Click a frame to open it in the prototype.
 
 ### Presenter shortcuts
 
@@ -29,6 +31,8 @@ Open http://localhost:3000.
 | P | Present mode — only the phone |
 | F | Fullscreen |
 | I | Inspect CSS (developer mode) |
+| D | Device size: iPhone 15 → iPhone SE → large Android |
+| S | Screen state: default → empty → loading → error |
 | Esc | Leave present mode / close the screen list / clear the inspected element |
 
 On a phone the prototype switches to a compact layout with the screen filling the display.
@@ -47,6 +51,23 @@ Press **I** (or the "Inspect CSS" button) in the prototype:
   distance between them in red (Figma-style redlines), or the inset to a parent.
 - Use the breadcrumb or "↑ Parent" to walk up the tree, then **Copy CSS** or **Copy HTML**.
 - With nothing selected, the panel shows the colour, type and layout tokens (copyable as CSS variables).
+
+## Consumer app UI (KAN-96)
+
+The final hi-fi designs for the pet-parent app. The brief, decisions and contracts are in `design/SPEC-app-ui.md`.
+
+- **43 screens**, including the new ones: the daily-rhythm onboarding step, Quick log, the vet map, Review and pay, the chat consult (with a video option the vet can offer) and Rate the consult.
+- **Every screen has empty, loading and error states**, switched with **S** or the buttons under the phone. The side panel says what each state shows; `/screens` shows them all at once.
+- **Fluid layouts.** Screens fill the device they're shown on: iPhone SE (375 × 667), iPhone 15 (390 × 844) and a large Android phone (412 × 915). Switch with **D**. Screens read the status bar and home indicator heights from `--safe-top` and `--safe-bottom`.
+- **Decisions built in:** email OTP at sign-up, chat consults with an optional video switch, Free and Pet Plus plans (৳499 a month or ৳4,990 a year), chat ৳800 and clinic visits ৳1,200 paid in the app. The app is English only.
+
+| Path | What it is |
+| --- | --- |
+| `design/dc/*.dc.html` | The artboards. Each one reads `this.props.variant` (`default`, `empty`, `loading`, `error`) |
+| `src/proto/devices.ts` | Device presets, safe areas and the list of states |
+| `src/proto/states/*.ts` | One note per state per screen, shown in the prototype and on `/screens` |
+| `src/app/globals.css` | The shared state kit: skeletons (`sk`, `sk-w`, `sk-d`), empty and error blocks (`st`), banners, field errors, toast and spinner |
+| `scripts/convert-dc.mjs` | Warns about any screen that is still fixed at 390 × 844 or has no states |
 
 ## Design system (`/design-system`)
 
@@ -96,10 +117,11 @@ Jira KAN-95: every core journey, mapped before high-fidelity design. There are 2
 
 ## Flows
 
-1. **Welcome, free trial & account** — one welcome screen, a “Learn more” tour, the 15-day trial / subscription page, two-step sign-up (email OTP, phone, username, password, captcha, country + state) and log-in.
-2. **Add a pet** — all pet categories, basics (name and breed required; age, photo, gender, weight optional), health info (vaccines, injuries, diseases, allergies, note) and “Add another pet”.
-3. **Daily care** — the dashboard (date strip, record alerts, day ring, “Add routine”, log drawer), the log drawer with 😿 on missed entries, add routine, meal logging, inbox, routine editor, journal, health records, your pets.
-4. **Sense AI & vet care**, 5. **Shop**, 6. **Account & membership**.
+1. **Welcome, free trial & account** — one welcome screen, a “Learn more” tour, the 15-day Pet Plus trial, two-step sign-up (email OTP, phone, username, password, captcha, country + state) and log-in.
+2. **Add a pet** — all pet categories, basics (name and breed required; age, photo, gender, weight optional), health info (vaccines, injuries, diseases, allergies, note), her daily rhythm, and “Add another pet”.
+3. **Daily care** — the dashboard (date strip, record alerts, day ring, “Add routine”, log drawer), the log drawer with 😿 on missed entries, add routine, meal logging, Quick log, inbox, routine editor, journal with predictions, health records, your pets.
+4. **Sense AI & vet care** — Sense, Ask Sense, vets as a list and a map, the vet profile, Review and pay, the confirmation, the waiting room, the chat consult and its video option, the summary with prescription and follow-up, and Rate the consult.
+5. **Shop**, 6. **Account & membership** (Free and Pet Plus).
 
 ## How it's built
 

@@ -17,10 +17,37 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#FFFFFF">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#FFFFFF;box-sizing:border-box;padding-top:0;display:flex;flex-direction:column">
 
-  <div style="position:absolute;top:0;left:0;right:0;height:310px;background:#1D3B30">
-    <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Close-up of Northfield salmon and pea kibble" style="width:390px;height:310px;object-fit:cover;display:block">
+  <div style="position:absolute;top:calc(var(--safe-top, 54px) + 2px);left:16px;right:16px;z-index:2;display:flex;justify-content:space-between">
+    <a href="Shop.dc.html" aria-label="Back to shop" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <button aria-label="Save to favourites" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"></path></svg></button>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box">
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading product">
+      <span class="sk-d" style="height:310px;border-radius:0"></span>
+      <section style="position:relative;margin-top:-28px;background:#FFFFFF;border-radius:28px 28px 0 0;padding:20px 20px 16px">
+        <span class="sk-w" style="height:10px;width:44%"></span>
+        <span class="sk-w" style="height:24px;width:82%;margin-top:10px"></span>
+        <span style="margin-top:12px;display:flex;align-items:center;gap:10px"><span class="sk-w" style="height:22px;width:84px"></span><span class="sk-w" style="height:11px;width:110px"></span><span class="sk-w" style="height:12px;width:34px;margin-left:auto"></span></span>
+        <div style="margin-top:14px;background:#E8ECE4;border-radius:20px;padding:14px">
+          <span style="display:flex;align-items:center;gap:10px"><span class="sk" style="width:30px;height:30px;border-radius:50%;flex:none"></span><span class="sk" style="height:13px;width:62%"></span></span>
+          <sc-for list="{{ skFit }}" as="r">
+            <span style="display:flex;align-items:center;gap:10px;height:36px;margin-top:2px"><span class="sk" style="width:20px;height:20px;border-radius:50%;flex:none"></span><span class="sk" style="height:12px;width:{{ r }}"></span><span class="sk" style="height:11px;width:80px;margin-left:auto"></span></span>
+          </sc-for>
+        </div>
+        <span style="margin-top:12px;display:flex;align-items:center;gap:8px"><span class="sk-w" style="height:10px;width:36px;flex:none"></span><span class="sk-w" style="flex:1;height:40px;border-radius:20px"></span><span class="sk-w" style="flex:1;height:40px;border-radius:20px"></span><span class="sk-w" style="flex:1;height:40px;border-radius:20px"></span></span>
+        <span class="sk-w" style="margin-top:10px;height:58px;border-radius:18px"></span>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showProduct }}">
+  <div style="position:relative;height:310px;background:#1D3B30">
+    <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Close-up of Northfield salmon and pea kibble" style="width:100%;height:310px;object-fit:cover;display:block">
     <div style="position:absolute;bottom:42px;left:0;right:0;display:flex;justify-content:center" aria-hidden="true">
       <span style="height:18px;padding:0 8px;border-radius:9px;background:rgba(16,38,31,.62);display:flex;align-items:center;gap:5px">
         <span style="width:16px;height:5px;border-radius:3px;background:#FFFFFF"></span>
@@ -30,66 +57,122 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
     </div>
   </div>
 
-  <div style="position:absolute;top:56px;left:16px;right:16px;display:flex;justify-content:space-between">
-    <a href="Shop.dc.html" aria-label="Back to shop" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
-    <button aria-label="Save to favourites" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"></path></svg></button>
-  </div>
-
-  <section style="position:absolute;top:282px;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:28px 28px 0 0;padding:20px 20px 0">
+  <section style="position:relative;margin-top:-28px;background:#FFFFFF;border-radius:28px 28px 0 0;padding:20px 20px 16px">
     <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Northfield · Cat · Dry</p>
     <h1 class="d" style="margin:4px 0 0;font-size:27px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Salmon &amp; Pea Adult Dry</h1>
-    <div style="margin-top:8px;display:flex;align-items:baseline;gap:10px">
+    <div style="margin-top:8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
       <span class="d" style="font-size:24px;font-weight:700;letter-spacing:-.02em">{{ price }}</span>
       <span class="m" style="font-size:11.5px;color:#4F5E57">{{ sizeLabel }} · {{ per100 }} / 100 g</span>
       <span class="m" style="margin-left:auto;font-size:12px;display:flex;align-items:center;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#10261F" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.7</span>
     </div>
 
+    <sc-if value="{{ isError }}">
+      <div class="pw-banner" role="alert" style="margin-top:12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>
+        <span><b>The 2 kg bag is out of stock</b> at Paws &amp; Claws. 800 g and 4 kg are in — or we’ll tell you when it’s back.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasFit }}">
     <div style="margin-top:12px;background:#E8ECE4;border-radius:20px;padding:14px">
       <div style="display:flex;align-items:center;gap:10px">
         <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block;flex:none">
-        <span style="flex:1;font-size:14px;font-weight:600">Checked against Mishti's passport</span>
-        <span class="m" style="height:24px;padding:0 9px;border-radius:12px;background:#10261F;color:#FFFFFF;font-size:11px;display:flex;align-items:center">3 / 3</span>
+        <span style="flex:1;min-width:0;font-size:14px;font-weight:600">Checked against Mishti’s passport</span>
+        <span class="m" style="height:24px;padding:0 9px;border-radius:12px;background:#10261F;color:#FFFFFF;font-size:11px;display:flex;align-items:center;flex:none">3 / 3</span>
       </div>
       <ul style="list-style:none;margin:8px 0 0;padding:0">
-        <li style="display:flex;align-items:center;gap:10px;height:36px">
+        <li style="display:flex;align-items:center;gap:10px;min-height:36px">
           <span style="width:20px;height:20px;flex:none;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-          <span style="font-size:14px;font-weight:600">Adult formula</span><span style="margin-left:auto;font-size:13px;color:#4F5E57">Mishti is 3 yrs</span>
+          <span style="font-size:14px;font-weight:600">Adult formula</span><span style="margin-left:auto;font-size:13px;color:#4F5E57;text-align:right">Mishti is 3 yrs</span>
         </li>
-        <li style="display:flex;align-items:center;gap:10px;height:36px">
+        <li style="display:flex;align-items:center;gap:10px;min-height:36px">
           <span style="width:20px;height:20px;flex:none;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-          <span style="font-size:14px;font-weight:600">Chicken-free</span><span style="margin-left:auto;font-size:13px;color:#4F5E57">Safe for her allergy</span>
+          <span style="font-size:14px;font-weight:600">Chicken-free</span><span style="margin-left:auto;font-size:13px;color:#4F5E57;text-align:right">Safe for her allergy</span>
         </li>
-        <li style="display:flex;align-items:center;gap:10px;height:36px">
+        <li style="display:flex;align-items:center;gap:10px;min-height:36px">
           <span style="width:20px;height:20px;flex:none;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-          <span style="font-size:14px;font-weight:600">~{{ days }} days a bag</span><span style="margin-left:auto;font-size:13px;color:#4F5E57">42 g/day at 4.6 kg</span>
+          <span style="font-size:14px;font-weight:600">~{{ days }} days a bag</span><span style="margin-left:auto;font-size:13px;color:#4F5E57;text-align:right">42 g/day at 4.6 kg</span>
         </li>
       </ul>
     </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+    <div style="margin-top:12px;background:#E8ECE4;border-radius:20px;padding:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block;flex:none">
+        <span style="flex:1;min-width:0;font-size:14px;font-weight:600">We can’t check the fit yet</span>
+        <span class="m" style="height:24px;padding:0 9px;border-radius:12px;background:#FFFFFF;color:#4F5E57;font-size:11px;display:flex;align-items:center;flex:none">0 / 3</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#4F5E57">Mishti’s passport has no age, weight or allergies yet. Add them and we’ll check this food — and everything else in the shop — for her.</p>
+      <a href="Passport.dc.html" style="margin-top:12px;height:44px;padding:0 18px;border-radius:22px;background:#10261F;color:#FFFFFF;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600">Complete her passport<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    </sc-if>
 
     <div style="margin-top:12px;display:flex;align-items:center;gap:8px">
-      <span class="m" style="width:44px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Size</span>
+      <span class="m" style="width:40px;flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Size</span>
       <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="3">
-        <button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" class="m" style="flex:1;height:40px;border-radius:20px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13px;font-weight:500">{{ s.label }}</button>
+        <button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" class="m" style="flex:1;min-width:0;height:44px;border-radius:22px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13px;font-weight:500;text-decoration:{{ s.strike }}">{{ s.label }}</button>
       </sc-for>
     </div>
 
-    <div style="margin-top:10px;height:58px;border-radius:18px;box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;gap:12px;padding:0 14px">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"></path></svg>
-      <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Auto-replenish · save 10%</span><span style="display:block;font-size:12px;color:#4F5E57">Every {{ weeks }} weeks, timed to her journal</span></span>
+    <div style="margin-top:10px;min-height:58px;border-radius:18px;box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;gap:12px;padding:8px 14px;box-sizing:border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Auto-replenish · save 10%</span><span style="display:block;font-size:12px;color:#4F5E57">{{ subLine }}</span></span>
       <button role="switch" aria-checked="{{ sub }}" aria-label="Auto-replenish" onClick="{{ toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ trackBg }};transition:background .2s;flex:none">
         <span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ knobX }});transition:transform .2s"></span>
       </button>
     </div>
-  </section>
 
-  <div style="position:absolute;left:0;right:0;bottom:0;height:102px;background:#FFFFFF;box-shadow:0 -1px 0 #E3E8DF;box-sizing:border-box;padding:14px 20px 0;display:flex;align-items:flex-start;gap:14px">
-    <div style="height:54px;display:flex;flex-direction:column;justify-content:center">
-      <span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1">{{ final }}</span>
-      <sc-if value="{{ sub }}" hint-placeholder-val="{{ true }}">
-        <span class="m" style="font-size:11.5px;color:#4F5E57;text-decoration:line-through">{{ price }}</span>
+    <sc-if value="{{ isError }}">
+      <h2 style="margin:18px 0 0;font-size:16px;font-weight:600">Similar, and in stock</h2>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <a href="Product.dc.html" style="background:#E8ECE4;border-radius:20px;padding:8px;display:flex;flex-direction:column;min-width:0">
+          <span style="position:relative;height:92px;border-radius:14px;overflow:hidden;display:block">
+            <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Ocean fish dry food" style="width:100%;height:92px;object-fit:cover;object-position:70% 30%;display:block;transform:scale(1.25)">
+            <span style="position:absolute;left:6px;top:6px;height:20px;padding:0 7px;border-radius:10px;background:#FFFFFF;font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:3px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Fits</span>
+          </span>
+          <span style="display:block;margin:8px 4px 0;font-size:13px;font-weight:600;line-height:1.3">Ocean Fish Adult Dry · 2 kg</span>
+          <span class="m" style="display:block;margin:6px 4px 2px;font-size:13px;font-weight:500">৳2,390</span>
+        </a>
+        <a href="Product.dc.html" style="background:#E8ECE4;border-radius:20px;padding:8px;display:flex;flex-direction:column;min-width:0">
+          <span style="position:relative;height:92px;border-radius:14px;overflow:hidden;display:block">
+            <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="Cat eating from a bowl" style="width:100%;height:92px;object-fit:cover;display:block">
+            <span style="position:absolute;left:6px;top:6px;height:20px;padding:0 7px;border-radius:10px;background:#FFFFFF;font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:3px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Fits</span>
+          </span>
+          <span style="display:block;margin:8px 4px 0;font-size:13px;font-weight:600;line-height:1.3">Tuna in Gravy · 12 × 85 g</span>
+          <span class="m" style="display:block;margin:6px 4px 2px;font-size:13px;font-weight:500">৳1,380</span>
+        </a>
+      </div>
+    </sc-if>
+  </section>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;background:#FFFFFF;box-shadow:0 -1px 0 #E3E8DF;box-sizing:border-box;padding:14px 20px max(14px, var(--safe-bottom, 34px));display:flex;align-items:center;gap:14px">
+    <sc-if value="{{ isLoading }}">
+      <span style="display:block;flex:none;width:76px"><span class="sk-w" style="height:20px;width:76px"></span><span class="sk-w" style="height:10px;width:50px;margin-top:6px"></span></span>
+      <span aria-disabled="true" style="flex:1;height:54px;border-radius:27px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><span class="pw-spin" style="width:16px;height:16px"></span>Add to bag</span>
+    </sc-if>
+    <sc-if value="{{ showProduct }}">
+      <div style="height:54px;flex:none;display:flex;flex-direction:column;justify-content:center">
+        <span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:{{ finalColor }}">{{ final }}</span>
+        <sc-if value="{{ soldOut }}"><span style="font-size:11.5px;font-weight:600;color:#B23D1B">Out of stock</span></sc-if>
+        <sc-if value="{{ showWas }}" hint-placeholder-val="{{ true }}">
+          <span class="m" style="font-size:11.5px;color:#4F5E57;text-decoration:line-through">{{ price }}</span>
+        </sc-if>
+      </div>
+      <sc-if value="{{ canAdd }}">
+        <a href="Cart.dc.html" style="flex:1;min-width:0;height:54px;border-radius:27px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>Add to bag</a>
       </sc-if>
-    </div>
-    <a href="Cart.dc.html" style="flex:1;height:54px;border-radius:27px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>Add to bag</a>
+      <sc-if value="{{ soldOut }}">
+        <button onClick="{{ notify }}" style="flex:1;min-width:0;height:54px;border-radius:27px;background:{{ notifyBg }};color:{{ notifyFg }};display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600;transition:background .2s">
+          <sc-if value="{{ notOn }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></sc-if>
+          <sc-if value="{{ notified }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+          {{ notifyLabel }}
+        </button>
+      </sc-if>
+    </sc-if>
   </div>
 </div>
 </x-dc>
@@ -97,6 +180,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
     const size = st.size || '2';
     const sub = st.sub === undefined ? true : st.sub;
     const S = {
@@ -104,29 +192,60 @@ class Component extends DCLogic {
       '2': { label: '2 kg', price: 2450, grams: 2000 },
       '4': { label: '4 kg', price: 4600, grams: 4000 }
     };
+    // Error: the 2 kg bag sold out at the seller; the other sizes are in stock.
+    const isOut = (k) => isError && k === '2';
     const cur = S[size];
+    const soldOut = isOut(size);
     const days = Math.floor(cur.grams / 42);
     const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
     const chip = (k) => {
       const on = k === size;
+      const out = isOut(k);
+      let bg = on ? '#10261F' : '#FFFFFF';
+      let fg = on ? '#FFFFFF' : '#10261F';
+      let ring = on ? 'none' : 'inset 0 0 0 1px #C9D2C5';
+      if (out) {
+        bg = on ? '#F8E1D8' : '#FFFFFF';
+        fg = on ? '#B23D1B' : '#74827B';
+        ring = on ? 'inset 0 0 0 1.5px #C2441F' : 'inset 0 0 0 1px #E3E8DF';
+      }
       return {
         label: S[k].label,
+        aria: out ? S[k].label + ', out of stock' : S[k].label,
         on: on,
-        bg: on ? '#10261F' : '#FFFFFF',
-        fg: on ? '#FFFFFF' : '#10261F',
-        ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+        bg: bg,
+        fg: fg,
+        ring: ring,
+        strike: out ? 'line-through' : 'none',
         pick: () => this.setState({ size: k })
       };
     };
+    const notified = !!st.notified;
     return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showProduct: !isLoading,
+      hasFit: !isEmpty,
+      skFit: ['34%', '30%', '38%'],
       sizes: [chip('0.8'), chip('2'), chip('4')],
       sizeLabel: cur.label,
       days: days,
-      weeks: Math.max(1, Math.floor(days / 7)),
+      subLine: isEmpty ? 'Every ' + Math.max(1, Math.floor(days / 7)) + ' weeks · adjusts once you log her meals' : 'Every ' + Math.max(1, Math.floor(days / 7)) + ' weeks, timed to her journal',
       price: fmt(cur.price),
       per100: fmt(cur.price / cur.grams * 100),
       final: fmt(sub ? cur.price * 0.9 : cur.price),
+      finalColor: soldOut ? '#74827B' : '#10261F',
       sub: sub,
+      showWas: sub && !soldOut,
+      soldOut: soldOut,
+      canAdd: !soldOut,
+      notified: notified,
+      notOn: !notified,
+      notify: () => this.setState({ notified: !notified }),
+      notifyLabel: notified ? 'We’ll tell you' : 'Notify me',
+      notifyBg: notified ? '#DBE8DF' : '#10261F',
+      notifyFg: notified ? '#2F5A47' : '#FFFFFF',
       toggle: () => this.setState({ sub: !sub }),
       trackBg: sub ? '#10261F' : '#C9D2C5',
       knobX: sub ? '20px' : '0px'

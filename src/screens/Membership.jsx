@@ -10,35 +10,53 @@ const css = ".scr-Membership{margin:0;font-family:var(--font-sans),system-ui,san
 class MembershipScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isMember = variant === 'empty';
+    const isError = variant === 'error';
     const yearly = st.yearly === undefined ? true : st.yearly;
     const plan = st.plan || 'plus';
     const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
+    // Plans are final (KAN-96 brief): Free and Pet Plus only.
     const P = {
-      free: { name: 'Essentials', m: 0, y: 0, desc: '1 pet · routines, reminders and journal' },
-      plus: { name: 'Plus', m: 499, y: 4990, desc: 'Up to 4 pets · Sense AI · 2 live vet consults a month · 10% off shop', rec: true },
-      pack: { name: 'Pack', m: 999, y: 9990, desc: 'Unlimited pets · 4 live consults · priority booking · 15% off shop' }
+      free: { name: 'Free', m: 0, y: 0, feats: ['1 active pet', 'Routines and push reminders', 'Health records and passport', 'Shop'] },
+      plus: { name: 'Pet Plus', m: 499, y: 4990, rec: true, feats: ['Unlimited pets', 'Sense AI guidance', '2 chat consults a month', '10% member prices', 'Household sharing', 'SMS reminders', 'Auto-replenish'] }
     };
-    const priceOf = (p) => p.m === 0 ? 'Free' : fmt(yearly ? p.y : p.m);
     const mk = (k) => {
       const p = P[k];
       const on = k === plan;
       return {
         name: p.name,
-        desc: p.desc,
+        feats: p.feats,
         rec: !!p.rec,
-        price: priceOf(p),
+        price: p.m === 0 ? '৳0' : fmt(yearly ? p.y : p.m),
         unit: p.m === 0 ? 'always' : (yearly ? fmt(p.y / 12) + ' / mo' : 'per month'),
         on: on,
         bg: on ? '#FFFFFF' : '#1D3B30',
         fg: on ? '#10261F' : '#F1F4EE',
         sub: on ? '#4F5E57' : '#A9BDB3',
+        tick: on ? '#2F5A47' : '#F3B33D',
         ring: on ? '0 0 0 3px #F3B33D' : 'none',
         pick: () => this.setState({ plan: k })
       };
     };
-    const cur = P[plan];
-    const paid = cur.m !== 0;
+    const paid = plan === 'plus';
+    const cost = yearly ? '৳4,990 a year' : '৳499 a month';
+    let fine;
+    if (isLoading) fine = 'Getting today’s prices in ৳…';
+    else if (isMember) fine = 'Change billing or cancel anytime. Pet Plus stays on until Mon 13 Dec 2027.';
+    else if (isError) fine = paid ? 'Nothing was charged. Every Pet Plus feature stays on until Sun 13 Dec.' : 'Nothing was charged. After Sun 13 Dec you move to Free: 1 active pet.';
+    else fine = paid ? 'Nothing is charged until your trial ends Sun 13 Dec. Then ' + cost + '. Cancel anytime.' : 'After Sun 13 Dec you move to Free: 1 active pet. Upgrade whenever you like.';
     return {
+      isLoading: isLoading,
+      isMember: isMember,
+      isError: isError,
+      isPicker: !isMember,
+      showPlans: !isMember && !isLoading,
+      showRestore: !isMember,
+      canGo: !isMember && !isLoading,
+      plusFeats: P.plus.feats,
       yearly: yearly,
       monthlyOn: !yearly,
       setMonthly: () => this.setState({ yearly: false }),
@@ -47,9 +65,13 @@ class MembershipScreen extends React.Component {
       mFg: yearly ? '#A9BDB3' : '#10261F',
       yBg: yearly ? '#F1F4EE' : 'transparent',
       yFg: yearly ? '#10261F' : '#A9BDB3',
-      plans: [mk('free'), mk('plus'), mk('pack')],
-      cta: paid ? 'Start 15-day free trial' : 'Continue with Essentials',
-      fine: paid ? 'Free for 15 days, until 13 Dec, then ' + priceOf(cur) + (yearly ? ' a year' : ' a month') + '. Cancel anytime.' : 'No card needed. Upgrade whenever you like.'
+      plans: [mk('free'), mk('plus')],
+      paid: paid,
+      cta: paid ? (isError ? 'Try again' : 'Choose Pet Plus') : 'Stay on Free after the trial',
+      ctaPrice: yearly ? '৳4,990/yr' : '৳499/mo',
+      fine: fine,
+      retryLabel: st.retrying ? 'Trying…' : 'Try again',
+      retry: () => this.setState({ retrying: true })
     };
   }
 
@@ -58,99 +80,284 @@ class MembershipScreen extends React.Component {
     return (
       <div className="scr scr-Membership">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#10261F", color: "#F1F4EE", boxSizing: "border-box", padding: "194px 20px 0" }}>
-          <div style={{ position: "absolute", top: "0", left: "0", right: "0", height: "262px" }}>
-            <img src={"/photos/membership-hero.jpg"} alt={"A cat and a dog lying together in the grass"} style={{ width: "390px", height: "262px", objectFit: "cover", objectPosition: "50% 45%", display: "block" }} />
-            {" "}
-            <div style={{ position: "absolute", inset: "0", background: "linear-gradient(to bottom,rgba(16,38,31,0) 18%,rgba(16,38,31,.8) 62%,#10261F 100%)" }}></div>
-          </div>
-          {" "}
-          <div style={{ position: "absolute", top: "56px", left: "20px", right: "20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#10261F", color: "#F1F4EE", boxSizing: "border-box", paddingTop: "0", display: "flex", flexDirection: "column" }}>
+          <div style={{ position: "absolute", top: "calc(var(--safe-top, 54px) + 2px)", left: "20px", right: "20px", zIndex: "2", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <PLink to="Profile" aria-label={"Close"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(16,38,31,.62)", display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(10px)" }}>
               <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
                 <path d={"M6 6l12 12M18 6L6 18"}></path>
               </svg>
             </PLink>
             {" "}
-            <button style={{ height: "36px", padding: "0 14px", borderRadius: "18px", background: "rgba(16,38,31,.62)", fontSize: "13.5px", fontWeight: "600", color: "#F1F4EE", backdropFilter: "blur(10px)" }}>
-              {"Restore purchase"}
-            </button>
+            {(v.showRestore) ? (
+              <>
+                <button style={{ height: "44px", padding: "0 16px", borderRadius: "22px", background: "rgba(16,38,31,.62)", fontSize: "13.5px", fontWeight: "600", color: "#F1F4EE", backdropFilter: "blur(10px)" }}>
+                  {"Restore purchase"}
+                </button>
+              </>
+            ) : null}
           </div>
           {" "}
-          <div style={{ position: "relative" }}>
-            <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#F3B33D", display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F3B33D" }}></span>
-              {"Pawly membership"}
-            </p>
-            {" "}
-            <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "38px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-              {"Care that keeps"}
-              <br />
-              {"up with them."}
-            </h1>
-            {" "}
-            <p style={{ margin: "8px 0 0", fontSize: "14px", lineHeight: "1.4", color: "#A9BDB3" }}>
-              {"Live vets, Sense insights and member prices — for every pet at home."}
-            </p>
-            {" "}
-            <div role={"radiogroup"} aria-label={"Billing period"} style={{ marginTop: "14px", height: "46px", borderRadius: "23px", background: "#1D3B30", padding: "4px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>
-              <button role={"radio"} aria-checked={v.monthlyOn} onClick={v.setMonthly} style={{ borderRadius: "19px", fontSize: "14px", fontWeight: "600", background: v.mBg, color: v.mFg, transition: "background .2s" }}>
-                {"Monthly"}
-              </button>
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 0 16px" }}>
+            <div style={{ position: "relative", height: "262px" }}>
+              <img src={"/photos/membership-hero.jpg"} alt={"A cat and a dog lying together in the grass"} style={{ width: "100%", height: "262px", objectFit: "cover", objectPosition: "50% 45%", display: "block" }} />
               {" "}
-              <button role={"radio"} aria-checked={v.yearly} onClick={v.setYearly} style={{ borderRadius: "19px", fontSize: "14px", fontWeight: "600", background: v.yBg, color: v.yFg, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", transition: "background .2s" }}>
-                {"Yearly "}
-                <span className={"m"} style={{ fontSize: "10px", letterSpacing: ".04em", padding: "2px 6px", borderRadius: "8px", background: "#F3B33D", color: "#10261F" }}>
-                  {"2 MO FREE"}
-                </span>
-              </button>
+              <div style={{ position: "absolute", inset: "0", background: "linear-gradient(to bottom,rgba(16,38,31,0) 18%,rgba(16,38,31,.8) 62%,#10261F 100%)" }}></div>
             </div>
             {" "}
-            <div role={"radiogroup"} aria-label={"Plan"} style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
-              {(v.plans || []).map((_p, i0) => (
-                <React.Fragment key={i0}>
-                  <button role={"radio"} aria-checked={_p?.on} onClick={_p?.pick} style={{ width: "100%", textAlign: "left", borderRadius: "22px", padding: "13px 16px", boxSizing: "border-box", background: _p?.bg, color: _p?.fg, boxShadow: _p?.ring, display: "flex", gap: "12px", alignItems: "flex-start", transition: "background .2s,color .2s" }}>
-                    <span style={{ flex: "1", minWidth: "0" }}>
-                      <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <span className={"d"} style={{ fontSize: "20px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                          {_p?.name}
-                        </span>
-                        {" "}
-                        {(_p?.rec) ? (
-                          <>
-                            <span className={"m"} style={{ height: "20px", padding: "0 7px", borderRadius: "10px", background: "#F3B33D", color: "#10261F", fontSize: "9.5px", letterSpacing: ".08em", display: "inline-flex", alignItems: "center" }}>
-                              {"RECOMMENDED"}
-                            </span>
-                          </>
-                        ) : null}
+            <div style={{ position: "relative", marginTop: "-68px", padding: "0 20px" }}>
+              <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#F3B33D", display: "flex", alignItems: "center", gap: "8px" }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#F3B33D" }}></span>
+                {"Pawly membership"}
+              </p>
+              {" "}
+              {(v.isMember) ? (
+                <>
+                  <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "38px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+                    {"You’re on"}
+                    <br />
+                    {"Pet Plus."}
+                  </h1>
+                  {" "}
+                  <p style={{ margin: "8px 0 0", fontSize: "14px", lineHeight: "1.4", color: "#A9BDB3" }}>
+                    {"Everything is on for Mishti, Lalu and Tia. Nothing to pick here — just manage your plan."}
+                  </p>
+                  {" "}
+                  <section style={{ marginTop: "16px", borderRadius: "24px", padding: "16px", background: "#1D3B30" }}>
+                    <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                      <span className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#F3B33D" }}>
+                        {"Pet Plus · Yearly"}
                       </span>
-                      {" "}
-                      <span style={{ display: "block", marginTop: "4px", fontSize: "13px", lineHeight: "1.4", color: _p?.sub }}>
-                        {_p?.desc}
+                      <span className={"m"} style={{ fontSize: "11px", color: "#A9BDB3" }}>
+                        {"৳4,990 · bKash"}
                       </span>
                     </span>
                     {" "}
-                    <span style={{ textAlign: "right", flex: "none" }}>
-                      <span className={"d"} style={{ display: "block", fontSize: "20px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                        {_p?.price}
+                    <span style={{ display: "block", marginTop: "6px", fontSize: "17px", fontWeight: "600" }}>
+                      {"1 of 2 chat consults left this month"}
+                    </span>
+                    {" "}
+                    <span aria-hidden={"true"} style={{ display: "flex", gap: "4px", marginTop: "10px" }}>
+                      <span style={{ flex: "1", height: "6px", borderRadius: "3px", background: "#F3B33D" }}></span>
+                      <span style={{ flex: "1", height: "6px", borderRadius: "3px", background: "#2E4A3F" }}></span>
+                    </span>
+                    {" "}
+                    <span className={"m"} style={{ display: "block", marginTop: "10px", fontSize: "11px", color: "#A9BDB3" }}>
+                      {"Renews Mon 13 Dec 2027"}
+                    </span>
+                  </section>
+                  {" "}
+                  <p className={"m"} style={{ margin: "18px 4px 0", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#A9BDB3" }}>
+                    {"Included"}
+                  </p>
+                  {" "}
+                  <ul aria-label={"Included in Pet Plus"} style={{ listStyle: "none", margin: "8px 0 0", padding: "0", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "8px 12px" }}>
+                    {(v.plusFeats || []).map((_f, i0) => (
+                      <React.Fragment key={i0}>
+                        <li style={{ display: "flex", alignItems: "flex-start", gap: "7px", fontSize: "13px", lineHeight: "1.3", color: "#F1F4EE" }}>
+                          <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "2px" }}>
+                            <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                          </svg>
+                          {_f}
+                        </li>
+                      </React.Fragment>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {" "}
+              {(v.isPicker) ? (
+                <>
+                  <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "38px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+                    {"Care that keeps"}
+                    <br />
+                    {"up with them."}
+                  </h1>
+                  {" "}
+                  <p style={{ margin: "8px 0 0", fontSize: "14px", lineHeight: "1.4", color: "#A9BDB3" }}>
+                    {"Vet chats, Sense guidance and member prices — for every pet at home."}
+                  </p>
+                  {" "}
+                  {(v.isError) ? (
+                    <>
+                      <div className={"pw-banner"} role={"alert"} style={{ marginTop: "14px" }}>
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#B23D1B"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                          <path d={"M12 3l9.5 16.5h-19z"}></path>
+                          <path d={"M12 10v4M12 17.5h.01"}></path>
+                        </svg>
+                        {" "}
+                        <span>
+                          <b>
+                            {"Payment didn’t go through."}
+                          </b>
+                          {" bKash didn’t confirm, so nothing was charged."}
+                        </span>
+                        {" "}
+                        <button onClick={v.retry}>
+                          {v.retryLabel}
+                        </button>
+                      </div>
+                    </>
+                  ) : null}
+                  {" "}
+                  <div style={{ marginTop: "14px", display: "flex", alignItems: "center", gap: "12px", padding: "12px 14px", borderRadius: "20px", background: "#1D3B30" }}>
+                    <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <rect x={"4"} y={"5.5"} width={"16"} height={"14.5"} rx={"2.5"}></rect>
+                        <path d={"M4 10h16M8.5 3.5v4M15.5 3.5v4"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span style={{ flex: "1", minWidth: "0" }}>
+                      <span style={{ display: "block", fontSize: "15px", fontWeight: "600" }}>
+                        {"Your trial ends Sun 13 Dec"}
                       </span>
                       {" "}
-                      <span className={"m"} style={{ display: "block", marginTop: "2px", fontSize: "10.5px", color: _p?.sub }}>
-                        {_p?.unit}
+                      <span style={{ display: "block", marginTop: "2px", fontSize: "12.5px", lineHeight: "1.35", color: "#A9BDB3" }}>
+                        {"Every Pet Plus feature is on. We’ll remind you Fri 11 Dec."}
                       </span>
                     </span>
-                  </button>
-                </React.Fragment>
-              ))}
+                  </div>
+                  {" "}
+                  <div role={"radiogroup"} aria-label={"Billing period"} style={{ marginTop: "14px", height: "46px", borderRadius: "23px", background: "#1D3B30", padding: "4px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>
+                    <button role={"radio"} aria-checked={v.monthlyOn} onClick={v.setMonthly} style={{ borderRadius: "19px", fontSize: "14px", fontWeight: "600", background: v.mBg, color: v.mFg, transition: "background .2s" }}>
+                      {"Monthly"}
+                    </button>
+                    {" "}
+                    <button role={"radio"} aria-checked={v.yearly} onClick={v.setYearly} style={{ borderRadius: "19px", fontSize: "14px", fontWeight: "600", background: v.yBg, color: v.yFg, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", transition: "background .2s" }}>
+                      {"Yearly "}
+                      <span className={"m"} style={{ fontSize: "10px", letterSpacing: ".04em", padding: "2px 6px", borderRadius: "8px", background: "#F3B33D", color: "#10261F" }}>
+                        {"2 MO FREE"}
+                      </span>
+                    </button>
+                  </div>
+                  {" "}
+                  {(v.isLoading) ? (
+                    <>
+                      <div aria-busy={"true"} aria-label={"Loading plans and prices"} style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                        <div style={{ borderRadius: "22px", padding: "15px 16px", boxShadow: "inset 0 0 0 1.5px #1D3B30" }}>
+                          <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                            <span className={"sk-d"} style={{ height: "18px", width: "58px" }}></span>
+                            <span className={"sk-d"} style={{ height: "18px", width: "40px" }}></span>
+                          </span>
+                          {" "}
+                          <span style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px 12px", marginTop: "14px" }}>
+                            <span className={"sk-d"} style={{ height: "10px", width: "70%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "82%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "86%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "30%" }}></span>
+                          </span>
+                        </div>
+                        {" "}
+                        <div style={{ borderRadius: "22px", padding: "15px 16px", boxShadow: "inset 0 0 0 1.5px #1D3B30" }}>
+                          <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                            <span className={"sk-d"} style={{ height: "18px", width: "96px" }}></span>
+                            <span className={"sk-d"} style={{ height: "18px", width: "64px" }}></span>
+                          </span>
+                          {" "}
+                          <span style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px 12px", marginTop: "14px" }}>
+                            <span className={"sk-d"} style={{ height: "10px", width: "74%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "80%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "88%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "76%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "82%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "64%" }}></span>
+                            <span className={"sk-d"} style={{ height: "10px", width: "60%" }}></span>
+                          </span>
+                        </div>
+                      </div>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.showPlans) ? (
+                    <>
+                      <div role={"radiogroup"} aria-label={"Plan after your trial"} style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                        {(v.plans || []).map((_p, i0) => (
+                          <React.Fragment key={i0}>
+                            <button role={"radio"} aria-checked={_p?.on} onClick={_p?.pick} style={{ width: "100%", textAlign: "left", borderRadius: "22px", padding: "14px 16px", boxSizing: "border-box", background: _p?.bg, color: _p?.fg, boxShadow: _p?.ring, display: "block", transition: "background .2s,color .2s" }}>
+                              <span style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                                <span style={{ flex: "1", minWidth: "0", display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px 8px" }}>
+                                  <span className={"d"} style={{ fontSize: "20px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                                    {_p?.name}
+                                  </span>
+                                  {" "}
+                                  {(_p?.rec) ? (
+                                    <>
+                                      <span className={"m"} style={{ height: "20px", padding: "0 7px", borderRadius: "10px", background: "#F3B33D", color: "#10261F", fontSize: "9.5px", letterSpacing: ".08em", display: "inline-flex", alignItems: "center" }}>
+                                        {"RECOMMENDED"}
+                                      </span>
+                                    </>
+                                  ) : null}
+                                </span>
+                                {" "}
+                                <span style={{ textAlign: "right", flex: "none" }}>
+                                  <span className={"d"} style={{ display: "block", fontSize: "20px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                                    {_p?.price}
+                                  </span>
+                                  {" "}
+                                  <span className={"m"} style={{ display: "block", marginTop: "2px", fontSize: "10.5px", color: _p?.sub }}>
+                                    {_p?.unit}
+                                  </span>
+                                </span>
+                              </span>
+                              {" "}
+                              <span style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "6px 12px", marginTop: "10px" }}>
+                                {(_p?.feats || []).map((_f, i1) => (
+                                  <React.Fragment key={i1}>
+                                    <span style={{ display: "flex", alignItems: "flex-start", gap: "6px", fontSize: "12.5px", lineHeight: "1.3", color: _p?.sub }}>
+                                      <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={_p?.tick} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "2px" }}>
+                                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                                      </svg>
+                                      {_f}
+                                    </span>
+                                  </React.Fragment>
+                                ))}
+                              </span>
+                            </button>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
             </div>
           </div>
           {" "}
-          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <PLink to="Today" style={{ height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", fontWeight: "600" }}>
-              {v.cta}
-            </PLink>
+          <div style={{ flex: "none", background: "#10261F", boxSizing: "border-box", padding: "12px 20px max(12px, var(--safe-bottom, 34px))", display: "flex", flexDirection: "column", gap: "10px" }}>
+            {(v.canGo) ? (
+              <>
+                <PLink to="Today" style={{ height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "16px", fontWeight: "600" }}>
+                  {v.cta}
+                  {(v.paid) ? (
+                    <>
+                      {" · "}
+                      <span className={"m"} style={{ fontWeight: "500" }}>
+                        {v.ctaPrice}
+                      </span>
+                    </>
+                  ) : null}
+                </PLink>
+              </>
+            ) : null}
             {" "}
-            <p style={{ margin: "0", textAlign: "center", fontSize: "12px", color: "#A9BDB3" }}>
+            {(v.isMember) ? (
+              <>
+                <button style={{ height: "56px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", fontWeight: "600" }}>
+                  {"Manage plan"}
+                </button>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <span aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "16px", fontWeight: "600" }}>
+                  <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                  {"Loading plans"}
+                </span>
+              </>
+            ) : null}
+            {" "}
+            <p style={{ margin: "0", textAlign: "center", fontSize: "12px", lineHeight: "1.4", color: "#A9BDB3" }}>
               {v.fine}
             </p>
           </div>

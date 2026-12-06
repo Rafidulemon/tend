@@ -542,7 +542,7 @@ export const parentCommerceFlows: Flow[] = [
         notes: [
           'Text, photos (camera or gallery) and files (PDF, up to 10 MB); each message shows Sending → Sent → Read.',
           'Typing indicator and read receipts over Socket.IO; messages stored server-side with an ordered id, so none are lost.',
-          'A 5-min warning before the slot ends; only the vet can end the consult.',
+          'A 5-min warning before the slot ends; either side can end the consult early (the parent confirms first).',
           'New messages are announced politely to screen readers; attach and send buttons ≥ 44 px with labels.',
         ],
         blocks: [
@@ -617,7 +617,7 @@ export const parentCommerceFlows: Flow[] = [
         ],
         blocks: [
           { t: 'appbar', title: 'Consult summary', back: true, action: 'Share' },
-          { t: 'heading', text: "Mishti's consult", sub: 'Sat 28 Nov · 12 min · chat · Dr. Farhana Rahman' },
+          { t: 'heading', text: "Mishti's consult", sub: 'Sat 28 Nov · 12 min · chat + video · Dr. Farhana Rahman' },
           {
             t: 'kv',
             title: 'Diagnosis',
@@ -705,9 +705,9 @@ export const parentCommerceFlows: Flow[] = [
           { t: 'appbar', title: 'Rate your consult', back: true },
           { t: 'heading', text: 'How was Dr. Farhana?', sub: 'Your review helps other pet parents.' },
           { t: 'rating', value: 5 },
-          { t: 'chips', label: 'What went well?', items: ['Clear advice', 'Kind with Mishti', 'On time', 'Good follow-up'], selected: [0, 1] },
+          { t: 'chips', label: 'What went well?', items: ['Clear advice', 'Kind with Mishti', 'On time', 'Explained costs', 'Good follow-up'], selected: [0, 1] },
           { t: 'textarea', label: 'Anything to add?', value: 'Explained everything, and the plan is easy to follow.', optional: true },
-          { t: 'check', label: 'Show my name as Nusrat J.', checked: true },
+          { t: 'check', label: 'Show my first name', checked: true },
           { t: 'button', label: 'Post review', to: 'done' },
           { t: 'link', label: 'Skip', to: 'done', align: 'center' },
         ],
@@ -783,6 +783,11 @@ export const parentCommerceFlows: Flow[] = [
         why: 'The hi-fi WaitingRoom and Live screens show a video consult (camera, mic, "end-to-end encrypted"), but KAN-125 specifies a Socket.IO real-time chat. Backend, Vet app and screens differ completely.',
         proposal:
           'MVP = real-time chat with photos, files, typing and read receipts (these wireframes); video comes later as an option on the same booking. Redraw the hi-fi WaitingRoom and Live for chat.',
+        decision: {
+          answer: 'Chat with a video option. The consult is a real-time chat by default, and the vet can offer to switch to video during it.',
+          by: 'Rafidul',
+          date: 'Sun 6 Dec 2026',
+        },
       },
       {
         ticket: 'KAN-125',

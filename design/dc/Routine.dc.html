@@ -17,95 +17,166 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 16px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <header style="display:flex;align-items:center;gap:12px">
-    <a href="Today.dc.html" aria-label="Back to Today" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
-    <h1 class="d" style="flex:1;margin:0;font-size:29px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti's routine</h1>
-    <button style="font-size:14px;font-weight:600;padding:10px 0 10px 8px">Edit</button>
-  </header>
+  <div style="flex:none;padding:2px 16px 0">
+    <header style="display:flex;align-items:center;gap:12px">
+      <a href="Today.dc.html" aria-label="Back to Today" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:29px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mishti's routine</h1>
+      <sc-if value="{{ showList }}"><button style="flex:none;font-size:14px;font-weight:600;padding:10px 0 10px 8px">Edit</button></sc-if>
+    </header>
 
-  <div role="tablist" aria-label="Pet" style="margin-top:12px;display:flex;gap:8px">
-    <button role="tab" aria-selected="true" style="height:36px;padding:0 12px 0 4px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">Mishti</button>
-    <button role="tab" aria-selected="false" style="height:36px;padding:0 12px 0 4px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:7px"><img src="/_blob/2649ccc4bfbed6ebcaac91a4d5b01dbd" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 40%;display:block">Lalu</button>
-    <button role="tab" aria-selected="false" style="height:36px;padding:0 12px 0 4px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:7px"><img src="/_blob/b71b24622559f378a0442c2419918355" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 40%;display:block">Tia</button>
-  </div>
-
-  <div class="m" aria-label="This week" style="margin-top:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#FFFFFF;border-radius:20px;padding:6px">
-    <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">MON</span><span style="font-size:14px;font-weight:500">23</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
-    <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">TUE</span><span style="font-size:14px;font-weight:500">24</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
-    <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">WED</span><span style="font-size:14px;font-weight:500">25</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
-    <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">THU</span><span style="font-size:14px;font-weight:500">26</span><span style="width:4px;height:4px;border-radius:50%;background:#F3B33D"></span></div>
-    <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">FRI</span><span style="font-size:14px;font-weight:500">27</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
-    <div aria-current="date" style="height:48px;border-radius:14px;background:#10261F;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#F3B33D">SAT</span><span style="font-size:14px;font-weight:500">28</span><span style="width:4px;height:4px;border-radius:50%;background:#F3B33D"></span></div>
-    <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">SUN</span><span style="font-size:14px;font-weight:500;color:#4F5E57">29</span><span style="width:4px;height:4px;border-radius:50%;box-shadow:inset 0 0 0 1px #8C9A93"></span></div>
-  </div>
-
-  <div style="margin:16px 4px 6px;display:flex;justify-content:space-between"><span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Morning</span><span class="m" style="font-size:10.5px;color:#4F5E57">2 tasks</span></div>
-  <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px">
-      <span class="m" style="font-size:12.5px">07:30</span>
-      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Breakfast</span><span style="display:block;font-size:12px;color:#4F5E57">Wet food · 1 pouch</span></span>
-      <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
-      <button role="switch" aria-checked="true" aria-label="Reminder" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
-    </div>
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:1px solid #E3E8DF">
-      <span class="m" style="font-size:12.5px">09:00</span>
-      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Litter</span><span style="display:block;font-size:12px;color:#4F5E57">Scoop &amp; check</span></span>
-      <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
-      <button role="switch" aria-checked="true" aria-label="Reminder" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+    <div role="tablist" aria-label="Pet" style="margin-top:12px;display:flex;gap:8px;overflow:hidden">
+      <button role="tab" aria-selected="true" style="flex:none;height:36px;padding:0 12px 0 4px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">Mishti</button>
+      <button role="tab" aria-selected="false" style="flex:none;height:36px;padding:0 12px 0 4px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:7px"><img src="/_blob/2649ccc4bfbed6ebcaac91a4d5b01dbd" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 40%;display:block">Lalu</button>
+      <button role="tab" aria-selected="false" style="flex:none;height:36px;padding:0 12px 0 4px;border-radius:18px;background:#FFFFFF;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:7px"><img src="/_blob/b71b24622559f378a0442c2419918355" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 40%;display:block">Tia</button>
     </div>
   </div>
 
-  <div style="margin:14px 4px 6px;display:flex;justify-content:space-between"><span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Afternoon</span><span class="m" style="font-size:10.5px;color:#4F5E57">2 tasks</span></div>
-  <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px">
-      <span class="m" style="font-size:12.5px">12:00</span>
-      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Play</span><span style="display:block;font-size:12px;color:#4F5E57">15–20 min · wand toy</span></span>
-      <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
-      <button role="switch" aria-checked="true" aria-label="Reminder" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+    <sc-if value="{{ isError }}">
+      <div class="pw-banner" role="alert" style="margin-top:12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>Couldn’t save the 22:30 reminder.</b> Arif may still get the old one until it does.</span>
+        <button onClick="{{ retry }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading Mishti’s routine">
+        <div style="margin-top:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#FFFFFF;border-radius:20px;padding:6px">
+          <sc-for list="{{ skDays }}" as="k">
+            <span style="height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px"><span class="sk-w" style="width:24px;height:8px"></span><span class="sk-w" style="width:18px;height:12px"></span></span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ skGroups }}" as="g">
+          <span class="sk" style="width:84px;height:10px;margin:18px 4px 8px"></span>
+          <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+            <sc-for list="{{ g.rows }}" as="r">
+              <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:{{ r.line }}">
+                <span class="sk-w" style="width:38px;height:10px"></span>
+                <span style="display:block;min-width:0"><span class="sk-w" style="height:12px;width:{{ r.a }}"></span><span class="sk-w" style="height:9px;width:{{ r.b }};margin-top:7px"></span></span>
+                <span class="sk-w" style="width:28px;height:28px;border-radius:50%"></span>
+                <span class="sk-w" style="width:44px;height:26px;border-radius:13px"></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmptyView }}">
+      <div class="st" style="padding-top:56px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path><path d="M12 13v4M10 15h4"></path></svg></span>
+        <h2 class="st-t">No routine for Mishti yet</h2>
+        <p class="st-b">Add tasks one at a time, or start from Sense’s routine for a 3-year-old British Shorthair and adjust it.</p>
+        <a href="AddRoutine.dc.html" class="st-btn">Add the first task</a>
+        <button onClick="{{ useStarter }}" class="st-btn2">Use Sense’s starter routine</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showList }}">
+    <div class="m" aria-label="This week" style="margin-top:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#FFFFFF;border-radius:20px;padding:6px">
+      <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">MON</span><span style="font-size:14px;font-weight:500">23</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
+      <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">TUE</span><span style="font-size:14px;font-weight:500">24</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
+      <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">WED</span><span style="font-size:14px;font-weight:500">25</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
+      <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">THU</span><span style="font-size:14px;font-weight:500">26</span><span style="width:4px;height:4px;border-radius:50%;background:#F3B33D"></span></div>
+      <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">FRI</span><span style="font-size:14px;font-weight:500">27</span><span style="width:4px;height:4px;border-radius:50%;background:#10261F"></span></div>
+      <div aria-current="date" style="height:48px;border-radius:14px;background:#10261F;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#F3B33D">SAT</span><span style="font-size:14px;font-weight:500">28</span><span style="width:4px;height:4px;border-radius:50%;background:#F3B33D"></span></div>
+      <div style="height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;color:#4F5E57">SUN</span><span style="font-size:14px;font-weight:500;color:#4F5E57">29</span><span style="width:4px;height:4px;border-radius:50%;box-shadow:inset 0 0 0 1px #8C9A93"></span></div>
     </div>
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:1px solid #E3E8DF">
-      <span class="m" style="font-size:12.5px">14:30</span>
-      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Litter</span><span style="display:block;font-size:12px;color:#4F5E57">Scoop &amp; check</span></span>
-      <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
-      <button role="switch" aria-checked="{{ a.on }}" aria-label="Reminder for 14:30 litter" onClick="{{ a.toggle }}" style="position:relative;width:44px;height:26px;border-radius:13px;background:{{ a.track }};transition:background .2s"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX({{ a.x }});transition:transform .2s"></span></button>
+
+    <div style="margin:16px 4px 6px;display:flex;justify-content:space-between"><span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Morning</span><span class="m" style="font-size:10.5px;color:#4F5E57">3 tasks</span></div>
+    <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px">
+        <span class="m" style="font-size:12.5px">07:30</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Breakfast</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Wet food · 1 pouch</span></span>
+        <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+        <button role="switch" aria-checked="true" aria-label="Reminder for 07:30 breakfast" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:1px solid #E3E8DF">
+        <span class="m" style="font-size:12.5px">09:00</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Litter</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Scoop &amp; check</span></span>
+        <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
+        <button role="switch" aria-checked="true" aria-label="Reminder for 09:00 litter" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:1px solid #E3E8DF">
+        <span class="m" style="font-size:12.5px">10:00</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Fresh water</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Wash the bowl · refill</span></span>
+        <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+        <button role="switch" aria-checked="true" aria-label="Reminder for 10:00 fresh water" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+      </div>
     </div>
+
+    <div style="margin:14px 4px 6px;display:flex;justify-content:space-between"><span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Afternoon</span><span class="m" style="font-size:10.5px;color:#4F5E57">2 tasks</span></div>
+    <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px">
+        <span class="m" style="font-size:12.5px">12:00</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Play</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">15–20 min · wand toy</span></span>
+        <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+        <button role="switch" aria-checked="true" aria-label="Reminder for 12:00 play" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:1px solid #E3E8DF">
+        <span class="m" style="font-size:12.5px">14:30</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Litter</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Scoop &amp; check</span></span>
+        <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
+        <button role="switch" aria-checked="{{ a.on }}" aria-label="Reminder for 14:30 litter" onClick="{{ a.toggle }}" style="position:relative;width:44px;height:26px;border-radius:13px;background:{{ a.track }};transition:background .2s"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX({{ a.x }});transition:transform .2s"></span></button>
+      </div>
+    </div>
+
+    <div style="margin:14px 4px 6px;display:flex;justify-content:space-between"><span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Evening</span><span class="m" style="font-size:10.5px;color:#4F5E57">3 tasks</span></div>
+    <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px">
+        <span class="m" style="font-size:12.5px">18:30</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Dinner</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dry · 40 g</span></span>
+        <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+        <button role="switch" aria-checked="true" aria-label="Reminder for 18:30 dinner" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #E3E8DF">
+        <span class="m" style="font-size:12.5px;align-self:start;padding-top:2px">21:00</span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:14.5px;font-weight:600">Dental gel</span>
+          <span style="display:block;font-size:12px;color:#4F5E57">Pea-sized, upper gums</span>
+          <span class="m" style="margin-top:5px;display:inline-flex;align-items:center;max-width:100%;height:20px;padding:0 8px;border-radius:10px;background:#FBE7BC;font-size:10px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box">New · from Dr. Farhana · 4 weeks</span>
+        </span>
+        <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+        <button role="switch" aria-checked="{{ b.on }}" aria-label="Reminder for 21:00 dental gel" onClick="{{ b.toggle }}" style="position:relative;width:44px;height:26px;border-radius:13px;background:{{ b.track }};transition:background .2s"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX({{ b.x }});transition:transform .2s"></span></button>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;min-height:54px;padding:{{ c.pad }};box-sizing:border-box;border-top:1px solid #E3E8DF">
+        <span class="m" style="font-size:12.5px">22:30</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Litter</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Last check of the day</span><sc-if value="{{ c.failed }}"><span class="pw-err-text" style="margin-top:3px;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Not saved yet</span></sc-if></span>
+        <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
+        <button role="switch" aria-checked="{{ c.on }}" aria-label="Reminder for 22:30 litter" onClick="{{ c.toggle }}" style="position:relative;width:44px;height:26px;border-radius:13px;background:{{ c.track }};box-shadow:{{ c.ring }};transition:background .2s"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX({{ c.x }});transition:transform .2s"></span></button>
+      </div>
+    </div>
+    </sc-if>
   </div>
 
-  <div style="margin:14px 4px 6px;display:flex;justify-content:space-between"><span class="m" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Evening</span><span class="m" style="font-size:10.5px;color:#4F5E57">3 tasks</span></div>
-  <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px">
-      <span class="m" style="font-size:12.5px">18:30</span>
-      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Dinner</span><span style="display:block;font-size:12px;color:#4F5E57">Dry · 40 g</span></span>
-      <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
-      <button role="switch" aria-checked="true" aria-label="Reminder" style="position:relative;width:44px;height:26px;border-radius:13px;background:#10261F"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px)"></span></button>
-    </div>
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #E3E8DF">
-      <span class="m" style="font-size:12.5px;align-self:start;padding-top:2px">21:00</span>
-      <span style="min-width:0">
-        <span style="display:block;font-size:14.5px;font-weight:600">Dental gel</span>
-        <span style="display:block;font-size:12px;color:#4F5E57">Pea-sized, upper gums</span>
-        <span class="m" style="margin-top:5px;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;background:#FBE7BC;font-size:10px;letter-spacing:.02em">New · from Dr. Farhana · 4 weeks</span>
-      </span>
-      <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
-      <button role="switch" aria-checked="{{ b.on }}" aria-label="Reminder for 21:00 dental gel" onClick="{{ b.toggle }}" style="position:relative;width:44px;height:26px;border-radius:13px;background:{{ b.track }};transition:background .2s"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX({{ b.x }});transition:transform .2s"></span></button>
-    </div>
-    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px 44px;gap:10px;align-items:center;height:54px;border-top:1px solid #E3E8DF">
-      <span class="m" style="font-size:12.5px">22:30</span>
-      <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Litter</span><span style="display:block;font-size:12px;color:#4F5E57">Last check of the day</span></span>
-      <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
-      <button role="switch" aria-checked="{{ c.on }}" aria-label="Reminder for 22:30 litter" onClick="{{ c.toggle }}" style="position:relative;width:44px;height:26px;border-radius:13px;background:{{ c.track }};transition:background .2s"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX({{ c.x }});transition:transform .2s"></span></button>
-    </div>
+  <sc-if value="{{ showDock }}">
+  <div style="flex:none;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ canAdd }}">
+      <a href="AddRoutine.dc.html" style="height:52px;border-radius:26px;background:#10261F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add to routine</a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+      <span aria-disabled="true" style="height:52px;border-radius:26px;background:#E3E8DF;color:#74827B;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add to routine</span>
+    </sc-if>
   </div>
-
-  <button style="margin-top:12px;width:100%;height:52px;border-radius:26px;background:#10261F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add to routine</button>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    // Empty = no routine for this pet yet; "Use Sense's starter routine" fills it in.
+    const isEmptyView = variant === 'empty' && !st.starter;
+    const showList = variant === 'default' || isError || (variant === 'empty' && !!st.starter);
+
     const val = (k, d) => (st[k] === undefined ? d : st[k]);
     const sw = (k, d) => {
       const on = val(k, d);
@@ -116,7 +187,34 @@ class Component extends DCLogic {
         toggle: () => this.setState({ [k]: !on })
       };
     };
-    return { a: sw('a', false), b: sw('b', true), c: sw('c', false) };
+    // Error = turning the 22:30 litter reminder on didn't save.
+    const c = sw('c', isError);
+    const failed = isError && !st.retrying;
+    c.failed = failed;
+    c.ring = failed ? '0 0 0 2px #FFFFFF, 0 0 0 3.5px #C2441F' : 'none';
+    c.pad = failed ? '10px 0' : '0';
+
+    const row = (a, b, first) => ({ a: a, b: b, line: first ? '0' : '1px solid #E3E8DF' });
+    return {
+      a: sw('a', false),
+      b: sw('b', true),
+      c: c,
+      isLoading: isLoading,
+      isError: isError,
+      isEmptyView: isEmptyView,
+      showList: showList,
+      showDock: !isEmptyView,
+      canAdd: !isLoading,
+      useStarter: () => this.setState({ starter: true }),
+      skDays: [1, 2, 3, 4, 5, 6, 7],
+      skGroups: [
+        { rows: [row('46%', '62%', true), row('34%', '50%'), row('52%', '58%')] },
+        { rows: [row('30%', '64%', true), row('38%', '48%')] },
+        { rows: [row('40%', '56%', true), row('50%', '66%')] }
+      ],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 }
 </script>

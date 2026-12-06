@@ -5,18 +5,34 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Login{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Login a{color:#10261F;text-decoration:none}\n.scr-Login a:hover{color:#1D3B30}\n.scr-Login .d{font-family:var(--font-display),sans-serif}\n.scr-Login .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Login button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-Login input{font:inherit;color:inherit}\n.scr-Login input::placeholder{color:#5E6D66}";
+const css = ".scr-Login{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Login a{color:#10261F;text-decoration:none}\n.scr-Login a:hover{color:#1D3B30}\n.scr-Login .d{font-family:var(--font-display),sans-serif}\n.scr-Login .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Login button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-Login button:disabled{cursor:default}\n.scr-Login input{font:inherit;color:inherit}\n.scr-Login input::placeholder{color:#5E6D66;letter-spacing:0}\n.scr-Login input:disabled{color:#4F5E57;-webkit-text-fill-color:#4F5E57;opacity:1}";
 
 class LoginScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = untouched form; loading = logging in; error = wrong password.
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    const bad = variant === 'error';
     const showPw = !!st.showPw;
     const keep = st.keep === undefined ? true : st.keep;
     return {
+      isEmpty: empty,
+      isLoading: variant === 'loading',
+      isError: bad,
+      busy: variant === 'loading',
+      canGo: variant === 'default' || bad,
+      goLabel: bad ? 'Try again' : 'Log in',
+      idVal: empty ? '' : 'nusrat.j',
+      pwVal: empty ? '' : (bad ? 'Mishti-Lalu-25!' : 'Mishti-Lalu-26!'),
+      pwCls: bad ? 'pw-field-err' : '',
+      forgotBg: bad ? '#FBE7BC' : 'transparent',
+      forgotPad: bad ? '10px' : '0',
       showPw: showPw,
       hidePw: !showPw,
       pwType: showPw ? 'text' : 'password',
-      pwSpacing: showPw ? '.01em' : '.12em',
+      pwSpacing: showPw || empty ? '.01em' : '.12em',
       pwEyeLabel: showPw ? 'Hide password' : 'Show password',
       togglePw: () => this.setState({ showPw: !showPw }),
       keep: keep,
@@ -31,8 +47,8 @@ class LoginScreen extends React.Component {
     return (
       <div className="scr scr-Login">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <header style={{ flex: "none", height: "46px", padding: "2px 20px 0", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <PLink to="Welcome" aria-label={"Back"} style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M15 5l-7 7 7 7"}></path>
@@ -42,108 +58,153 @@ class LoginScreen extends React.Component {
             <img src={"/brand/pawly-logo.svg"} alt={"Pawly"} style={{ height: "28px", width: "auto", display: "block" }} />
             {" "}
             <span style={{ width: "44px" }}></span>
-          </div>
+          </header>
           {" "}
-          <div style={{ position: "relative", marginTop: "16px", height: "140px", borderRadius: "24px", overflow: "hidden", background: "#D5DED8" }}>
-            <img src={"/photos/hero-cat-woman.jpg"} alt={"A woman carrying her cat on a porch"} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", display: "block" }} />
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 16px" }}>
+            <div style={{ position: "relative", marginTop: "16px", height: "140px", borderRadius: "24px", overflow: "hidden", background: "#D5DED8" }}>
+              <img src={"/photos/hero-cat-woman.jpg"} alt={"A woman carrying her cat on a porch"} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", display: "block" }} />
+              {" "}
+              <span style={{ position: "absolute", left: "12px", bottom: "12px", height: "30px", padding: "0 12px 0 10px", borderRadius: "15px", background: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
+                <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <circle cx={"9"} cy={"8.5"} r={"3"}></circle>
+                  <path d={"M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"}></path>
+                  <path d={"M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.3c1.6.7 2.7 2.4 3 4.7"}></path>
+                </svg>
+                {"Synced for everyone at home"}
+              </span>
+            </div>
             {" "}
-            <span style={{ position: "absolute", left: "12px", bottom: "12px", height: "30px", padding: "0 12px 0 10px", borderRadius: "15px", background: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
-              <svg width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <circle cx={"9"} cy={"8.5"} r={"3"}></circle>
-                <path d={"M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"}></path>
-                <path d={"M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.3c1.6.7 2.7 2.4 3 4.7"}></path>
+            <h1 className={"d"} style={{ margin: "20px 0 0", fontSize: "36px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
+              {"Welcome back"}
+            </h1>
+            {" "}
+            <p style={{ margin: "6px 0 0", fontSize: "14.5px", color: "#4F5E57" }}>
+              {"Log in to pick up where you left off."}
+            </p>
+            {" "}
+            <PLink to="Today" style={{ marginTop: "18px", height: "52px", borderRadius: "26px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "15px" }}>
+              <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                <circle cx={"12"} cy={"10"} r={"3"}></circle>
+                <path d={"M6.6 18.3c1.3-1.9 3.2-2.9 5.4-2.9s4.1 1 5.4 2.9"}></path>
               </svg>
-              {"Synced for everyone at home"}
-            </span>
-          </div>
-          {" "}
-          <h1 className={"d"} style={{ margin: "20px 0 0", fontSize: "36px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
-            {"Welcome back"}
-          </h1>
-          {" "}
-          <p style={{ margin: "6px 0 0", fontSize: "14.5px", color: "#4F5E57" }}>
-            {"Log in to pick up where you left off."}
-          </p>
-          {" "}
-          <PLink to="Today" style={{ marginTop: "18px", height: "52px", borderRadius: "26px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "15px" }}>
-            <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-              <circle cx={"12"} cy={"12"} r={"9"}></circle>
-              <circle cx={"12"} cy={"10"} r={"3"}></circle>
-              <path d={"M6.6 18.3c1.3-1.9 3.2-2.9 5.4-2.9s4.1 1 5.4 2.9"}></path>
-            </svg>
-            {"Continue with Google"}
-          </PLink>
-          {" "}
-          <div style={{ marginTop: "16px", display: "flex", alignItems: "center", gap: "12px", color: "#4F5E57" }}>
-            <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
+              {"Continue with Google"}
+            </PLink>
             {" "}
-            <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".1em" }}>
-              {"OR"}
-            </span>
+            <div style={{ marginTop: "16px", display: "flex", alignItems: "center", gap: "12px", color: "#4F5E57" }}>
+              <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
+              {" "}
+              <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".1em" }}>
+                {"OR"}
+              </span>
+              {" "}
+              <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
+            </div>
             {" "}
-            <span style={{ flex: "1", height: "1px", background: "#C9D2C5" }}></span>
-          </div>
-          {" "}
-          <label htmlFor={"li-id"} className={"m"} style={{ display: "block", marginTop: "14px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-            {"Email or username"}
-          </label>
-          {" "}
-          <div style={{ marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center" }}>
-            <input id={"li-id"} type={"text"} autoComplete={"username"} defaultValue={"nusrat.j"} placeholder={"you@example.com or username"} style={{ flex: "1", minWidth: "0", height: "56px", border: "0", outline: "0", background: "transparent", padding: "0 16px", fontSize: "16px" }} />
-          </div>
-          {" "}
-          <div style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "space-between", height: "18px" }}>
-            <label htmlFor={"li-pw"} className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Password"}
+            <label htmlFor={"li-id"} className={"m"} style={{ display: "block", marginTop: "14px", fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+              {"Email or username"}
             </label>
             {" "}
-            <button style={{ fontSize: "13px", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
-              {"Forgot password?"}
-            </button>
-          </div>
-          {" "}
-          <div style={{ position: "relative", marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF" }}>
-            <input id={"li-pw"} type={v.pwType} autoComplete={"current-password"} defaultValue={"Mishti-Lalu-26!"} style={{ width: "100%", height: "56px", boxSizing: "border-box", border: "0", outline: "0", background: "transparent", padding: "0 54px 0 16px", fontSize: "16px", letterSpacing: v.pwSpacing }} />
+            <div style={{ marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF", display: "flex", alignItems: "center" }}>
+              <input id={"li-id"} type={"text"} autoComplete={"username"} defaultValue={v.idVal} disabled={v.busy} placeholder={"you@example.com or username"} style={{ flex: "1", minWidth: "0", height: "56px", border: "0", outline: "0", background: "transparent", padding: "0 16px", fontSize: "16px" }} />
+            </div>
             {" "}
-            <button onClick={v.togglePw} aria-label={v.pwEyeLabel} aria-pressed={v.showPw} style={{ position: "absolute", top: "6px", right: "6px", width: "44px", height: "44px", borderRadius: "50%", color: "#4F5E57", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {(v.showPw) ? (
-                <>
-                  <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M3 3l18 18"}></path>
-                    <path d={"M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"}></path>
-                    <path d={"M9.9 9.9a3 3 0 0 0 4.2 4.2"}></path>
-                  </svg>
-                </>
-              ) : null}
+            <div style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", minHeight: "18px" }}>
+              <label htmlFor={"li-pw"} className={"m"} style={{ fontSize: "10.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                {"Password"}
+              </label>
               {" "}
-              {(v.hidePw) ? (
-                <>
-                  <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"}></path>
-                    <circle cx={"12"} cy={"12"} r={"3"}></circle>
-                  </svg>
-                </>
-              ) : null}
-            </button>
-          </div>
-          {" "}
-          <div style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-            <span style={{ fontSize: "14px", fontWeight: "500" }}>
-              {"Keep me logged in on this phone"}
-            </span>
+              <button disabled={v.busy} style={{ height: "28px", padding: `0 ${(v.forgotPad) ?? ""}`, borderRadius: "14px", background: v.forgotBg, fontSize: "13px", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                {"Forgot password?"}
+              </button>
+            </div>
             {" "}
-            <button role={"switch"} aria-checked={v.keep} aria-label={"Keep me logged in on this phone"} onClick={v.toggleKeep} style={{ position: "relative", width: "48px", height: "28px", flex: "none", borderRadius: "14px", background: v.trackBg, transition: "background .2s" }}>
-              <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.knobX) ?? ""})`, transition: "transform .2s" }}></span>
-            </button>
+            <div className={v.pwCls} style={{ position: "relative", marginTop: "6px", height: "56px", borderRadius: "18px", background: "#FFFFFF" }}>
+              <input id={"li-pw"} type={v.pwType} autoComplete={"current-password"} defaultValue={v.pwVal} disabled={v.busy} aria-invalid={v.isError} placeholder={"Your password"} style={{ width: "100%", height: "56px", boxSizing: "border-box", border: "0", outline: "0", background: "transparent", padding: "0 54px 0 16px", fontSize: "16px", letterSpacing: v.pwSpacing }} />
+              {" "}
+              <button onClick={v.togglePw} aria-label={v.pwEyeLabel} aria-pressed={v.showPw} style={{ position: "absolute", top: "6px", right: "6px", width: "44px", height: "44px", borderRadius: "50%", color: "#4F5E57", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {(v.showPw) ? (
+                  <>
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M3 3l18 18"}></path>
+                      <path d={"M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"}></path>
+                      <path d={"M9.9 9.9a3 3 0 0 0 4.2 4.2"}></path>
+                    </svg>
+                  </>
+                ) : null}
+                {" "}
+                {(v.hidePw) ? (
+                  <>
+                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <path d={"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"}></path>
+                      <circle cx={"12"} cy={"12"} r={"3"}></circle>
+                    </svg>
+                  </>
+                ) : null}
+              </button>
+            </div>
+            {" "}
+            {(v.isError) ? (
+              <>
+                <p className={"pw-err-text"} role={"alert"} style={{ alignItems: "flex-start", lineHeight: "1.35" }}>
+                  <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "2px" }}>
+                    <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                    <path d={"M12 7.5v5M12 16h.01"}></path>
+                  </svg>
+                  <span>
+                    {"That password isn’t right for nusrat.j. Try again, or tap “Forgot password?” and we’ll email a reset link."}
+                  </span>
+                </p>
+              </>
+            ) : null}
+            {" "}
+            <div style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
+              <span style={{ fontSize: "14px", fontWeight: "500" }}>
+                {"Keep me logged in on this phone"}
+              </span>
+              {" "}
+              <button role={"switch"} aria-checked={v.keep} aria-label={"Keep me logged in on this phone"} onClick={v.toggleKeep} disabled={v.busy} style={{ position: "relative", width: "48px", height: "28px", flex: "none", borderRadius: "14px", background: v.trackBg, transition: "background .2s" }}>
+                <span style={{ position: "absolute", top: "3px", left: "3px", width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF", transform: `translateX(${(v.knobX) ?? ""})`, transition: "transform .2s" }}></span>
+              </button>
+            </div>
           </div>
           {" "}
-          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "24px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <PLink to="Today" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
-              {"Log in"}
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 12h14M13 6l6 6-6 6"}></path>
-              </svg>
-            </PLink>
+          <div style={{ flex: "none", padding: "12px 20px max(14px, calc(var(--safe-bottom, 34px) - 10px))", display: "flex", flexDirection: "column", gap: "6px" }}>
+            {(v.isEmpty) ? (
+              <>
+                <p style={{ margin: "0 0 4px", textAlign: "center", fontSize: "12.5px", color: "#4F5E57" }}>
+                  {"Enter your email or username and password"}
+                </p>
+              </>
+            ) : null}
+            {" "}
+            {(v.canGo) ? (
+              <>
+                <PLink to="Today" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+                  {v.goLabel}
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                  </svg>
+                </PLink>
+              </>
+            ) : null}
+            {" "}
+            {(v.isEmpty) ? (
+              <>
+                <button disabled={true} aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "600", fontSize: "16px", cursor: "not-allowed" }}>
+                  {"Log in"}
+                </button>
+              </>
+            ) : null}
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <span aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+                  <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                  {"Logging in…"}
+                </span>
+              </>
+            ) : null}
             {" "}
             <PLink to="Trial" style={{ height: "34px", display: "flex", alignItems: "center", justifyContent: "center", gap: "5px", fontSize: "13.5px", color: "#4F5E57" }}>
               {"New to Pawly?"}

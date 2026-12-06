@@ -9,7 +9,22 @@ const css = ".scr-Welcome{margin:0;font-family:var(--font-sans),system-ui,sans-s
 
 class WelcomeScreen extends React.Component {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // Welcome has no data: loading = launch screen while the session is checked,
+    // error = launched offline, empty = back here after logging out.
+    const variant = (this.props && this.props.variant) || 'default';
+    return {
+      isLoading: variant === 'loading',
+      isEmpty: variant === 'empty',
+      isError: variant === 'error',
+      showMain: variant !== 'loading',
+      showCards: variant === 'default',
+      trialCta: variant === 'default',
+      loginLink: variant === 'default' || variant === 'error',
+      retryLabel: st.retrying ? 'Checking…' : 'Try again',
+      retry: () => this.setState({ retrying: true })
+    };
   }
 
   render() {
@@ -17,104 +32,240 @@ class WelcomeScreen extends React.Component {
     return (
       <div className="scr scr-Welcome">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4" }}>
-          <img src={"/photos/hero-welcome.jpg"} alt={"A woman hugging her golden dog in warm evening light"} style={{ position: "absolute", top: "0", left: "0", width: "390px", height: "452px", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
-          {" "}
-          <div style={{ position: "absolute", top: "0", left: "0", right: "0", height: "180px", background: "linear-gradient(to bottom,rgba(16,38,31,.72),rgba(16,38,31,0))" }}></div>
-          {" "}
-          <header style={{ position: "absolute", top: "56px", left: "20px", right: "20px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "34px", width: "auto", display: "block" }} />
-          </header>
-          {" "}
-          <div style={{ position: "absolute", left: "20px", top: "246px", background: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.24)" }}>
-            <span style={{ width: "38px", height: "38px", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
-                <path d={"M12 7.5V12l3 2"}></path>
-              </svg>
-            </span>
-            {" "}
-            <span>
-              <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Next · 18:00"}
-              </span>
-              <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                {"Evening walk"}
-              </span>
-            </span>
-          </div>
-          {" "}
-          <div style={{ position: "absolute", right: "20px", top: "320px", background: "#10261F", color: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.3)" }}>
-            <span style={{ width: "38px", height: "38px", borderRadius: "50%", background: "#1D3B30", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-              </svg>
-            </span>
-            {" "}
-            <span>
-              <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#A9BDB3" }}>
-                {"Sat 6 Dec · 10:30"}
-              </span>
-              <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
-                {"Booster booked"}
-              </span>
-            </span>
-          </div>
-          {" "}
-          <section style={{ position: "absolute", top: "416px", left: "0", right: "0", bottom: "0", background: "#E8ECE4", borderRadius: "32px 32px 0 0", padding: "26px 20px 0", boxSizing: "border-box" }}>
-            <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
-              {"Pet care, kept in time"}
-            </p>
-            {" "}
-            <h1 className={"d"} style={{ margin: "10px 0 0", fontSize: "36px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
-              {"Gentle care"}
-              <br />
-              {"for every pet,"}
-              <br />
-              {"from paws to fins."}
-            </h1>
-            {" "}
-            <p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57" }}>
-              {"Routines, health records, vets and a shop."}
-            </p>
-          </section>
-          {" "}
-          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "24px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <PLink to="Trial" style={{ height: "64px", borderRadius: "32px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "12px", padding: "0 10px 0 24px", boxSizing: "border-box" }}>
-              <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                <span style={{ fontSize: "16.5px", lineHeight: "1.15", fontWeight: "650" }}>
-                  {"Start 15-day free trial"}
-                </span>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "0", display: "flex", flexDirection: "column" }}>
+          {(v.isLoading) ? (
+            <>
+              <div aria-busy={"true"} aria-label={"Opening Pawly"} style={{ position: "absolute", inset: "0", background: "#10261F", color: "#F1F4EE", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", boxSizing: "border-box", padding: "var(--safe-top, 54px) 24px 0" }}>
+                <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "44px", width: "auto", display: "block" }} />
                 {" "}
-                <span style={{ fontSize: "12.5px", lineHeight: "1.2", color: "rgba(16,38,31,.72)" }}>
-                  {"Every feature, free for 15 days"}
-                </span>
-              </span>
+                <p className={"m"} style={{ margin: "16px 0 0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#A9BDB3" }}>
+                  {"Pet care, kept in time"}
+                </p>
+                {" "}
+                <p role={"status"} style={{ position: "absolute", left: "24px", right: "24px", bottom: "calc(max(24px, var(--safe-bottom, 34px)) + 20px)", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "13.5px", color: "#A9BDB3" }}>
+                  <span className={"pw-spin"} style={{ width: "16px", height: "16px", color: "#F3B33D" }}></span>
+                  {"Checking for your account…"}
+                </p>
+              </div>
+            </>
+          ) : null}
+          {" "}
+          {(v.showMain) ? (
+            <>
+              <div style={{ position: "relative", flex: "1 1 auto", minHeight: "200px" }}>
+                <img src={"/photos/hero-welcome.jpg"} alt={"A woman hugging her golden dog in warm evening light"} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+                {" "}
+                <div style={{ position: "absolute", top: "0", left: "0", right: "0", height: "180px", background: "linear-gradient(to bottom,rgba(16,38,31,.72),rgba(16,38,31,0))" }}></div>
+                {" "}
+                <header style={{ position: "absolute", top: "calc(var(--safe-top, 54px) + 2px)", left: "20px", right: "20px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "34px", width: "auto", display: "block" }} />
+                </header>
+                {" "}
+                {(v.isError) ? (
+                  <>
+                    <div className={"pw-banner off"} role={"alert"} style={{ position: "absolute", top: "calc(var(--safe-top, 54px) + 50px)", left: "16px", right: "16px", boxShadow: "0 14px 30px rgba(16,38,31,.3)" }}>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                        <path d={"M2.5 9a14 14 0 0 1 19 0"}></path>
+                        <path d={"M5.8 12.5a9 9 0 0 1 12.4 0"}></path>
+                        <path d={"M9.2 16a4 4 0 0 1 5.6 0"}></path>
+                        <path d={"M12 19.5h.01"}></path>
+                        <path d={"M3 3l18 18"}></path>
+                      </svg>
+                      {" "}
+                      <span>
+                        <b>
+                          {"You’re offline."}
+                        </b>
+                        {" The tour works now. Connect to start your trial or log in."}
+                      </span>
+                      {" "}
+                      <button onClick={v.retry}>
+                        {v.retryLabel}
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                {(v.showCards) ? (
+                  <>
+                    <div style={{ position: "absolute", left: "20px", bottom: "148px", background: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.24)" }}>
+                      <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#10261F"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
+                          <path d={"M12 7.5V12l3 2"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span>
+                        <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#4F5E57" }}>
+                          {"Next · 18:00"}
+                        </span>
+                        <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                          {"Evening walk"}
+                        </span>
+                      </span>
+                    </div>
+                    {" "}
+                    <div style={{ position: "absolute", right: "20px", bottom: "74px", background: "#10261F", color: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.3)" }}>
+                      <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#1D3B30", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span>
+                        <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#A9BDB3" }}>
+                          {"Sat 5 Dec · 10:30"}
+                        </span>
+                        <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+                          {"Booster booked"}
+                        </span>
+                      </span>
+                    </div>
+                  </>
+                ) : null}
+                {" "}
+                {(v.isEmpty) ? (
+                  <>
+                    <div role={"status"} style={{ position: "absolute", left: "20px", right: "20px", bottom: "64px", background: "#10261F", color: "#F1F4EE", borderRadius: "20px", padding: "12px 16px 12px 12px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 14px 30px rgba(16,38,31,.3)" }}>
+                      <span style={{ width: "38px", height: "38px", flex: "none", borderRadius: "50%", background: "#1D3B30", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                        </svg>
+                      </span>
+                      {" "}
+                      <span style={{ minWidth: "0" }}>
+                        <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".1em", textTransform: "uppercase", color: "#A9BDB3" }}>
+                          {"You’ve logged out"}
+                        </span>
+                        <span style={{ display: "block", marginTop: "1px", fontSize: "14.5px", lineHeight: "1.3", fontWeight: "600" }}>
+                          {"Your pets’ records are safe in your account."}
+                        </span>
+                      </span>
+                    </div>
+                  </>
+                ) : null}
+              </div>
               {" "}
-              <span style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#10261F", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <path d={"M5 12h14M13 6l6 6-6 6"}></path>
-                </svg>
-              </span>
-            </PLink>
-            {" "}
-            <PLink to="LearnMore" style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontWeight: "600", fontSize: "15px" }}>
-              {"Learn more"}
-              <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".06em", fontWeight: "400", color: "#4F5E57" }}>
-                {"· 5 slides"}
-              </span>
-            </PLink>
-            {" "}
-            <PLink to="Login" style={{ height: "32px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "14px", color: "#4F5E57" }}>
-              {"I already have an account"}
-              <span aria-hidden={"true"}>
-                {"·"}
-              </span>
-              <span style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
-                {"Log in"}
-              </span>
-            </PLink>
-          </div>
+              <section style={{ position: "relative", flex: "none", marginTop: "-36px", background: "#E8ECE4", borderRadius: "32px 32px 0 0", padding: "26px 20px 24px", boxSizing: "border-box" }}>
+                <p className={"m"} style={{ margin: "0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  {"Pet care, kept in time"}
+                </p>
+                {" "}
+                <h1 className={"d"} style={{ margin: "10px 0 0", fontSize: "36px", lineHeight: "1.02", fontWeight: "750", letterSpacing: "-.04em" }}>
+                  {"Gentle care"}
+                  <br />
+                  {"for every pet,"}
+                  <br />
+                  {"from paws to fins."}
+                </h1>
+                {" "}
+                <p style={{ margin: "12px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57" }}>
+                  {"Routines, health records, vets and a shop."}
+                </p>
+                {" "}
+                <div style={{ marginTop: "40px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                  {(v.trialCta) ? (
+                    <>
+                      <PLink to="Trial" style={{ height: "64px", borderRadius: "32px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "12px", padding: "0 10px 0 24px", boxSizing: "border-box" }}>
+                        <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
+                          <span style={{ fontSize: "16.5px", lineHeight: "1.15", fontWeight: "650" }}>
+                            {"Start 15-day free trial"}
+                          </span>
+                          {" "}
+                          <span style={{ fontSize: "12.5px", lineHeight: "1.2", color: "rgba(16,38,31,.72)" }}>
+                            {"Every feature, free for 15 days"}
+                          </span>
+                        </span>
+                        {" "}
+                        <span style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#10261F", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                          </svg>
+                        </span>
+                      </PLink>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.isError) ? (
+                    <>
+                      <span aria-disabled={"true"} style={{ height: "64px", borderRadius: "32px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", gap: "12px", padding: "0 10px 0 24px", boxSizing: "border-box" }}>
+                        <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
+                          <span style={{ fontSize: "16.5px", lineHeight: "1.15", fontWeight: "650" }}>
+                            {"Start 15-day free trial"}
+                          </span>
+                          {" "}
+                          <span style={{ fontSize: "12.5px", lineHeight: "1.2" }}>
+                            {"Needs a connection"}
+                          </span>
+                        </span>
+                        {" "}
+                        <span style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#C9D2C5", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                          </svg>
+                        </span>
+                      </span>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.isEmpty) ? (
+                    <>
+                      <PLink to="Login" style={{ height: "64px", borderRadius: "32px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "12px", padding: "0 10px 0 24px", boxSizing: "border-box" }}>
+                        <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
+                          <span style={{ fontSize: "16.5px", lineHeight: "1.15", fontWeight: "650" }}>
+                            {"Log in"}
+                          </span>
+                          {" "}
+                          <span style={{ fontSize: "12.5px", lineHeight: "1.2", color: "rgba(16,38,31,.72)" }}>
+                            {"Pick up where you left off"}
+                          </span>
+                        </span>
+                        {" "}
+                        <span style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: "#10261F", color: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                          </svg>
+                        </span>
+                      </PLink>
+                    </>
+                  ) : null}
+                  {" "}
+                  <PLink to="LearnMore" style={{ height: "52px", borderRadius: "26px", boxShadow: "inset 0 0 0 1.5px #10261F", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontWeight: "600", fontSize: "15px" }}>
+                    {"Learn more"}
+                    <span className={"m"} style={{ fontSize: "11px", letterSpacing: ".06em", fontWeight: "400", color: "#4F5E57" }}>
+                      {"· 5 slides"}
+                    </span>
+                  </PLink>
+                  {" "}
+                  {(v.loginLink) ? (
+                    <>
+                      <PLink to="Login" style={{ height: "32px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "14px", color: "#4F5E57" }}>
+                        {"I already have an account"}
+                        <span aria-hidden={"true"}>
+                          {"·"}
+                        </span>
+                        <span style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                          {"Log in"}
+                        </span>
+                      </PLink>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.isEmpty) ? (
+                    <>
+                      <PLink to="Trial" style={{ height: "32px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "14px", color: "#4F5E57" }}>
+                        {"New to Pawly?"}
+                        <span style={{ color: "#10261F", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                          {"Start free trial"}
+                        </span>
+                      </PLink>
+                    </>
+                  ) : null}
+                </div>
+              </section>
+            </>
+          ) : null}
         </div>
       </div>
     );

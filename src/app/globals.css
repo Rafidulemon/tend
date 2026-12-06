@@ -18,3 +18,218 @@ body {
   background: #f3b33d;
   color: #10261f;
 }
+
+/* ── App screens (src/screens, generated from design/dc) ───────────────────────
+   Screens are fluid: they fill the box they are given (a device screen in the
+   prototype, 390×844 in thumbnails) and read --safe-top / --safe-bottom.
+   The classes below are the shared state kit for KAN-96 (empty, loading and
+   error states); artboards use them by class name. */
+
+.scr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.scr [data-scroll] {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.scr [data-scroll]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Skeletons: .sk on the sage canvas, .sk-w on white cards, .sk-d on dark screens. */
+.scr .sk,
+.scr .sk-w,
+.scr .sk-d {
+  display: block;
+  border-radius: 8px;
+  background-size: 300% 100%;
+  animation: pw-shimmer 1.4s ease-in-out infinite;
+}
+.scr .sk {
+  background-image: linear-gradient(90deg, #d8dfd3 0%, #e4e9df 45%, #d8dfd3 90%);
+}
+.scr .sk-w {
+  background-image: linear-gradient(90deg, #edf0e9 0%, #f6f8f3 45%, #edf0e9 90%);
+}
+.scr .sk-d {
+  background-image: linear-gradient(90deg, #1f3a30 0%, #2a483c 45%, #1f3a30 90%);
+}
+@keyframes pw-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* Inline spinner for buttons and small waits. Inherits the text colour. */
+.scr .pw-spin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 2.4px solid currentColor;
+  border-right-color: transparent;
+  animation: pw-spin 0.8s linear infinite;
+}
+@keyframes pw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr .sk,
+  .scr .sk-w,
+  .scr .sk-d,
+  .scr .pw-spin {
+    animation-duration: 0s;
+  }
+}
+
+/* Full-screen empty / error block: icon circle, title, one line, one action. */
+.scr .st {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 24px 28px;
+}
+.scr .st-ic {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #10261f;
+  margin-bottom: 18px;
+}
+.scr .st-ic.care {
+  background: #fbe7bc;
+}
+.scr .st-ic.err {
+  background: #f8e1d8;
+  color: #b23d1b;
+}
+.scr .st-ic.ai {
+  background: #ece7fc;
+}
+.scr .st-t {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.scr .st-b {
+  margin: 8px 0 0;
+  max-width: 290px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #4f5e57;
+}
+.scr .st-btn,
+.scr .st-btn2 {
+  margin-top: 20px;
+  min-width: 180px;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.scr .st-btn {
+  background: #10261f;
+  color: #ffffff;
+}
+.scr .st-btn2 {
+  margin-top: 10px;
+  background: transparent;
+  color: #10261f;
+  box-shadow: inset 0 0 0 1.5px #c9d2c5;
+}
+/* On dark screens */
+.scr .st.dark .st-ic {
+  background: #1d3b30;
+  color: #f1f4ee;
+}
+.scr .st.dark .st-b {
+  color: #a9bdb3;
+}
+.scr .st.dark .st-btn {
+  background: #f3b33d;
+  color: #10261f;
+}
+
+/* Banners: a failed refresh over content that is still shown, or offline. */
+.scr .pw-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #f8e1d8;
+  color: #10261f;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.scr .pw-banner.off {
+  background: #10261f;
+  color: #f1f4ee;
+}
+.scr .pw-banner b {
+  font-weight: 600;
+}
+.scr .pw-banner button,
+.scr .pw-banner a {
+  margin-left: auto;
+  flex: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Field errors in forms */
+.scr .pw-field-err {
+  box-shadow: inset 0 0 0 1.5px #c2441f !important;
+}
+.scr .pw-err-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #b23d1b;
+}
+
+/* Toast at the bottom of the screen (above the safe area). */
+.scr .pw-toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--safe-bottom, 34px) + 14px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: #10261f;
+  color: #f1f4ee;
+  font-size: 14px;
+  box-shadow: 0 12px 30px rgba(16, 38, 31, 0.28);
+}

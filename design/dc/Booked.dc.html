@@ -15,13 +15,42 @@ a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
 .d{font-family:'Bricolage Grotesque',sans-serif}
 .m{font-family:'DM Mono',ui-monospace,monospace}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
 </style>
 </helmet>
-<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding:56px 20px 0">
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
 
-  <span style="width:56px;height:56px;border-radius:50%;background:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-  <h1 class="d" style="margin:12px 0 0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">You're booked</h1>
-  <p style="margin:6px 0 0;font-size:14.5px;color:#4F5E57">Dr. Farhana will see Mishti at the clinic.</p>
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:2px 20px 16px">
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:72px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M10 13.5l4 4M14 13.5l-4 4"></path></svg></span>
+      <h2 class="st-t">No upcoming visit</h2>
+      <p class="st-b">Mishti’s visit on Sat 5 Dec was cancelled and the ৳1,200 refunded to bKash. Her rabies booster is still due on 07 Dec.</p>
+      <a href="VetProfile.dc.html" class="st-btn">Book a new time</a>
+      <a href="Today.dc.html" class="st-btn2">Back to Today</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasBooking }}">
+  <sc-if value="{{ isDone }}">
+    <span style="width:56px;height:56px;border-radius:50%;background:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+  </sc-if>
+  <sc-if value="{{ isLoading }}">
+    <span style="width:56px;height:56px;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><span class="pw-spin" style="width:24px;height:24px;border-width:2.8px"></span></span>
+  </sc-if>
+  <sc-if value="{{ isError }}">
+    <span style="width:56px;height:56px;border-radius:50%;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span>
+  </sc-if>
+  <h1 class="d" aria-live="polite" style="margin:12px 0 0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">{{ title }}</h1>
+  <p style="margin:6px 0 0;font-size:14.5px;line-height:1.4;color:#4F5E57">{{ sub }}</p>
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-top:14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>
+      <span><b>Please don’t pay again.</b> If bKash doesn’t confirm within 15 minutes, any money taken comes back to your wallet automatically.</span>
+    </div>
+  </sc-if>
 
   <section style="position:relative;margin-top:16px;background:#FFFFFF;border-radius:24px">
     <div style="padding:16px 18px 14px">
@@ -33,7 +62,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
         </span>
       </div>
       <dl style="margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;column-gap:12px">
-        <div><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Date</dt><dd class="d" style="margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em">Sat 6 Dec</dd></div>
+        <div><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Date</dt><dd class="d" style="margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em">Sat 5 Dec</dd></div>
         <div><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Time</dt><dd class="m" style="margin:2px 0 0;font-size:22px;font-weight:500">10:30</dd></div>
         <div style="grid-column:1 / -1"><dt class="m" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Where</dt><dd style="margin:2px 0 0;font-size:14.5px;font-weight:500">Pawly Partner Clinic, Road 27, Dhanmondi</dd></div>
       </dl>
@@ -43,42 +72,111 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
       <span style="position:absolute;right:-10px;top:0;width:20px;height:20px;border-radius:50%;background:#E8ECE4"></span>
       <span style="position:absolute;left:18px;right:18px;top:9.5px;border-top:1.5px dashed #C9D2C5"></span>
     </div>
-    <div style="padding:10px 18px 16px;display:flex;justify-content:space-between;align-items:flex-end">
-      <div><p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Booking ID</p><p class="m" style="margin:3px 0 0;font-size:15px;font-weight:500">PWL-4F82</p></div>
-      <div style="text-align:right"><p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Total</p><p class="d" style="margin:2px 0 0;font-size:20px;font-weight:700">৳1,500</p><p style="margin:0;font-size:11.5px;color:#4F5E57">Pay at the clinic</p></div>
+    <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Confirming your booking" style="padding:10px 18px 16px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div><span class="sk-w" style="width:70px;height:9px"></span><span class="sk-w" style="width:92px;height:15px;margin-top:8px"></span></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end"><span class="sk-w" style="width:40px;height:9px"></span><span class="sk-w" style="width:76px;height:20px;margin-top:7px"></span><span class="sk-w" style="width:64px;height:9px;margin-top:6px"></span></div>
     </div>
+    </sc-if>
+    <sc-if value="{{ showPaid }}">
+    <div style="padding:10px 18px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+      <div><p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Booking ID</p><p class="m" style="margin:3px 0 0;font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px">PWL-4F82<sc-if value="{{ isError }}"><span style="height:20px;padding:0 7px;border-radius:10px;background:#FBE7BC;font-family:inherit;font-size:11px;font-weight:600;display:inline-flex;align-items:center">Pending</span></sc-if></p></div>
+      <div style="text-align:right"><p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">{{ paidLabel }}</p><p class="d" style="margin:2px 0 0;font-size:20px;font-weight:700">৳1,200</p><p style="margin:0;font-size:11.5px;color:#4F5E57">{{ paidSub }}</p></div>
+    </div>
+    <p style="margin:0;padding:10px 18px 14px;border-top:1px solid #E3E8DF;font-size:12.5px;color:#4F5E57;display:flex;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14.5 4.5l5 5M17 7l-9.5 9.5-3 1 1-3L15 5"></path><path d="M4 20l2.5-2.5"></path></svg>The rabies vaccine is paid at the clinic.</p>
+    </sc-if>
   </section>
 
   <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-    <button style="height:46px;border-radius:23px;background:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg>Add to calendar</button>
-    <button style="height:46px;border-radius:23px;background:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Directions</button>
+    <sc-if value="{{ isError }}">
+    <button onClick="{{ recheck }}" style="height:46px;border-radius:23px;background:#10261F;color:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v4.5h-4.5"></path></svg>{{ recheckLabel }}</button>
+    </sc-if>
+    <sc-if value="{{ notError }}">
+    <button onClick="{{ addCal }}" disabled="{{ isLoading }}" style="height:46px;border-radius:23px;background:{{ btnBg }};color:{{ btnFg }};font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg>{{ calLabel }}</button>
+    </sc-if>
+    <button disabled="{{ isLoading }}" style="height:46px;border-radius:23px;background:{{ btnBg }};color:{{ btnFg }};font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Directions</button>
   </div>
 
-  <p style="margin:10px 0 0;font-size:13px;color:#4F5E57;display:flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>We'll remind you Fri 19:00 and Sat 09:00</p>
+  <sc-if value="{{ isDone }}">
+  <p style="margin:10px 0 0;font-size:13px;color:#4F5E57;display:flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>We’ll remind you Fri 19:00 and Sat 09:00</p>
 
   <h2 style="margin:16px 0 0;font-size:17px;font-weight:600">Before you go</h2>
   <ul style="list-style:none;margin:8px 0 0;padding:4px 16px;background:#FFFFFF;border-radius:22px">
-    <li style="display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid #E3E8DF">
-      <span style="width:22px;height:22px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8C9A93"></span>
-      <span style="font-size:14px">Leave the carrier out tonight so she settles</span>
+    <li style="border-bottom:1px solid #E3E8DF">
+      <button role="checkbox" aria-checked="{{ c1.on }}" onClick="{{ c1.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:44px;text-align:left">
+        <span style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;background:{{ c1.bg }};box-shadow:{{ c1.ring }};color:#FFFFFF;display:flex;align-items:center;justify-content:center"><sc-if value="{{ c1.on }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+        <span style="font-size:14px">Leave the carrier out the night before so she settles</span>
+      </button>
     </li>
     <li style="display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid #E3E8DF">
       <span style="width:22px;height:22px;flex:none;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-      <span style="font-size:14px">Passport shared with her automatically</span>
+      <span style="font-size:14px">Passport shared with Dr. Farhana</span>
     </li>
-    <li style="display:flex;align-items:center;gap:12px;min-height:44px">
-      <span style="width:22px;height:22px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8C9A93"></span>
-      <span style="font-size:14px">Arrive 10 min early for her weigh-in</span>
+    <li>
+      <button role="checkbox" aria-checked="{{ c2.on }}" onClick="{{ c2.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:44px;text-align:left">
+        <span style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;background:{{ c2.bg }};box-shadow:{{ c2.ring }};color:#FFFFFF;display:flex;align-items:center;justify-content:center"><sc-if value="{{ c2.on }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+        <span style="font-size:14px">Arrive 10 min early for her weigh-in</span>
+      </button>
     </li>
   </ul>
 
-  <a href="Today.dc.html" style="position:absolute;left:20px;right:20px;bottom:28px;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">Done</a>
+  <p style="margin:12px 4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#4F5E57"><span>Free to move or cancel until Fri 4 Dec 22:30</span><button style="flex:none;min-height:44px;font-size:13.5px;font-weight:600;color:#10261F;text-decoration:underline;text-underline-offset:2px">Manage</button></p>
+  </sc-if>
+  </sc-if>
+  </div>
+
+  <sc-if value="{{ hasBooking }}">
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 20px max(12px, var(--safe-bottom, 34px))">
+    <a href="Today.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">Done</a>
+  </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    const st = this.state || {};
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    // Error = bKash has not confirmed the payment yet (pending), not a failure.
+    const isError = variant === 'error';
+    // Empty = opened from an old link after the visit was cancelled and refunded.
+    const isEmpty = variant === 'empty';
+    const check = (k) => {
+      const on = !!st[k];
+      return {
+        on: on,
+        bg: on ? '#10261F' : 'transparent',
+        ring: on ? 'none' : 'inset 0 0 0 1.5px #8C9A93',
+        toggle: () => this.setState({ [k]: !on })
+      };
+    };
+    let title = 'You’re booked';
+    let sub = 'Dr. Farhana will see Mishti at the clinic.';
+    if (isLoading) { title = 'Confirming…'; sub = 'bKash approved your payment. We’re saving the visit with Dr. Farhana — this takes a few seconds.'; }
+    if (isError) { title = 'Almost there'; sub = 'bKash hasn’t confirmed your ৳1,200 yet. Your slot is held, and we’ll notify you as soon as it’s confirmed.'; }
+    return {
+      isLoading: isLoading,
+      isError: isError,
+      notError: !isError,
+      isEmpty: isEmpty,
+      isDone: variant === 'default',
+      hasBooking: !isEmpty,
+      showPaid: !isLoading,
+      title: title,
+      sub: sub,
+      paidLabel: isError ? 'Amount' : 'Paid',
+      paidSub: isError ? 'Waiting for bKash' : 'with bKash ••482',
+      btnBg: isLoading ? '#E3E8DF' : '#FFFFFF',
+      btnFg: isLoading ? '#74827B' : '#10261F',
+      calLabel: st.added ? 'Added' : 'Add to calendar',
+      addCal: () => this.setState({ added: true }),
+      recheckLabel: st.checking ? 'Checking…' : 'Check again',
+      recheck: () => this.setState({ checking: true }),
+      c1: check('c1'),
+      c2: check('c2')
+    };
   }
 }
 </script>

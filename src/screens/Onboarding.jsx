@@ -5,12 +5,17 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Onboarding{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Onboarding a{color:#10261F;text-decoration:none}\n.scr-Onboarding a:hover{color:#1D3B30}\n.scr-Onboarding .d{font-family:var(--font-display),sans-serif}\n.scr-Onboarding .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Onboarding button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Onboarding{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Onboarding a{color:#10261F;text-decoration:none}\n.scr-Onboarding a:hover{color:#1D3B30}\n.scr-Onboarding .d{font-family:var(--font-display),sans-serif}\n.scr-Onboarding .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Onboarding button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-Onboarding .stp{margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 
 class OnboardingScreen extends React.Component {
   renderVals() {
     const st = this.state || {};
-    const sel = st.sel || 'cat';
+    // KAN-96: every screen designs empty, loading and error states (prop set by the prototype).
+    // empty = nothing picked yet; loading = category tiles loading; error = offline (still works).
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    const loading = variant === 'loading';
+    const sel = st.sel || (empty ? null : 'cat');
     const mk = (k) => {
       const on = sel === k;
       return {
@@ -26,10 +31,18 @@ class OnboardingScreen extends React.Component {
       };
     };
     const names = { cat: 'a cat', dog: 'a dog', bird: 'a bird', rabbit: 'a rabbit', fish: 'a fish', reptile: 'a reptile', other: 'another pet' };
+    const canGo = !loading && !!sel;
     return {
+      isLoading: loading,
+      isError: variant === 'error',
+      showTiles: !loading,
       cat: mk('cat'), dog: mk('dog'), bird: mk('bird'), rabbit: mk('rabbit'),
       fish: mk('fish'), reptile: mk('reptile'), other: mk('other'),
-      selName: names[sel]
+      selName: sel ? names[sel] : '',
+      canGo: canGo,
+      cantGo: !canGo,
+      offLabel: loading ? 'Continue' : 'Pick who you’re caring for',
+      hint: empty && !sel ? 'Tap a category above. You can add more pets after.' : 'More than one? You can add the next right after.'
     };
   }
 
@@ -38,205 +51,284 @@ class OnboardingScreen extends React.Component {
     return (
       <div className="scr scr-Onboarding">
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <div style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", padding: "56px 20px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "36px" }}>
-            <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".08em" }}>
-              {"01 "}
-              <span style={{ color: "#4F5E57" }}>
-                {"/ 03"}
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#E8ECE4", boxSizing: "border-box", paddingTop: "var(--safe-top, 54px)", display: "flex", flexDirection: "column" }}>
+          <div style={{ flex: "none", padding: "2px 20px 0" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "36px" }}>
+              <span className={"m"} style={{ fontSize: "12px", letterSpacing: ".08em" }}>
+                {"01 "}
+                <span style={{ color: "#4F5E57" }}>
+                  {"/ 04"}
+                </span>
               </span>
-            </span>
-            {" "}
-            <PLink to="Today" style={{ display: "flex", alignItems: "center", height: "36px", paddingLeft: "12px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
-              {"Skip for now"}
-            </PLink>
-          </div>
-          {" "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "6px", marginTop: "8px" }}>
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase" }}>
-                {"Category"}
-              </p>
-            </div>
-            {" "}
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Basics"}
-              </p>
-            </div>
-            {" "}
-            <div>
-              <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
-              <p className={"m"} style={{ margin: "6px 0 0", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57" }}>
-                {"Health"}
-              </p>
-            </div>
-          </div>
-          {" "}
-          <p className={"m"} style={{ margin: "22px 0 0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
-            {"All pet categories · 7"}
-          </p>
-          {" "}
-          <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
-            {"What kind of"}
-            <br />
-            {"pet is joining?"}
-          </h1>
-          {" "}
-          <p style={{ margin: "10px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57", maxWidth: "330px" }}>
-            {"From paws to fins, pick one to start. We'll shape routines, vaccines and food around them."}
-          </p>
-          {" "}
-          <div role={"group"} aria-label={"Pet category"} style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "18px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
-              <button onClick={v.cat?.pick} aria-pressed={v.cat?.on} style={{ position: "relative", height: "180px", borderRadius: "24px", overflow: "hidden", background: "#D5DED8", boxShadow: v.cat?.ring, transition: "box-shadow .2s" }}>
-                <img src={"/photos/pet-mishti-2.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
-                {" "}
-                <span style={{ position: "absolute", left: "8px", right: "8px", bottom: "8px", borderRadius: "16px", background: v.cat?.chipBg, color: v.cat?.chipFg, padding: "8px 12px", textAlign: "left", display: "block", transition: "background .2s,color .2s" }}>
-                  <span className={"d"} style={{ display: "block", fontSize: "20px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-.02em" }}>
-                    {"Cat"}
-                  </span>
-                  {" "}
-                  <span style={{ display: "block", marginTop: "1px", fontSize: "12px", color: v.cat?.subFg }}>
-                    {"Indoor, outdoor or both"}
-                  </span>
-                </span>
-                {" "}
-                {(v.cat?.on) ? (
-                  <>
-                    <span style={{ position: "absolute", top: "10px", right: "10px", width: "30px", height: "30px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                      </svg>
-                    </span>
-                  </>
-                ) : null}
-              </button>
               {" "}
-              <button onClick={v.dog?.pick} aria-pressed={v.dog?.on} style={{ position: "relative", height: "180px", borderRadius: "24px", overflow: "hidden", background: "#FBE7BC", boxShadow: v.dog?.ring, transition: "box-shadow .2s" }}>
-                <img src={"/photos/pet-lalu-2.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
-                {" "}
-                <span style={{ position: "absolute", left: "8px", right: "8px", bottom: "8px", borderRadius: "16px", background: v.dog?.chipBg, color: v.dog?.chipFg, padding: "8px 12px", textAlign: "left", display: "block", transition: "background .2s,color .2s" }}>
-                  <span className={"d"} style={{ display: "block", fontSize: "20px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-.02em" }}>
-                    {"Dog"}
-                  </span>
-                  {" "}
-                  <span style={{ display: "block", marginTop: "1px", fontSize: "12px", color: v.dog?.subFg }}>
-                    {"Puppy to senior"}
-                  </span>
-                </span>
-                {" "}
-                {(v.dog?.on) ? (
-                  <>
-                    <span style={{ position: "absolute", top: "10px", right: "10px", width: "30px", height: "30px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                      </svg>
-                    </span>
-                  </>
-                ) : null}
-              </button>
+              <PLink to="Today" style={{ display: "flex", alignItems: "center", height: "36px", paddingLeft: "12px", fontSize: "14px", fontWeight: "600", color: "#4F5E57" }}>
+                {"Skip for now"}
+              </PLink>
             </div>
             {" "}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "10px" }}>
-              <button onClick={v.bird?.pick} aria-pressed={v.bird?.on} style={{ position: "relative", height: "114px", borderRadius: "22px", overflow: "hidden", background: "#1D3B30", boxShadow: v.bird?.ring, transition: "box-shadow .2s" }}>
-                <img src={"/photos/pet-tia.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
-                {" "}
-                <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.bird?.chipBg, color: v.bird?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
-                  {"Bird"}
-                </span>
-                {" "}
-                {(v.bird?.on) ? (
-                  <>
-                    <span style={{ position: "absolute", top: "8px", right: "8px", width: "24px", height: "24px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                      </svg>
-                    </span>
-                  </>
-                ) : null}
-              </button>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "6px", marginTop: "8px" }}>
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#10261F" }}></div>
+                <p className={"m stp"}>
+                  {"Category"}
+                </p>
+              </div>
               {" "}
-              <button onClick={v.rabbit?.pick} aria-pressed={v.rabbit?.on} style={{ position: "relative", height: "114px", borderRadius: "22px", overflow: "hidden", background: "#DCEBD0", boxShadow: v.rabbit?.ring, transition: "box-shadow .2s" }}>
-                <img src={"/photos/species-rabbit.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
-                {" "}
-                <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.rabbit?.chipBg, color: v.rabbit?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
-                  {"Rabbit"}
-                </span>
-                {" "}
-                {(v.rabbit?.on) ? (
-                  <>
-                    <span style={{ position: "absolute", top: "8px", right: "8px", width: "24px", height: "24px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                      </svg>
-                    </span>
-                  </>
-                ) : null}
-              </button>
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
+                <p className={"m stp"} style={{ color: "#4F5E57" }}>
+                  {"Basics"}
+                </p>
+              </div>
               {" "}
-              <button onClick={v.fish?.pick} aria-pressed={v.fish?.on} style={{ position: "relative", height: "114px", borderRadius: "22px", overflow: "hidden", background: "#10261F", boxShadow: v.fish?.ring, transition: "box-shadow .2s" }}>
-                <img src={"/photos/species-fish.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%", display: "block" }} />
-                {" "}
-                <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.fish?.chipBg, color: v.fish?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
-                  {"Fish"}
-                </span>
-                {" "}
-                {(v.fish?.on) ? (
-                  <>
-                    <span style={{ position: "absolute", top: "8px", right: "8px", width: "24px", height: "24px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                      </svg>
-                    </span>
-                  </>
-                ) : null}
-              </button>
-            </div>
-            {" "}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
-              <button onClick={v.reptile?.pick} aria-pressed={v.reptile?.on} style={{ position: "relative", height: "64px", borderRadius: "20px", background: v.reptile?.bg, color: v.reptile?.fg, padding: "0 12px 0 10px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "10px", textAlign: "left", transition: "background .2s,color .2s" }}>
-                <img src={"/photos/species-reptile.jpg"} alt={""} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
-                {" "}
-                <span style={{ display: "block" }}>
-                  <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                    {"Reptile"}
-                  </span>
-                  {" "}
-                  <span style={{ display: "block", fontSize: "12px", color: v.reptile?.sub }}>
-                    {"Gecko, turtle…"}
-                  </span>
-                </span>
-              </button>
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
+                <p className={"m stp"} style={{ color: "#4F5E57" }}>
+                  {"Health"}
+                </p>
+              </div>
               {" "}
-              <button onClick={v.other?.pick} aria-pressed={v.other?.on} style={{ position: "relative", height: "64px", borderRadius: "20px", background: v.other?.bg, color: v.other?.fg, padding: "0 12px 0 10px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "10px", textAlign: "left", transition: "background .2s,color .2s" }}>
-                <img src={"/photos/species-hamster.jpg"} alt={""} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
-                {" "}
-                <span style={{ display: "block" }}>
-                  <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "700", letterSpacing: "-.02em" }}>
-                    {"Other"}
-                  </span>
-                  {" "}
-                  <span style={{ display: "block", fontSize: "12px", color: v.other?.sub }}>
-                    {"Hamster, ferret…"}
-                  </span>
-                </span>
-              </button>
+              <div>
+                <div style={{ height: "4px", borderRadius: "2px", background: "#C9D2C5" }}></div>
+                <p className={"m stp"} style={{ color: "#4F5E57" }}>
+                  {"Rhythm"}
+                </p>
+              </div>
             </div>
           </div>
           {" "}
-          <div style={{ position: "absolute", left: "20px", right: "20px", bottom: "30px", display: "flex", flexDirection: "column", gap: "12px" }}>
-            <PLink to="OnboardBasics" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
-              {"Continue with "}{v.selName}
-              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                <path d={"M5 12h14M13 6l6 6-6 6"}></path>
-              </svg>
-            </PLink>
+          <div data-scroll={""} style={{ flex: "1", minHeight: "0", overflowY: "auto", overflowX: "hidden", boxSizing: "border-box", padding: "0 20px 16px" }}>
+            {(v.isError) ? (
+              <>
+                <div className={"pw-banner off"} role={"alert"} style={{ marginTop: "16px" }}>
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#F3B33D"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} style={{ flex: "none", marginTop: "1px" }}>
+                    <path d={"M2.5 9a14 14 0 0 1 19 0"}></path>
+                    <path d={"M5.8 12.5a9 9 0 0 1 12.4 0"}></path>
+                    <path d={"M9.2 16a4 4 0 0 1 5.6 0"}></path>
+                    <path d={"M12 19.5h.01"}></path>
+                    <path d={"M3 3l18 18"}></path>
+                  </svg>
+                  {" "}
+                  <span>
+                    <b>
+                      {"You’re offline."}
+                    </b>
+                    {" You can still add her. She’s saved on this phone and syncs when you’re back."}
+                  </span>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            <p className={"m"} style={{ margin: "22px 0 0", fontSize: "11px", letterSpacing: ".14em", textTransform: "uppercase", color: "#4F5E57" }}>
+              {"Who are you caring for? · 7 kinds"}
+            </p>
+            {" "}
+            <h1 className={"d"} style={{ margin: "8px 0 0", fontSize: "42px", lineHeight: "1", fontWeight: "750", letterSpacing: "-.04em" }}>
+              {"What kind of"}
+              <br />
+              {"pet is joining?"}
+            </h1>
+            {" "}
+            <p style={{ margin: "10px 0 0", fontSize: "15px", lineHeight: "1.45", color: "#4F5E57", maxWidth: "330px" }}>
+              {"From paws to fins, pick one to start. We'll shape routines, vaccines and food around them."}
+            </p>
+            {" "}
+            {(v.isLoading) ? (
+              <>
+                <div aria-busy={"true"} aria-label={"Loading pet categories"} style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "18px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                    <span className={"sk"} style={{ height: "180px", borderRadius: "24px" }}></span>
+                    {" "}
+                    <span className={"sk"} style={{ height: "180px", borderRadius: "24px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "10px" }}>
+                    <span className={"sk"} style={{ height: "114px", borderRadius: "22px" }}></span>
+                    {" "}
+                    <span className={"sk"} style={{ height: "114px", borderRadius: "22px" }}></span>
+                    {" "}
+                    <span className={"sk"} style={{ height: "114px", borderRadius: "22px" }}></span>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                    <span className={"sk"} style={{ height: "64px", borderRadius: "20px" }}></span>
+                    {" "}
+                    <span className={"sk"} style={{ height: "64px", borderRadius: "20px" }}></span>
+                  </div>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showTiles) ? (
+              <>
+                <div role={"group"} aria-label={"Pet category"} style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "18px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                    <button onClick={v.cat?.pick} aria-pressed={v.cat?.on} style={{ position: "relative", height: "180px", minWidth: "0", borderRadius: "24px", overflow: "hidden", background: "#D5DED8", boxShadow: v.cat?.ring, transition: "box-shadow .2s" }}>
+                      <img src={"/photos/pet-mishti-2.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+                      {" "}
+                      <span style={{ position: "absolute", left: "8px", right: "8px", bottom: "8px", borderRadius: "16px", background: v.cat?.chipBg, color: v.cat?.chipFg, padding: "8px 12px", textAlign: "left", display: "block", transition: "background .2s,color .2s" }}>
+                        <span className={"d"} style={{ display: "block", fontSize: "20px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-.02em" }}>
+                          {"Cat"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", marginTop: "1px", fontSize: "12px", color: v.cat?.subFg }}>
+                          {"Indoor, outdoor or both"}
+                        </span>
+                      </span>
+                      {" "}
+                      {(v.cat?.on) ? (
+                        <>
+                          <span style={{ position: "absolute", top: "10px", right: "10px", width: "30px", height: "30px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                            </svg>
+                          </span>
+                        </>
+                      ) : null}
+                    </button>
+                    {" "}
+                    <button onClick={v.dog?.pick} aria-pressed={v.dog?.on} style={{ position: "relative", height: "180px", minWidth: "0", borderRadius: "24px", overflow: "hidden", background: "#FBE7BC", boxShadow: v.dog?.ring, transition: "box-shadow .2s" }}>
+                      <img src={"/photos/pet-lalu-2.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+                      {" "}
+                      <span style={{ position: "absolute", left: "8px", right: "8px", bottom: "8px", borderRadius: "16px", background: v.dog?.chipBg, color: v.dog?.chipFg, padding: "8px 12px", textAlign: "left", display: "block", transition: "background .2s,color .2s" }}>
+                        <span className={"d"} style={{ display: "block", fontSize: "20px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-.02em" }}>
+                          {"Dog"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", marginTop: "1px", fontSize: "12px", color: v.dog?.subFg }}>
+                          {"Puppy to senior"}
+                        </span>
+                      </span>
+                      {" "}
+                      {(v.dog?.on) ? (
+                        <>
+                          <span style={{ position: "absolute", top: "10px", right: "10px", width: "30px", height: "30px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                            </svg>
+                          </span>
+                        </>
+                      ) : null}
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "10px" }}>
+                    <button onClick={v.bird?.pick} aria-pressed={v.bird?.on} style={{ position: "relative", height: "114px", minWidth: "0", borderRadius: "22px", overflow: "hidden", background: "#1D3B30", boxShadow: v.bird?.ring, transition: "box-shadow .2s" }}>
+                      <img src={"/photos/pet-tia.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+                      {" "}
+                      <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.bird?.chipBg, color: v.bird?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
+                        {"Bird"}
+                      </span>
+                      {" "}
+                      {(v.bird?.on) ? (
+                        <>
+                          <span style={{ position: "absolute", top: "8px", right: "8px", width: "24px", height: "24px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                            </svg>
+                          </span>
+                        </>
+                      ) : null}
+                    </button>
+                    {" "}
+                    <button onClick={v.rabbit?.pick} aria-pressed={v.rabbit?.on} style={{ position: "relative", height: "114px", minWidth: "0", borderRadius: "22px", overflow: "hidden", background: "#DCEBD0", boxShadow: v.rabbit?.ring, transition: "box-shadow .2s" }}>
+                      <img src={"/photos/species-rabbit.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+                      {" "}
+                      <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.rabbit?.chipBg, color: v.rabbit?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
+                        {"Rabbit"}
+                      </span>
+                      {" "}
+                      {(v.rabbit?.on) ? (
+                        <>
+                          <span style={{ position: "absolute", top: "8px", right: "8px", width: "24px", height: "24px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                            </svg>
+                          </span>
+                        </>
+                      ) : null}
+                    </button>
+                    {" "}
+                    <button onClick={v.fish?.pick} aria-pressed={v.fish?.on} style={{ position: "relative", height: "114px", minWidth: "0", borderRadius: "22px", overflow: "hidden", background: "#10261F", boxShadow: v.fish?.ring, transition: "box-shadow .2s" }}>
+                      <img src={"/photos/species-fish.jpg"} alt={""} style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%", display: "block" }} />
+                      {" "}
+                      <span className={"d"} style={{ position: "absolute", left: "8px", bottom: "8px", height: "28px", padding: "0 10px", borderRadius: "14px", background: v.fish?.chipBg, color: v.fish?.chipFg, fontSize: "15px", fontWeight: "700", letterSpacing: "-.01em", display: "flex", alignItems: "center", transition: "background .2s,color .2s" }}>
+                        {"Fish"}
+                      </span>
+                      {" "}
+                      {(v.fish?.on) ? (
+                        <>
+                          <span style={{ position: "absolute", top: "8px", right: "8px", width: "24px", height: "24px", borderRadius: "50%", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"3"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                            </svg>
+                          </span>
+                        </>
+                      ) : null}
+                    </button>
+                  </div>
+                  {" "}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                    <button onClick={v.reptile?.pick} aria-pressed={v.reptile?.on} style={{ position: "relative", height: "64px", minWidth: "0", borderRadius: "20px", background: v.reptile?.bg, color: v.reptile?.fg, padding: "0 12px 0 10px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "10px", textAlign: "left", transition: "background .2s,color .2s" }}>
+                      <img src={"/photos/species-reptile.jpg"} alt={""} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+                      {" "}
+                      <span style={{ display: "block", minWidth: "0" }}>
+                        <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                          {"Reptile"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", fontSize: "12px", color: v.reptile?.sub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {"Gecko, turtle…"}
+                        </span>
+                      </span>
+                    </button>
+                    {" "}
+                    <button onClick={v.other?.pick} aria-pressed={v.other?.on} style={{ position: "relative", height: "64px", minWidth: "0", borderRadius: "20px", background: v.other?.bg, color: v.other?.fg, padding: "0 12px 0 10px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "10px", textAlign: "left", transition: "background .2s,color .2s" }}>
+                      <img src={"/photos/species-hamster.jpg"} alt={""} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+                      {" "}
+                      <span style={{ display: "block", minWidth: "0" }}>
+                        <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "700", letterSpacing: "-.02em" }}>
+                          {"Other"}
+                        </span>
+                        {" "}
+                        <span style={{ display: "block", fontSize: "12px", color: v.other?.sub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {"Hamster, ferret…"}
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : null}
+          </div>
+          {" "}
+          <div style={{ flex: "none", padding: "12px 20px max(12px, var(--safe-bottom, 34px))", display: "flex", flexDirection: "column", gap: "12px" }}>
+            {(v.canGo) ? (
+              <>
+                <PLink to="OnboardBasics" style={{ height: "56px", borderRadius: "28px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px" }}>
+                  {"Continue with "}{v.selName}
+                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M5 12h14M13 6l6 6-6 6"}></path>
+                  </svg>
+                </PLink>
+              </>
+            ) : null}
+            {" "}
+            {(v.cantGo) ? (
+              <>
+                <button disabled={true} aria-disabled={"true"} style={{ height: "56px", borderRadius: "28px", background: "#E3E8DF", color: "#74827B", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "600", fontSize: "16px", cursor: "not-allowed" }}>
+                  {(v.isLoading) ? (
+                    <>
+                      <span className={"pw-spin"} style={{ width: "16px", height: "16px" }}></span>
+                    </>
+                  ) : null}
+                  {v.offLabel}
+                </button>
+              </>
+            ) : null}
             {" "}
             <p style={{ margin: "0", textAlign: "center", fontSize: "13px", color: "#4F5E57" }}>
-              {"More than one? You can add the next right after."}
+              {v.hint}
             </p>
           </div>
         </div>
