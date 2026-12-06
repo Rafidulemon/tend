@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-SignUp{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-SignUp a{color:#10261F;text-decoration:none}\n.scr-SignUp a:hover{color:#1D3B30}\n.scr-SignUp .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-SignUp .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-SignUp button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-SignUp input{font:inherit;color:inherit}\n.scr-SignUp input::placeholder{color:#5E6D66}";
+const css = ".scr-SignUp{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-SignUp a{color:#10261F;text-decoration:none}\n.scr-SignUp a:hover{color:#1D3B30}\n.scr-SignUp .d{font-family:var(--font-display),sans-serif}\n.scr-SignUp .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-SignUp button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-SignUp input{font:inherit;color:inherit}\n.scr-SignUp input::placeholder{color:#5E6D66}";
 
 class SignUpScreen extends React.Component {
   renderVals() {

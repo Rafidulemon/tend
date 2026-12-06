@@ -52,12 +52,13 @@ Press **I** (or the "Inspect CSS" button) in the prototype:
 
 The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the admin panel and the website:
 
+- **Downloads:** a full design kit zip plus separate zips for logos, app icon sources, icons, illustrations and tokens. The logo, app icons and illustrations also export as PNG at any size, and one button builds the Expo icon set (`icon.png`, `adaptive-icon.png`, `monochrome-icon.png`, `splash-icon.png`, `favicon.png`).
 - **Brand:** voice and tone, logo usage, the app icon and splash rules.
 - **Colour:** light and dark semantic tokens, plus a WCAG 2.1 AA contrast table. All 92 required pairs pass.
-- **Layout:** the type scale for mobile and web, with English and বাংলা samples, then spacing, radius, elevation, grid and breakpoints.
-- **Icons:** 116 line icons in 8 groups.
+- **Layout:** the type scale for mobile and web, then spacing, radius, elevation, grid and breakpoints. The app is English only.
+- **Icons:** 116 line icons in 8 groups, searchable, with copyable React / React Native / sprite code and SVG or PNG export in any brand colour.
 - **Illustrations:** six pets: dog, cat, bird, rabbit, fish and other.
-- **Components:** every core component in every state (default, pressed, focus, disabled, error and loading). The gallery has EN / বাংলা and Light / Dark switches.
+- **Components:** every core component in every state (default, pressed, focus, disabled, error and loading). Each has copyable usage code, and the gallery has a Light / Dark switch.
 
 | Path | What it is |
 | --- | --- |
@@ -65,11 +66,12 @@ The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the adm
 | `scripts/build-tokens.mjs` | Builds `tokens/dist/`: `variables.css`, `expo.json`, `tailwind.json`, `tailwind-v4.css` and `contrast.json`. It fails if a required pair drops below AA. |
 | `design/icons/icons.json` | The icon source. |
 | `scripts/build-icons.mjs` | Builds `src/design-system/icons.generated.ts`, `public/design-system/icons/*.svg` and the `pawly-icons.svg` sprite. |
+| `scripts/build-kit.mjs` | Derives the app-icon SVGs (`public/design-system/app-icon/`), writes `pawly-icons.json` and packs the download zips into `public/design-system/downloads/` (git-ignored). |
 | `src/design-system/` | React components, `<Icon>`, `SPECIES` and the component gallery. |
 | `public/tokens/`, `public/design-system/` | Downloadable copies for the Expo and admin teams. |
 | `design/SPEC-design-system.md` | Names, ownership and rules. |
 
-Both builds run before `npm run dev` and `npm run build`. Run them on their own with `npm run design-system`.
+All three run before `npm run dev` and `npm run build`. Run them on their own with `npm run design-system`.
 
 ## Flows
 
@@ -101,5 +103,5 @@ change only needs the artboard file updated. To add a screen: drop its `.dc.html
 - Concept prototype: names, prices (BDT ৳), vets and orders are sample data.
 - Photos come from Unsplash under its free licence — see `design-assets/PHOTO-CREDITS.md`.
   People pictured are stock models standing in for personas; replace them before launch.
-- Fonts (Bricolage Grotesque, Instrument Sans, DM Mono, Noto Sans Bengali) are self-hosted by
+- Fonts (Bricolage Grotesque, Instrument Sans, DM Mono) are self-hosted by
   `next/font`, so the demo works without internet once built.

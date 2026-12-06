@@ -10,8 +10,8 @@ Don't copy hex values into code. Use the tokens.
 | --- | --- |
 | `pawly.tokens.json` | **Source of truth.** W3C Design Tokens (DTCG) format: `$type`, `$value`, `$description`, `{alias}` references. Edit this file only. |
 | `../scripts/build-tokens.mjs` | Build script (plain Node, no dependencies). Run it with `npm run tokens`. |
-| `dist/variables.css` | Every `--pw-*` CSS custom property. Brand and light colours are on `:root, [data-theme="light"]`, dark colours on `[data-theme="dark"]`, and type, space, radius, shadow, motion and fonts on `:root`. Bangla adjustments are under `:lang(bn)`. |
-| `dist/expo.json` | React Native / Expo theme: `colors.light` / `colors.dark` (camelCase), `brand`, `fonts` (expo-google-fonts face names), `typography`, `typographyBn`, `typographyWeb`, `spacing`, `radius`, `shadows.light` / `shadows.dark` (RN shadow props + Android `elevation`), `grid`, `breakpoints`, `motion`. All numbers are dp. |
+| `dist/variables.css` | Every `--pw-*` CSS custom property. Brand and light colours are on `:root, [data-theme="light"]`, dark colours on `[data-theme="dark"]`, and type, space, radius, shadow, motion and fonts on `:root`. |
+| `dist/expo.json` | React Native / Expo theme: `colors.light` / `colors.dark` (camelCase), `brand`, `fonts` (expo-google-fonts face names), `typography`, `typographyWeb`, `spacing`, `radius`, `shadows.light` / `shadows.dark` (RN shadow props + Android `elevation`), `grid`, `breakpoints`, `motion`. All numbers are dp. |
 | `dist/tailwind.json` | Tailwind v3 `theme.extend` object. |
 | `dist/tailwind-v4.css` | Tailwind v4 `@theme` blocks. It imports `variables.css` itself. |
 | `dist/contrast.json` | WCAG 2.1 contrast report for every meaningful text/UI pair in both themes. |
@@ -64,12 +64,12 @@ Add `uppercase` yourself with `text-pw-label`, because a font-size entry can't s
 @import "../tokens/dist/tailwind-v4.css"; /* brings variables.css with it */
 ```
 
-Theme-aware values (semantic colours, fonts, the mobile type scale, shadows) are declared with `@theme inline`, so they follow `data-theme` and `:lang(bn)`.
+Theme-aware values (semantic colours, fonts, the mobile type scale, shadows) are declared with `@theme inline`, so they follow `data-theme`.
 
 ## Expo / React Native
 
 ```bash
-npx expo install expo-font @expo-google-fonts/bricolage-grotesque @expo-google-fonts/instrument-sans @expo-google-fonts/dm-mono @expo-google-fonts/noto-sans-bengali
+npx expo install expo-font @expo-google-fonts/bricolage-grotesque @expo-google-fonts/instrument-sans @expo-google-fonts/dm-mono
 ```
 
 ```tsx
@@ -78,7 +78,6 @@ import { useFonts } from 'expo-font';
 import { BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
 import { InstrumentSans_400Regular, InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans';
 import { DMMono_500Medium } from '@expo-google-fonts/dm-mono';
-import { NotoSansBengali_400Regular, NotoSansBengali_500Medium, NotoSansBengali_600SemiBold, NotoSansBengali_700Bold, NotoSansBengali_800ExtraBold } from '@expo-google-fonts/noto-sans-bengali';
 import tokens from './tokens/expo.json'; // copy of tokens/dist/expo.json
 
 export function usePawlyTheme() {
@@ -89,26 +88,20 @@ export function usePawlyTheme() {
 export default function App() {
   const [loaded] = useFonts({ // every face listed in tokens.fonts.required
     BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold, InstrumentSans_400Regular, InstrumentSans_600SemiBold, DMMono_500Medium,
-    NotoSansBengali_400Regular, NotoSansBengali_500Medium, NotoSansBengali_600SemiBold, NotoSansBengali_700Bold, NotoSansBengali_800ExtraBold,
   });
   const t = usePawlyTheme();
   if (!loaded) return null;
   return (
     <View style={[{ backgroundColor: t.colors.bgSurface, borderRadius: t.radius.lg, padding: t.spacing[16] }, t.shadows[1]]}>
       <Text style={[t.typography.title, { color: t.colors.textPrimary }]}>Mishti</Text>
-      <Text style={[t.typographyBn.body, { color: t.colors.textSecondary }]}>আজকের রুটিন</Text>
+      <Text style={[t.typography.body, { color: t.colors.textSecondary }]}>Today's routine</Text>
     </View>
   );
 }
 ```
 
 - Typography styles have **no `fontWeight`** on purpose. Each weight is its own font file, named in `fontFamily`, and setting `fontWeight` on a custom font breaks it on Android. Display weight 750 uses the 800 face.
-- Use `typographyBn` for Bangla strings: Noto Sans Bengali, taller lines, no tracking, no uppercase.
 - `shadows[n]` is the iOS `shadow*` props plus Android `elevation`. Spread it into a style.
-
-## Bangla
-
-All Latin stacks fall back to Noto Sans Bengali, so mixed strings and the ৳ glyph always render. Under `lang="bn"`, `variables.css` raises every `--pw-type-*-line` to at least 1.5× the size (1.3× for display styles) and sets tracking to 0. Test every layout with long Bangla strings.
 
 ## Contrast (`dist/contrast.json`)
 
@@ -137,6 +130,7 @@ Values adjusted so that every enforced pair passes:
 - **Focus ring:** 2px `--pw-border-focus` with a 2px offset. On `bg-inverse` (the light-theme dock), draw the ring in `accent-care`.
 - `border-subtle` is decorative. Inputs and outline controls use `border-strong`.
 - Touch targets are at least 44px. Motion honours `prefers-reduced-motion`.
+- Prices are in Taka (৳). The brand fonts don't contain the ৳ glyph, so it renders in the platform's system fallback font.
 
 ## Changing a token
 

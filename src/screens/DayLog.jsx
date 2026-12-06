@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-DayLog{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-DayLog a{color:#10261F;text-decoration:none}\n.scr-DayLog a:hover{color:#1D3B30}\n.scr-DayLog .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-DayLog .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-DayLog button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-DayLog{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-DayLog a{color:#10261F;text-decoration:none}\n.scr-DayLog a:hover{color:#1D3B30}\n.scr-DayLog .d{font-family:var(--font-display),sans-serif}\n.scr-DayLog .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-DayLog button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class DayLogScreen extends React.Component {
   renderVals() {

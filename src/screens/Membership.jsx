@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Membership{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Membership a{color:#F1F4EE;text-decoration:none}\n.scr-Membership a:hover{color:#FFFFFF}\n.scr-Membership .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-Membership .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-Membership button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Membership{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Membership a{color:#F1F4EE;text-decoration:none}\n.scr-Membership a:hover{color:#FFFFFF}\n.scr-Membership .d{font-family:var(--font-display),sans-serif}\n.scr-Membership .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Membership button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class MembershipScreen extends React.Component {
   renderVals() {

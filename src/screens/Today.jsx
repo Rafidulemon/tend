@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Today{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Today a{color:#10261F;text-decoration:none}\n.scr-Today a:hover{color:#1D3B30}\n.scr-Today .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-Today .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-Today button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Today{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Today a{color:#10261F;text-decoration:none}\n.scr-Today a:hover{color:#1D3B30}\n.scr-Today .d{font-family:var(--font-display),sans-serif}\n.scr-Today .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Today button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class TodayScreen extends React.Component {
   renderVals() {

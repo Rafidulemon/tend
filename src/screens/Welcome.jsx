@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Welcome{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Welcome a{color:#10261F;text-decoration:none}\n.scr-Welcome a:hover{color:#1D3B30}\n.scr-Welcome .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-Welcome .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-Welcome button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Welcome{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Welcome a{color:#10261F;text-decoration:none}\n.scr-Welcome a:hover{color:#1D3B30}\n.scr-Welcome .d{font-family:var(--font-display),sans-serif}\n.scr-Welcome .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Welcome button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class WelcomeScreen extends React.Component {
   renderVals() {
@@ -24,16 +24,6 @@ class WelcomeScreen extends React.Component {
           {" "}
           <header style={{ position: "absolute", top: "56px", left: "20px", right: "20px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "34px", width: "auto", display: "block" }} />
-            {" "}
-            <div role={"group"} aria-label={"Language"} style={{ height: "36px", padding: "3px", borderRadius: "18px", background: "#FFFFFF", display: "flex", gap: "2px", boxSizing: "border-box" }}>
-              <button aria-pressed={"true"} className={"m"} style={{ height: "30px", padding: "0 11px", borderRadius: "15px", background: "#10261F", color: "#FFFFFF", fontSize: "11.5px", letterSpacing: ".06em" }}>
-                {"EN"}
-              </button>
-              {" "}
-              <button aria-pressed={"false"} style={{ height: "30px", padding: "0 11px", borderRadius: "15px", fontSize: "13px", fontWeight: "600" }}>
-                {"বাংলা"}
-              </button>
-            </div>
           </header>
           {" "}
           <div style={{ position: "absolute", left: "20px", top: "246px", background: "#FFFFFF", borderRadius: "18px", padding: "10px 16px 10px 10px", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 14px 30px rgba(16,38,31,.24)" }}>

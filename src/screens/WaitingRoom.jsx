@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-WaitingRoom{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-WaitingRoom a{color:#F1F4EE;text-decoration:none}\n.scr-WaitingRoom a:hover{color:#FFFFFF}\n.scr-WaitingRoom .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-WaitingRoom .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-WaitingRoom button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-WaitingRoom{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-WaitingRoom a{color:#F1F4EE;text-decoration:none}\n.scr-WaitingRoom a:hover{color:#FFFFFF}\n.scr-WaitingRoom .d{font-family:var(--font-display),sans-serif}\n.scr-WaitingRoom .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-WaitingRoom button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class WaitingRoomScreen extends React.Component {
   renderVals() {

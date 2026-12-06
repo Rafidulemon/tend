@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Profile{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Profile a{color:#10261F;text-decoration:none}\n.scr-Profile a:hover{color:#1D3B30}\n.scr-Profile .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-Profile .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-Profile button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Profile{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Profile a{color:#10261F;text-decoration:none}\n.scr-Profile a:hover{color:#1D3B30}\n.scr-Profile .d{font-family:var(--font-display),sans-serif}\n.scr-Profile .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Profile button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class ProfileScreen extends React.Component {
   renderVals() {
@@ -191,10 +191,10 @@ class ProfileScreen extends React.Component {
               </svg>
               {" "}
               <span style={{ flex: "1", fontSize: "14.5px", fontWeight: "500" }}>
-                {"Language"}
+                {"Region & currency"}
               </span>
-              <span style={{ fontSize: "12.5px", color: "#4F5E57" }}>
-                {"English · বাংলা"}
+              <span className={"m"} style={{ fontSize: "11px", color: "#4F5E57" }}>
+                {"Bangladesh · ৳ BDT"}
               </span>
               {" "}
               <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#4F5E57"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>

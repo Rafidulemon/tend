@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-ConsultSummary{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-ConsultSummary a{color:#10261F;text-decoration:none}\n.scr-ConsultSummary a:hover{color:#1D3B30}\n.scr-ConsultSummary .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-ConsultSummary .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-ConsultSummary button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-ConsultSummary{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-ConsultSummary a{color:#10261F;text-decoration:none}\n.scr-ConsultSummary a:hover{color:#1D3B30}\n.scr-ConsultSummary .d{font-family:var(--font-display),sans-serif}\n.scr-ConsultSummary .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-ConsultSummary button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class ConsultSummaryScreen extends React.Component {
   renderVals() {

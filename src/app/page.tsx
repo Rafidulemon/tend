@@ -53,8 +53,8 @@ const FEATURES = [
     screen: 'Checkout',
     eyebrow: 'Made for Bangladesh',
     title: 'Pay the way people actually pay',
-    body: 'Phone sign-up with +880, prices in ৳, bKash, Nagad, card or cash on delivery, Dhaka delivery slots and an English / বাংলা switch.',
-    points: ['Bangladeshi names, places and vets', 'Bengali-ready type for ৳ and বাংলা'],
+    body: 'Phone sign-up with +880, prices in ৳, bKash, Nagad, card or cash on delivery, and Dhaka delivery slots.',
+    points: ['Bangladeshi names, places and vets', 'Member prices for Plus, all in Taka (৳)'],
   },
 ];
 

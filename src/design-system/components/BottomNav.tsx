@@ -10,7 +10,7 @@ export interface BottomNavItem {
   href?: string;
   /** `true` shows a dot, a number shows a count (capped at 99+). */
   badge?: boolean | number;
-  /** Spoken with the label when there is a badge, e.g. "3 new". Defaults to English. */
+  /** Spoken with the label when there is a badge, e.g. "3 new". Defaults to "{count} new", or "new" for a dot. */
   badgeLabel?: string;
 }
 

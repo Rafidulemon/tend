@@ -1,9 +1,8 @@
 .page {
   /* Map the token font stacks onto the self-hosted next/font families. */
-  --pw-font-display: var(--font-display), var(--font-bengali), sans-serif;
-  --pw-font-body: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
-  --pw-font-mono: var(--font-mono), var(--font-bengali), ui-monospace, monospace;
-  --pw-font-bengali: var(--font-bengali), sans-serif;
+  --pw-font-display: var(--font-display), sans-serif;
+  --pw-font-body: var(--font-sans), system-ui, sans-serif;
+  --pw-font-mono: var(--font-mono), ui-monospace, monospace;
   min-height: 100vh;
   background: #e8ece4;
   color: #10261f;

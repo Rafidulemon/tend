@@ -121,10 +121,9 @@
 
 :root {
   /* Fonts — literal stacks; the web app may point these at next/font variables */
-  --pw-font-display: 'Bricolage Grotesque', 'Noto Sans Bengali', sans-serif;
-  --pw-font-body: 'Instrument Sans', 'Noto Sans Bengali', system-ui, sans-serif;
-  --pw-font-mono: 'DM Mono', 'Noto Sans Bengali', ui-monospace, monospace;
-  --pw-font-bengali: 'Noto Sans Bengali', 'Instrument Sans', system-ui, sans-serif;
+  --pw-font-display: 'Bricolage Grotesque', sans-serif;
+  --pw-font-body: 'Instrument Sans', system-ui, sans-serif;
+  --pw-font-mono: 'DM Mono', ui-monospace, monospace;
 
   /* Type — mobile scale (size / line / weight / tracking / family) */
   --pw-type-display-xl-size: 40px;
@@ -223,26 +222,4 @@
   --pw-breakpoint-tablet: 600px;
   --pw-breakpoint-web: 1024px;
   --pw-breakpoint-wide: 1440px;
-}
-
-/* Bangla: taller lines, no tracking (conjuncts and matras need room). Applies wherever lang="bn". */
-:lang(bn) {
-  --pw-type-display-xl-line: 52px;
-  --pw-type-display-xl-tracking: 0em;
-  --pw-type-display-line: 45px;
-  --pw-type-display-tracking: 0em;
-  --pw-type-title-line: 37px;
-  --pw-type-title-tracking: 0em;
-  --pw-type-headline-line: 29px;
-  --pw-type-headline-tracking: 0em;
-  --pw-type-title-sm-line: 26px;
-  --pw-type-title-sm-tracking: 0em;
-  --pw-type-body-line: 23px;
-  --pw-type-body-tracking: 0em;
-  --pw-type-body-sm-line: 20px;
-  --pw-type-body-sm-tracking: 0em;
-  --pw-type-label-line: 17px;
-  --pw-type-label-tracking: 0em;
-  --pw-type-caption-line: 18px;
-  --pw-type-caption-tracking: 0em;
 }

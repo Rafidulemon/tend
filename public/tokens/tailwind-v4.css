@@ -106,7 +106,7 @@
   --ease-pw-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Theme-aware values: `inline` so utilities read the --pw-* variable where they are used (data-theme, :lang(bn)). */
+/* Theme-aware values: `inline` so utilities read the --pw-* variable where they are used (data-theme). */
 @theme inline {
   --color-pw-bg-canvas: var(--pw-bg-canvas);
   --color-pw-bg-surface: var(--pw-bg-surface);
@@ -140,7 +140,6 @@
   --font-pw-display: var(--pw-font-display);
   --font-pw-body: var(--pw-font-body);
   --font-pw-mono: var(--pw-font-mono);
-  --font-pw-bengali: var(--pw-font-bengali);
   --text-pw-display-xl: var(--pw-type-display-xl-size);
   --text-pw-display-xl--line-height: var(--pw-type-display-xl-line);
   --text-pw-display-xl--letter-spacing: var(--pw-type-display-xl-tracking);

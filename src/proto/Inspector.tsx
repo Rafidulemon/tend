@@ -31,9 +31,9 @@ export const COLOR_TOKENS: Token[] = [
 const TOKEN_BY_HEX: Record<string, string> = Object.fromEntries(COLOR_TOKENS.map((t) => [t.hex.toLowerCase(), t.name]));
 
 export const TYPE_TOKENS = [
-  { role: 'Display', family: 'Bricolage Grotesque', stack: "'Bricolage Grotesque', 'Noto Sans Bengali', sans-serif", use: 'Names, titles, big numbers (class .d)' },
-  { role: 'Body / UI', family: 'Instrument Sans', stack: "'Instrument Sans', 'Noto Sans Bengali', system-ui, sans-serif", use: 'Interface and reading text' },
-  { role: 'Data', family: 'DM Mono', stack: "'DM Mono', 'Noto Sans Bengali', ui-monospace, monospace", use: 'Times, doses, IDs, labels (class .m)' },
+  { role: 'Display', family: 'Bricolage Grotesque', stack: "'Bricolage Grotesque', sans-serif", use: 'Names, titles, big numbers (class .d)' },
+  { role: 'Body / UI', family: 'Instrument Sans', stack: "'Instrument Sans', system-ui, sans-serif", use: 'Interface and reading text' },
+  { role: 'Data', family: 'DM Mono', stack: "'DM Mono', ui-monospace, monospace", use: 'Times, doses, IDs, labels (class .m)' },
 ];
 
 export const LAYOUT_TOKENS: [string, string][] = [

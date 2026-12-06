@@ -12,7 +12,7 @@
   height: 100dvh;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   overflow: hidden;
 }
 
@@ -700,7 +700,7 @@
   flex-direction: column;
   background: #0b1813;
   color: #e8ece4;
-  font-family: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   overflow: hidden;
 }
 

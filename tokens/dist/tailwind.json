@@ -68,16 +68,13 @@
   },
   "fontFamily": {
     "pw-display": [
-      "var(--pw-font-display, 'Bricolage Grotesque', 'Noto Sans Bengali', sans-serif)"
+      "var(--pw-font-display, 'Bricolage Grotesque', sans-serif)"
     ],
     "pw-body": [
-      "var(--pw-font-body, 'Instrument Sans', 'Noto Sans Bengali', system-ui, sans-serif)"
+      "var(--pw-font-body, 'Instrument Sans', system-ui, sans-serif)"
     ],
     "pw-mono": [
-      "var(--pw-font-mono, 'DM Mono', 'Noto Sans Bengali', ui-monospace, monospace)"
-    ],
-    "pw-bengali": [
-      "var(--pw-font-bengali, 'Noto Sans Bengali', 'Instrument Sans', system-ui, sans-serif)"
+      "var(--pw-font-mono, 'DM Mono', ui-monospace, monospace)"
     ]
   },
   "fontSize": {

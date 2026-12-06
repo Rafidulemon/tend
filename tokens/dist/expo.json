@@ -6,7 +6,6 @@
     "notes": [
       "Pick colors with useColorScheme(): colors[scheme] and shadows[scheme]. Dark is \"for later\"; ship light first.",
       "typography styles omit fontWeight on purpose: each weight is its own font file (fontFamily). Setting fontWeight with a custom font breaks it on Android.",
-      "typographyBn: same scale for Bangla strings (Noto Sans Bengali, taller lines, no tracking, no uppercase).",
       "Load every face in fonts.required with useFonts() from the packages in fonts.packages. Display weight 750 maps to the 800 static face.",
       "letterSpacing, lineHeight, fontSize, spacing, radius and grid values are density-independent pixels."
     ]
@@ -115,8 +114,7 @@
     "packages": {
       "display": "@expo-google-fonts/bricolage-grotesque",
       "body": "@expo-google-fonts/instrument-sans",
-      "mono": "@expo-google-fonts/dm-mono",
-      "bengali": "@expo-google-fonts/noto-sans-bengali"
+      "mono": "@expo-google-fonts/dm-mono"
     },
     "display": {
       "400": "BricolageGrotesque_400Regular",
@@ -135,24 +133,12 @@
       "400": "DMMono_400Regular",
       "500": "DMMono_500Medium"
     },
-    "bengali": {
-      "400": "NotoSansBengali_400Regular",
-      "500": "NotoSansBengali_500Medium",
-      "600": "NotoSansBengali_600SemiBold",
-      "700": "NotoSansBengali_700Bold",
-      "800": "NotoSansBengali_800ExtraBold"
-    },
     "required": [
       "BricolageGrotesque_700Bold",
       "BricolageGrotesque_800ExtraBold",
       "DMMono_500Medium",
       "InstrumentSans_400Regular",
-      "InstrumentSans_600SemiBold",
-      "NotoSansBengali_400Regular",
-      "NotoSansBengali_500Medium",
-      "NotoSansBengali_600SemiBold",
-      "NotoSansBengali_700Bold",
-      "NotoSansBengali_800ExtraBold"
+      "InstrumentSans_600SemiBold"
     ]
   },
   "typography": {
@@ -210,62 +196,6 @@
       "fontSize": 12,
       "lineHeight": 16,
       "letterSpacing": 0.12
-    }
-  },
-  "typographyBn": {
-    "displayXl": {
-      "fontFamily": "NotoSansBengali_800ExtraBold",
-      "fontSize": 40,
-      "lineHeight": 52,
-      "letterSpacing": 0
-    },
-    "display": {
-      "fontFamily": "NotoSansBengali_800ExtraBold",
-      "fontSize": 34,
-      "lineHeight": 45,
-      "letterSpacing": 0
-    },
-    "title": {
-      "fontFamily": "NotoSansBengali_700Bold",
-      "fontSize": 28,
-      "lineHeight": 37,
-      "letterSpacing": 0
-    },
-    "headline": {
-      "fontFamily": "NotoSansBengali_700Bold",
-      "fontSize": 22,
-      "lineHeight": 29,
-      "letterSpacing": 0
-    },
-    "titleSm": {
-      "fontFamily": "NotoSansBengali_600SemiBold",
-      "fontSize": 17,
-      "lineHeight": 26,
-      "letterSpacing": 0
-    },
-    "body": {
-      "fontFamily": "NotoSansBengali_400Regular",
-      "fontSize": 15,
-      "lineHeight": 23,
-      "letterSpacing": 0
-    },
-    "bodySm": {
-      "fontFamily": "NotoSansBengali_400Regular",
-      "fontSize": 13,
-      "lineHeight": 20,
-      "letterSpacing": 0
-    },
-    "label": {
-      "fontFamily": "NotoSansBengali_500Medium",
-      "fontSize": 11,
-      "lineHeight": 17,
-      "letterSpacing": 0
-    },
-    "caption": {
-      "fontFamily": "NotoSansBengali_400Regular",
-      "fontSize": 12,
-      "lineHeight": 18,
-      "letterSpacing": 0
     }
   },
   "typographyWeb": {

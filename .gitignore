@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local Claude settings
 /.claude/settings.local.json
+
+# design kit zips (rebuilt by scripts/build-kit.mjs before dev and build)
+/public/design-system/downloads/

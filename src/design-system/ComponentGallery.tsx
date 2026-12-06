@@ -26,14 +26,14 @@ import {
   type IconName,
   type ToastTone,
 } from './components';
+import { Icon } from './icons';
 import s from './ComponentGallery.module.css';
 
-type Lang = 'en' | 'bn';
 type Theme = 'light' | 'dark';
 
 /* ------------------------------------------------------------ sample copy */
 
-const EN = {
+const t = {
   addCare: 'Add care',
   continue: 'Continue',
   remindMe: 'Remind me',
@@ -184,165 +184,9 @@ const EN = {
   browse: 'Browse the shop',
 };
 
-type Strings = typeof EN;
-type TextKey = { [K in keyof Strings]: Strings[K] extends string ? K : never }[keyof Strings];
+type TextKey = { [K in keyof typeof t]: (typeof t)[K] extends string ? K : never }[keyof typeof t];
 
-const BN: Strings = {
-  addCare: 'পরিচর্যা যোগ করুন',
-  continue: 'চালিয়ে যান',
-  remindMe: 'মনে করিয়ে দিন',
-  skip: 'এখন থাক',
-  deleteRecord: 'রেকর্ড মুছুন',
-  bookVet: 'ভেট বুক করুন',
-  saving: 'সংরক্ষণ হচ্ছে…',
-  longLabel: 'এই শনিবার ডা. ফারহানার সাথে বাসায় ভিজিট বুক করুন',
-  petName: 'পোষা প্রাণীর নাম',
-  petNamePh: 'যেমন: মিষ্টি',
-  petNameVal: 'মিষ্টি',
-  email: 'ইমেইল',
-  emailVal: 'nusrat.jahan@example.com',
-  phone: 'ফোন নম্বর',
-  phoneHelp: 'এই নম্বরে ৬ সংখ্যার একটি কোড পাঠানো হবে।',
-  phoneErr: '+880-এর পরের ১০টি সংখ্যা লিখুন।',
-  username: 'ইউজারনেম',
-  usernameVal: 'nusrat.j',
-  checking: 'নামটি ফাঁকা আছে কি না দেখা হচ্ছে',
-  search: 'শপে খুঁজুন',
-  searchPh: 'খাবার, খেলনা, ওষুধ',
-  clinicId: 'ক্লিনিক আইডি',
-  clinicIdVal: 'DHK-0457',
-  clinicHelp: 'আপনার ক্লিনিক এটি ঠিক করেছে',
-  breed: 'জাত',
-  breedPh: 'একটি জাত বেছে নিন',
-  breedHelp: 'নিশ্চিত না হলে “মিশ্র / দেশি” বেছে নিন।',
-  breedErr: 'চালিয়ে যেতে একটি জাত বেছে নিন।',
-  breedHint: 'ছবি থেকে শনাক্ত করা',
-  breeds: ['ব্রিটিশ শর্টহেয়ার', 'পার্সিয়ান', 'বেঙ্গল', 'সিয়ামিজ', 'মিশ্র / দেশি'],
-  all: 'সব',
-  done: 'সম্পন্ন',
-  missed: 'বাদ পড়েছে',
-  later: 'পরে',
-  filterLog: 'লগ ফিল্টার করুন',
-  taskType: 'কাজের ধরন',
-  meal: 'খাবার',
-  water: 'পানি',
-  medicine: 'ওষুধ',
-  walk: 'হাঁটা',
-  litter: 'লিটার',
-  play: 'খেলা',
-  allergy: 'মুরগিতে অ্যালার্জি',
-  grainFree: 'শস্যমুক্ত খাবার',
-  remove: 'সরান',
-  reset: 'আবার দেখান',
-  surfaceKicker: 'পরবর্তী · ১৮:৩০',
-  surfaceTitle: 'রাতের খাবার',
-  surfaceBody: '৪৮ মিনিট পর · ৪০ গ্রাম শুকনো খাবার',
-  markDone: 'সম্পন্ন করুন',
-  photoKicker: 'জার্নাল · গতকাল',
-  photoTitle: 'লালুর সন্ধ্যার হাঁটা',
-  photoBody: 'ধানমন্ডি লেক · ৩২ মিনিট · ফিরে এসে পুরো খাবার খেয়েছে।',
-  photoAlt: 'লেকের পাশের পথে বিগল লালু',
-  senseKicker: 'সেন্স · শিগগিরই',
-  senseTitle: '৯ দিন পর র‍্যাবিস বুস্টার',
-  senseBody: 'নির্ধারিত ০৭ ডিসেম্বর · ডা. ফারহানা শনিবার ৬ ডিসেম্বর ফাঁকা আছেন।',
-  open: 'খুলুন',
-  alertKicker: 'রেকর্ড সতর্কতা · আজ ১০:০০',
-  alertTitle: 'তাজা পানি এখনও লগ করা হয়নি',
-  alertBody: 'মিষ্টির পানি সাধারণত সকাল ১০টার মধ্যে বদলানো হয়।',
-  logNow: 'এখনই লগ করুন',
-  statKicker: 'ওজন',
-  statValue: '৪.৬',
-  statUnit: 'কেজি',
-  statDelta: 'এই মাসে +০.২ কেজি',
-  linkKicker: 'মিষ্টি',
-  linkTitle: 'পাসপোর্ট',
-  linkBody: 'টিকা, ওজন আর ভেটের নোট এক জায়গায়।',
-  loading: 'লোড হচ্ছে',
-  vaccines: 'টিকা',
-  vaccinesSub: 'পরবর্তী: র‍্যাবিস বুস্টার, ০৭ ডিসেম্বর',
-  mishti: 'মিষ্টি',
-  mishtiSub: 'ব্রিটিশ শর্টহেয়ার · ৩ বছর',
-  weightVal: '৪.৬ কেজি',
-  reminders: 'রাতের খাবারের রিমাইন্ডার',
-  remindersSub: 'প্রতিদিন ১৮:৩০-এ',
-  deworming: 'কৃমিনাশক',
-  dewormingSub: '৩ দিন পেরিয়ে গেছে',
-  records: 'ভেটের নোট',
-  recordsSub: '১২টি রেকর্ড · শেষ ২৮ নভেম্বর',
-  exportRecords: 'রেকর্ড এক্সপোর্ট',
-  exportSub: 'সদস্যপদের সাথে পাওয়া যায়',
-  owner: 'নুসরাত জাহান',
-  ownerSub: 'মালিক · ঢাকা',
-  switchLabel: '১৫ মিনিট আগে মনে করিয়ে দিন',
-  repeat: 'পুনরাবৃত্তি',
-  daily: 'প্রতিদিন',
-  weekly: 'সাপ্তাহিক',
-  custom: 'নিজের মতো',
-  gender: 'লিঙ্গ',
-  female: 'মেয়ে',
-  male: 'ছেলে',
-  unsure: 'নিশ্চিত নই',
-  profileTabs: 'মিষ্টির প্রোফাইল',
-  overview: 'সারসংক্ষেপ',
-  health: 'স্বাস্থ্য',
-  history: 'রেকর্ড',
-  overviewBody: 'মিষ্টির বয়স ৩ বছর, ওজন ৪.৬ কেজি, ঘরেই থাকে।',
-  healthBody: 'র‍্যাবিস ছাড়া সব টিকা হালনাগাদ; র‍্যাবিস ০৭ ডিসেম্বর।',
-  historyBody: '১২টি রেকর্ড, শেষটি যোগ হয়েছে ২৮ নভেম্বর।',
-  today: 'আজ',
-  journal: 'জার্নাল',
-  sense: 'সেন্স',
-  vets: 'ভেট',
-  shop: 'শপ',
-  journalBadge: '৩টি নতুন',
-  newWord: 'নতুন',
-  mainNav: 'প্রধান',
-  fakeKicker: 'শনিবার · ২৮ নভেম্বর',
-  fakeTitle: 'মিষ্টির দিন',
-  sheetKicker: 'মিষ্টি · ১৮:৩০',
-  sheetTitle: 'রাতের খাবার লগ করুন',
-  sheetBody: 'পরিকল্পনা মতো ৪০ গ্রাম শুকনো খাবার। কিছু রেখে দিলে নোটে লিখুন।',
-  note: 'নোট',
-  notePh: 'যেমন: একটু রেখে দিয়েছে',
-  cancel: 'বাতিল',
-  close: 'বন্ধ করুন',
-  dlgTitle: 'রিমাইন্ডার চালু করবেন?',
-  dlgBody: 'প্রতিটি কাজের ১৫ মিনিট আগে আমরা আলতো করে মনে করিয়ে দেব। যেকোনো সময় বদলাতে পারবেন।',
-  turnOn: 'চালু করুন',
-  notNow: 'এখন না',
-  delTitle: 'এই রেকর্ডটি মুছবেন?',
-  delBody: 'মিষ্টির পাসপোর্ট থেকে র‍্যাবিস বুস্টারের এন্ট্রিটি সরিয়ে ফেলা হবে। এটি আর ফেরানো যাবে না।',
-  del: 'মুছে ফেলুন',
-  keep: 'রেখে দিন',
-  toastSuccess: 'রাতের খাবার লগ হয়েছে',
-  toastSuccessMsg: 'দারুণ! আজ ৮টির মধ্যে ৫টি সম্পন্ন।',
-  undo: 'ফিরিয়ে নিন',
-  toastError: 'সংরক্ষণ করা যায়নি',
-  toastErrorMsg: 'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
-  retry: 'আবার চেষ্টা',
-  toastInfo: 'ডা. ফারহানা ২ মিনিটের মধ্যে যোগ দেবেন',
-  toastInfoMsg: 'এই স্ক্রিনেই থাকুন।',
-  toastBooked: 'শনিবার ৬ ডিসেম্বর বুস্টার বুক হয়েছে',
-  toastDeleted: 'রেকর্ড মুছে ফেলা হয়েছে',
-  toastDeletedMsg: 'মিষ্টির পাসপোর্ট থেকে সরানো হয়েছে।',
-  view: 'দেখুন',
-  dismiss: 'সরিয়ে দিন',
-  notifications: 'নোটিফিকেশন',
-  emptyTitle: 'এখনও কোনো রুটিন নেই',
-  emptyText: 'খাবার, হাঁটা বা ওষুধ যোগ করুন। আমরা আলতো করে মনে করিয়ে দেব।',
-  emptyBirdTitle: 'টিয়ার এখনও কোনো রেকর্ড নেই',
-  emptyBirdText: 'পাসপোর্ট শুরু করতে ভেটের নোট বা টিকার কার্ড যোগ করুন।',
-  addRecord: 'রেকর্ড যোগ করুন',
-  emptyCartTitle: 'কার্ট খালি',
-  emptyCartText: 'আপনার পোষা প্রাণীর জন্য বাছাই করা খাবার ও যত্নের জিনিস এখানে দেখা যাবে।',
-  browse: 'শপে যান',
-};
-
-const COPY: Record<Lang, Strings> = { en: EN, bn: BN };
-
-const BREED_VALUES = ['british-shorthair', 'persian', 'bengal', 'siamese', 'mixed'];
-
-const SECTIONS: Array<[id: string, name: string]> = [
+const SECTIONS = [
   ['button', 'Button'],
   ['text-field', 'TextField'],
   ['select', 'Select'],
@@ -357,7 +201,415 @@ const SECTIONS: Array<[id: string, name: string]> = [
   ['toast', 'Toast'],
   ['empty-state', 'EmptyState'],
   ['skeleton', 'Skeleton'],
-];
+] as const;
+
+type SectionId = (typeof SECTIONS)[number][0];
+
+/* ------------------------------------------------------------ usage docs */
+
+/**
+ * One props-table row: [prop, type, default]. A missing default renders as a dash;
+ * "required" is highlighted. A plain string starts a sub-group (e.g. "InputChip").
+ */
+type PropRow = readonly [prop: string, type: string, fallback?: string] | string;
+
+interface UsageDoc {
+  /** Copy-ready snippet: the import line plus a few lines of JSX. */
+  code: string;
+  props: PropRow[];
+  /** One gotcha worth knowing. `Backticks` render as inline code. */
+  note?: string;
+}
+
+/** Strips the common indentation and the blank first and last lines from a snippet. */
+function snippet(strings: TemplateStringsArray): string {
+  const lines = strings.join('').replace(/^\n+|\s+$/g, '').split('\n');
+  const indent = Math.min(...lines.filter((line) => line.trim()).map((line) => line.length - line.trimStart().length));
+  return lines.map((line) => line.slice(indent)).join('\n');
+}
+
+const SURFACE = "'canvas' | 'card'";
+
+const USAGE: Record<SectionId, UsageDoc> = {
+  button: {
+    code: snippet`
+      import { Button } from '@/design-system/components';
+
+      <Button onClick={save}>Continue</Button>
+      <Button variant="accent" iconLeft="plus">Add care</Button>
+      <Button variant="secondary" size="sm" iconRight="chevron-right">Book a vet</Button>
+      <Button type="submit" loading={saving} loadingLabel="Saving…">Save routine</Button>
+      <Button variant="danger" iconLeft="trash" onClick={confirmDelete}>Delete record</Button>
+      <Button size="lg" fullWidth disabled={!canContinue}>Continue</Button>
+    `,
+    props: [
+      ['variant', "'primary' | 'accent' | 'secondary' | 'ghost' | 'danger'", "'primary'"],
+      ['size', "'lg' | 'md' | 'sm'", "'md'"],
+      ['iconLeft / iconRight', 'IconName'],
+      ['fullWidth', 'boolean', 'false'],
+      ['loading', 'boolean', 'false'],
+      ['loadingLabel', 'ReactNode'],
+      ['type', "'button' | 'submit' | 'reset'", "'button'"],
+      ['…rest', '<button> attributes'],
+    ],
+    note: 'The default `type` is `"button"`, so pass `type="submit"` inside a form. `loading` keeps focus and ignores clicks.',
+  },
+  'text-field': {
+    code: snippet`
+      import { TextField } from '@/design-system/components';
+
+      <TextField label="Pet's name" placeholder="e.g. Mishti" value={name} onChange={(e) => setName(e.target.value)} />
+      <TextField label="Phone number" prefix="+880" type="tel" inputMode="numeric" helper="We'll text a 6-digit code." />
+      <TextField label="Phone number" prefix="+880" type="tel" error="Enter the 10 digits after +880." />
+      <TextField label="Username" prefix="@" loading={checking} loadingLabel="Checking if this name is free" />
+      <TextField label="Search the shop" type="search" trailingIcon="search" />
+      <TextField label="Note" surface="card" />
+    `,
+    props: [
+      ['label', 'ReactNode', 'required'],
+      ['helper', 'ReactNode'],
+      ['error', 'boolean | ReactNode'],
+      ['prefix', 'ReactNode'],
+      ['trailingIcon', 'IconName'],
+      ['trailing', 'ReactNode'],
+      ['loading', 'boolean', 'false'],
+      ['loadingLabel', 'string', "'Loading'"],
+      ['surface', SURFACE, "'canvas'"],
+      ['…rest', '<input> attributes'],
+    ],
+    note: 'A string `error` replaces the helper text. `className` styles the wrapper; use `inputClassName` for the input.',
+  },
+  select: {
+    code: snippet`
+      import { Select, type SelectOption } from '@/design-system/components';
+
+      const breeds: SelectOption[] = [
+        { value: 'british-shorthair', label: 'British Shorthair', hint: 'Detected from photo' },
+        { value: 'persian', label: 'Persian' },
+        { value: 'mixed', label: 'Mixed / Deshi' },
+      ];
+
+      <Select label="Breed" options={breeds} placeholder="Choose a breed" value={breed} onChange={setBreed} />
+      <Select label="Breed" options={breeds} name="breed" helper="Not sure? Choose Mixed / Deshi." />
+      <Select label="Breed" options={breeds} error="Pick a breed to continue." />
+      <Select label="Breed" options={breeds} defaultValue="persian" disabled />
+    `,
+    props: [
+      ['label', 'ReactNode', 'required'],
+      ['options', '{ value, label, hint?, disabled? }[]', 'required'],
+      ['value / defaultValue', 'string | null', 'null'],
+      ['onChange', '(value: string) => void'],
+      ['placeholder', 'string', "'Choose…'"],
+      ['helper', 'ReactNode'],
+      ['error', 'boolean | ReactNode'],
+      ['name', 'string'],
+      ['disabled', 'boolean', 'false'],
+      ['listboxPlacement', "'overlay' | 'inline'", "'overlay'"],
+      ['surface', SURFACE, "'canvas'"],
+    ],
+    note: 'Not a native select: pass `name` to submit the value with a form (it renders a hidden input). Option labels are strings so type-ahead can match them.',
+  },
+  chip: {
+    code: snippet`
+      import { Chip, ChipGroup, InputChip } from '@/design-system/components';
+
+      <ChipGroup label="Filter the log">
+        <Chip selected={showDone} count={5} onClick={() => setShowDone(!showDone)}>Done</Chip>
+      </ChipGroup>
+      <ChipGroup label="Task type" type="radio">
+        <Chip kind="choice" icon="food" selected={task === 'meal'} onClick={() => setTask('meal')}>Meal</Chip>
+        <Chip kind="choice" icon="water" selected={task === 'water'} onClick={() => setTask('water')}>Water</Chip>
+      </ChipGroup>
+      <InputChip removeLabel="Remove: Chicken allergy" onRemove={() => removeTag('allergy')}>Chicken allergy</InputChip>
+    `,
+    props: [
+      'Chip',
+      ['kind', "'filter' | 'choice'", "'filter'"],
+      ['selected', 'boolean', 'false'],
+      ['icon', 'IconName'],
+      ['count', 'number | string'],
+      ['surface', SURFACE, "'canvas'"],
+      'InputChip',
+      ['removeLabel', 'string', 'required'],
+      ['onRemove', '() => void'],
+      ['disabled', 'boolean', 'false'],
+      'ChipGroup',
+      ['label', 'string', 'required'],
+      ['type', "'group' | 'radio'", "'group'"],
+    ],
+    note: 'Choice chips belong in a `ChipGroup type="radio"`, which gives them radio roles and arrow-key selection.',
+  },
+  card: {
+    code: snippet`
+      import { Button, Card } from '@/design-system/components';
+
+      <Card kicker="Next · 18:30" kickerIcon="clock" title="Dinner" action={<Button size="sm" iconLeft="check">Mark done</Button>}>
+        In 48 min · 40 g dry food
+      </Card>
+      <Card variant="photo" media={{ src: '/photos/pet-lalu.jpg', alt: 'Lalu on a lakeside path' }} title="Lalu's evening walk" />
+      <Card variant="alert" kicker="Record alert · Today 10:00" title="Fresh water not logged yet" />
+      <Card variant="stat" kicker="Weight" stat={{ value: '4.6', unit: 'kg', delta: '+0.2 kg this month' }} />
+      <Card href="/passport" kicker="Mishti" kickerIcon="passport" title="Passport">Vaccines, weight and vet notes.</Card>
+      <Card title="Dinner" loading />
+    `,
+    props: [
+      ['variant', "'surface' | 'photo' | 'sense' | 'alert' | 'stat'", "'surface'"],
+      ['kicker', 'ReactNode'],
+      ['kickerIcon', 'IconName | null', 'by variant'],
+      ['title', 'ReactNode'],
+      ['titleAs', "'h2' | 'h3' | 'h4' | 'p'", "'h3'"],
+      ['href', 'string'],
+      ['action', 'ReactNode'],
+      ['media', '{ src, alt }'],
+      ['stat', '{ value, unit?, delta?, deltaTone? }'],
+      ['loading', 'boolean', 'false'],
+    ],
+    note: '`href` puts the link on the title and stretches it over the card; an `action` button stays clickable on its own. `kickerIcon={null}` hides the default icon.',
+  },
+  'list-row': {
+    code: snippet`
+      import { ListGroup, ListRow } from '@/design-system/components';
+
+      <ListGroup>
+        <ListRow icon="syringe" iconTone="care" title="Vaccinations" subtitle="Next: rabies booster, 07 Dec" href="/passport/vaccines" />
+        <ListRow avatar={{ src: '/photos/pet-mishti.jpg' }} title="Mishti" subtitle="British Shorthair · 3 years" value="4.6 kg" />
+        <ListRow icon="bell" title="Dinner reminders" trailing="switch" checked={remind} onCheckedChange={setRemind} />
+        <ListRow icon="lock" title="Export records" onClick={openMembership} disabled />
+      </ListGroup>
+    `,
+    props: [
+      ['title', 'ReactNode', 'required'],
+      ['subtitle', 'ReactNode'],
+      ['icon', 'IconName'],
+      ['iconTone', "'neutral' | 'care' | 'ai' | 'danger'", "'neutral'"],
+      ['avatar', '{ src, alt? }'],
+      ['value', 'ReactNode'],
+      ['trailing', "'chevron' | 'switch' | 'none'", 'chevron if clickable'],
+      ['checked / defaultChecked', 'boolean'],
+      ['onCheckedChange', '(checked: boolean) => void'],
+      ['href / onClick', 'string / () => void'],
+      ['disabled', 'boolean', 'false'],
+    ],
+    note: 'A row renders as a link, button, label (switch rows) or plain div; other HTML attributes are not forwarded. `ListGroup` wraps each row in an `<li>`.',
+  },
+  switch: {
+    code: snippet`
+      import { Switch } from '@/design-system/components';
+
+      <Switch label="Remind me 15 minutes before" checked={remind} onCheckedChange={setRemind} />
+      <Switch aria-label="Dinner reminders" defaultChecked />
+      <Switch aria-label="Dinner reminders" disabled />
+    `,
+    props: [
+      ['checked', 'boolean'],
+      ['defaultChecked', 'boolean', 'false'],
+      ['onCheckedChange', '(checked: boolean) => void'],
+      ['label', 'ReactNode'],
+      ['disabled', 'boolean'],
+      ['…rest', '<button> attributes'],
+    ],
+    note: 'Without a visible `label`, pass `aria-label` or `aria-labelledby`. Inside a list, use a `ListRow` with `trailing="switch"` instead.',
+  },
+  tabs: {
+    code: snippet`
+      import { SegmentedControl, Tabs } from '@/design-system/components';
+
+      const repeatOptions = [
+        { value: 'daily', label: 'Daily' },
+        { value: 'weekly', label: 'Weekly' },
+        { value: 'custom', label: 'Custom' },
+      ];
+
+      <SegmentedControl label="Repeat" options={repeatOptions} value={repeat} onChange={setRepeat} />
+      <SegmentedControl label="Repeat" options={repeatOptions} surface="canvas" defaultValue="weekly" />
+      <Tabs
+        label="Mishti's profile"
+        items={[
+          { value: 'overview', label: 'Overview', content: <OverviewPanel /> },
+          { value: 'records', label: 'Records', count: 12, content: <RecordsPanel /> },
+        ]}
+      />
+    `,
+    props: [
+      'SegmentedControl',
+      ['label', 'string', 'required'],
+      ['options', '{ value, label, disabled? }[]', 'required'],
+      ['value / defaultValue', 'string', 'first option'],
+      ['onChange', '(value: string) => void'],
+      ['surface', "'card' | 'canvas'", "'card'"],
+      'Tabs',
+      ['label', 'string', 'required'],
+      ['items', '{ value, label, count?, content?, disabled? }[]', 'required'],
+      ['value / defaultValue', 'string', 'first item'],
+      ['onChange', '(value: string) => void'],
+    ],
+    note: 'SegmentedControl defaults to `surface="card"`; pass `"canvas"` on the sage background. Tabs render linked panels only when items have `content`.',
+  },
+  'bottom-nav': {
+    code: snippet`
+      import { BottomNav, type BottomNavItem } from '@/design-system/components';
+
+      const destinations: BottomNavItem[] = [
+        { key: 'today', label: 'Today', icon: 'today', href: '/today' },
+        { key: 'journal', label: 'Journal', icon: 'journal', href: '/journal', badge: 3 },
+        { key: 'sense', label: 'Sense', icon: 'sense', href: '/sense' },
+        { key: 'vets', label: 'Vets', icon: 'vets', href: '/vets' },
+        { key: 'shop', label: 'Shop', icon: 'shop', href: '/shop', badge: true },
+      ];
+
+      <BottomNav items={destinations} activeKey="today" />
+    `,
+    props: [
+      ['items', '{ key, label, icon, href?, badge?, badgeLabel? }[]', 'required'],
+      ['activeKey', 'string', 'required'],
+      ['onSelect', '(key: string, event) => void'],
+      ['label', 'string', "'Main'"],
+      ['position', "'fixed' | 'static'", "'fixed'"],
+    ],
+    note: 'Items with `href` render links, others buttons. `badge: true` shows a dot; a number shows a count, capped at 99+.',
+  },
+  sheet: {
+    code: snippet`
+      import { Button, Sheet, TextField } from '@/design-system/components';
+
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        kicker="Mishti · 18:30"
+        title="Log dinner"
+        description="40 g dry food, as planned. Add a note if she left any."
+        actions={
+          <>
+            <Button variant="accent" size="lg" fullWidth iconLeft="check" onClick={logDinner}>Mark done</Button>
+            <Button variant="ghost" size="lg" fullWidth onClick={() => setOpen(false)}>Cancel</Button>
+          </>
+        }
+      >
+        <TextField label="Note" surface="card" placeholder="e.g. left a little" />
+      </Sheet>
+    `,
+    props: [
+      ['open', 'boolean', 'required'],
+      ['onClose', '() => void'],
+      ['title', 'ReactNode', 'required'],
+      ['kicker', 'ReactNode'],
+      ['description', 'ReactNode'],
+      ['children', 'ReactNode'],
+      ['actions', 'ReactNode'],
+      ['closeLabel', 'string', "'Close'"],
+    ],
+    note: 'Opens a native modal dialog. Escape, a scrim tap and the close button call `onClose`; omit `onClose` to hide the close button.',
+  },
+  dialog: {
+    code: snippet`
+      import { Dialog } from '@/design-system/components';
+
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        tone="danger"
+        icon="trash"
+        title="Delete this record?"
+        primaryAction={{ label: 'Delete', onClick: deleteRecord, loading: deleting }}
+        secondaryAction={{ label: 'Keep it' }}
+      >
+        The rabies booster entry will be removed from Mishti's passport. This can't be undone.
+      </Dialog>
+    `,
+    props: [
+      ['open', 'boolean', 'required'],
+      ['onClose', '() => void'],
+      ['title', 'ReactNode', 'required'],
+      ['children', 'ReactNode'],
+      ['icon', 'IconName'],
+      ['tone', "'default' | 'danger'", "'default'"],
+      ['primaryAction', '{ label, onClick?, loading? }', 'required'],
+      ['secondaryAction', '{ label, onClick?, loading? }'],
+    ],
+    note: 'Without its own `onClick`, the secondary action calls `onClose`. The primary action never closes the dialog for you.',
+  },
+  toast: {
+    code: snippet`
+      import { Toast, ToastRegion } from '@/design-system/components';
+
+      // Mount the region once; toasts inside use live="off" because the region announces them.
+      <ToastRegion>
+        {toasts.map((toast) => (
+          <Toast
+            key={toast.id}
+            live="off"
+            tone="success"
+            title={toast.title}
+            action={{ label: 'Undo', onClick: () => undo(toast.id) }}
+            onDismiss={() => dismiss(toast.id)}
+          />
+        ))}
+      </ToastRegion>
+    `,
+    props: [
+      'Toast',
+      ['tone', "'success' | 'error' | 'info'", "'info'"],
+      ['title', 'ReactNode', 'required'],
+      ['message', 'ReactNode'],
+      ['action', '{ label, onClick? }'],
+      ['onDismiss', '() => void'],
+      ['icon', 'IconName', 'by tone'],
+      ['live', "'polite' | 'assertive' | 'off'", 'by tone'],
+      ['animate', 'boolean', 'true'],
+      'ToastRegion',
+      ['position', "'fixed' | 'absolute' | 'static'", "'fixed'"],
+      ['label', 'string', "'Notifications'"],
+    ],
+    note: 'Toasts do not time out on their own: remove them from state yourself (this page uses 5 s). `onDismiss` adds the close button.',
+  },
+  'empty-state': {
+    code: snippet`
+      import { Button, EmptyState } from '@/design-system/components';
+
+      <EmptyState
+        src="/design-system/species/dog.svg"
+        title="No routines yet"
+        text="Add a meal, walk or medicine and we'll remind you gently."
+        action={<Button variant="accent" iconLeft="plus" onClick={addRoutine}>Add care</Button>}
+      />
+      <EmptyState framed titleAs="h3" src="/design-system/species/fish.svg" title="Your cart is empty" />
+    `,
+    props: [
+      ['title', 'ReactNode', 'required'],
+      ['titleAs', "'h2' | 'h3' | 'p'", "'h2'"],
+      ['text', 'ReactNode'],
+      ['action', 'ReactNode'],
+      ['src', 'string'],
+      ['alt', 'string', "''"],
+      ['framed', 'boolean', 'false'],
+    ],
+    note: 'Illustration paths come from `SPECIES` in `@/design-system/species`. The image is decorative by default; the title carries the meaning.',
+  },
+  skeleton: {
+    code: snippet`
+      import { ListGroup, Skeleton } from '@/design-system/components';
+
+      <ListGroup>
+        <Skeleton variant="row" label="Loading routines" />
+      </ListGroup>
+      <Skeleton variant="card" lines={3} label="Loading journal" />
+      <Skeleton variant="text" width="80%" />
+      <Skeleton variant="circle" width={48} height={48} />
+    `,
+    props: [
+      ['variant', "'text' | 'block' | 'circle' | 'row' | 'card'", "'text'"],
+      ['width / height', 'number | string', 'by variant'],
+      ['lines', 'number', '2'],
+      ['label', 'string', "'Loading'"],
+    ],
+    note: '`row` and `card` announce `label` (role="status"). `text`, `block` and `circle` are silent, so wrap a group of them in your own status region.',
+  },
+};
+
+/** Renders `backtick` spans in a note as inline code. */
+function withCode(text: string): ReactNode[] {
+  return text.split(/`([^`]+)`/).map((part, i) => (i % 2 === 1 ? <code key={i}>{part}</code> : part));
+}
 
 const BUTTON_ROWS: Array<{ variant: ButtonVariant; title: string; note: string; text: TextKey; icon?: IconName }> = [
   { variant: 'primary', title: 'Primary', note: 'Pine Ink. The main action on a screen.', text: 'continue' },
@@ -367,20 +619,151 @@ const BUTTON_ROWS: Array<{ variant: ButtonVariant; title: string; note: string; 
   { variant: 'danger', title: 'Danger', note: 'Persimmon. Delete or end, nothing else.', text: 'deleteRecord', icon: 'trash' },
 ];
 
+const BREED_VALUES = ['british-shorthair', 'persian', 'bengal', 'siamese', 'mixed'];
+
+const BREED_OPTIONS = t.breeds.map((label, i) => ({
+  value: BREED_VALUES[i],
+  label,
+  hint: i === 0 ? t.breedHint : undefined,
+}));
+
+const NAV_ITEMS: BottomNavItem[] = [
+  { key: 'today', label: t.today, icon: 'today' },
+  { key: 'journal', label: t.journal, icon: 'journal', badge: 3, badgeLabel: t.journalBadge },
+  { key: 'sense', label: t.sense, icon: 'sense' },
+  { key: 'vets', label: t.vets, icon: 'vets' },
+  { key: 'shop', label: t.shop, icon: 'shop', badge: true, badgeLabel: t.newWord },
+];
+
+const TASK_CHIPS: Array<{ value: string; text: TextKey; icon: IconName }> = [
+  { value: 'meal', text: 'meal', icon: 'food' },
+  { value: 'water', text: 'water', icon: 'water' },
+  { value: 'medicine', text: 'medicine', icon: 'pill' },
+  { value: 'walk', text: 'walk', icon: 'paw' },
+  { value: 'litter', text: 'litter', icon: 'litter' },
+  { value: 'play', text: 'play', icon: 'play' },
+];
+
 const noop = () => {};
 
 /* ------------------------------------------------------------ layout bits */
 
+/** Copies a snippet to the clipboard and confirms in place (and to screen readers). */
+function CopyButton({ text, name }: { text: string; name: string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef<number | undefined>(undefined);
+
+  const copy = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // Clipboard API missing or blocked (e.g. plain http): fall back to a hidden textarea.
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      area.remove();
+    }
+    setStatus(ok ? 'copied' : 'failed');
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus('idle'), 1800);
+  };
+
+  return (
+    <>
+      <button type="button" className={s.copyBtn} data-status={status} onClick={copy}>
+        <Icon name={status === 'copied' ? 'check' : 'copy'} size={15} />
+        <span>{status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy'}</span>
+        <span className={s.srOnly}> {name} usage code</span>
+      </button>
+      <span className={s.srOnly} role="status">
+        {status === 'copied' ? `${name} usage code copied` : status === 'failed' ? 'Copy failed' : ''}
+      </span>
+    </>
+  );
+}
+
+function Usage({ name, doc }: { name: string; doc: UsageDoc }) {
+  return (
+    <div className={s.usageWrap}>
+      <div className={s.usage}>
+        <div className={s.codePanel}>
+          <div className={s.panelHead}>
+            <span className={s.panelTitle}>Usage</span>
+            <CopyButton text={doc.code} name={name} />
+          </div>
+          {/* Focusable so keyboard users can scroll long lines sideways. */}
+          <pre className={s.pre} tabIndex={0}>
+            <code>{doc.code}</code>
+          </pre>
+        </div>
+        <div className={s.apiPanel}>
+          <table className={s.props}>
+            <caption className={s.panelTitle}>Props</caption>
+            <thead>
+              <tr>
+                <th scope="col">Prop</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              {doc.props.map((row, i) =>
+                typeof row === 'string' ? (
+                  <tr key={i} className={s.propGroup}>
+                    <th scope="colgroup" colSpan={3}>
+                      {row}
+                    </th>
+                  </tr>
+                ) : (
+                  <tr key={i}>
+                    <td className={s.propName}>
+                      <code>{row[0]}</code>
+                    </td>
+                    <td className={s.propType}>
+                      <code>{row[1]}</code>
+                    </td>
+                    <td className={s.propDefault}>
+                      {row[2] === 'required' ? (
+                        <span className={s.required}>required</span>
+                      ) : row[2] ? (
+                        <code>{row[2]}</code>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+          {doc.note && <p className={s.apiNote}>{withCode(doc.note)}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Section({
   id,
   title,
-  usage,
+  intro,
   actions,
   children,
 }: {
-  id: string;
+  id: SectionId;
   title: string;
-  usage: ReactNode;
+  intro: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
 }) {
@@ -391,10 +774,11 @@ function Section({
           <h3 id={`cmp-${id}-title`} className={s.sectionTitle}>
             {title}
           </h3>
-          <p className={s.usage}>{usage}</p>
+          <p className={s.intro}>{intro}</p>
         </div>
         {actions && <div className={s.sectionActions}>{actions}</div>}
       </header>
+      <Usage name={title} doc={USAGE[id]} />
       {children}
     </section>
   );
@@ -409,10 +793,10 @@ function Subhead({ title, note }: { title: string; note: string }) {
   );
 }
 
-/** Specimen grid. Sample content inside takes the preview language. */
-function Grid({ lang, min = 210, children }: { lang: Lang; min?: number; children: ReactNode }) {
+/** Specimen grid. */
+function Grid({ min = 210, children }: { min?: number; children: ReactNode }) {
   return (
-    <div className={s.grid} lang={lang} style={{ '--tile-min': `${min}px` } as CSSProperties}>
+    <div className={s.grid} style={{ '--tile-min': `${min}px` } as CSSProperties}>
       {children}
     </div>
   );
@@ -434,15 +818,13 @@ function Specimen({
       <div className={s.stage} data-align={align}>
         {children}
       </div>
-      <figcaption className={s.tileLabel} lang="en">
-        {label}
-      </figcaption>
+      <figcaption className={s.tileLabel}>{label}</figcaption>
     </figure>
   );
 }
 
 /** Phone-sized frame with a decorative screen behind, for overlay specimens. */
-function Phone({ t, children }: { t: Strings; children: ReactNode }) {
+function Phone({ children }: { children: ReactNode }) {
   return (
     <div className={s.phone}>
       <div className={s.screen}>
@@ -470,10 +852,15 @@ interface LiveToast {
 
 const DEMO_ORDER: LiveToastKind[] = ['logged', 'error', 'joining'];
 
+const TOAST_COPY: Record<LiveToastKind, { tone: ToastTone; title: string; message: string; action: string }> = {
+  logged: { tone: 'success', title: t.toastSuccess, message: t.toastSuccessMsg, action: t.undo },
+  deleted: { tone: 'success', title: t.toastDeleted, message: t.toastDeletedMsg, action: t.undo },
+  error: { tone: 'error', title: t.toastError, message: t.toastErrorMsg, action: t.retry },
+  joining: { tone: 'info', title: t.toastInfo, message: t.toastInfoMsg, action: t.view },
+};
+
 export function ComponentGallery() {
-  const [lang, setLang] = useState<Lang>('en');
   const [theme, setTheme] = useState<Theme>('light');
-  const t = COPY[lang];
 
   // Interactive specimens
   const [filters, setFilters] = useState<Record<'done' | 'missed' | 'later', boolean>>({
@@ -499,36 +886,6 @@ export function ComponentGallery() {
   };
   const dropToast = (id: number) => setToasts((list) => list.filter((item) => item.id !== id));
 
-  const breedOptions = t.breeds.map((label, i) => ({
-    value: BREED_VALUES[i],
-    label,
-    hint: i === 0 ? t.breedHint : undefined,
-  }));
-
-  const navItems: BottomNavItem[] = [
-    { key: 'today', label: t.today, icon: 'today' },
-    { key: 'journal', label: t.journal, icon: 'journal', badge: 3, badgeLabel: t.journalBadge },
-    { key: 'sense', label: t.sense, icon: 'sense' },
-    { key: 'vets', label: t.vets, icon: 'vets' },
-    { key: 'shop', label: t.shop, icon: 'shop', badge: true, badgeLabel: t.newWord },
-  ];
-
-  const taskChips: Array<{ value: string; text: TextKey; icon: IconName }> = [
-    { value: 'meal', text: 'meal', icon: 'food' },
-    { value: 'water', text: 'water', icon: 'water' },
-    { value: 'medicine', text: 'medicine', icon: 'pill' },
-    { value: 'walk', text: 'walk', icon: 'paw' },
-    { value: 'litter', text: 'litter', icon: 'litter' },
-    { value: 'play', text: 'play', icon: 'play' },
-  ];
-
-  const toastCopy: Record<LiveToastKind, { tone: ToastTone; title: string; message: string; action: string }> = {
-    logged: { tone: 'success', title: t.toastSuccess, message: t.toastSuccessMsg, action: t.undo },
-    deleted: { tone: 'success', title: t.toastDeleted, message: t.toastDeletedMsg, action: t.undo },
-    error: { tone: 'error', title: t.toastError, message: t.toastErrorMsg, action: t.retry },
-    joining: { tone: 'info', title: t.toastInfo, message: t.toastInfoMsg, action: t.view },
-  };
-
   const staticSheetActions = (
     <>
       <Button variant="accent" size="lg" fullWidth iconLeft="check">
@@ -545,25 +902,9 @@ export function ComponentGallery() {
       <div className={s.toolbar}>
         <div className={s.toolbarText}>
           <p className={s.eyebrow}>Preview</p>
-          <p className={s.toolbarHint}>Sample copy switches to Bangla; the theme swaps every token to its dark value.</p>
+          <p className={s.toolbarHint}>The theme swaps every token to its dark value. Each component has copy-ready usage code.</p>
         </div>
         <div className={s.controls}>
-          <div className={s.control}>
-            <span className={s.controlLabel} aria-hidden="true">
-              Language
-            </span>
-            <SegmentedControl
-              className={s.controlSeg}
-              label="Language"
-              surface="card"
-              value={lang}
-              onChange={(v) => setLang(v as Lang)}
-              options={[
-                { value: 'en', label: 'EN' },
-                { value: 'bn', label: <span lang="bn">বাংলা</span> },
-              ]}
-            />
-          </div>
           <div className={s.control}>
             <span className={s.controlLabel} aria-hidden="true">
               Theme
@@ -591,18 +932,23 @@ export function ComponentGallery() {
         ))}
       </nav>
 
-      {/* Remount on language change so uncontrolled sample values pick up the new copy. */}
-      <div key={lang} className={s.sections}>
+      <p className={s.lede}>
+        {withCode(
+          'Import everything from `@/design-system/components`. The `state` prop (and `inline` on Sheet and Dialog) only forces a look for this page; leave it unset in product code.',
+        )}
+      </p>
+
+      <div className={s.sections}>
         {/* ------------------------------------------------------------ Button */}
         <Section
           id="button"
           title="Button"
-          usage="Pill buttons. One Pine Ink primary per view; Marigold only for the single care moment (log, add routine). Labels are verbs and wrap instead of truncating. sm keeps a 44px hit area; loading keeps focus and sets aria-busy."
+          intro="Pill buttons. One Pine Ink primary per view; Marigold only for the single care moment (log, add routine). Labels are verbs and wrap instead of truncating. sm keeps a 44px hit area; loading keeps focus and sets aria-busy."
         >
           {BUTTON_ROWS.map((row) => (
             <div key={row.variant} className={s.block}>
               <Subhead title={row.title} note={row.note} />
-              <Grid lang={lang} min={170}>
+              <Grid min={170}>
                 <Specimen label="Default">
                   <Button variant={row.variant} iconLeft={row.icon}>
                     {t[row.text]}
@@ -633,7 +979,7 @@ export function ComponentGallery() {
           ))}
           <div className={s.block}>
             <Subhead title="Sizes and options" note="lg 56 · md 48 · sm 36. Icons sit left for actions, right for forward motion." />
-            <Grid lang={lang} min={200}>
+            <Grid min={200}>
               <Specimen label="Size lg">
                 <Button size="lg">{t.bookVet}</Button>
               </Specimen>
@@ -671,9 +1017,9 @@ export function ComponentGallery() {
         <Section
           id="text-field"
           title="TextField"
-          usage="Mono label above a white field on sage (sunken fill on a white card). Helper text explains; an error says how to fix it, in Persimmon with an icon, and sets aria-invalid. Input text is 16px so iOS never zooms."
+          intro="Mono label above a white field on sage (sunken fill on a white card). Helper text explains; an error says how to fix it, in Persimmon with an icon, and sets aria-invalid. Input text is 16px so iOS never zooms."
         >
-          <Grid lang={lang} min={240}>
+          <Grid min={240}>
             <Specimen label="Default" align="stretch">
               <TextField label={t.petName} placeholder={t.petNamePh} />
             </Specimen>
@@ -710,19 +1056,19 @@ export function ComponentGallery() {
         <Section
           id="select"
           title="Select"
-          usage="Select-only combobox for five or more options: arrow keys, Home/End, type-ahead, Enter to pick, Esc to close; focus never leaves the field. Fewer options: use a SegmentedControl or choice chips."
+          intro="Select-only combobox for five or more options: arrow keys, Home/End, type-ahead, Enter to pick, Esc to close; focus never leaves the field. Fewer options: use a SegmentedControl or choice chips."
         >
-          <Grid lang={lang} min={240}>
+          <Grid min={240}>
             <Specimen label="Closed · placeholder" align="stretch">
-              <Select label={t.breed} options={breedOptions} placeholder={t.breedPh} helper={t.breedHelp} />
+              <Select label={t.breed} options={BREED_OPTIONS} placeholder={t.breedPh} helper={t.breedHelp} />
             </Specimen>
             <Specimen label="Selected · try it" align="stretch">
-              <Select label={t.breed} options={breedOptions} placeholder={t.breedPh} defaultValue="british-shorthair" />
+              <Select label={t.breed} options={BREED_OPTIONS} placeholder={t.breedPh} defaultValue="british-shorthair" />
             </Specimen>
             <Specimen label="Open · listbox" align="stretch">
               <Select
                 label={t.breed}
-                options={breedOptions}
+                options={BREED_OPTIONS}
                 placeholder={t.breedPh}
                 defaultValue="british-shorthair"
                 open
@@ -730,10 +1076,10 @@ export function ComponentGallery() {
               />
             </Specimen>
             <Specimen label="Disabled" align="stretch">
-              <Select label={t.breed} options={breedOptions} defaultValue="persian" disabled />
+              <Select label={t.breed} options={BREED_OPTIONS} defaultValue="persian" disabled />
             </Specimen>
             <Specimen label="Error" align="stretch">
-              <Select label={t.breed} options={breedOptions} placeholder={t.breedPh} error={t.breedErr} />
+              <Select label={t.breed} options={BREED_OPTIONS} placeholder={t.breedPh} error={t.breedErr} />
             </Specimen>
           </Grid>
         </Section>
@@ -742,9 +1088,9 @@ export function ComponentGallery() {
         <Section
           id="chip"
           title="Chip"
-          usage="Filter chips toggle on their own (aria-pressed). Choice chips pick one inside a radiogroup (arrow keys move the choice). Input chips hold values the person entered, each with a labelled remove button. 36px tall, 44px hit area."
+          intro="Filter chips toggle on their own (aria-pressed). Choice chips pick one inside a radiogroup (arrow keys move the choice). Input chips hold values the person entered, each with a labelled remove button. 36px tall, 44px hit area."
         >
-          <Grid lang={lang} min={190}>
+          <Grid min={190}>
             <Specimen label="Filter · default">
               <Chip>{t.later}</Chip>
             </Specimen>
@@ -789,7 +1135,7 @@ export function ComponentGallery() {
               </div>
             </Specimen>
           </Grid>
-          <Grid lang={lang} min={300}>
+          <Grid min={300}>
             <Specimen label="Filter group · try it" align="stretch">
               <ChipGroup label={t.filterLog}>
                 {(['done', 'missed', 'later'] as const).map((key) => (
@@ -806,7 +1152,7 @@ export function ComponentGallery() {
             </Specimen>
             <Specimen label="Choice · radiogroup · try it" align="stretch">
               <ChipGroup label={t.taskType} type="radio">
-                {taskChips.map((chip) => (
+                {TASK_CHIPS.map((chip) => (
                   <Chip
                     key={chip.value}
                     kind="choice"
@@ -844,9 +1190,9 @@ export function ComponentGallery() {
         <Section
           id="card"
           title="Card"
-          usage="White on sage. Lilac belongs to Sense (AI) only; a Persimmon edge marks an overdue record and nothing else. Link cards put the link on the title and stretch it over the card, so a button inside still works on its own."
+          intro="White on sage. Lilac belongs to Sense (AI) only; a Persimmon edge marks an overdue record and nothing else. Link cards put the link on the title and stretch it over the card, so a button inside still works on its own."
         >
-          <Grid lang={lang} min={260}>
+          <Grid min={260}>
             <Specimen label="Surface · action" align="stretch">
               <Card
                 kicker={t.surfaceKicker}
@@ -927,9 +1273,9 @@ export function ComponentGallery() {
         <Section
           id="list-row"
           title="ListRow"
-          usage="Records, settings and people inside a white ListGroup. The whole row is the target (60px); switch rows toggle from anywhere on the row. Trailing values use the mono record voice."
+          intro="Records, settings and people inside a white ListGroup. The whole row is the target (60px); switch rows toggle from anywhere on the row. Trailing values use the mono record voice."
         >
-          <Grid lang={lang} min={280}>
+          <Grid min={280}>
             <Specimen label="Icon · chevron" align="stretch">
               <ListGroup>
                 <ListRow icon="syringe" iconTone="care" title={t.vaccines} subtitle={t.vaccinesSub} onClick={noop} />
@@ -979,9 +1325,9 @@ export function ComponentGallery() {
         <Section
           id="switch"
           title="Switch"
-          usage="Immediate on/off settings (role=switch). The thumb shows a check when on, so the state never depends on colour alone. Pair it with a visible label or a ListRow."
+          intro="Immediate on/off settings (role=switch). The thumb shows a check when on, so the state never depends on colour alone. Pair it with a visible label or a ListRow."
         >
-          <Grid lang={lang} min={150}>
+          <Grid min={150}>
             <Specimen label="Off">
               <Switch aria-label={t.switchLabel} />
             </Specimen>
@@ -1001,7 +1347,7 @@ export function ComponentGallery() {
               <Switch aria-label={t.switchLabel} defaultChecked disabled />
             </Specimen>
           </Grid>
-          <Grid lang={lang} min={300}>
+          <Grid min={300}>
             <Specimen label="With label · try it">
               <Switch label={t.switchLabel} defaultChecked />
             </Specimen>
@@ -1012,9 +1358,9 @@ export function ComponentGallery() {
         <Section
           id="tabs"
           title="Tabs"
-          usage="Segmented control picks one of two to four short options (radiogroup; sunken track on a card, white on sage). Underline tabs switch between views of one subject (tablist; arrow keys, Home/End)."
+          intro="Segmented control picks one of two to four short options (radiogroup; sunken track on a card, white on sage). Underline tabs switch between views of one subject (tablist; arrow keys, Home/End)."
         >
-          <Grid lang={lang} min={280}>
+          <Grid min={280}>
             <Specimen label="Segmented · on a card · try it" align="stretch">
               <div className={s.miniCard}>
                 <div className={s.labelRow}>
@@ -1086,13 +1432,13 @@ export function ComponentGallery() {
         <Section
           id="bottom-nav"
           title="BottomNav"
-          usage="Floating Pine Ink dock with five destinations. The current one gets the Marigold pill and its label; the others are icon-only with an accessible name. Badges are Persimmon and spoken as part of the name."
+          intro="Floating Pine Ink dock with five destinations. The current one gets the Marigold pill and its label; the others are icon-only with an accessible name. Badges are Persimmon and spoken as part of the name."
         >
-          <Grid lang={lang} min={360}>
+          <Grid min={360}>
             <Specimen label="Today active · badges · try it">
               <div className={s.dockStage}>
                 <BottomNav
-                  items={navItems}
+                  items={NAV_ITEMS}
                   activeKey={dockActive}
                   onSelect={(key) => setDockActive(key)}
                   position="static"
@@ -1103,7 +1449,7 @@ export function ComponentGallery() {
             <Specimen label="Sense active · focus on Shop">
               <div className={s.dockStage}>
                 <BottomNav
-                  items={navItems}
+                  items={NAV_ITEMS}
                   activeKey="sense"
                   position="static"
                   label={t.mainNav}
@@ -1118,16 +1464,16 @@ export function ComponentGallery() {
         <Section
           id="sheet"
           title="Sheet"
-          usage="Bottom sheet for a focused task over the current screen. Built on the native dialog element: focus is contained, Esc and the scrim close it, focus returns to the trigger. Main action first, stacked full width."
+          intro="Bottom sheet for a focused task over the current screen. Built on the native dialog element: focus is contained, Esc and the scrim close it, focus returns to the trigger. Main action first, stacked full width."
           actions={
             <Button variant="secondary" size="sm" iconLeft="play" onClick={() => setLiveSheet(true)}>
               Open live sheet
             </Button>
           }
         >
-          <Grid lang={lang} min={360}>
+          <Grid min={360}>
             <Specimen label="Inline specimen · open">
-              <Phone t={t}>
+              <Phone>
                 <Sheet
                   inline
                   open
@@ -1149,16 +1495,16 @@ export function ComponentGallery() {
         <Section
           id="dialog"
           title="Dialog"
-          usage="Short confirmations only; anything with inputs belongs in a Sheet. Destructive dialogs use the Persimmon button and role alertdialog, and start focus on the safe choice."
+          intro="Short confirmations only; anything with inputs belongs in a Sheet. Destructive dialogs use the Persimmon button and role alertdialog, and start focus on the safe choice."
           actions={
             <Button variant="secondary" size="sm" iconLeft="play" onClick={() => setLiveDialog(true)}>
               Open live dialog
             </Button>
           }
         >
-          <Grid lang={lang} min={360}>
+          <Grid min={360}>
             <Specimen label="Default">
-              <Phone t={t}>
+              <Phone>
                 <Dialog
                   inline
                   open
@@ -1172,7 +1518,7 @@ export function ComponentGallery() {
               </Phone>
             </Specimen>
             <Specimen label="Destructive">
-              <Phone t={t}>
+              <Phone>
                 <Dialog
                   inline
                   open
@@ -1193,14 +1539,14 @@ export function ComponentGallery() {
         <Section
           id="toast"
           title="Toast"
-          usage="Brief, calm feedback on the inverse surface, just above the dock. Success and info are announced politely, errors assertively. One action at most; never the only place an error is explained."
+          intro="Brief, calm feedback on the inverse surface, just above the dock. Success and info are announced politely, errors assertively. One action at most; never the only place an error is explained."
           actions={
             <Button variant="secondary" size="sm" iconLeft="play" onClick={() => pushToast(DEMO_ORDER[toastSeq.current % DEMO_ORDER.length])}>
               Show live toast
             </Button>
           }
         >
-          <Grid lang={lang} min={320}>
+          <Grid min={320}>
             <Specimen label="Success · action" align="stretch">
               <Toast tone="success" live="off" animate={false} title={t.toastSuccess} message={t.toastSuccessMsg} action={{ label: t.undo }} />
             </Specimen>
@@ -1222,14 +1568,14 @@ export function ComponentGallery() {
               />
             </Specimen>
           </Grid>
-          <Grid lang={lang} min={360}>
+          <Grid min={360}>
             <Specimen label="In context · above the dock">
-              <Phone t={t}>
+              <Phone>
                 <ToastRegion position="absolute" style={{ bottom: 100 }} label={t.notifications}>
                   <Toast tone="success" live="off" animate={false} title={t.toastSuccess} message={t.toastSuccessMsg} action={{ label: t.undo }} />
                 </ToastRegion>
                 <div className={s.phoneDock}>
-                  <BottomNav items={navItems} activeKey="today" position="static" label={t.mainNav} />
+                  <BottomNav items={NAV_ITEMS} activeKey="today" position="static" label={t.mainNav} />
                 </div>
               </Phone>
             </Specimen>
@@ -1240,9 +1586,9 @@ export function ComponentGallery() {
         <Section
           id="empty-state"
           title="EmptyState"
-          usage="A species illustration, one sentence and one next step. The illustration is decorative; the title carries the meaning. Pick the species of the pet in view."
+          intro="A species illustration, one sentence and one next step. The illustration is decorative; the title carries the meaning. Pick the species of the pet in view."
         >
-          <Grid lang={lang} min={260}>
+          <Grid min={260}>
             <Specimen label="Dog · CTA">
               <EmptyState
                 src="/design-system/species/dog.svg"
@@ -1290,9 +1636,9 @@ export function ComponentGallery() {
         <Section
           id="skeleton"
           title="Skeleton"
-          usage="Placeholders shaped like the content they replace, on the sunken fill. The shimmer stops entirely under prefers-reduced-motion; screen readers hear a single Loading status."
+          intro="Placeholders shaped like the content they replace, on the sunken fill. The shimmer stops entirely under prefers-reduced-motion; screen readers hear a single Loading status."
         >
-          <Grid lang={lang} min={260}>
+          <Grid min={260}>
             <Specimen label="Row" align="stretch">
               <ListGroup>
                 <Skeleton variant="row" label={t.loading} />
@@ -1320,8 +1666,8 @@ export function ComponentGallery() {
         </Section>
       </div>
 
-      {/* Live overlays: real modals and a real live region, in the preview language. */}
-      <div lang={lang}>
+      {/* Live overlays: real modals and a real live region. */}
+      <div>
         <Sheet
           open={liveSheet}
           onClose={() => setLiveSheet(false)}
@@ -1372,11 +1718,11 @@ export function ComponentGallery() {
           {toasts.map((toast) => (
             <Toast
               key={toast.id}
-              tone={toastCopy[toast.kind].tone}
+              tone={TOAST_COPY[toast.kind].tone}
               live="off"
-              title={toastCopy[toast.kind].title}
-              message={toastCopy[toast.kind].message}
-              action={{ label: toastCopy[toast.kind].action, onClick: () => dropToast(toast.id) }}
+              title={TOAST_COPY[toast.kind].title}
+              message={TOAST_COPY[toast.kind].message}
+              action={{ label: TOAST_COPY[toast.kind].action, onClick: () => dropToast(toast.id) }}
               onDismiss={() => dropToast(toast.id)}
               dismissLabel={t.dismiss}
             />

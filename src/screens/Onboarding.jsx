@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-Onboarding{margin:0;font-family:var(--font-sans),var(--font-bengali),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Onboarding a{color:#10261F;text-decoration:none}\n.scr-Onboarding a:hover{color:#1D3B30}\n.scr-Onboarding .d{font-family:var(--font-display),var(--font-bengali),sans-serif}\n.scr-Onboarding .m{font-family:var(--font-mono),var(--font-bengali),ui-monospace,monospace}\n.scr-Onboarding button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
+const css = ".scr-Onboarding{margin:0;font-family:var(--font-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-Onboarding a{color:#10261F;text-decoration:none}\n.scr-Onboarding a:hover{color:#1D3B30}\n.scr-Onboarding .d{font-family:var(--font-display),sans-serif}\n.scr-Onboarding .m{font-family:var(--font-mono),ui-monospace,monospace}\n.scr-Onboarding button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}";
 
 class OnboardingScreen extends React.Component {
   renderVals() {

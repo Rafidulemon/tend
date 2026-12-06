@@ -31,7 +31,7 @@ const SEMANTIC_VARS = 'bg-canvas bg-surface bg-raised bg-sunken bg-inverse text-
 const CONTRACT_VARS = [
   ...SEMANTIC_VARS.map((n) => n.slice(PREFIX.length + 3)),
   ...'pine-ink pine moss sage paper marigold marigold-20 lilac lilac-20 persimmon persimmon-20 lichen hairline hairline-strong coral sky cream'.split(' ').map((n) => `brand-${n}`),
-  ...'display body mono bengali'.split(' ').map((n) => `font-${n}`),
+  ...'display body mono'.split(' ').map((n) => `font-${n}`),
   ...TYPE_STYLES.flatMap((s) => ['size', 'line', 'weight', 'tracking'].map((p) => `type-${s}-${p}`)),
   ...'0 2 4 6 8 10 12 16 20 24 32 40 48 56 64 80'.split(' ').map((n) => `space-${n}`),
   ...'xs sm md lg xl 2xl pill'.split(' ').map((n) => `radius-${n}`),
@@ -214,7 +214,7 @@ const semantic = Object.fromEntries(
   if (a !== b) errors.push('color.light and color.dark must define the same semantic keys');
 }
 
-const families = ['display', 'body', 'mono', 'bengali'].map((name) => {
+const families = ['display', 'body', 'mono'].map((name) => {
   const t = tok(`font.family.${name}`);
   return { name, token: t, list: familyList(t.resolved), meta: ext(t) };
 });
@@ -241,13 +241,6 @@ function typeScale(scale) {
 }
 const typeMobile = typeScale('mobile');
 const typeWeb = typeScale('web');
-
-const bnRatio = {
-  display: Number(tok('typography.bengali.lineHeightRatio.display').resolved),
-  text: Number(tok('typography.bengali.lineHeightRatio.text').resolved),
-};
-const bnTracking = Number(tok('typography.bengali.letterSpacing').resolved);
-const bnLine = (s) => Math.max(s.line, Math.ceil(s.size * (s.familyName === 'display' ? bnRatio.display : bnRatio.text)));
 
 const space = group('space').map((t) => ({ name: t.path[1], value: t.resolved }));
 const radius = group('radius').map((t) => ({ name: t.path[1], value: t.resolved }));
@@ -328,14 +321,6 @@ function buildCss() {
   }
   for (const b of breakpoints) decl(`breakpoint-${b.name}`, `${b.px}px`);
   L.push('}', '');
-
-  L.push('/* Bangla: taller lines, no tracking (conjuncts and matras need room). Applies wherever lang="bn". */');
-  L.push(':lang(bn) {');
-  for (const s of typeMobile) {
-    decl(`type-${s.style}-line`, `${bnLine(s)}px`);
-    decl(`type-${s.style}-tracking`, cssEm(bnTracking));
-  }
-  L.push('}', '');
   return L.join('\n');
 }
 
@@ -365,23 +350,22 @@ function buildExpo() {
     fonts[f.name] = Object.fromEntries(f.meta.weights.map((w) => [String(w), face(f, w)]));
   }
   const used = new Set();
-  const nativeStyle = (s, bn) => {
-    const fam = bn ? famByName.bengali : famByName[s.familyName];
+  const nativeStyle = (s) => {
+    const fam = famByName[s.familyName];
     const w = nearestWeight(fam.meta.weights, s.weight);
     const fontFamily = face(fam, w);
     used.add(fontFamily);
     const out = {
       fontFamily,
       fontSize: s.size,
-      lineHeight: bn ? bnLine(s) : s.line,
-      letterSpacing: bn ? round(s.size * bnTracking) : round(s.size * s.tracking),
+      lineHeight: s.line,
+      letterSpacing: round(s.size * s.tracking),
     };
-    if (s.transform && !bn) out.textTransform = s.transform;
+    if (s.transform) out.textTransform = s.transform;
     return out;
   };
-  const typography = Object.fromEntries(typeMobile.map((s) => [camel(s.style), nativeStyle(s, false)]));
-  const typographyBn = Object.fromEntries(typeMobile.map((s) => [camel(s.style), nativeStyle(s, true)]));
-  const typographyWeb = Object.fromEntries(typeWeb.map((s) => [camel(s.style), nativeStyle(s, false)]));
+  const typography = Object.fromEntries(typeMobile.map((s) => [camel(s.style), nativeStyle(s)]));
+  const typographyWeb = Object.fromEntries(typeWeb.map((s) => [camel(s.style), nativeStyle(s)]));
   fonts.required = [...used].sort();
 
   const rnShadow = (t) => {
@@ -404,7 +388,6 @@ function buildExpo() {
       notes: [
         'Pick colors with useColorScheme(): colors[scheme] and shadows[scheme]. Dark is "for later"; ship light first.',
         'typography styles omit fontWeight on purpose: each weight is its own font file (fontFamily). Setting fontWeight with a custom font breaks it on Android.',
-        'typographyBn: same scale for Bangla strings (Noto Sans Bengali, taller lines, no tracking, no uppercase).',
         'Load every face in fonts.required with useFonts() from the packages in fonts.packages. Display weight 750 maps to the 800 static face.',
         'letterSpacing, lineHeight, fontSize, spacing, radius and grid values are density-independent pixels.',
       ],
@@ -413,7 +396,6 @@ function buildExpo() {
     brand: brandOut,
     fonts,
     typography,
-    typographyBn,
     typographyWeb,
     spacing: Object.fromEntries(space.map((s) => [s.name, px(s.value)])),
     radius: Object.fromEntries(radius.map((r) => [r.name, px(r.value)])),
@@ -483,7 +465,7 @@ function buildTailwindV4() {
   for (const b of breakpoints.filter((x) => x.px > 0)) L.push(`  --breakpoint-${b.name}: ${b.px}px;`);
   for (const e of easings) L.push(`  --ease-${PREFIX}-${e.name}: ${cssBezier(e.value)};`);
   L.push('}', '');
-  L.push('/* Theme-aware values: `inline` so utilities read the --pw-* variable where they are used (data-theme, :lang(bn)). */');
+  L.push('/* Theme-aware values: `inline` so utilities read the --pw-* variable where they are used (data-theme). */');
   L.push('@theme inline {');
   for (const s of semantic.light) L.push(`  --color-${PREFIX}-${s.key}: ${v(s.key)};`);
   for (const f of families) L.push(`  --font-${PREFIX}-${f.name}: ${v(`font-${f.name}`)};`);

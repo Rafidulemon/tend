@@ -7,7 +7,7 @@
   --muted: #a9bdb3;
   background: var(--sage);
   color: var(--ink);
-  font-family: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .dot {
@@ -185,7 +185,7 @@
 }
 
 .stats dt {
-  font-family: var(--font-display), var(--font-bengali), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: 34px;
   font-weight: 750;
   letter-spacing: -0.03em;

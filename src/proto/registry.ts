@@ -66,7 +66,7 @@ export const SCREEN_LIST: ScreenMeta[] = [
   S('Checkout', 'Checkout', 'dark', 'Delivery slot and payment: bKash, Nagad, card or cash on delivery.', ['Pick a payment method — the pay button follows']),
   S('OrderTracking', 'Order tracking', 'dark', 'Live order status, the Pawly Express courier and the next auto-delivery.', ['“Done” returns to the dashboard']),
   // Account
-  S('Profile', 'Profile', 'dark', 'Household, pets, membership, payment methods and language.', ['Open Notifications or Membership']),
+  S('Profile', 'Profile', 'dark', 'Household, pets, membership, payment methods, region and currency.', ['Open Notifications or Membership']),
   S('NotificationSettings', 'Notification settings', 'dark', 'Fine-grained notifications with quiet hours.', ['Flip switches and channels']),
   S('Membership', 'Membership', 'light', 'Plans in ৳ after the 15-day trial — monthly or yearly.', ['Switch Monthly / Yearly', 'Pick a plan']),
 ];

@@ -24,7 +24,6 @@ const FONT_MAP = [
   [/['"]?Bricolage Grotesque['"]?/g, 'var(--font-display)'],
   [/['"]?Instrument Sans['"]?/g, 'var(--font-sans)'],
   [/['"]?DM Mono['"]?/g, 'var(--font-mono)'],
-  [/['"]?Noto Sans Bengali['"]?/g, 'var(--font-bengali)'],
 ];
 const mapFonts = (s) => FONT_MAP.reduce((acc, [re, rep]) => acc.replace(re, rep), s);
 

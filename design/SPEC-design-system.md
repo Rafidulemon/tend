@@ -3,7 +3,7 @@
 Ticket KAN-94 "Design system and brand foundations". Published on the demo site at `/design-system`
 (the team's single place for final designs, per the Confluence UI/UX Design Plan). Brand: Moss & Marigold,
 calm and warm; tone gentle, practical, never alarming; WCAG 2.1 AA; large touch targets (≥44px);
-screen-reader labels; every layout must work with English AND Bangla text (Noto Sans Bengali).
+screen-reader labels; the app is English only (decided Dec 2026; no Bangla UI). Prices stay in Taka (৳), which renders in the system fallback font.
 
 Existing visual language to codify (read these for real values): `design/SPEC.md` (palette, people),
 `design/SPEC-v3-pawly.md` (brand, logo), `design/dc/Main.dc.html` (design-language board),
@@ -34,7 +34,7 @@ Brand (raw, theme-independent): `--pw-brand-pine-ink #10261F --pw-brand-pine #1D
 --pw-brand-paper #FFFFFF --pw-brand-marigold #F3B33D --pw-brand-marigold-20 #FBE7BC --pw-brand-lilac #C3B4F4 --pw-brand-lilac-20 #ECE7FC
 --pw-brand-persimmon #C2441F --pw-brand-persimmon-20 (soft) --pw-brand-lichen #4F5E57 --pw-brand-hairline #E3E8DF
 --pw-brand-hairline-strong #C9D2C5 --pw-brand-coral #F26A44 --pw-brand-sky #48BFE3 --pw-brand-cream #FBF3E2`
-Fonts: `--pw-font-display --pw-font-body --pw-font-mono --pw-font-bengali` (literal family stacks; the site maps them to next/font).
+Fonts: `--pw-font-display --pw-font-body --pw-font-mono` (literal family stacks; the site maps them to next/font).
 Type (mobile scale): `--pw-type-<style>-size|-line|-weight|-tracking` for styles
 `display-xl (40/44 800) display (34/36 750) title (28/32 700) headline (22/26 700) title-sm (17/24 600) body (15/22 400)
 body-sm (13/18 400) label (11/16 500, mono, uppercase, +0.12em) caption (12/16 400)`. A web scale lives in the JSON only.
@@ -57,4 +57,4 @@ record alert persimmon, stat; pressed + loading) · ListRow (leading avatar/icon
 pressed, disabled) · Switch · Tabs (segmented control + underline tabs) · BottomNav (floating dock, 5 items, active pill, badge) ·
 Sheet (bottom sheet: handle, title, body, actions) · Dialog (title, body, primary + secondary/destructive actions) · Toast (success,
 error, info, with action) · EmptyState (species illustration, title, text, CTA) · Skeleton (row, card; shimmer, respects reduced motion).
-Every component: visible focus state, ≥44px touch targets, works with long Bangla strings.
+Every component: visible focus state, ≥44px touch targets, works with long English strings (wraps, never truncates labels).

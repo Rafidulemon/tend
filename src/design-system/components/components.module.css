@@ -52,14 +52,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Bangla has no case and tracking breaks up conjuncts; give it a touch more size. */
-.label:lang(bn) {
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: calc(var(--pw-type-label-size) + 1px);
-  line-height: 1.5;
-}
-
 /* Grows the pointer target to at least 44 x 44 without changing the visual size. */
 .hit::after {
   content: '';
@@ -106,10 +98,6 @@
     background-color var(--pw-duration-fast) var(--pw-ease-standard),
     color var(--pw-duration-fast) var(--pw-ease-standard),
     transform var(--pw-duration-fast) var(--pw-ease-standard);
-}
-
-.btn:lang(bn) {
-  line-height: 1.4;
 }
 
 .btn[data-variant='primary'] {
@@ -295,11 +283,6 @@
   line-height: var(--pw-type-caption-line);
   color: var(--pw-text-secondary);
   overflow-wrap: anywhere;
-}
-
-.helper:lang(bn) {
-  font-size: 13px;
-  line-height: 1.45;
 }
 
 .helper[data-tone='error'] {
@@ -685,10 +668,6 @@
   color: inherit;
 }
 
-.cardBody:lang(bn) {
-  line-height: 1.55;
-}
-
 .cardBody > p {
   margin: 0;
 }
@@ -872,10 +851,6 @@
   overflow-wrap: anywhere;
 }
 
-.rowSubtitle:lang(bn) {
-  line-height: 1.5;
-}
-
 .row[aria-disabled='true'] .rowSubtitle,
 .row[data-disabled='true'] .rowSubtitle {
   color: inherit;
@@ -1031,10 +1006,6 @@
   transition:
     background-color var(--pw-duration-base) var(--pw-ease-standard),
     color var(--pw-duration-base) var(--pw-ease-standard);
-}
-
-.segment:lang(bn) {
-  line-height: 1.4;
 }
 
 .segment:hover:not([aria-checked='true']):not(:disabled) {
@@ -1378,20 +1349,11 @@
   letter-spacing: var(--pw-type-headline-tracking);
 }
 
-.overlayTitle:lang(bn) {
-  line-height: 1.35;
-  letter-spacing: 0;
-}
-
 .overlayBody {
   margin: 0;
   font-size: var(--pw-type-body-size);
   line-height: var(--pw-type-body-line);
   color: var(--pw-text-secondary);
-}
-
-.overlayBody:lang(bn) {
-  line-height: 1.6;
 }
 
 .closeBtn {
@@ -1571,10 +1533,6 @@
   color: color-mix(in srgb, var(--pw-text-inverse) 76%, var(--pw-bg-inverse));
 }
 
-.toastMessage:lang(bn) {
-  line-height: 1.5;
-}
-
 .toastAction {
   position: relative;
   flex: none;
@@ -1664,21 +1622,12 @@
   letter-spacing: var(--pw-type-headline-tracking);
 }
 
-.emptyTitle:lang(bn) {
-  line-height: 1.35;
-  letter-spacing: 0;
-}
-
 .emptyText {
   margin: 0;
   max-width: 34ch;
   font-size: var(--pw-type-body-size);
   line-height: var(--pw-type-body-line);
   color: var(--pw-text-secondary);
-}
-
-.emptyText:lang(bn) {
-  line-height: 1.6;
 }
 
 .emptyAction {

@@ -10,7 +10,7 @@ body {
 body {
   background: #e8ece4;
   color: #10261f;
-  font-family: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

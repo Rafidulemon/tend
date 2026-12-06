@@ -1,11 +1,15 @@
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { ComponentGallery } from '@/design-system/ComponentGallery';
-import { ICON_GROUPS, Icon } from '@/design-system/icons';
+import { ICON_NAMES, Icon } from '@/design-system/icons';
+import kit from '@/design-system/kit.generated.json';
 import { SPECIES } from '@/design-system/species';
 import contrast from '../../../tokens/dist/contrast.json';
+import { AssetActions, CopyText, ExpoIconSetButton, IllustrationPngSetButton } from './assets';
 import { CopyButton } from './CopyButton';
+import { IconBrowser } from './IconBrowser';
 import { children, composite, fmt, group, tokenName } from './tokens';
+import a from './assets.module.css';
 import s from './page.module.css';
 
 type ContrastRow = {
@@ -26,6 +30,7 @@ type ContrastRow = {
 
 const SECTIONS = [
   ['overview', 'Overview'],
+  ['downloads', 'Downloads'],
   ['voice', 'Voice & tone'],
   ['logo', 'Logo'],
   ['app-icon', 'App icon & splash'],
@@ -38,8 +43,40 @@ const SECTIONS = [
   ['icons', 'Icons'],
   ['illustrations', 'Illustrations'],
   ['components', 'Components'],
-  ['tokens', 'Tokens & handoff'],
+  ['tokens', 'Tokens & code'],
 ] as const;
+
+type KitFile = keyof typeof kit.downloads;
+
+const KITS: { file: KitFile; title: string; body: string }[] = [
+  { file: 'pawly-logos.zip', title: 'Logos', body: 'Logo on light, logo on dark and the rounded app-icon tile (SVG).' },
+  { file: 'pawly-app-icon-svg.zip', title: 'App icon sources', body: 'Store icon, Android adaptive foreground, background and themed icon, splash and favicon (SVG).' },
+  { file: 'pawly-icons.zip', title: 'Icons', body: `${ICON_NAMES.length} line icons as single SVGs, plus the sprite and pawly-icons.json for React Native.` },
+  { file: 'pawly-illustrations.zip', title: 'Illustrations', body: 'Dog, cat, bird, rabbit, fish and other, 160 × 160 (SVG).' },
+  { file: 'pawly-tokens.zip', title: 'Tokens', body: 'Source tokens, CSS variables, Tailwind v3 and v4, Expo theme and the contrast report.' },
+];
+
+const kb = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+const meta = (file: KitFile) => `ZIP · ${kit.downloads[file].files} files · ${kb(kit.downloads[file].bytes)}`;
+
+const LOGO_PNG = [
+  { label: 'PNG 1×', width: 446 },
+  { label: 'PNG 2×', width: 892 },
+  { label: 'PNG 4×', width: 1784 },
+];
+
+const APP_ICON_PNG: Record<string, { label: string; width: number }[]> = {
+  'icon.svg': [{ label: 'PNG 1024', width: 1024 }],
+  'adaptive-foreground.svg': [{ label: 'PNG 1024', width: 1024 }],
+  'adaptive-background.svg': [{ label: 'PNG 1024', width: 1024 }],
+  'monochrome.svg': [{ label: 'PNG 1024', width: 1024 }],
+  'splash-icon.svg': [{ label: 'PNG 1024', width: 1024 }],
+  'favicon.svg': [
+    { label: 'PNG 48', width: 48 },
+    { label: 'PNG 192', width: 192 },
+    { label: 'PNG 512', width: 512 },
+  ],
+};
 
 const DOWNLOADS = [
   ['pawly.tokens.json', 'Source tokens (W3C Design Tokens format)'],
@@ -51,7 +88,56 @@ const DOWNLOADS = [
 ] as const;
 
 const SAMPLE_EN = 'Mishti’s dinner is at 18:30';
-const SAMPLE_BN = 'মিষ্টির রাতের খাবার ৬:৩০-এ';
+
+const EXPO_APP_JSON = `{
+  "expo": {
+    "icon": "./assets/icon.png",
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/monochrome-icon.png",
+        "backgroundColor": "#1D3B30"
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": [
+      ["expo-splash-screen", {
+        "image": "./assets/splash-icon.png",
+        "imageWidth": 176,
+        "backgroundColor": "#10261F",
+        "dark": { "backgroundColor": "#0B1813" }
+      }]
+    ]
+  }
+}`;
+
+const WEB_ICON_SNIPPET = `// Next.js App Router: put the files in app/
+//   app/icon.svg        ← favicon.svg
+//   app/apple-icon.png  ← icon.png (180 or 1024)
+// Other frameworks:
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-icon.png" />
+<meta name="theme-color" content="#10261F" />`;
+
+const CSS_SNIPPET = `@import "./tokens/variables.css";
+
+.card {
+  background: var(--pw-bg-surface);
+  color: var(--pw-text-primary);
+  border-radius: var(--pw-radius-lg);
+  box-shadow: var(--pw-shadow-1);
+}
+
+/* Dark mode (prepared for later) */
+<html data-theme="dark">`;
+
+const FONT_SNIPPET = `/* Web: Google Fonts */
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+// Next.js: next/font/google → Bricolage_Grotesque, Instrument_Sans, DM_Mono
+
+// Expo
+npx expo install expo-font @expo-google-fonts/bricolage-grotesque @expo-google-fonts/instrument-sans @expo-google-fonts/dm-mono`;
 
 function Section({ id, eyebrow, title, lead, children: body }: { id: string; eyebrow: string; title: string; lead?: string; children: React.ReactNode }) {
   return (
@@ -88,10 +174,10 @@ function ColourTable({ theme }: { theme: 'light' | 'dark' }) {
                   <code>{name}</code>
                 </td>
                 <td>
-                  <code>--pw-{name}</code>
+                  <CopyText value={`var(--pw-${name})`} display={`--pw-${name}`} />
                 </td>
                 <td>
-                  <code>{value}</code>
+                  <CopyText value={value} />
                 </td>
                 <td className={s.muted}>{t.description ?? ''}</td>
               </tr>
@@ -128,8 +214,8 @@ export default function DesignSystemPage() {
         <nav className={s.topLinks} aria-label="Site">
           <Link href="/">Showcase</Link>
           <Link href="/prototype/today">Prototype</Link>
-          <a href="#tokens" className={s.topCta}>
-            Download tokens
+          <a href="/design-system/downloads/pawly-design-kit.zip" className={s.topCta} download>
+            Download kit
           </a>
         </nav>
       </header>
@@ -165,14 +251,64 @@ export default function DesignSystemPage() {
                 <span>Sense, the AI, is always lilac, so its guidance is never mistaken for a vet’s advice.</span>
               </div>
               <div>
-                <strong>Accessible &amp; bilingual</strong>
+                <strong>Accessible by default</strong>
                 <span>
-                  WCAG 2.1 AA ({passing}/{rows.length} required colour pairs pass), ≥44px touch targets, screen-reader labels, and every layout
-                  tested in English and বাংলা.
+                  WCAG 2.1 AA ({passing}/{rows.length} required colour pairs pass), ≥44px touch targets, screen-reader labels and
+                  visible focus on everything interactive.
                 </span>
               </div>
             </div>
           </section>
+
+          <Section
+            id="downloads"
+            eyebrow="Handoff"
+            title="Downloads"
+            lead="Every asset on this page, ready to drop into the Expo app, the admin panel or the website. SVGs are the source; PNGs are rendered in your browser at the size you pick."
+          >
+            <div className={a.kitGrid}>
+              <div className={`${a.kitCard} ${a.kitFeature}`}>
+                <div className={a.kitText}>
+                  <strong>Pawly design kit</strong>
+                  <span>
+                    Logos, app icon sources, {ICON_NAMES.length} icons, illustrations and all token formats, with a README covering fonts, Expo app.json
+                    and usage.
+                  </span>
+                  <span className={a.kitMeta}>{meta('pawly-design-kit.zip')}</span>
+                </div>
+                <div className={a.actions}>
+                  <a className={a.primary} href="/design-system/downloads/pawly-design-kit.zip" download>
+                    Download everything
+                  </a>
+                </div>
+              </div>
+              {KITS.map((k) => (
+                <div key={k.file} className={a.kitCard}>
+                  <div className={a.kitText}>
+                    <strong>{k.title}</strong>
+                    <span>{k.body}</span>
+                    <span className={a.kitMeta}>{meta(k.file)}</span>
+                  </div>
+                  <div className={a.actions}>
+                    <a className={a.primary} href={`/design-system/downloads/${k.file}`} download>
+                      {k.file}
+                    </a>
+                  </div>
+                </div>
+              ))}
+              <div className={a.kitCard}>
+                <div className={a.kitText}>
+                  <strong>PNG sets</strong>
+                  <span>Rendered here from the SVGs: Expo-ready app icons (icon, adaptive, monochrome, splash, favicon) and the six illustrations at 512px.</span>
+                  <span className={a.kitMeta}>ZIP · built in your browser</span>
+                </div>
+                <div className={a.actions}>
+                  <ExpoIconSetButton />
+                  <IllustrationPngSetButton species={SPECIES.map(({ id, src }) => ({ id, src }))} className={a.chip} label="Illustrations (PNG)" />
+                </div>
+              </div>
+            </div>
+          </Section>
 
           <Section id="voice" eyebrow="Brand" title="Voice & tone" lead="Gentle, practical, never alarming. Pawly sounds like a calm friend who happens to know a lot about pets.">
             <div className={s.doDont}>
@@ -194,10 +330,12 @@ export default function DesignSystemPage() {
               <figure className={s.logoLight}>
                 <Logo on="light" height={56} />
                 <figcaption>On light — pine wordmark · <code>/brand/pawly-logo.svg</code></figcaption>
+                <AssetActions src="/brand/pawly-logo.svg" name="pawly-logo" png={LOGO_PNG} />
               </figure>
               <figure className={s.logoDark}>
                 <Logo on="dark" height={56} />
                 <figcaption>On dark — cream wordmark · <code>/brand/pawly-logo-dark.svg</code></figcaption>
+                <AssetActions src="/brand/pawly-logo-dark.svg" name="pawly-logo-dark" png={LOGO_PNG} dark />
               </figure>
             </div>
             <div className={s.rules}>
@@ -263,13 +401,47 @@ export default function DesignSystemPage() {
                   <li>App icon centred, 88pt; nothing else except the tagline at the bottom safe area.</li>
                   <li>Hold only while the first screen loads; fade 220ms to the app.</li>
                 </ul>
-                <pre className={s.code}>{`// app.json (Expo)
-["expo-splash-screen", {
-  "image": "./assets/splash-icon.png",
-  "imageWidth": 176,
-  "backgroundColor": "#10261F",
-  "dark": { "backgroundColor": "#0B1813" }
-}]`}</pre>
+              </div>
+            </div>
+
+            <h3 className={s.h3}>Files for the apps</h3>
+            <div className={a.assetList}>
+              {Object.entries(kit.appIcon).map(([file, use]) => {
+                const name = file.replace('.svg', '');
+                const src = `/design-system/app-icon/${file}`;
+                return (
+                  <div key={file} className={a.assetRow}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt="" width={56} height={56} />
+                    <div>
+                      <code>{file}</code>
+                      <p>{use.replace(/`/g, '')}</p>
+                    </div>
+                    <AssetActions src={src} name={name} png={APP_ICON_PNG[file] ?? [{ label: 'PNG 1024', width: 1024 }]} />
+                  </div>
+                );
+              })}
+            </div>
+            <div className={a.actions} style={{ marginTop: 14 }}>
+              <ExpoIconSetButton label="Download the Expo icon set (PNG)" />
+              <a className={a.chip} href="/design-system/downloads/pawly-app-icon-svg.zip" download>
+                All sources (SVG)
+              </a>
+            </div>
+            <div className={s.snippets}>
+              <div>
+                <div className={s.snippetHead}>
+                  <strong>app.json (Expo)</strong>
+                  <CopyButton text={EXPO_APP_JSON} />
+                </div>
+                <pre className={s.code}>{EXPO_APP_JSON}</pre>
+              </div>
+              <div>
+                <div className={s.snippetHead}>
+                  <strong>Web (Next.js metadata)</strong>
+                  <CopyButton text={WEB_ICON_SNIPPET} />
+                </div>
+                <pre className={s.code}>{WEB_ICON_SNIPPET}</pre>
               </div>
             </div>
           </Section>
@@ -283,7 +455,8 @@ export default function DesignSystemPage() {
                   <div key={t.key} className={s.swatch}>
                     <span className={s.swatchChip} style={{ background: value }} />
                     <span className={s.swatchName}>{name}</span>
-                    <code className={s.swatchHex}>{value}</code>
+                    <CopyText className={s.swatchHex} value={value} />
+                    <CopyText className={s.swatchHex} value={`var(--pw-brand-${name})`} display={`--pw-brand-${name}`} />
                     {t.description && <span className={s.swatchUse}>{t.description}</span>}
                   </div>
                 );
@@ -329,7 +502,7 @@ export default function DesignSystemPage() {
                       </td>
                       <td>
                         <span className={s.sample} style={{ color: r.fgHex, background: r.bgHex }}>
-                          Aa ব
+                          Aa
                         </span>
                       </td>
                       <td>
@@ -372,7 +545,7 @@ export default function DesignSystemPage() {
             )}
           </Section>
 
-          <Section id="type" eyebrow="Foundations" title="Typography" lead="Bricolage Grotesque for names and numbers, Instrument Sans for reading, DM Mono for records. Noto Sans Bengali backs every stack, so বাংলা and ৳ render everywhere.">
+          <Section id="type" eyebrow="Foundations" title="Typography" lead="Bricolage Grotesque for names and numbers, Instrument Sans for reading, DM Mono for records. English only; the ৳ sign isn’t in the brand fonts, so it uses the system fallback.">
             <div className={s.families}>
               {families.map((f) => (
                 <div key={f.key} className={s.family}>
@@ -408,7 +581,6 @@ export default function DesignSystemPage() {
                       style={{ fontFamily: varFont, fontSize: size, lineHeight: line, fontWeight: Number(weight) || weight, letterSpacing: track, textTransform: upper ? 'uppercase' : undefined }}
                     >
                       <span>{SAMPLE_EN}</span>
-                      <span>{SAMPLE_BN}</span>
                     </div>
                   </div>
                 );
@@ -538,26 +710,8 @@ export default function DesignSystemPage() {
             )}
           </Section>
 
-          <Section id="icons" eyebrow="Assets" title="Icons" lead="24 × 24, 1.8 stroke, round caps and joins, drawn in currentColor. Use the React component or the SVG sprite.">
-            {Object.entries(ICON_GROUPS).map(([groupName, names]) => (
-              <div key={groupName} className={s.iconGroup}>
-                <h3 className={s.h3}>{groupName}</h3>
-                <div className={s.icons}>
-                  {(names as readonly string[]).map((n) => (
-                    <div key={n} className={s.iconCell}>
-                      <Icon name={n} size={24} />
-                      <code>{n}</code>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-            <div className={s.inline}>
-              <a className={s.copy} href="/design-system/pawly-icons.svg" download>
-                Download SVG sprite
-              </a>
-              <code className={s.muted}>{`<Icon name="paw" size={24} />  ·  <svg><use href="pawly-icons.svg#pw-paw" /></svg>`}</code>
-            </div>
+          <Section id="icons" eyebrow="Assets" title="Icons" lead="24 × 24, 1.8 stroke, round caps and joins, drawn in currentColor. Search, pick an icon, then copy its code or export it as SVG or PNG in any brand colour.">
+            <IconBrowser />
           </Section>
 
           <Section id="illustrations" eyebrow="Assets" title="Pet species illustrations" lead="Friendly, flat and drawn from the logo’s toe-bean palette. Used in empty states, onboarding and species pickers.">
@@ -566,19 +720,31 @@ export default function DesignSystemPage() {
                 <figure key={sp.id} className={s.speciesItem}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={sp.src} alt={sp.label} width={120} height={120} />
-                  <figcaption>
-                    {sp.label} · <span lang="bn">{sp.labelBn}</span>
-                  </figcaption>
+                  <figcaption>{sp.label}</figcaption>
+                  <AssetActions
+                    src={sp.src}
+                    name={sp.id}
+                    png={[
+                      { label: 'PNG 512', width: 512 },
+                      { label: '1024', width: 1024 },
+                    ]}
+                  />
                 </figure>
               ))}
             </div>
+            <div className={a.actions} style={{ marginTop: 14 }}>
+              <a className={a.primary} href="/design-system/downloads/pawly-illustrations.zip" download>
+                All illustrations (SVG)
+              </a>
+              <IllustrationPngSetButton species={SPECIES.map(({ id, src }) => ({ id, src }))} className={a.chip} label="All illustrations (PNG 512)" />
+            </div>
           </Section>
 
-          <Section id="components" eyebrow="Components" title="Core components" lead="Every component in every state: default, pressed, focus, disabled, error and loading. Switch the language and theme to check Bangla text and dark mode.">
+          <Section id="components" eyebrow="Components" title="Core components" lead="Every component in every state: default, pressed, focus, disabled, error and loading. Switch the theme to check dark mode, and copy the usage code under each component.">
             <ComponentGallery />
           </Section>
 
-          <Section id="tokens" eyebrow="Handoff" title="Tokens & handoff" lead="One source file generates every format. Shared with the mobile team (Expo) and the admin team (Tailwind).">
+          <Section id="tokens" eyebrow="Handoff" title="Tokens & code" lead="One source file generates every format. Shared with the mobile team (Expo) and the admin team (Tailwind). Edit pawly.tokens.json, never the exports.">
             <div className={s.downloads}>
               {DOWNLOADS.map(([file, label]) => (
                 <a key={file} className={s.download} href={`/tokens/${file}`} download>
@@ -610,6 +776,20 @@ module.exports = { theme: { extend: require('./tokens/tailwind.json') } };
 
 /* Tailwind v4 */
 @import "./tokens/tailwind-v4.css";`}</pre>
+              </div>
+              <div>
+                <div className={s.snippetHead}>
+                  <strong>Plain CSS (website)</strong>
+                  <CopyButton text={CSS_SNIPPET} />
+                </div>
+                <pre className={s.code}>{CSS_SNIPPET}</pre>
+              </div>
+              <div>
+                <div className={s.snippetHead}>
+                  <strong>Fonts</strong>
+                  <CopyButton text={FONT_SNIPPET} />
+                </div>
+                <pre className={s.code}>{FONT_SNIPPET}</pre>
               </div>
             </div>
             <p className={s.note}>
