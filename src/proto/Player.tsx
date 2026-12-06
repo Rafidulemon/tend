@@ -289,7 +289,12 @@ export function Player() {
           <Link href="/" className={s.brand} aria-label="Pawly home">
             <Logo height={34} />
           </Link>
-          <p className={s.brandSub}>Clickable prototype · {ORDER.length} screens</p>
+          <p className={s.brandSub}>
+            Clickable prototype · {ORDER.length} screens ·{' '}
+            <Link href="/design-system" className={s.brandLink}>
+              Design system
+            </Link>
+          </p>
           <button type="button" className={tour.active ? s.tourToggleOn : s.tourToggle} onClick={tour.active ? endTour : startTour}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               {tour.active ? <rect x="6" y="6" width="12" height="12" rx="2" /> : <path d="M8 5.5v13l11-6.5z" />}

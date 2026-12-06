@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="pw-species-dog-title">
+  <title id="pw-species-dog-title">Dog</title>
+  <defs>
+    <clipPath id="pw-species-dog-clip"><circle cx="80" cy="80" r="72"/></clipPath>
+    <clipPath id="pw-species-dog-neck"><path d="M32 160c2-34 22-56 48-56s46 22 48 56z"/></clipPath>
+  </defs>
+  <circle cx="80" cy="80" r="72" fill="#E8ECE4"/>
+  <g clip-path="url(#pw-species-dog-clip)">
+    <path fill="#F5B53F" d="M32 160c2-34 22-56 48-56s46 22 48 56z"/>
+    <path fill="#FBF3E2" d="M62 160c0-22 8-38 18-38s18 16 18 38z"/>
+  </g>
+  <path fill="#1D3B30" clip-path="url(#pw-species-dog-neck)" d="M40 106q40 20 80 0v10q-40 20-80 0z"/>
+  <circle cx="80" cy="129" r="6" fill="#F5B53F"/>
+  <ellipse cx="80" cy="76" rx="39" ry="35" fill="#F5B53F"/>
+  <ellipse cx="63" cy="60.5" rx="4.5" ry="3" fill="#FBF3E2"/>
+  <ellipse cx="97" cy="60.5" rx="4.5" ry="3" fill="#FBF3E2"/>
+  <circle cx="57" cy="88" r="5.5" fill="#F26A44" opacity=".35"/>
+  <circle cx="103" cy="88" r="5.5" fill="#F26A44" opacity=".35"/>
+  <ellipse cx="80" cy="92" rx="21" ry="15" fill="#FBF3E2"/>
+  <path fill="#F26A44" d="M54 48c-14 2-24 18-23 40 1 11 9 15 15 9 6-7 11-21 16-39z"/>
+  <path fill="#F26A44" d="M106 48c14 2 24 18 23 40-1 11-9 15-15 9-6-7-11-21-16-39z"/>
+  <circle cx="65" cy="72" r="6.5" fill="#10261F"/>
+  <circle cx="95" cy="72" r="6.5" fill="#10261F"/>
+  <circle cx="67.2" cy="69.8" r="2.2" fill="#FBF3E2"/>
+  <circle cx="97.2" cy="69.8" r="2.2" fill="#FBF3E2"/>
+  <path fill="#F26A44" d="M75 97.5q0 10.5 5 10.5t5-10.5z"/>
+  <path fill="#10261F" d="M72 83.5c0-4 16-4 16 0 0 4.5-4.5 7.5-8 7.5s-8-3-8-7.5z"/>
+  <path fill="none" stroke="#10261F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M80 91v5m0 0c-2.5 4-7 4-9 1m9-1c2.5 4 7 4 9 1"/>
+</svg>

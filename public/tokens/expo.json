@@ -1,0 +1,482 @@
+{
+  "$meta": {
+    "name": "Pawly design tokens",
+    "version": "1.0.0",
+    "generatedFrom": "tokens/pawly.tokens.json",
+    "notes": [
+      "Pick colors with useColorScheme(): colors[scheme] and shadows[scheme]. Dark is \"for later\"; ship light first.",
+      "typography styles omit fontWeight on purpose: each weight is its own font file (fontFamily). Setting fontWeight with a custom font breaks it on Android.",
+      "typographyBn: same scale for Bangla strings (Noto Sans Bengali, taller lines, no tracking, no uppercase).",
+      "Load every face in fonts.required with useFonts() from the packages in fonts.packages. Display weight 750 maps to the 800 static face.",
+      "letterSpacing, lineHeight, fontSize, spacing, radius and grid values are density-independent pixels."
+    ]
+  },
+  "colors": {
+    "light": {
+      "bgCanvas": "#E8ECE4",
+      "bgSurface": "#FFFFFF",
+      "bgRaised": "#FFFFFF",
+      "bgSunken": "#EEF1EA",
+      "bgInverse": "#10261F",
+      "textPrimary": "#10261F",
+      "textSecondary": "#4F5E57",
+      "textInverse": "#F1F4EE",
+      "textOnAccent": "#10261F",
+      "textDanger": "#B23D1B",
+      "textLink": "#2F5A47",
+      "borderSubtle": "#E3E8DF",
+      "borderStrong": "#74827B",
+      "borderFocus": "#10261F",
+      "accentCare": "#F3B33D",
+      "accentCareSoft": "#FBE7BC",
+      "accentAi": "#C3B4F4",
+      "accentAiSoft": "#ECE7FC",
+      "accentSuccess": "#2F5A47",
+      "accentSuccessSoft": "#DBE8DF",
+      "danger": "#C2441F",
+      "dangerSoft": "#F8E1D8",
+      "actionPrimaryBg": "#10261F",
+      "actionPrimaryFg": "#FFFFFF",
+      "actionAccentBg": "#F3B33D",
+      "actionAccentFg": "#10261F",
+      "actionDisabledBg": "#E3E8DF",
+      "actionDisabledFg": "#74827B",
+      "overlay": "rgba(16,38,31,0.55)"
+    },
+    "dark": {
+      "bgCanvas": "#0B1A15",
+      "bgSurface": "#10261F",
+      "bgRaised": "#1D3B30",
+      "bgSunken": "#08130F",
+      "bgInverse": "#F1F4EE",
+      "textPrimary": "#F1F4EE",
+      "textSecondary": "#A9BDB3",
+      "textInverse": "#10261F",
+      "textOnAccent": "#10261F",
+      "textDanger": "#F98A66",
+      "textLink": "#7CC49C",
+      "borderSubtle": "#2E4A3F",
+      "borderStrong": "#6F8A7D",
+      "borderFocus": "#F3B33D",
+      "accentCare": "#F3B33D",
+      "accentCareSoft": "#3A3120",
+      "accentAi": "#C3B4F4",
+      "accentAiSoft": "#2B2550",
+      "accentSuccess": "#7CC49C",
+      "accentSuccessSoft": "#1C3A2C",
+      "danger": "#F98A66",
+      "dangerSoft": "#3D211A",
+      "actionPrimaryBg": "#F1F4EE",
+      "actionPrimaryFg": "#10261F",
+      "actionAccentBg": "#F3B33D",
+      "actionAccentFg": "#10261F",
+      "actionDisabledBg": "#1D3B30",
+      "actionDisabledFg": "#6F8A7D",
+      "overlay": "rgba(4,10,8,0.72)"
+    }
+  },
+  "brand": {
+    "pineInk": "#10261F",
+    "pine": "#1D3B30",
+    "moss": "#2F5A47",
+    "sage": "#E8ECE4",
+    "paper": "#FFFFFF",
+    "marigold": "#F3B33D",
+    "marigold20": "#FBE7BC",
+    "lilac": "#C3B4F4",
+    "lilac20": "#ECE7FC",
+    "persimmon": "#C2441F",
+    "persimmon20": "#F8E1D8",
+    "persimmonDeep": "#B23D1B",
+    "lichen": "#4F5E57",
+    "hairline": "#E3E8DF",
+    "hairlineStrong": "#C9D2C5",
+    "stone": "#74827B",
+    "coral": "#F26A44",
+    "sky": "#48BFE3",
+    "cream": "#FBF3E2",
+    "logoMarigold": "#F5B53F",
+    "logoLilac": "#A897F7",
+    "night": "#0B1A15",
+    "nightDeep": "#08130F",
+    "frost": "#F1F4EE",
+    "mist": "#A9BDB3",
+    "pineLine": "#2E4A3F",
+    "pewter": "#6F8A7D",
+    "fern": "#7CC49C",
+    "persimmonLight": "#F98A66",
+    "lilacInk": "#2B2550",
+    "moss20": "#DBE8DF",
+    "mossNight": "#1C3A2C",
+    "marigoldNight": "#3A3120",
+    "persimmonNight": "#3D211A"
+  },
+  "fonts": {
+    "packages": {
+      "display": "@expo-google-fonts/bricolage-grotesque",
+      "body": "@expo-google-fonts/instrument-sans",
+      "mono": "@expo-google-fonts/dm-mono",
+      "bengali": "@expo-google-fonts/noto-sans-bengali"
+    },
+    "display": {
+      "400": "BricolageGrotesque_400Regular",
+      "500": "BricolageGrotesque_500Medium",
+      "600": "BricolageGrotesque_600SemiBold",
+      "700": "BricolageGrotesque_700Bold",
+      "800": "BricolageGrotesque_800ExtraBold"
+    },
+    "body": {
+      "400": "InstrumentSans_400Regular",
+      "500": "InstrumentSans_500Medium",
+      "600": "InstrumentSans_600SemiBold",
+      "700": "InstrumentSans_700Bold"
+    },
+    "mono": {
+      "400": "DMMono_400Regular",
+      "500": "DMMono_500Medium"
+    },
+    "bengali": {
+      "400": "NotoSansBengali_400Regular",
+      "500": "NotoSansBengali_500Medium",
+      "600": "NotoSansBengali_600SemiBold",
+      "700": "NotoSansBengali_700Bold",
+      "800": "NotoSansBengali_800ExtraBold"
+    },
+    "required": [
+      "BricolageGrotesque_700Bold",
+      "BricolageGrotesque_800ExtraBold",
+      "DMMono_500Medium",
+      "InstrumentSans_400Regular",
+      "InstrumentSans_600SemiBold",
+      "NotoSansBengali_400Regular",
+      "NotoSansBengali_500Medium",
+      "NotoSansBengali_600SemiBold",
+      "NotoSansBengali_700Bold",
+      "NotoSansBengali_800ExtraBold"
+    ]
+  },
+  "typography": {
+    "displayXl": {
+      "fontFamily": "BricolageGrotesque_800ExtraBold",
+      "fontSize": 40,
+      "lineHeight": 44,
+      "letterSpacing": -1.2
+    },
+    "display": {
+      "fontFamily": "BricolageGrotesque_800ExtraBold",
+      "fontSize": 34,
+      "lineHeight": 36,
+      "letterSpacing": -0.85
+    },
+    "title": {
+      "fontFamily": "BricolageGrotesque_700Bold",
+      "fontSize": 28,
+      "lineHeight": 32,
+      "letterSpacing": -0.56
+    },
+    "headline": {
+      "fontFamily": "BricolageGrotesque_700Bold",
+      "fontSize": 22,
+      "lineHeight": 26,
+      "letterSpacing": -0.33
+    },
+    "titleSm": {
+      "fontFamily": "InstrumentSans_600SemiBold",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "letterSpacing": -0.09
+    },
+    "body": {
+      "fontFamily": "InstrumentSans_400Regular",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "letterSpacing": 0
+    },
+    "bodySm": {
+      "fontFamily": "InstrumentSans_400Regular",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "letterSpacing": 0
+    },
+    "label": {
+      "fontFamily": "DMMono_500Medium",
+      "fontSize": 11,
+      "lineHeight": 16,
+      "letterSpacing": 1.32,
+      "textTransform": "uppercase"
+    },
+    "caption": {
+      "fontFamily": "InstrumentSans_400Regular",
+      "fontSize": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0.12
+    }
+  },
+  "typographyBn": {
+    "displayXl": {
+      "fontFamily": "NotoSansBengali_800ExtraBold",
+      "fontSize": 40,
+      "lineHeight": 52,
+      "letterSpacing": 0
+    },
+    "display": {
+      "fontFamily": "NotoSansBengali_800ExtraBold",
+      "fontSize": 34,
+      "lineHeight": 45,
+      "letterSpacing": 0
+    },
+    "title": {
+      "fontFamily": "NotoSansBengali_700Bold",
+      "fontSize": 28,
+      "lineHeight": 37,
+      "letterSpacing": 0
+    },
+    "headline": {
+      "fontFamily": "NotoSansBengali_700Bold",
+      "fontSize": 22,
+      "lineHeight": 29,
+      "letterSpacing": 0
+    },
+    "titleSm": {
+      "fontFamily": "NotoSansBengali_600SemiBold",
+      "fontSize": 17,
+      "lineHeight": 26,
+      "letterSpacing": 0
+    },
+    "body": {
+      "fontFamily": "NotoSansBengali_400Regular",
+      "fontSize": 15,
+      "lineHeight": 23,
+      "letterSpacing": 0
+    },
+    "bodySm": {
+      "fontFamily": "NotoSansBengali_400Regular",
+      "fontSize": 13,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "label": {
+      "fontFamily": "NotoSansBengali_500Medium",
+      "fontSize": 11,
+      "lineHeight": 17,
+      "letterSpacing": 0
+    },
+    "caption": {
+      "fontFamily": "NotoSansBengali_400Regular",
+      "fontSize": 12,
+      "lineHeight": 18,
+      "letterSpacing": 0
+    }
+  },
+  "typographyWeb": {
+    "displayXl": {
+      "fontFamily": "BricolageGrotesque_800ExtraBold",
+      "fontSize": 64,
+      "lineHeight": 68,
+      "letterSpacing": -2.24
+    },
+    "display": {
+      "fontFamily": "BricolageGrotesque_800ExtraBold",
+      "fontSize": 52,
+      "lineHeight": 56,
+      "letterSpacing": -1.56
+    },
+    "title": {
+      "fontFamily": "BricolageGrotesque_700Bold",
+      "fontSize": 40,
+      "lineHeight": 44,
+      "letterSpacing": -0.8
+    },
+    "headline": {
+      "fontFamily": "BricolageGrotesque_700Bold",
+      "fontSize": 30,
+      "lineHeight": 36,
+      "letterSpacing": -0.45
+    },
+    "titleSm": {
+      "fontFamily": "InstrumentSans_600SemiBold",
+      "fontSize": 20,
+      "lineHeight": 28,
+      "letterSpacing": -0.1
+    },
+    "body": {
+      "fontFamily": "InstrumentSans_400Regular",
+      "fontSize": 17,
+      "lineHeight": 26,
+      "letterSpacing": 0
+    },
+    "bodySm": {
+      "fontFamily": "InstrumentSans_400Regular",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "letterSpacing": 0
+    },
+    "label": {
+      "fontFamily": "DMMono_500Medium",
+      "fontSize": 12,
+      "lineHeight": 16,
+      "letterSpacing": 1.44,
+      "textTransform": "uppercase"
+    },
+    "caption": {
+      "fontFamily": "InstrumentSans_400Regular",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "letterSpacing": 0.13
+    }
+  },
+  "spacing": {
+    "0": 0,
+    "2": 2,
+    "4": 4,
+    "6": 6,
+    "8": 8,
+    "10": 10,
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "32": 32,
+    "40": 40,
+    "48": 48,
+    "56": 56,
+    "64": 64,
+    "80": 80
+  },
+  "radius": {
+    "xs": 6,
+    "sm": 10,
+    "md": 14,
+    "lg": 20,
+    "xl": 26,
+    "2xl": 32,
+    "pill": 999
+  },
+  "shadows": {
+    "light": {
+      "1": {
+        "shadowColor": "#10261F",
+        "shadowOffset": {
+          "width": 0,
+          "height": 1
+        },
+        "shadowOpacity": 0.08,
+        "shadowRadius": 1.5,
+        "elevation": 1
+      },
+      "2": {
+        "shadowColor": "#10261F",
+        "shadowOffset": {
+          "width": 0,
+          "height": 4
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 7,
+        "elevation": 4
+      },
+      "3": {
+        "shadowColor": "#10261F",
+        "shadowOffset": {
+          "width": 0,
+          "height": 14
+        },
+        "shadowOpacity": 0.25,
+        "shadowRadius": 15,
+        "elevation": 8
+      },
+      "4": {
+        "shadowColor": "#10261F",
+        "shadowOffset": {
+          "width": 0,
+          "height": 24
+        },
+        "shadowOpacity": 0.28,
+        "shadowRadius": 30,
+        "elevation": 24
+      }
+    },
+    "dark": {
+      "1": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 1
+        },
+        "shadowOpacity": 0.4,
+        "shadowRadius": 1.5,
+        "elevation": 1
+      },
+      "2": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 4
+        },
+        "shadowOpacity": 0.45,
+        "shadowRadius": 7,
+        "elevation": 4
+      },
+      "3": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 14
+        },
+        "shadowOpacity": 0.55,
+        "shadowRadius": 15,
+        "elevation": 8
+      },
+      "4": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 24
+        },
+        "shadowOpacity": 0.6,
+        "shadowRadius": 30,
+        "elevation": 24
+      }
+    }
+  },
+  "grid": {
+    "mobile": {
+      "columns": 4,
+      "margin": 16,
+      "gutter": 12,
+      "maxWidth": 560
+    },
+    "tablet": {
+      "columns": 8,
+      "margin": 24,
+      "gutter": 16,
+      "maxWidth": 960
+    },
+    "web": {
+      "columns": 12,
+      "margin": 32,
+      "gutter": 24,
+      "maxWidth": 1200
+    }
+  },
+  "breakpoints": {
+    "mobile": 0,
+    "tablet": 600,
+    "web": 1024,
+    "wide": 1440
+  },
+  "motion": {
+    "duration": {
+      "fast": 150,
+      "base": 220,
+      "slow": 320
+    },
+    "easing": {
+      "standard": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ]
+    }
+  }
+}

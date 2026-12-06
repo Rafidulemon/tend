@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="pw-species-bird-title">
+  <title id="pw-species-bird-title">Bird</title>
+  <defs><clipPath id="pw-species-bird-clip"><circle cx="80" cy="80" r="72"/></clipPath></defs>
+  <circle cx="80" cy="80" r="72" fill="#FBE7BC"/>
+  <g clip-path="url(#pw-species-bird-clip)">
+    <path fill="#A897F7" d="M86 104c10 14 22 30 32 42-6 3-12 3-17 0-7-12-15-24-23-36z"/>
+    <path fill="#1D3B30" d="M0 127c40-9 100-13 160-5v9c-60-8-120-4-160 5z"/>
+    <path fill="#2F5A47" d="M120 121c2-10 12-14 20-12-4 8-12 12-20 12zM42 126c-4-8-14-12-22-10 4 8 12 12 22 10z"/>
+  </g>
+  <ellipse cx="82" cy="88" rx="31" ry="34" fill="#48BFE3"/>
+  <ellipse cx="73" cy="99" rx="16" ry="19" fill="#9DDCF0"/>
+  <circle cx="74" cy="57" r="22" fill="#48BFE3"/>
+  <circle cx="68" cy="61" r="15" fill="#FBF3E2"/>
+  <path fill="#A897F7" d="M86 78c16-8 32 4 31 22-1 12-9 18-17 20-8-10-14-24-14-42z"/>
+  <path fill="none" stroke="#FBF3E2" stroke-width="2.5" stroke-linecap="round" opacity=".7" d="M96 90c6 1 11 5 14 10M95 100c5 1 9 4 11 8"/>
+  <circle cx="62.5" cy="68" r="4.2" fill="#A897F7"/>
+  <path fill="#F26A44" d="M57.5 54q-10.5 1.5-9.5 10.5 5-2.5 10.5-2.5z"/>
+  <circle cx="70" cy="54" r="5.5" fill="#10261F"/>
+  <circle cx="71.9" cy="52.1" r="1.9" fill="#FBF3E2"/>
+  <path fill="none" stroke="#F26A44" stroke-width="3.5" stroke-linecap="round" d="M73 120l-2 6m6-6v6m9-6v6m4-6 2 6"/>
+</svg>

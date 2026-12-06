@@ -48,6 +48,29 @@ Press **I** (or the "Inspect CSS" button) in the prototype:
 - Use the breadcrumb or "↑ Parent" to walk up the tree, then **Copy CSS** or **Copy HTML**.
 - With nothing selected, the panel shows the colour, type and layout tokens (copyable as CSS variables).
 
+## Design system (`/design-system`)
+
+The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the admin panel and the website:
+
+- **Brand:** voice and tone, logo usage, the app icon and splash rules.
+- **Colour:** light and dark semantic tokens, plus a WCAG 2.1 AA contrast table. All 92 required pairs pass.
+- **Layout:** the type scale for mobile and web, with English and বাংলা samples, then spacing, radius, elevation, grid and breakpoints.
+- **Icons:** 116 line icons in 8 groups.
+- **Illustrations:** six pets: dog, cat, bird, rabbit, fish and other.
+- **Components:** every core component in every state (default, pressed, focus, disabled, error and loading). The gallery has EN / বাংলা and Light / Dark switches.
+
+| Path | What it is |
+| --- | --- |
+| `tokens/pawly.tokens.json` | The token source (W3C design-token format). Edit this file. |
+| `scripts/build-tokens.mjs` | Builds `tokens/dist/`: `variables.css`, `expo.json`, `tailwind.json`, `tailwind-v4.css` and `contrast.json`. It fails if a required pair drops below AA. |
+| `design/icons/icons.json` | The icon source. |
+| `scripts/build-icons.mjs` | Builds `src/design-system/icons.generated.ts`, `public/design-system/icons/*.svg` and the `pawly-icons.svg` sprite. |
+| `src/design-system/` | React components, `<Icon>`, `SPECIES` and the component gallery. |
+| `public/tokens/`, `public/design-system/` | Downloadable copies for the Expo and admin teams. |
+| `design/SPEC-design-system.md` | Names, ownership and rules. |
+
+Both builds run before `npm run dev` and `npm run build`. Run them on their own with `npm run design-system`.
+
 ## Flows
 
 1. **Welcome, free trial & account** — one welcome screen, a “Learn more” tour, the 15-day trial / subscription page, two-step sign-up (email OTP, phone, username, password, captcha, country + state) and log-in.

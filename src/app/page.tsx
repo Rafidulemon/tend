@@ -74,7 +74,7 @@ export default function Home() {
         <nav className={s.navLinks} aria-label="Sections">
           <a href="#features">Features</a>
           <a href="#flows">All screens</a>
-          <a href="#design">Design language</a>
+          <Link href="/design-system">Design system</Link>
         </nav>
         <Link href="/prototype/today" className={s.navCta}>
           Open prototype
@@ -223,6 +223,11 @@ export default function Home() {
           <ScaleToFit width={2270} height={844}>
             <ScreenView name="Main" mode="static" />
           </ScaleToFit>
+        </div>
+        <div className={s.sectionHead}>
+          <Link href="/design-system" className={s.btnPrimary} style={{ marginTop: 28 }}>
+            Open the full design system <Arrow />
+          </Link>
         </div>
       </section>
 

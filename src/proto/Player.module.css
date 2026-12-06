@@ -114,6 +114,15 @@
   color: var(--muted);
 }
 
+.brandLink {
+  color: var(--marigold);
+  text-decoration: none;
+}
+
+.brandLink:hover {
+  text-decoration: underline;
+}
+
 .tourToggle,
 .tourToggleOn {
   margin: 18px 0 8px;

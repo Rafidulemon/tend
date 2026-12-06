@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "screens": "node scripts/convert-dc.mjs",
-    "predev": "node scripts/convert-dc.mjs",
+    "tokens": "node scripts/build-tokens.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "design-system": "node scripts/build-tokens.mjs && node scripts/build-icons.mjs",
+    "predev": "node scripts/convert-dc.mjs && node scripts/build-tokens.mjs && node scripts/build-icons.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/convert-dc.mjs",
+    "prebuild": "node scripts/convert-dc.mjs && node scripts/build-tokens.mjs && node scripts/build-icons.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

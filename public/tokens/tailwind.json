@@ -1,0 +1,280 @@
+{
+  "colors": {
+    "pw": {
+      "brand-pine-ink": "#10261F",
+      "brand-pine": "#1D3B30",
+      "brand-moss": "#2F5A47",
+      "brand-sage": "#E8ECE4",
+      "brand-paper": "#FFFFFF",
+      "brand-marigold": "#F3B33D",
+      "brand-marigold-20": "#FBE7BC",
+      "brand-lilac": "#C3B4F4",
+      "brand-lilac-20": "#ECE7FC",
+      "brand-persimmon": "#C2441F",
+      "brand-persimmon-20": "#F8E1D8",
+      "brand-persimmon-deep": "#B23D1B",
+      "brand-lichen": "#4F5E57",
+      "brand-hairline": "#E3E8DF",
+      "brand-hairline-strong": "#C9D2C5",
+      "brand-stone": "#74827B",
+      "brand-coral": "#F26A44",
+      "brand-sky": "#48BFE3",
+      "brand-cream": "#FBF3E2",
+      "brand-logo-marigold": "#F5B53F",
+      "brand-logo-lilac": "#A897F7",
+      "brand-night": "#0B1A15",
+      "brand-night-deep": "#08130F",
+      "brand-frost": "#F1F4EE",
+      "brand-mist": "#A9BDB3",
+      "brand-pine-line": "#2E4A3F",
+      "brand-pewter": "#6F8A7D",
+      "brand-fern": "#7CC49C",
+      "brand-persimmon-light": "#F98A66",
+      "brand-lilac-ink": "#2B2550",
+      "brand-moss-20": "#DBE8DF",
+      "brand-moss-night": "#1C3A2C",
+      "brand-marigold-night": "#3A3120",
+      "brand-persimmon-night": "#3D211A",
+      "bg-canvas": "var(--pw-bg-canvas)",
+      "bg-surface": "var(--pw-bg-surface)",
+      "bg-raised": "var(--pw-bg-raised)",
+      "bg-sunken": "var(--pw-bg-sunken)",
+      "bg-inverse": "var(--pw-bg-inverse)",
+      "text-primary": "var(--pw-text-primary)",
+      "text-secondary": "var(--pw-text-secondary)",
+      "text-inverse": "var(--pw-text-inverse)",
+      "text-on-accent": "var(--pw-text-on-accent)",
+      "text-danger": "var(--pw-text-danger)",
+      "text-link": "var(--pw-text-link)",
+      "border-subtle": "var(--pw-border-subtle)",
+      "border-strong": "var(--pw-border-strong)",
+      "border-focus": "var(--pw-border-focus)",
+      "accent-care": "var(--pw-accent-care)",
+      "accent-care-soft": "var(--pw-accent-care-soft)",
+      "accent-ai": "var(--pw-accent-ai)",
+      "accent-ai-soft": "var(--pw-accent-ai-soft)",
+      "accent-success": "var(--pw-accent-success)",
+      "accent-success-soft": "var(--pw-accent-success-soft)",
+      "danger": "var(--pw-danger)",
+      "danger-soft": "var(--pw-danger-soft)",
+      "action-primary-bg": "var(--pw-action-primary-bg)",
+      "action-primary-fg": "var(--pw-action-primary-fg)",
+      "action-accent-bg": "var(--pw-action-accent-bg)",
+      "action-accent-fg": "var(--pw-action-accent-fg)",
+      "action-disabled-bg": "var(--pw-action-disabled-bg)",
+      "action-disabled-fg": "var(--pw-action-disabled-fg)",
+      "overlay": "var(--pw-overlay)"
+    }
+  },
+  "fontFamily": {
+    "pw-display": [
+      "var(--pw-font-display, 'Bricolage Grotesque', 'Noto Sans Bengali', sans-serif)"
+    ],
+    "pw-body": [
+      "var(--pw-font-body, 'Instrument Sans', 'Noto Sans Bengali', system-ui, sans-serif)"
+    ],
+    "pw-mono": [
+      "var(--pw-font-mono, 'DM Mono', 'Noto Sans Bengali', ui-monospace, monospace)"
+    ],
+    "pw-bengali": [
+      "var(--pw-font-bengali, 'Noto Sans Bengali', 'Instrument Sans', system-ui, sans-serif)"
+    ]
+  },
+  "fontSize": {
+    "pw-display-xl": [
+      "40px",
+      {
+        "lineHeight": "var(--pw-type-display-xl-line, 44px)",
+        "letterSpacing": "var(--pw-type-display-xl-tracking, -0.03em)",
+        "fontWeight": "800"
+      }
+    ],
+    "pw-display": [
+      "34px",
+      {
+        "lineHeight": "var(--pw-type-display-line, 36px)",
+        "letterSpacing": "var(--pw-type-display-tracking, -0.025em)",
+        "fontWeight": "750"
+      }
+    ],
+    "pw-title": [
+      "28px",
+      {
+        "lineHeight": "var(--pw-type-title-line, 32px)",
+        "letterSpacing": "var(--pw-type-title-tracking, -0.02em)",
+        "fontWeight": "700"
+      }
+    ],
+    "pw-headline": [
+      "22px",
+      {
+        "lineHeight": "var(--pw-type-headline-line, 26px)",
+        "letterSpacing": "var(--pw-type-headline-tracking, -0.015em)",
+        "fontWeight": "700"
+      }
+    ],
+    "pw-title-sm": [
+      "17px",
+      {
+        "lineHeight": "var(--pw-type-title-sm-line, 24px)",
+        "letterSpacing": "var(--pw-type-title-sm-tracking, -0.005em)",
+        "fontWeight": "600"
+      }
+    ],
+    "pw-body": [
+      "15px",
+      {
+        "lineHeight": "var(--pw-type-body-line, 22px)",
+        "letterSpacing": "var(--pw-type-body-tracking, 0em)",
+        "fontWeight": "400"
+      }
+    ],
+    "pw-body-sm": [
+      "13px",
+      {
+        "lineHeight": "var(--pw-type-body-sm-line, 18px)",
+        "letterSpacing": "var(--pw-type-body-sm-tracking, 0em)",
+        "fontWeight": "400"
+      }
+    ],
+    "pw-label": [
+      "11px",
+      {
+        "lineHeight": "var(--pw-type-label-line, 16px)",
+        "letterSpacing": "var(--pw-type-label-tracking, 0.12em)",
+        "fontWeight": "500"
+      }
+    ],
+    "pw-caption": [
+      "12px",
+      {
+        "lineHeight": "var(--pw-type-caption-line, 16px)",
+        "letterSpacing": "var(--pw-type-caption-tracking, 0.01em)",
+        "fontWeight": "400"
+      }
+    ],
+    "pw-web-display-xl": [
+      "64px",
+      {
+        "lineHeight": "68px",
+        "letterSpacing": "-0.035em",
+        "fontWeight": "800"
+      }
+    ],
+    "pw-web-display": [
+      "52px",
+      {
+        "lineHeight": "56px",
+        "letterSpacing": "-0.03em",
+        "fontWeight": "750"
+      }
+    ],
+    "pw-web-title": [
+      "40px",
+      {
+        "lineHeight": "44px",
+        "letterSpacing": "-0.02em",
+        "fontWeight": "700"
+      }
+    ],
+    "pw-web-headline": [
+      "30px",
+      {
+        "lineHeight": "36px",
+        "letterSpacing": "-0.015em",
+        "fontWeight": "700"
+      }
+    ],
+    "pw-web-title-sm": [
+      "20px",
+      {
+        "lineHeight": "28px",
+        "letterSpacing": "-0.005em",
+        "fontWeight": "600"
+      }
+    ],
+    "pw-web-body": [
+      "17px",
+      {
+        "lineHeight": "26px",
+        "letterSpacing": "0em",
+        "fontWeight": "400"
+      }
+    ],
+    "pw-web-body-sm": [
+      "15px",
+      {
+        "lineHeight": "22px",
+        "letterSpacing": "0em",
+        "fontWeight": "400"
+      }
+    ],
+    "pw-web-label": [
+      "12px",
+      {
+        "lineHeight": "16px",
+        "letterSpacing": "0.12em",
+        "fontWeight": "500"
+      }
+    ],
+    "pw-web-caption": [
+      "13px",
+      {
+        "lineHeight": "18px",
+        "letterSpacing": "0.01em",
+        "fontWeight": "400"
+      }
+    ]
+  },
+  "spacing": {
+    "pw-0": "0px",
+    "pw-2": "2px",
+    "pw-4": "4px",
+    "pw-6": "6px",
+    "pw-8": "8px",
+    "pw-10": "10px",
+    "pw-12": "12px",
+    "pw-16": "16px",
+    "pw-20": "20px",
+    "pw-24": "24px",
+    "pw-32": "32px",
+    "pw-40": "40px",
+    "pw-48": "48px",
+    "pw-56": "56px",
+    "pw-64": "64px",
+    "pw-80": "80px"
+  },
+  "borderRadius": {
+    "pw-xs": "6px",
+    "pw-sm": "10px",
+    "pw-md": "14px",
+    "pw-lg": "20px",
+    "pw-xl": "26px",
+    "pw-2xl": "32px",
+    "pw-pill": "999px"
+  },
+  "boxShadow": {
+    "pw-1": "var(--pw-shadow-1)",
+    "pw-2": "var(--pw-shadow-2)",
+    "pw-3": "var(--pw-shadow-3)",
+    "pw-4": "var(--pw-shadow-4)"
+  },
+  "screens": {
+    "tablet": "600px",
+    "web": "1024px",
+    "wide": "1440px"
+  },
+  "maxWidth": {
+    "pw-mobile": "560px",
+    "pw-tablet": "960px",
+    "pw-web": "1200px"
+  },
+  "transitionDuration": {
+    "pw-fast": "150ms",
+    "pw-base": "220ms",
+    "pw-slow": "320ms"
+  },
+  "transitionTimingFunction": {
+    "pw-standard": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  }
+}

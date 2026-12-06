@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="pw-species-cat-title">
+  <title id="pw-species-cat-title">Cat</title>
+  <defs><clipPath id="pw-species-cat-clip"><circle cx="80" cy="80" r="72"/></clipPath></defs>
+  <circle cx="80" cy="80" r="72" fill="#FBF3E2"/>
+  <g clip-path="url(#pw-species-cat-clip)">
+    <path fill="#1D3B30" d="M34 160c2-32 22-56 46-56s44 24 46 56z"/>
+    <path fill="#FBF3E2" d="M66 160c0-20 6-34 14-34s14 14 14 34z"/>
+  </g>
+  <path fill="#1D3B30" d="M44 74c-2-16 0-32 6-44 8 3 18 10 26 20z"/>
+  <path fill="#1D3B30" d="M116 74c2-16 0-32-6-44-8 3-18 10-26 20z"/>
+  <path fill="#F26A44" d="M51 58c-1-8 0-15 3-21 5 3 10 7 14 12z"/>
+  <path fill="#F26A44" d="M109 58c1-8 0-15-3-21-5 3-10 7-14 12z"/>
+  <ellipse cx="80" cy="80" rx="40" ry="33" fill="#1D3B30"/>
+  <ellipse cx="64" cy="77" rx="8.5" ry="9" fill="#F5B53F"/>
+  <ellipse cx="96" cy="77" rx="8.5" ry="9" fill="#F5B53F"/>
+  <ellipse cx="64" cy="77" rx="3" ry="6.5" fill="#10261F"/>
+  <ellipse cx="96" cy="77" rx="3" ry="6.5" fill="#10261F"/>
+  <circle cx="66.6" cy="73.6" r="2.1" fill="#FBF3E2"/>
+  <circle cx="98.6" cy="73.6" r="2.1" fill="#FBF3E2"/>
+  <path fill="#F26A44" d="M75 89q5-1.5 10 0-2.5 5-5 5t-5-5z"/>
+  <g fill="none" stroke="#FBF3E2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.5" d="M80 94v3.5m0 0c-2 3.5-6 3.5-7.5 1m7.5-1c2 3.5 6 3.5 7.5 1"/>
+    <path stroke-width="2" opacity=".85" d="M60 92l-15-3m15 8-12 2.5M100 92l15-3m-15 8 12 2.5"/>
+  </g>
+</svg>
