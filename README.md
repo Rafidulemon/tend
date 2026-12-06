@@ -73,6 +73,27 @@ The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the adm
 
 All three run before `npm run dev` and `npm run build`. Run them on their own with `npm run design-system`.
 
+## User flows (`/flows`)
+
+Jira KAN-95: every core journey, mapped before high-fidelity design. There are 23 flows across the pet parent, vet, seller and admin. Each flow page has:
+
+- a **flow diagram**, laid out automatically with dagre. Bold lines are the main path and dashed red lines are failures. Click any node to open it in the prototype.
+- a **clickable lo-fi prototype**:
+  - Tap the hotspots to move between screens.
+  - Decisions ask you to pick a branch, and system and third-party steps play automatically.
+  - Press **H** to show every hotspot, **R** to restart, and **←** to go back.
+- the **wireframes**, each with its purpose and design notes for developers.
+- the **open questions**, each tagged with the build ticket and owner it belongs to. `/flows/questions` lists them all by ticket, with a "Copy as Jira comment" button.
+
+| Path | What it is |
+| --- | --- |
+| `src/flows/types.ts` | The data contract: wireframe blocks, node kinds, edges and questions |
+| `src/flows/data/*.ts` | One `Flow[]` per group: `parent-core`, `parent-commerce`, `vet`, `seller-admin` |
+| `src/flows/validate.ts` | Consistency checks. Every hotspot needs a matching edge, so the diagram and the prototype can't disagree. Problems show on `/flows` in dev and fail `next build`. |
+| `scripts/check-flows.mjs` | `node scripts/check-flows.mjs [id-prefix]` validates the data without starting Next |
+| `src/flows/Wireframe.tsx`, `Prototype.tsx`, `FlowDiagram.tsx` | The renderers |
+| `design/SPEC-flows.md` | The authoring brief: personas, product facts from the tickets, and the ticket map |
+
 ## Flows
 
 1. **Welcome, free trial & account** — one welcome screen, a “Learn more” tour, the 15-day trial / subscription page, two-step sign-up (email OTP, phone, username, password, captcha, country + state) and log-in.

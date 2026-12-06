@@ -1,0 +1,234 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 90px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.where {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.where strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.kind {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8ece4;
+  color: #4f5e57;
+  font: 500 11px var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.count {
+  flex: none;
+  color: #4f5e57;
+  font: 500 12px var(--font-mono), ui-monospace, monospace;
+}
+.controls {
+  display: flex;
+  gap: 6px;
+}
+.controls button,
+.secondary,
+.primary {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  font: 600 13px var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.controls button,
+.secondary {
+  border: 1px solid #cfd9d1;
+  background: #fff;
+  color: #10261f;
+}
+.controls button:hover,
+.secondary:hover {
+  border-color: #10261f;
+}
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.controls button[aria-pressed='true'] {
+  border-color: #2f6fed;
+  background: #2f6fed;
+  color: #fff;
+}
+.primary {
+  border: 0;
+  background: #10261f;
+  color: #fff;
+}
+.primary:hover {
+  background: #1d3b30;
+}
+.controls button:focus-visible,
+.primary:focus-visible,
+.secondary:focus-visible,
+.stepLink:focus-visible,
+.hifi:focus-visible {
+  outline: 2px solid #f3b33d;
+  outline-offset: 2px;
+}
+
+.stage {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle, #d6dcd2 1px, transparent 1.5px) 0 0 / 18px 18px,
+    #eef1eb;
+}
+.fit {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.phonePad {
+  padding: 10px;
+}
+
+.step {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1.5px solid #cfd9d1;
+  box-shadow: 0 10px 30px rgba(16, 38, 31, 0.08);
+}
+.step[data-kind='decision'] {
+  border-color: #f3b33d;
+}
+.step[data-kind='system'],
+.step[data-kind='external'] {
+  border-style: dashed;
+}
+.step[data-outcome='success'] {
+  border-color: #2f5a47;
+}
+.step[data-outcome='stop'] {
+  border-color: #b23d1b;
+}
+.stepKind {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8ece4;
+  color: #4f5e57;
+  font: 500 11px var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stepTitle {
+  font: 700 20px/1.25 var(--font-display), sans-serif;
+}
+.stepNote {
+  margin: 0;
+  color: #4f5e57;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.stepLink {
+  color: #10261f;
+  font-weight: 600;
+}
+.stepActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.autoBar {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #10261f 0 0) no-repeat, #e3e8df;
+  background-size: 0 100%;
+  animation: fill 1.4s linear forwards;
+}
+@keyframes fill {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .autoBar {
+    animation-duration: 0.01s;
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f4f6f1;
+}
+.purpose {
+  margin: 0;
+  font-weight: 600;
+}
+.notes {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #33443c;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.hifi {
+  align-self: flex-start;
+  color: #10261f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path li {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #f4f6f1;
+  color: #4f5e57;
+  font-size: 11.5px;
+}
+.path li:last-child {
+  background: #10261f;
+  color: #fff;
+}
+.path li + li::before {
+  content: '→ ';
+  color: #9aa8a1;
+}
+.path li:last-child::before {
+  color: #a9bdb3;
+}

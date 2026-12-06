@@ -213,6 +213,7 @@ export default function DesignSystemPage() {
         <span className={s.topTitle}>Design system</span>
         <nav className={s.topLinks} aria-label="Site">
           <Link href="/">Showcase</Link>
+          <Link href="/flows">User flows</Link>
           <Link href="/prototype/today">Prototype</Link>
           <a href="/design-system/downloads/pawly-design-kit.zip" className={s.topCta} download>
             Download kit

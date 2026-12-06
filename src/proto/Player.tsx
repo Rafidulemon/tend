@@ -293,6 +293,10 @@ export function Player() {
             Clickable prototype · {ORDER.length} screens ·{' '}
             <Link href="/design-system" className={s.brandLink}>
               Design system
+            </Link>{' '}
+            ·{' '}
+            <Link href="/flows" className={s.brandLink}>
+              Flows
             </Link>
           </p>
           <button type="button" className={tour.active ? s.tourToggleOn : s.tourToggle} onClick={tour.active ? endTour : startTour}>

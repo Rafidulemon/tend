@@ -74,6 +74,7 @@ export default function Home() {
         <nav className={s.navLinks} aria-label="Sections">
           <a href="#features">Features</a>
           <a href="#flows">All screens</a>
+          <Link href="/flows">User flows</Link>
           <Link href="/design-system">Design system</Link>
         </nav>
         <Link href="/prototype/today" className={s.navCta}>
