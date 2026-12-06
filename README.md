@@ -2,9 +2,11 @@
 
 A Next.js showcase for **Pawly**, a pet-care app for Bangladesh: a 15-day free trial, pet
 profiles, a dashboard with date-based records and record alerts, Sense (AI guidance), live vet
-consults (chat, with video when the vet offers it), a pet shop and the Pet Plus membership. Every
-one of the 43 designed screens is live and clickable, in its default, empty, loading and error
-state, on an iPhone SE, an iPhone 15 or a large Android phone.
+consults (chat, with video when the vet offers it), a pet shop and the Pet Plus membership — plus
+**Pawly Vet**, the separate app for verified vets and clinic staff. All 63 designed screens across
+the two apps are live and clickable, in their default, empty, loading and error states, on an
+iPhone SE, an iPhone 15 or a large Android phone. The public business site is at
+https://pawly-phi-inky.vercel.app/ (linked from the home page).
 
 ## Run it
 
@@ -19,6 +21,7 @@ Open http://localhost:3000.
 - **Prototype (`/prototype/<screen>`)** — the presenter: phone frame, screen list, notes and the guided tour.
   - `/prototype/welcome?tour=1` starts the 26-step guided demo.
   - add `?present=1` to start in present mode, `?device=iphone-se` (or `iphone-15`, `android-large`) for a device, `?state=empty` (or `loading`, `error`) for a screen state.
+- **Pawly Vet (`/prototype/vet-home`)** — the vet app in the same presenter, listed under "Pawly Vet app" in the sidebar.
 - **Screen states (`/screens`)** — every screen in all four states side by side, for any device. Click a frame to open it in the prototype.
 
 ### Presenter shortcuts
@@ -68,6 +71,20 @@ The final hi-fi designs for the pet-parent app. The brief, decisions and contrac
 | `src/proto/states/*.ts` | One note per state per screen, shown in the prototype and on `/screens` |
 | `src/app/globals.css` | The shared state kit: skeletons (`sk`, `sk-w`, `sk-d`), empty and error blocks (`st`), banners, field errors, toast and spinner |
 | `scripts/convert-dc.mjs` | Warns about any screen that is still fixed at 390 × 844 or has no states |
+
+## Vet app UI (KAN-97)
+
+**Pawly Vet** is a separate iOS and Android app for BVC-verified vets and clinic staff (decided Sun 6 Dec 2026), on the same design system and API. The brief is `design/SPEC-vet-app.md`; it builds on `design/SPEC-app-ui.md`, so the fluid layouts, the four states and the checks are the same.
+
+- **20 screens** in five flows:
+  - Join and verify: sign-up, BVC credentials and documents, verification status.
+  - Today and bookings: the dashboard, a booking request, the consult inbox.
+  - Consult: the live chat with the record pinned, the digital prescription with an allergy check, the follow-up.
+  - Patients and schedule: the patient list and record, the week, editing hours.
+  - Earnings and payouts, reviews, the profile editor and public preview, the clinic team and calendar, and the account (plan, billing, support).
+- **Readable mid-consult:** the patient record and the prescription keep the allergy, weight and dose large and pinned.
+- **Design canvas:** the same artboards are published to a Pawly Vet design Artifact (private to the owner until shared), where states switch from the Tweaks panel. Files there are copies: the repo's `design/dc/Vet*.dc.html` are the source.
+- Placeholders still to decide: the 15% commission, the weekly Sunday payout with a ৳1,000 minimum, and every vet plan price.
 
 ## Design system (`/design-system`)
 

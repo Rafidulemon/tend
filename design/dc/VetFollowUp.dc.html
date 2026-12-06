@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — follow-up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+textarea{font:inherit;color:inherit}
+textarea::placeholder{color:#5E6D66}
+textarea:disabled{opacity:.6}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="VetPrescription.dc.html" aria-label="Back to the prescription" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Follow-up</h1>
+    <a href="VetHome.dc.html" style="flex:none;min-width:44px;height:44px;padding:0 4px 0 8px;display:flex;align-items:center;justify-content:flex-end;font-size:14px;font-weight:600;color:#4F5E57">Skip</a>
+  </header>
+
+  <div data-scroll aria-busy="{{ isLoading }}" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <div role="status" style="margin-top:12px;border-radius:18px;background:#DBE8DF;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+    <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+    <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Prescription sent to Nusrat · <span class="m" style="font-weight:500">18:54</span></span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#2F5A47">Signed with BVC-04217 · in the chat and on Mishti’s health timeline</span></span>
+  </div>
+
+  <sc-if value="{{ takenBanner }}">
+    <div class="pw-banner" role="alert" style="margin-top:10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Sun 3 Jan 10:30 was just booked</b> by another pet parent. 11:00 is still free.</span>
+      <button onClick="{{ pick1100 }}">Use 11:00</button>
+    </div>
+  </sc-if>
+
+  <h2 class="d" style="margin:18px 4px 0;font-size:25px;line-height:1.08;font-weight:700;letter-spacing:-.03em">Suggest a re-check for Mishti</h2>
+  <p style="margin:6px 4px 0;font-size:13.5px;line-height:1.4;color:#4F5E57">Early gingivitis — upper gums · the gel course ends Sat 26 Dec</p>
+
+  <p class="m" style="margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">When</p>
+  <div role="radiogroup" aria-label="When" style="display:flex;flex-wrap:wrap;gap:6px">
+    <sc-for list="{{ whens }}" as="w">
+      <button role="radio" aria-checked="{{ w.on }}" onClick="{{ w.pick }}" disabled="{{ isLoading }}" style="flex:none;height:44px;padding:0 16px;border-radius:22px;background:{{ w.bg }};color:{{ w.fg }};font-size:14px;font-weight:{{ w.fw }}">{{ w.label }}</button>
+    </sc-for>
+    <button disabled="{{ isLoading }}" style="flex:none;height:44px;padding:0 14px 0 12px;border-radius:22px;background:#FFFFFF;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg>Custom</button>
+  </div>
+
+  <div style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:{{ dueRing }}">
+    <span style="width:48px;height:48px;flex:none;border-radius:16px;background:{{ dueIconBg }};color:{{ dueIconFg }};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path><path d="M9.5 14.5l2 2 3.5-3.5"></path></svg></span>
+    <span style="flex:1;min-width:0">
+      <span class="m" style="display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Re-check around</span>
+      <span class="d" style="display:block;margin-top:3px;font-size:28px;line-height:1;font-weight:700;letter-spacing:-.03em;color:{{ dueColor }}">{{ dueDate }}</span>
+      <span style="display:block;margin-top:4px;font-size:13px;line-height:1.35;color:{{ dueSubColor }};font-weight:{{ dueSubWeight }}">{{ dueSub }}</span>
+    </span>
+  </div>
+
+  <p class="m" style="margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">How</p>
+  <div role="radiogroup" aria-label="How" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+    <sc-for list="{{ types }}" as="t">
+      <button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.pick }}" disabled="{{ isLoading }}" style="min-height:66px;box-sizing:border-box;border-radius:18px;background:{{ t.bg }};color:{{ t.fg }};padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center">
+        <span style="font-size:14.5px;font-weight:600">{{ t.label }}</span>
+        <span class="m" style="font-size:11.5px;color:{{ t.sub }}">{{ t.price }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <button role="switch" aria-checked="{{ free.on }}" onClick="{{ free.toggle }}" disabled="{{ isLoading }}" style="margin-top:8px;width:100%;min-height:64px;box-sizing:border-box;background:#FFFFFF;border-radius:22px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;text-align:left">
+    <span style="flex:1;min-width:0">
+      <span style="display:block;font-size:15px;font-weight:600">Free re-check</span>
+      <span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57;margin-top:2px">{{ feeSub }}</span>
+    </span>
+    <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ free.bg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ free.x }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+  </button>
+
+  <p class="m" style="margin:18px 4px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57"><span>Your open times</span><span style="letter-spacing:.06em">From your calendar</span></p>
+  <section style="background:#FFFFFF;border-radius:22px;padding:14px">
+    <sc-if value="{{ noSlotsYet }}">
+      <p style="margin:0;padding:6px 2px;font-size:13.5px;line-height:1.4;color:#4F5E57">Pick when and how first. Your chamber and chat hours show here.</p>
+    </sc-if>
+    <sc-if value="{{ onLeave }}">
+      <p style="margin:0;padding:6px 2px;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#B23D1B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>No open times: you’re on leave Thu 24 – Sat 26 Dec. Nusrat couldn’t book you then.</p>
+    </sc-if>
+    <sc-if value="{{ showSlots }}">
+      <p style="margin:0 2px;font-size:14px;font-weight:600">{{ dueDate }}</p>
+      <sc-if value="{{ showClinic }}">
+        <p class="m" style="margin:10px 2px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Clinic · Road 27, Dhanmondi</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px">
+          <sc-for list="{{ clinicSlots }}" as="s">
+            <button onClick="{{ s.pick }}" disabled="{{ s.dis }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" class="m" style="height:44px;border-radius:14px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13.5px;text-decoration:{{ s.line }}">{{ s.t }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showChat }}">
+        <p class="m" style="margin:12px 2px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Chat · 20 min</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px">
+          <sc-for list="{{ chatSlots }}" as="s">
+            <button onClick="{{ s.pick }}" disabled="{{ s.dis }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" class="m" style="height:44px;border-radius:14px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13.5px;text-decoration:{{ s.line }}">{{ s.t }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <p style="margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Nusrat sees these open times when she books. Crossed-out times are taken.</p>
+    </sc-if>
+  </section>
+
+  <button role="switch" aria-checked="{{ book.on }}" onClick="{{ book.toggle }}" disabled="{{ isLoading }}" style="margin-top:8px;width:100%;min-height:64px;box-sizing:border-box;background:#FFFFFF;border-radius:22px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ bookRing }}">
+    <span style="flex:1;min-width:0">
+      <span style="display:block;font-size:15px;font-weight:600">Book it for her <span style="font-weight:400;color:#4F5E57">· optional</span></span>
+      <span style="display:block;font-size:12.5px;line-height:1.35;color:{{ bookSubColor }};margin-top:2px">{{ bookSub }}</span>
+    </span>
+    <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ book.bg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ book.x }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+  </button>
+
+  <p class="m" style="margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Check in before</p>
+  <section style="background:#FFFFFF;border-radius:22px;overflow:hidden">
+    <button role="switch" aria-checked="{{ check.on }}" onClick="{{ check.toggle }}" disabled="{{ isLoading }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;text-align:left">
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:15px;font-weight:600">Scheduled check-in message</span>
+        <span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57;margin-top:2px">{{ checkSub }}</span>
+      </span>
+      <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ check.bg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ check.x }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+    </button>
+    <sc-if value="{{ check.on }}">
+      <div style="padding:0 14px 14px;border-top:1px solid #E3E8DF">
+        <div role="radiogroup" aria-label="Send on" style="margin-top:12px;display:flex;gap:6px">
+          <sc-for list="{{ days }}" as="dd">
+            <button role="radio" aria-checked="{{ dd.on }}" onClick="{{ dd.pick }}" disabled="{{ isLoading }}" style="flex:1;min-width:0;height:44px;border-radius:22px;background:{{ dd.bg }};color:{{ dd.fg }};font-size:13.5px;font-weight:{{ dd.fw }}">{{ dd.label }}</button>
+          </sc-for>
+        </div>
+        <p class="m" style="margin:10px 2px 0;font-size:12px;color:#10261F">Sends {{ checkWhen }} · 18:00</p>
+        <label for="fu-msg" style="display:block;margin:10px 2px 6px;font-size:12.5px;font-weight:600">Message from you <span style="font-weight:400;color:#4F5E57">· edit it as you like</span></label>
+        <textarea id="fu-msg" rows="3" disabled="{{ isLoading }}" value="Hi Nusrat, how are Mishti’s gums with the gel? Any bleeding or trouble eating? A photo in good light helps." style="width:100%;box-sizing:border-box;border:0;outline:0;resize:none;display:block;border-radius:16px;background:#E8ECE4;padding:12px 14px;font-size:14.5px;line-height:1.45"></textarea>
+        <p style="margin:8px 2px 0;font-size:12px;line-height:1.4;color:#4F5E57">Posted in this consult’s chat. Her reply opens a short thread for 48 h, not a paid consult.</p>
+      </div>
+    </sc-if>
+  </section>
+
+  <sc-if value="{{ showPreview }}">
+    <p class="m" style="margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">What Nusrat sees</p>
+    <section aria-label="Preview of Nusrat’s consult summary" style="background:#FFFFFF;border-radius:22px;padding:6px 14px;box-shadow:inset 0 0 0 1.5px #DCE2D7">
+      <div style="display:flex;align-items:center;gap:12px;min-height:60px">
+        <span style="width:38px;height:38px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg></span>
+        <span style="flex:1;min-width:0;padding:8px 0"><span style="display:block;font-size:14.5px;font-weight:600">Re-check {{ dueDate }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ pvSub }}</span></span>
+        <span aria-hidden="true" style="flex:none;height:36px;padding:0 13px;border-radius:18px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;white-space:nowrap">{{ pvBtn }}</span>
+      </div>
+    </section>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:10px 16px max(12px, var(--safe-bottom, 34px));border-top:1px solid #DCE2D7">
+    <sc-if value="{{ hasHint }}">
+      <p role="status" style="margin:0 0 8px;text-align:center;font-size:12.5px;line-height:1.35;color:{{ hintColor }}">{{ hint }}</p>
+    </sc-if>
+    <sc-if value="{{ canSend }}">
+      <a href="VetHome.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">{{ sendLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ cantSend }}">
+      <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ sendLabel }}</span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97 (built like KAN-96): every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // Empty = the untouched form; loading = sending; error = the slot she was holding for Nusrat was just taken.
+    const variant = (this.props && this.props.variant) || 'default';
+    const loading = variant === 'loading';
+    const empty = variant === 'empty';
+    const err = variant === 'error';
+    const when = st.when !== undefined ? st.when : (empty ? null : '5w');
+    const type = st.type !== undefined ? st.type : (empty ? null : 'either');
+    const freeOn = !!st.free;
+    const bookOn = st.book !== undefined ? st.book : err;
+    const checkOn = st.check !== undefined ? st.check : !empty;
+    const day = st.day || 7;
+    const taken = err && st.slot === undefined;
+    const slot = st.slot !== undefined ? st.slot : (empty ? null : 'c1030');
+    const onLeave = when === '4w';
+    const DATES = { '2w': 'Sat 12 Dec', '4w': 'Sat 26 Dec', '5w': 'Sun 3 Jan' };
+    const dueDate = DATES[when] || 'Pick when';
+    const kindOk = (id) => type === 'either' || (type === 'clinic' && id.charAt(0) === 'c') || (type === 'chat' && id.charAt(0) === 'h');
+    const slotOk = !!slot && !taken && !onLeave && !!type && kindOk(slot);
+    const booked = { c1000: true, h1820: true };
+    const mk = (kind, t) => {
+      const id = kind + t.replace(':', '');
+      const isTaken = !!booked[id] || (taken && id === 'c1030');
+      const on = slot === id && !isTaken;
+      return {
+        t: t,
+        on: on,
+        dis: isTaken || loading,
+        aria: t + (kind === 'c' ? ' clinic' : ' chat') + (isTaken ? ', taken' : ''),
+        bg: on ? '#10261F' : isTaken ? '#F4F6F1' : '#E8ECE4',
+        fg: on ? '#FFFFFF' : isTaken ? '#9AA69F' : '#10261F',
+        line: isTaken ? 'line-through' : 'none',
+        ring: taken && id === 'c1030' ? 'inset 0 0 0 1.5px #C2441F' : 'none',
+        pick: () => this.setState({ slot: id })
+      };
+    };
+    const sw = (on, key) => ({
+      on: on,
+      bg: on ? '#2F5A47' : '#C9D2C5',
+      x: on ? '23px' : '3px',
+      toggle: () => this.setState({ [key]: !on })
+    });
+    const slotTime = slot ? slot.slice(1, 3) + ':' + slot.slice(3) : '';
+    const slotKind = slot && slot.charAt(0) === 'c' ? 'clinic' : 'chat';
+    const typeLabel = type === 'chat' ? 'Chat' : type === 'clinic' ? 'Clinic visit' : 'Chat or clinic';
+    let feeSub = 'Full fee: ৳800 for chat or ৳1,200 at the clinic, paid by Nusrat in the app.';
+    if (type === 'chat') feeSub = 'Full fee: Nusrat pays ৳800 in the app.';
+    if (type === 'clinic') feeSub = 'Full fee: Nusrat pays ৳1,200 in the app.';
+    if (freeOn) feeSub = 'Free for Nusrat. You aren’t paid for this re-check.';
+    let bookSub = 'Hold one of your times for 24 h. Nusrat confirms and pays; nothing is charged until she does.';
+    if (bookOn && slotOk) bookSub = 'Holding ' + dueDate + ' · ' + slotTime + ' · ' + slotKind + ' until Sun 29 Nov, 18:56. Nusrat confirms' + (freeOn ? '; it’s free.' : ' and pays; nothing is charged before.');
+    else if (bookOn && taken) bookSub = 'The time you picked was just taken. Pick another one above.';
+    else if (bookOn) bookSub = 'Pick one of your open times above to hold it.';
+    let hint = '';
+    if (loading) hint = 'Sending the suggestion and scheduling the check-in…';
+    else if (!when || !type) hint = 'Pick when and how to re-check.';
+    else if (onLeave) hint = 'You’re on leave then. Pick another week.';
+    else if (bookOn && !slotOk) hint = taken ? 'Pick another time to hold for Nusrat.' : 'Pick a time to hold for Nusrat.';
+    const canSend = !loading && !!when && !!type && !onLeave && (!bookOn || slotOk);
+    const dayDates = { 3: 'Tue 1 Dec', 7: 'Sat 5 Dec', 14: 'Sat 12 Dec' };
+    const chip = (on) => ({ bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', fw: on ? 600 : 500 });
+    return {
+      isLoading: loading,
+      isEmpty: empty,
+      isError: err,
+      whens: [['2w', '2 weeks'], ['4w', '4 weeks'], ['5w', '5 weeks']].map(([k, label]) => Object.assign({ label: label, on: when === k, pick: () => this.setState({ when: k }) }, chip(when === k))),
+      dueDate: dueDate,
+      dueColor: when ? '#10261F' : '#74827B',
+      dueSub: !when ? 'Choose 2, 4 or 5 weeks, or a custom date.' : onLeave ? 'You’re on leave Thu 24 – Sat 26 Dec.' : when === '2w' ? 'While the gel course is still running.' : '1 week after the gel course ends.',
+      dueSubColor: onLeave ? '#B23D1B' : '#4F5E57',
+      dueSubWeight: onLeave ? 600 : 400,
+      dueRing: onLeave ? 'inset 0 0 0 1.5px #C2441F' : 'none',
+      dueIconBg: onLeave ? '#F8E1D8' : when ? '#FBE7BC' : '#E8ECE4',
+      dueIconFg: onLeave ? '#B23D1B' : '#10261F',
+      types: [['chat', 'Chat', '৳800'], ['clinic', 'Clinic', '৳1,200'], ['either', 'Either', 'Nusrat picks']].map(([k, label, price]) => {
+        const on = type === k;
+        return { label: label, price: freeOn && k !== 'either' ? 'Free' : price, on: on, bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', sub: on ? '#F3B33D' : '#4F5E57', pick: () => this.setState({ type: k }) };
+      }),
+      free: sw(freeOn, 'free'),
+      feeSub: feeSub,
+      noSlotsYet: !when || !type,
+      onLeave: onLeave && !!type,
+      showSlots: !!when && !!type && !onLeave,
+      showClinic: type === 'clinic' || type === 'either',
+      showChat: type === 'chat' || type === 'either',
+      clinicSlots: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'].map((t) => mk('c', t)),
+      chatSlots: ['18:00', '18:20', '18:40', '19:00', '19:20', '19:40'].map((t) => mk('h', t)),
+      takenBanner: taken && bookOn,
+      pick1100: () => this.setState({ slot: 'c1100' }),
+      book: sw(bookOn, 'book'),
+      bookSub: bookSub,
+      bookSubColor: bookOn && taken ? '#B23D1B' : '#4F5E57',
+      bookRing: bookOn && taken ? 'inset 0 0 0 1.5px #C2441F' : 'none',
+      check: sw(checkOn, 'check'),
+      checkSub: checkOn ? 'Day ' + day + ' after the consult, from your account' : 'Off · no message before the re-check',
+      days: [3, 7, 14].map((n) => Object.assign({ label: 'Day ' + n, on: day === n, pick: () => this.setState({ day: n }) }, chip(day === n))),
+      checkWhen: dayDates[day],
+      showPreview: !!when && !!type && !onLeave,
+      pvSub: (bookOn && slotOk ? 'Held for you · ' + slotTime + ' · ' + slotKind : typeLabel) + (freeOn ? ' · free' : ''),
+      pvBtn: bookOn && slotOk ? (freeOn ? 'Confirm' : 'Confirm and pay') : 'Book follow-up',
+      hasHint: hint !== '',
+      hint: hint,
+      hintColor: (bookOn && taken) || onLeave ? '#B23D1B' : '#4F5E57',
+      canSend: canSend,
+      cantSend: !canSend,
+      sendLabel: loading ? 'Sending to Nusrat…' : bookOn ? 'Hold slot and send' : 'Send suggestion'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — clinic team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+.sec{margin:18px 4px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.kv{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 0 #E3E8DF}
+.kl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;flex:none}
+.role{height:20px;padding:0 7px;border-radius:10px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+.acc{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px;font-size:12px;line-height:1.35;color:#4F5E57}
+.acc span{display:inline-flex;align-items:center;gap:4px}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,46px);align-items:center;min-height:42px;box-shadow:0 1px 0 #E3E8DF;font-size:12.5px}
+.mx>span{display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="VetAccount.dc.html" aria-label="Back to account" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:32px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Clinic</h1>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px {{ scrollPadB }}">
+
+  <sc-if value="{{ inviteFailed }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Your invite wasn’t delivered.</b> The SMS to +880 1913-552807 bounced. Check the number with them and send it again.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your clinic and team">
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:22px;overflow:hidden">
+        <span class="sk-w" style="height:84px;border-radius:0"></span>
+        <div style="padding:14px 16px 8px">
+          <span class="sk-w" style="height:20px;width:62%"></span>
+          <span class="sk-w" style="height:12px;width:48%;margin-top:9px"></span>
+          <span style="margin-top:16px;display:flex;justify-content:space-between"><span class="sk-w" style="height:10px;width:52px"></span><span class="sk-w" style="height:12px;width:132px"></span></span>
+          <span style="margin-top:20px;display:flex;justify-content:space-between"><span class="sk-w" style="height:10px;width:40px"></span><span class="sk-w" style="height:12px;width:110px"></span></span>
+          <span style="margin:20px 0 10px;display:flex;justify-content:space-between"><span class="sk-w" style="height:10px;width:48px"></span><span class="sk-w" style="height:12px;width:150px"></span></span>
+        </div>
+      </div>
+      <div style="margin-top:8px;height:64px;border-radius:20px;background:#10261F;display:flex;align-items:center;gap:12px;padding:0 14px">
+        <span class="sk-d" style="width:36px;height:36px;border-radius:50%;flex:none"></span>
+        <span style="flex:1;min-width:0"><span class="sk-d" style="height:13px;width:46%"></span><span class="sk-d" style="height:10px;width:64%;margin-top:7px"></span></span>
+      </div>
+      <span class="sk" style="height:10px;width:84px;margin:22px 4px 10px"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:4px 14px">
+        <sc-for list="{{ skRows }}" as="r">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;box-shadow:{{ r.line }}">
+            <span class="sk-w" style="width:44px;height:44px;border-radius:50%;flex:none"></span>
+            <span style="flex:1;min-width:0"><span class="sk-w" style="height:13px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span>
+            <span class="sk-w" style="width:64px;height:20px;border-radius:10px;flex:none"></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ notLoading }}">
+
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;overflow:hidden">
+    <svg viewBox="120 168 290 64" width="100%" role="img" aria-label="Map: Pawly Partner Clinic on Road 27, Dhanmondi" style="display:block;width:100%;height:auto">
+      <rect x="0" y="0" width="420" height="300" fill="#E2E8DB"></rect>
+      <g stroke="#F6F8F2" stroke-width="6" fill="none"><path d="M222 0V300M284 0V300"></path></g>
+      <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#D0E0C6" stroke-width="46" stroke-linecap="round"></path>
+      <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#BBD3D1" stroke-width="24" stroke-linecap="round"></path>
+      <g fill="none" stroke-linecap="butt">
+        <path d="M330 -10L312 850M-10 208L410 200" stroke="#D2DACB" stroke-width="17"></path>
+        <path d="M330 -10L312 850M-10 208L410 200" stroke="#FFFFFF" stroke-width="13"></path>
+      </g>
+      <text x="196" y="205" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Road 27</text>
+      <ellipse cx="262" cy="203" rx="5.4" ry="2.2" fill="rgba(16,38,31,.28)"></ellipse>
+      <path d="M262 202.5s-10-9-10-17.5a10 10 0 0 1 20 0c0 8.5-10 17.5-10 17.5z" fill="#10261F" stroke="#FFFFFF" stroke-width="1.7"></path>
+      <circle cx="262" cy="185" r="4.2" fill="#F3B33D"></circle>
+    </svg>
+    <div style="padding:14px 16px 4px">
+      <h2 class="d" style="margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.025em">Pawly Partner Clinic</h2>
+      <p style="margin:3px 0 6px;font-size:13.5px;color:#4F5E57">Road 27, Dhanmondi, Dhaka</p>
+      <div class="kv"><span class="m kl">Hours</span><span style="min-width:0;text-align:right"><span class="m" style="display:block;font-size:13px">Sat–Thu · 10:00–15:00</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">Closed Fridays</span></span></div>
+      <div class="kv"><span class="m kl">Rooms</span><span style="font-size:13.5px;text-align:right">Room 1 · Room 2 · Surgery</span></div>
+      <div class="kv" style="box-shadow:none"><span class="m kl">Plan</span><a href="VetAccount.dc.html" style="min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;text-align:right"><span style="min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">Clinic Basic</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">Price to be set</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></a></div>
+    </div>
+  </section>
+
+  <a href="VetClinicCalendar.dc.html" style="margin-top:8px;min-height:64px;border-radius:20px;background:#10261F;color:#F1F4EE;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;box-sizing:border-box">
+    <span style="width:38px;height:38px;flex:none;border-radius:50%;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M12 10v10"></path></svg></span>
+    <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600;color:#F1F4EE">Clinic calendar</span><span class="m" style="display:block;font-size:11.5px;color:#A9BDB3;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ calLine }}</span></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F1F4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+  </a>
+
+  <p class="m sec"><span>{{ teamLabel }}</span><sc-if value="{{ hasPending }}"><span style="letter-spacing:.06em;color:{{ pendingColor }}">{{ pendingLabel }}</span></sc-if></p>
+  <ul style="list-style:none;margin:0;padding:4px 14px;background:#FFFFFF;border-radius:22px">
+    <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;box-shadow:{{ ownerLine }}">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
+      <span style="flex:1;min-width:0">
+        <span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Farhana Rahman</span><svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="m" style="flex:none;font-size:10.5px;color:#4F5E57">You</span></span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="role" style="background:#10261F;color:#F3B33D">Owner · Admin</span><span style="font-size:12.5px;color:#4F5E57">Feline medicine</span></span>
+        <span class="acc"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Everything: team, plan, calendar, records, earnings</span></span>
+      </span>
+    </li>
+
+    <sc-if value="{{ hasTeam }}">
+    <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;box-shadow:0 1px 0 #E3E8DF">
+      <img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="" style="width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block">
+      <span style="flex:1;min-width:0">
+        <span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Dr. Imran Chowdhury</span><svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="BVC verified" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="role" style="background:#DBE8DF;color:#2F5A47">Vet</span><span style="font-size:12.5px;color:#4F5E57">Surgery &amp; dental</span></span>
+        <span class="acc"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Calendar</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>His patients’ records</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prescribes</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>His own earnings</span></span>
+      </span>
+    </li>
+    <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;box-shadow:0 1px 0 #E3E8DF">
+      <span class="av" aria-hidden="true" style="background:#FBE7BC">RA</span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Rumana Akter</span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px"><span class="role" style="background:#E8ECE4;color:#10261F">Front desk</span></span>
+        <span class="acc"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Calendar and bookings</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Check-in</span><span style="color:#B23D1B"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>No medical records</span></span>
+      </span>
+    </li>
+    <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;box-shadow:{{ hasanLine }}">
+      <span class="av" aria-hidden="true" style="background:#DBE8DF;color:#2F5A47">HM</span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Hasan Mahmud</span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px"><span class="role" style="background:#E8ECE4;color:#10261F">Vet technician</span></span>
+        <span class="acc"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Calendar</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Records, view only</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Weights and vitals</span><span style="color:#4F5E57"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>No prescriptions or earnings</span></span>
+      </span>
+    </li>
+    </sc-if>
+
+    <sc-for list="{{ invites }}" as="iv">
+    <li style="display:flex;align-items:center;gap:12px;padding:12px 0;box-shadow:{{ iv.line }}">
+      <span aria-hidden="true" style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:50%;border:1.5px dashed {{ iv.dash }};color:{{ iv.icon }};display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg></span>
+      <span style="flex:1;min-width:0">
+        <span class="m" style="display:block;font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ iv.phone }}</span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="role" style="background:#E8ECE4;color:#10261F">{{ iv.role }}</span><span style="font-size:12px;color:{{ iv.subColor }};font-weight:{{ iv.subWeight }}">{{ iv.sub }}</span></span>
+      </span>
+      <button onClick="{{ iv.resend }}" style="flex:none;height:36px;padding:0 13px;border-radius:18px;background:{{ iv.btnBg }};color:{{ iv.btnFg }};font-size:13px;font-weight:600">{{ iv.btn }}</button>
+    </li>
+    </sc-for>
+  </ul>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding:28px 20px 8px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"></path><path d="M18 8v6M15 11h6"></path></svg></span>
+      <h2 class="st-t">It’s just you so far</h2>
+      <p class="st-b">Invite your vets, front desk and technicians. Each sees only what their role needs, so front desk never opens a medical record.</p>
+      <button class="st-btn" onClick="{{ openSheet }}">Invite staff</button>
+    </div>
+  </sc-if>
+
+  <p class="m sec"><span>What each role can see</span></p>
+  <section role="table" aria-label="What each role can see" style="background:#FFFFFF;border-radius:22px;padding:4px 14px 12px">
+    <div role="row" class="mx" style="min-height:40px">
+      <span role="columnheader" style="justify-content:flex-start"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Access</span></span>
+      <span role="columnheader" class="m" style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Admin</span>
+      <span role="columnheader" class="m" style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Vet</span>
+      <span role="columnheader" class="m" style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57;text-align:center;line-height:1.15">Front desk</span>
+      <span role="columnheader" class="m" style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Tech</span>
+    </div>
+    <sc-for list="{{ matrix }}" as="row">
+      <div role="row" class="mx" style="box-shadow:{{ row.line }}">
+        <span role="rowheader" style="justify-content:flex-start;font-weight:600;padding:6px 6px 6px 0;line-height:1.3">{{ row.t }}</span>
+        <sc-for list="{{ row.cells }}" as="c">
+          <span role="cell" aria-label="{{ c.label }}">
+            <sc-if value="{{ c.yes }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <sc-if value="{{ c.no }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B3BDB7" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></sc-if>
+            <sc-if value="{{ c.part }}"><span class="m" aria-hidden="true" style="font-size:10px;color:#2F5A47;background:#DBE8DF;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center">{{ c.part }}</span></sc-if>
+          </span>
+        </sc-for>
+      </div>
+    </sc-for>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#4F5E57">Front desk sees names, times and the reason for each visit. Never consult notes, records or prescriptions.</p>
+  </section>
+  </sc-if>
+  </div>
+
+  <sc-if value="{{ showDock }}">
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ notLoading }}">
+    <button onClick="{{ openSheet }}" style="width:100%;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"></path><path d="M18 8v6M15 11h6"></path></svg>Invite staff</button>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+    <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">Invite staff</span>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, var(--safe-bottom, 34px)) + 72px)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span style="flex:1;min-width:0">{{ toastText }}</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetOpen }}">
+  <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(16,38,31,.42)">
+    <button onClick="{{ closeSheet }}" aria-label="Close invite" tabindex="-1" style="flex:1;min-height:0;cursor:default"></button>
+    <div role="dialog" aria-modal="true" aria-label="Invite staff" data-scroll style="flex:none;max-height:calc(100% - var(--safe-top, 54px));overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:8px 20px max(16px, var(--safe-bottom, 34px))">
+      <span aria-hidden="true" style="display:block;width:40px;height:5px;margin:0 auto 6px;border-radius:3px;background:#C9D2C5"></span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <h2 class="d" style="flex:1;min-width:0;margin:0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Invite staff</h2>
+        <button onClick="{{ closeSheet }}" aria-label="Close" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <p style="margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#4F5E57">They get an SMS with a link to Pawly Vet and sign in with this number.</p>
+
+      <label style="margin-top:14px;height:52px;border-radius:16px;background:#E8ECE4;display:flex;align-items:center;gap:10px;padding:0 14px">
+        <span class="m" style="font-size:15px;color:#4F5E57;flex:none">+880</span>
+        <span aria-hidden="true" style="width:1px;height:22px;background:#C9D2C5;flex:none"></span>
+        <input type="tel" inputmode="tel" autocomplete="off" placeholder="1XXX-XXXXXX" aria-label="Mobile number, without +880" onInput="{{ setPhone }}" class="m" style="flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0;font-size:16px">
+      </label>
+
+      <p class="m" style="margin:16px 2px 8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Role</p>
+      <div role="radiogroup" aria-label="Role" style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ roles }}" as="ro">
+          <button role="radio" aria-checked="{{ ro.on }}" onClick="{{ ro.pick }}" style="min-height:60px;border-radius:16px;box-shadow:{{ ro.ring }};background:{{ ro.bg }};padding:10px 14px;box-sizing:border-box;display:flex;align-items:center;gap:12px;text-align:left">
+            <span aria-hidden="true" style="width:20px;height:20px;flex:none;box-sizing:border-box;border-radius:50%;border:{{ ro.dot }}"></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">{{ ro.t }}</span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ ro.s }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ canSend }}">
+      <button onClick="{{ send }}" style="margin-top:16px;width:100%;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">Send invite by SMS</button>
+      </sc-if>
+      <sc-if value="{{ cantSend }}">
+      <button disabled aria-disabled="true" style="margin-top:16px;width:100%;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">Send invite by SMS</button>
+      <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:#4F5E57">Add their 10-digit mobile number to send.</p>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97 (KAN-196): every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // empty = a new clinic with only Dr. Farhana; loading = clinic and team loading; error = the staff invite SMS bounced.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const failed = variant === 'error' && !st.resent;
+
+    const fmtPhone = (d) => '+880 ' + d.slice(0, 4) + '-' + d.slice(4);
+    const ROLE = {
+      vet: { t: 'Vet', s: 'Calendar, their own patients’ records and prescriptions, their own earnings. Needs BVC verification.' },
+      desk: { t: 'Front desk', s: 'Calendar, bookings and check-in. No medical records.' },
+      tech: { t: 'Vet technician', s: 'Calendar, records to view, weights and vitals. No prescriptions.' }
+    };
+    // Pending invites: the one sent Thu 26 Nov, plus any sent from the sheet in this session.
+    const invites = [];
+    if (!isEmpty) {
+      invites.push({
+        phone: '+880 1913-552807', role: 'Front desk',
+        sub: failed ? 'SMS not delivered' : (st.resent ? 'Sent again just now' : 'Invited Thu 26 Nov · not joined yet'),
+        subColor: failed ? '#B23D1B' : '#4F5E57', subWeight: failed ? 600 : 400,
+        dash: failed ? '#C2441F' : '#8C9A93', icon: failed ? '#B23D1B' : '#4F5E57',
+        btn: failed ? 'Send again' : 'Resend',
+        btnBg: failed ? '#10261F' : '#E8ECE4', btnFg: failed ? '#FFFFFF' : '#10261F',
+        resend: () => {
+          this.setState({ resent: true, toast: true, toastText: 'Invite sent again to +880 1913-552807' });
+          setTimeout(() => this.setState({ toast: false }), 2600);
+        }
+      });
+    }
+    (st.sent || []).forEach((s) => invites.push({
+      phone: fmtPhone(s.d), role: ROLE[s.r].t, sub: 'Invited just now',
+      subColor: '#4F5E57', subWeight: 400, dash: '#8C9A93', icon: '#4F5E57',
+      btn: 'Resend', btnBg: '#E8ECE4', btnFg: '#10261F',
+      resend: () => {
+        this.setState({ toast: true, toastText: 'Invite sent again to ' + fmtPhone(s.d) });
+        setTimeout(() => this.setState({ toast: false }), 2600);
+      }
+    }));
+    invites.forEach((iv, i) => { iv.line = i === invites.length - 1 ? 'none' : '0 1px 0 #E3E8DF'; });
+
+    const role = st.role || 'desk';
+    const roles = ['vet', 'desk', 'tech'].map((k) => {
+      const on = k === role;
+      return {
+        t: ROLE[k].t, s: ROLE[k].s, on: on,
+        bg: on ? '#F4F7F1' : '#FFFFFF',
+        ring: on ? 'inset 0 0 0 2px #10261F' : 'inset 0 0 0 1px #C9D2C5',
+        dot: on ? '6px solid #10261F' : '1.5px solid #8C9A93',
+        pick: () => this.setState({ role: k })
+      };
+    });
+    const digits = String(st.phone || '').replace(/\D/g, '').replace(/^880/, '').replace(/^0/, '');
+    const phoneOk = /^1\d{9}$/.test(digits);
+
+    // What each role can see: Admin, Vet, Front desk, Vet technician.
+    const Y = 'yes', N = 'no';
+    const ROLES = ['Admin', 'Vet', 'Front desk', 'Vet technician'];
+    const MATRIX = [
+      ['Calendar and bookings', [Y, Y, Y, Y]],
+      ['Medical records', [Y, 'Own', N, 'View']],
+      ['Weights and vitals', [Y, Y, N, Y]],
+      ['Prescriptions', [Y, Y, N, N]],
+      ['Earnings', [Y, 'Own', N, N]],
+      ['Team and plan', [Y, N, N, N]]
+    ];
+    const matrix = MATRIX.map((r, i) => ({
+      t: r[0],
+      line: i === MATRIX.length - 1 ? 'none' : '0 1px 0 #E3E8DF',
+      cells: r[1].map((c, j) => ({
+        yes: c === Y, no: c === N, part: c !== Y && c !== N ? c : '',
+        label: ROLES[j] + ': ' + (c === Y ? 'yes' : (c === N ? 'no' : c.toLowerCase() === 'own' ? 'their own only' : 'view only'))
+      }))
+    }));
+
+    const total = isEmpty ? 1 : 4;
+    const pendingCount = invites.length;
+    return {
+      isLoading: isLoading,
+      notLoading: !isLoading,
+      isEmpty: isEmpty,
+      hasTeam: !isEmpty,
+      inviteFailed: failed,
+      scrollPadB: isEmpty ? 'calc(var(--safe-bottom, 34px) + 16px)' : '16px',
+      calLine: isEmpty ? 'Sat 5 Dec · 3 bookings · just you' : 'Sat 5 Dec · 6 bookings · 2 vets',
+      teamLabel: 'Team · ' + total,
+      hasPending: pendingCount > 0,
+      pendingLabel: failed ? '1 invite failed' : (pendingCount === 1 ? '1 invite pending' : pendingCount + ' invites pending'),
+      pendingColor: failed ? '#B23D1B' : '#4F5E57',
+      ownerLine: isEmpty && pendingCount === 0 ? 'none' : '0 1px 0 #E3E8DF',
+      hasanLine: pendingCount ? '0 1px 0 #E3E8DF' : 'none',
+      invites: invites,
+      matrix: matrix,
+      skRows: [
+        { a: '58%', b: '74%', line: '0 1px 0 #E3E8DF' }, { a: '64%', b: '66%', line: '0 1px 0 #E3E8DF' },
+        { a: '46%', b: '78%', line: '0 1px 0 #E3E8DF' }, { a: '52%', b: '60%', line: 'none' }
+      ],
+      showDock: !isEmpty || (st.sent || []).length > 0,
+      sheetOpen: !!st.sheet,
+      openSheet: () => { if (!isLoading) this.setState({ sheet: true, phone: '' }); },
+      closeSheet: () => this.setState({ sheet: false }),
+      roles: roles,
+      setPhone: (e) => this.setState({ phone: e.target.value }),
+      canSend: phoneOk,
+      cantSend: !phoneOk,
+      send: () => {
+        if (!phoneOk) return;
+        this.setState({ sheet: false, sent: (st.sent || []).concat([{ d: digits, r: role }]), toast: true, toastText: 'Invite sent by SMS to ' + fmtPhone(digits) });
+        setTimeout(() => this.setState({ toast: false }), 2600);
+      },
+      toast: !!st.toast,
+      toastText: st.toastText || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

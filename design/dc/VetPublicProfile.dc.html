@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — public profile preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+.lbl{margin:18px 0 8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#FFFFFF;box-sizing:border-box;padding-top:0;display:flex;flex-direction:column">
+
+  <div role="region" aria-label="Preview of your public profile" style="flex:none;background:#10261F;color:#F1F4EE;box-sizing:border-box;padding:calc(var(--safe-top, 54px) + 2px) 16px 10px;display:flex;align-items:center;gap:12px">
+    <a href="VetAccount.dc.html" aria-label="Back to account" style="width:44px;height:44px;flex:none;border-radius:50%;background:#1D3B30;color:#F1F4EE;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex:1;min-width:0">
+      <p class="m" style="margin:0;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#F3B33D;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{ barTag }}</p>
+      <p style="margin:2px 0 0;font-size:13.5px;line-height:1.25;font-weight:600">{{ barLine }}</p>
+    </div>
+    <a href="VetProfileEdit.dc.html" style="flex:none;height:44px;padding:0 14px 0 12px;border-radius:22px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Edit profile</a>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box">
+
+    <sc-if value="{{ isLoading }}">
+      <span class="sk" aria-hidden="true" style="width:100%;height:calc(var(--screen-h, 844px) * .3);min-height:190px;border-radius:0"></span>
+    </sc-if>
+    <sc-if value="{{ notLoading }}">
+      <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="Dr. Farhana Rahman in her white coat" style="width:100%;height:calc(var(--screen-h, 844px) * .3);min-height:190px;object-fit:cover;object-position:50% 15%;display:block">
+    </sc-if>
+
+    <section style="position:relative;margin-top:-34px;background:#FFFFFF;border-radius:28px 28px 0 0;padding:20px 20px 24px">
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading your public profile">
+        <span class="sk-w" style="height:24px;width:72%"></span>
+        <span class="sk-w" style="height:12px;width:86%;margin-top:10px"></span>
+        <span class="sk-w" style="height:30px;width:168px;margin-top:12px;border-radius:15px"></span>
+        <span class="sk-w" style="height:52px;margin-top:14px;border-radius:16px"></span>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="sk-w" style="height:62px;border-radius:18px"></span><span class="sk-w" style="height:62px;border-radius:18px"></span></div>
+        <span class="sk-w" style="height:10px;width:120px;margin-top:18px"></span>
+        <div style="margin-top:10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px">
+          <sc-for list="{{ sk7 }}" as="k"><span class="sk-w" style="height:60px;border-radius:16px"></span></sc-for>
+        </div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ sk6 }}" as="k"><span class="sk-w" style="height:40px;border-radius:20px"></span></sc-for>
+        </div>
+        <span class="sk-w" style="height:10px;width:80px;margin-top:22px"></span>
+        <span class="sk-w" style="height:150px;margin-top:10px;border-radius:18px"></span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notLoading }}">
+      <h1 class="d" style="margin:0;font-size:27px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Dr. Farhana Rahman</h1>
+      <p style="margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#4F5E57">Feline medicine · DVM, Bangladesh Agricultural University</p>
+
+      <sc-if value="{{ isLive }}">
+        <button onClick="{{ toggleBvc }}" aria-expanded="{{ bvcOpen }}" style="margin-top:10px;min-height:30px;padding:0 10px 0 6px;border-radius:15px;background:#DBE8DF;color:#2F5A47;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>BVC verified<span class="m" style="font-size:11px;font-weight:500">· BVC-04217</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+        </button>
+        <sc-if value="{{ bvcOpen }}"><p style="margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Pawly checked her registration with the Bangladesh Veterinary Council. Only verified vets are shown.</p></sc-if>
+      </sc-if>
+      <sc-if value="{{ isEmpty }}">
+        <p style="margin:10px 0 0;min-height:30px;padding:0 10px 0 8px;border-radius:15px;background:#FBE7BC;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;box-sizing:border-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>BVC check in progress<span class="m" style="font-size:11px;font-weight:500">· BVC-04217</span></p>
+      </sc-if>
+
+      <div style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;background:#E8ECE4;padding:9px 0">
+        <div style="text-align:center"><p style="margin:0;font-size:15px;font-weight:600">11 yrs</p><p class="m" style="margin:2px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57">Practice</p></div>
+        <div style="text-align:center;border-left:1px solid #C9D2C5"><p style="margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:3px"><sc-if value="{{ isLive }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="#10261F" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></sc-if>{{ rating }}</p><p class="m" style="margin:2px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57">Rating</p></div>
+        <div style="text-align:center;border-left:1px solid #C9D2C5"><p style="margin:0;font-size:15px;font-weight:600">{{ reviews }}</p><p class="m" style="margin:2px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57">Reviews</p></div>
+        <div style="text-align:center;border-left:1px solid #C9D2C5"><p style="margin:0;font-size:15px;font-weight:600">BN · EN</p><p class="m" style="margin:2px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57">Speaks</p></div>
+      </div>
+
+      <sc-if value="{{ isEmpty }}">
+        <div class="st" style="margin-top:14px;padding:20px 16px 18px;border-radius:20px;background:#E8ECE4">
+          <span class="st-ic care" style="width:52px;height:52px;margin-bottom:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 5.7A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4"></path><path d="M6.4 7.4C3.9 9.1 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 10a3 3 0 0 0 4.1 4.1"></path><path d="M3.5 3.5l17 17"></path></svg></span>
+          <h2 class="st-t" style="font-size:20px">Not visible to pet parents yet</h2>
+          <p class="st-b" style="margin-top:6px;font-size:13.5px">Pawly’s vet team is checking your BVC registration, usually within 2 working days. Your profile goes live the moment you’re approved.</p>
+          <a href="VetProfileEdit.dc.html" class="st-btn" style="margin-top:14px">Set up your profile</a>
+          <a href="VetVerify.dc.html" class="st-btn2">Verification status</a>
+        </div>
+        <p class="m lbl">Ready for go-live</p>
+        <ul style="list-style:none;margin:0;padding:0 14px;border-radius:16px;background:#E8ECE4">
+          <sc-for list="{{ checklist }}" as="c">
+            <li style="min-height:48px;display:flex;align-items:center;gap:10px;box-shadow:{{ c.line }}">
+              <span style="width:24px;height:24px;flex:none;border-radius:50%;background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ c.done }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+              <span style="flex:1;min-width:0;font-size:14px;font-weight:600">{{ c.t }}</span>
+              <span style="flex:none;font-size:12.5px;color:{{ c.subColor }}">{{ c.s }}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+
+      <sc-if value="{{ isLive }}">
+      <div role="radiogroup" aria-label="Consult type" style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <button role="radio" aria-checked="{{ chat.on }}" onClick="{{ chat.pick }}" style="min-width:0;min-height:62px;border-radius:18px;background:{{ chat.bg }};color:{{ chat.fg }};box-shadow:{{ chat.ring }};padding:10px 12px;box-sizing:border-box;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:background .2s">
+          <span style="width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:6px"><span style="font-size:14.5px;font-weight:600;white-space:nowrap">Chat consult</span><span class="m" style="font-size:12px;font-weight:500">৳800</span></span>
+          <span style="font-size:11.5px;color:{{ chat.sub }}">Included in Pet Plus</span>
+        </button>
+        <button role="radio" aria-checked="{{ clinic.on }}" onClick="{{ clinic.pick }}" style="min-width:0;min-height:62px;border-radius:18px;background:{{ clinic.bg }};color:{{ clinic.fg }};box-shadow:{{ clinic.ring }};padding:10px 12px;box-sizing:border-box;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:background .2s">
+          <span style="width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:6px"><span style="font-size:14.5px;font-weight:600;white-space:nowrap">Clinic visit</span><span class="m" style="font-size:12px;font-weight:500">৳1,200</span></span>
+          <span style="font-size:11.5px;color:{{ clinic.sub }}">Dhanmondi</span>
+        </button>
+      </div>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+        <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">December 2026</span>
+        <span style="font-size:12px;color:#4F5E57;white-space:nowrap">Closed Fridays</span>
+      </div>
+
+      <div style="margin-top:8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px">
+        <sc-for list="{{ days }}" as="x" hint-placeholder-count="7">
+          <button onClick="{{ x.pick }}" disabled="{{ x.off }}" aria-pressed="{{ x.on }}" aria-label="{{ x.label }}" style="min-width:0;height:60px;border-radius:16px;background:{{ x.bg }};color:{{ x.fg }};box-shadow:{{ x.ring }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .2s">
+            <span class="m" style="font-size:10.5px;color:{{ x.sub }}">{{ x.w }}</span>
+            <span class="d" style="font-size:19px;font-weight:700;text-decoration:{{ x.deco }}">{{ x.d }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ slotsFailed }}">
+        <div class="pw-banner" role="alert" style="margin-top:10px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+          <span><b>Couldn’t load your free times.</b> Your profile is fine. Pet parents see “Times unavailable” until this loads.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showTimes }}">
+        <div role="radiogroup" aria-label="Time" style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ times }}" as="t" hint-placeholder-count="6">
+            <button role="radio" onClick="{{ t.pick }}" disabled="{{ t.off }}" aria-checked="{{ t.on }}" aria-label="{{ t.label }}" class="m" style="min-width:0;height:40px;border-radius:20px;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.ring }};font-size:13px;font-weight:500;text-decoration:{{ t.deco }};transition:background .2s">{{ t.t }}</button>
+          </sc-for>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:#4F5E57">{{ slotNote }}</p>
+      </sc-if>
+
+      <p class="m lbl">Chamber</p>
+      <div style="border-radius:18px;background:#E8ECE4;overflow:hidden">
+        <div style="position:relative">
+          <svg viewBox="120 132 290 102" width="100%" role="img" aria-label="Map: Pawly Partner Clinic on Road 27, Dhanmondi, near Dhanmondi Lake" style="display:block;width:100%;height:auto">
+            <rect x="0" y="0" width="420" height="300" fill="#E2E8DB"></rect>
+            <g stroke="#F6F8F2" stroke-width="6" fill="none">
+              <path d="M0 130H420M0 270H420"></path>
+              <path d="M222 0V300M284 0V300"></path>
+            </g>
+            <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#D0E0C6" stroke-width="46" stroke-linecap="round"></path>
+            <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#BBD3D1" stroke-width="24" stroke-linecap="round"></path>
+            <g fill="none" stroke-linecap="butt">
+              <path d="M330 -10L312 850M-10 208L410 200" stroke="#D2DACB" stroke-width="17"></path>
+              <path d="M330 -10L312 850M-10 208L410 200" stroke="#FFFFFF" stroke-width="13"></path>
+            </g>
+            <text x="196" y="205" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Road 27</text>
+            <text x="0" y="0" transform="translate(326 165) rotate(91)" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Mirpur Rd</text>
+            <text x="198" y="156" font-family="Instrument Sans, sans-serif" font-size="11" font-style="italic" font-weight="500" fill="#4E7A78" stroke="#E2E8DB" stroke-width="3" paint-order="stroke">Dhanmondi Lake</text>
+            <ellipse cx="262" cy="203" rx="6" ry="2.4" fill="rgba(16,38,31,.28)"></ellipse>
+            <path d="M262 202.5s-11-10-11-19.5a11 11 0 0 1 22 0c0 9.5-11 19.5-11 19.5z" fill="#10261F" stroke="#FFFFFF" stroke-width="1.8"></path>
+            <circle cx="262" cy="183" r="4.6" fill="#F3B33D"></circle>
+          </svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 10px 12px 14px">
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-size:15px;font-weight:600">Pawly Partner Clinic</span>
+            <span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">Road 27, Dhanmondi, Dhaka</span>
+          </span>
+          <button onClick="{{ inert }}" aria-disabled="true" style="flex:none;height:44px;padding:0 14px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5l-7 17-2.6-7-6.9-2.6z"></path></svg>Directions</button>
+        </div>
+      </div>
+
+      <p class="m lbl">Hours</p>
+      <div style="border-radius:16px;background:#E8ECE4;padding:0 14px">
+        <div style="min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 1px 0 #D5DCD0"><span style="font-size:14px;font-weight:600">Clinic visits</span><span class="m" style="font-size:12.5px;white-space:nowrap">Sat–Thu · 10:00–13:00</span></div>
+        <div style="min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 1px 0 #D5DCD0"><span style="font-size:14px;font-weight:600">Chat consults</span><span class="m" style="font-size:12.5px;white-space:nowrap">Sat–Thu · 18:00–21:00</span></div>
+        <div style="min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#F3B33D"></span>Away</span><span class="m" style="font-size:12.5px;white-space:nowrap">Thu 24 – Sat 26 Dec</span></div>
+      </div>
+
+      <p class="m lbl">About</p>
+      <p style="margin:0;font-size:14.5px;line-height:1.55">I’ve looked after cats in Dhanmondi for 11 years: vaccines, dental care, skin and tummy troubles, and the nervous ones who hate the carrier. I take time to explain what I see, in Bangla or English.</p>
+
+      <button onClick="{{ inert }}" aria-disabled="true" style="margin-top:16px;width:100%;min-height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:600">Book on Cal.com<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h5.5V10"></path><path d="M19.5 4.5L11 13"></path><path d="M18 14v5.5H4.5V6H10"></path></svg></button>
+      <p class="m" style="margin:6px 0 0;text-align:center;font-size:10.5px;color:#4F5E57">cal.com/dr-farhana · booked and paid outside Pawly</p>
+      </sc-if>
+    </sc-if>
+    </section>
+  </div>
+
+  <div style="flex:none;background:#FFFFFF;box-shadow:0 -1px 0 #E3E8DF;box-sizing:border-box;padding:12px 20px max(12px, var(--safe-bottom, 34px))">
+    <p style="margin:0;text-align:center;font-size:12px;font-weight:{{ noteWeight }};color:{{ noteColor }}">{{ note }}</p>
+    <sc-if value="{{ ready }}">
+    <button onClick="{{ inert }}" aria-disabled="true" aria-describedby="vpp-inert" style="margin-top:8px;width:100%;height:54px;border-radius:27px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:600">{{ cta }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+    <span id="vpp-inert" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Booking is off in this preview</span>
+    </sc-if>
+    <sc-if value="{{ notReady }}">
+    <span aria-disabled="true" style="margin-top:8px;height:54px;border-radius:27px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:600"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ cta }}</span>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ toast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, var(--safe-bottom, 34px)) + 92px)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <span style="flex:1;min-width:0">Preview only. Pet parents book and pay from here.</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97: every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // Mirrors the pet-parent VetProfile screen; booking is inert. empty = not live yet (BVC check in review);
+    // loading = building the preview; error = her free times didn't load.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const slotsFailed = variant === 'error' && !st.retried;
+    const isLive = !isLoading && !isEmpty;
+    const type = st.type || 'clinic';
+    const isClinic = type === 'clinic';
+    const D = [
+      { d: 2, w: 'Wed' }, { d: 3, w: 'Thu' }, { d: 4, w: 'Fri', closed: true }, { d: 5, w: 'Sat' },
+      { d: 6, w: 'Sun' }, { d: 7, w: 'Mon' }, { d: 8, w: 'Tue' }
+    ];
+    const day = st.day || 5;
+    // Her real blocks: clinic Sat–Thu 10:00–13:00 (20 min + 10 min buffer), chat Sat–Thu 18:00–21:00 (20-min slots).
+    const CLINIC = ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'];
+    const CHAT = ['18:00', '18:20', '18:40', '19:00', '19:20', '19:40', '20:00', '20:20', '20:40'];
+    const TAKEN = {
+      clinic: { 2: ['10:00', '11:00'], 3: ['12:30'], 5: ['10:30', '11:30', '12:00'], 6: ['10:30'], 8: ['11:00', '11:30'] },
+      chat: { 2: ['18:00'], 5: ['19:00', '20:00'], 7: ['18:40'] }
+    };
+    const slots = isClinic ? CLINIC : CHAT;
+    const taken = (TAKEN[type][day] || []);
+    const firstFree = slots.filter((t) => taken.indexOf(t) < 0)[0];
+    const time = st.time && slots.indexOf(st.time) >= 0 && taken.indexOf(st.time) < 0 ? st.time : firstFree;
+    const days = D.map((x) => {
+      const on = x.d === day;
+      return {
+        w: x.w, d: x.d, on: on, off: !!x.closed,
+        label: x.w + ' ' + x.d + ' December' + (x.closed ? ', closed' : ''),
+        bg: on ? '#10261F' : (x.closed ? '#FFFFFF' : '#E8ECE4'),
+        fg: on ? '#FFFFFF' : (x.closed ? '#8C9A93' : '#10261F'),
+        sub: on ? '#A9BDB3' : (x.closed ? '#8C9A93' : '#4F5E57'),
+        ring: x.closed ? 'inset 0 0 0 1px #E3E8DF' : 'none',
+        deco: x.closed ? 'line-through' : 'none',
+        pick: () => { if (!x.closed) this.setState({ day: x.d, time: null }); }
+      };
+    });
+    const times = slots.map((t) => {
+      const off = taken.indexOf(t) >= 0;
+      const on = !off && t === time;
+      return {
+        t: t, on: on, off: off,
+        label: t + (off ? ', booked' : ''),
+        bg: on ? '#10261F' : (off ? '#F3F5F0' : '#FFFFFF'),
+        fg: on ? '#FFFFFF' : (off ? '#8C9A93' : '#10261F'),
+        ring: on || off ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+        deco: off ? 'line-through' : 'none',
+        pick: () => { if (!off) this.setState({ time: t }); }
+      };
+    });
+    const mk = (k) => {
+      const on = k === type;
+      return {
+        on: on,
+        bg: on ? '#10261F' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#10261F',
+        sub: on ? '#A9BDB3' : '#4F5E57',
+        ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+        pick: () => this.setState({ type: k, time: null })
+      };
+    };
+    const wd = D.filter((x) => x.d === day)[0].w;
+    const ready = isLive && !slotsFailed && !!time;
+    let note = wd + ' ' + day + ' Dec · ' + time + ' · booking is off in this preview';
+    if (isLoading) note = 'Loading your profile as pet parents see it…';
+    if (isEmpty) note = 'Pet parents can book once you’re approved';
+    if (slotsFailed) note = 'Free times didn’t load';
+    const booked = taken.length;
+    const inert = () => {
+      this.setState({ toast: true });
+      setTimeout(() => this.setState({ toast: false }), 2600);
+    };
+    const row = (t, s, done, last) => ({
+      t: t, s: s, done: done,
+      bg: done ? '#2F5A47' : '#FFFFFF', fg: '#FFFFFF',
+      subColor: done ? '#4F5E57' : '#B23D1B',
+      line: last ? 'none' : '0 1px 0 #D5DCD0'
+    });
+    return {
+      isLoading: isLoading,
+      notLoading: !isLoading,
+      isEmpty: isEmpty,
+      isLive: isLive,
+      barTag: 'Preview',
+      barLine: isEmpty ? 'What pet parents will see once you’re live' : 'This is what pet parents see',
+      rating: isEmpty ? 'New' : '4.9',
+      reviews: isEmpty ? '0' : '312',
+      bvcOpen: !!st.bvc,
+      toggleBvc: () => this.setState({ bvc: !st.bvc }),
+      chat: mk('chat'),
+      clinic: mk('clinic'),
+      days: days,
+      times: times,
+      showTimes: isLive && !slotsFailed,
+      slotsFailed: isLive && slotsFailed,
+      slotNote: booked ? booked + ' already booked · struck through for pet parents' : 'All open',
+      retryLabel: 'Retry',
+      retry: () => this.setState({ retried: true }),
+      checklist: [
+        row('Photo, name and speciality', 'Done', true, false),
+        row('Languages', 'Bangla, English', true, false),
+        row('Fees', 'Not set', false, false),
+        row('Chamber and map pin', 'Not set', false, false),
+        row('Hours', 'Not set', false, true)
+      ],
+      sk7: [1, 2, 3, 4, 5, 6, 7],
+      sk6: [1, 2, 3, 4, 5, 6],
+      ready: ready,
+      notReady: !ready,
+      cta: ready ? 'Continue · ' + (isClinic ? '৳1,200' : 'Included') : (isEmpty ? 'Not bookable yet' : (isLoading ? 'Loading preview…' : 'Pick a time')),
+      note: note,
+      noteColor: slotsFailed && isLive ? '#B23D1B' : '#4F5E57',
+      noteWeight: slotsFailed && isLive ? 600 : 400,
+      inert: inert,
+      toast: !!st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

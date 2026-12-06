@@ -81,7 +81,7 @@ button:disabled{cursor:default}
         <sc-if value="{{ isError }}">
           <div class="pw-banner" role="alert" style="margin-top:10px">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
-            <span><b>10:30 was just booked by someone else.</b> You haven’t been charged. 10:00 and 16:00 are still free.</span>
+            <span><b>10:30 was just booked by someone else.</b> You haven’t been charged. 10:00 and 12:30 are still free.</span>
           </div>
         </sc-if>
 
@@ -180,7 +180,7 @@ class Component extends DCLogic {
       };
     });
     const taken = isError ? ['10:30', '11:30'] : ['11:30'];
-    const times = ['10:00', '10:30', '11:30', '16:00'].map((t) => {
+    const times = ['10:00', '10:30', '11:30', '12:30'].map((t) => {
       const off = taken.indexOf(t) >= 0;
       const on = !off && t === time;
       return {

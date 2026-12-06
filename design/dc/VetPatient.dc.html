@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — Mishti's record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+.lb{margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;font-weight:400}
+.sh{margin:18px 4px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sh h2{margin:0;font-size:16px;font-weight:600}
+.lk{min-height:32px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#4F5E57}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 16px 0">
+    <header style="display:flex;align-items:center;gap:12px;height:46px">
+      <a href="VetPatients.dc.html" aria-label="Back to patients" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div style="flex:1;min-width:0">
+        <h1 class="d" style="margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mishti</h1>
+        <p class="m" style="margin:3px 0 0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Patient record</p>
+      </div>
+      <a href="VetConsult.dc.html" aria-label="Back to the live chat with Nusrat, ends 19:00" style="flex:none;height:44px;padding:0 14px 0 13px;border-radius:22px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;white-space:nowrap"><span style="width:8px;height:8px;flex:none;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 4px rgba(243,179,61,.25)"></span>Live chat</a>
+    </header>
+
+    <sc-if value="{{ showAllergy }}">
+    <div role="note" aria-label="Allergy: chicken protein. Check flavoured gels and treats too." style="margin-top:10px;border-radius:18px;background:#C2441F;color:#FFFFFF;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:12px">
+      <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#FFFFFF;color:#C2441F;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg></span>
+      <span style="flex:1;min-width:0" aria-hidden="true">
+        <span class="m" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#FFE3D9">Allergy</span>
+        <span class="d" style="display:block;margin-top:1px;font-size:22px;line-height:1.05;font-weight:700;letter-spacing:-.02em">Chicken protein</span>
+        <span style="display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:#FFF3EE">Check flavoured gels and treats too.</span>
+      </span>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+    <div aria-live="polite" style="margin-top:10px;min-height:60px;box-sizing:border-box;border-radius:18px;background:#F8E1D8;color:#B23D1B;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600">
+      <span class="pw-spin" style="width:18px;height:18px"></span>Checking allergies before anything else…
+    </div>
+    </sc-if>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t refresh Mishti’s record.</b> Showing what we saved at 18:41. Logs since then may be missing.</span>
+      <button onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading Mishti’s record" style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:12px">
+      <div style="display:flex;gap:14px;align-items:center">
+        <span class="sk-w" style="width:76px;height:76px;flex:none;border-radius:20px"></span>
+        <span style="flex:1;min-width:0;display:block"><span class="sk-w" style="width:58%;height:14px"></span><span class="sk-w" style="width:80%;height:10px;margin-top:9px"></span></span>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #E3E8DF;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <span style="display:block"><span class="sk-w" style="width:34px;height:8px"></span><span class="sk-w" style="width:70%;height:20px;margin-top:8px"></span></span>
+        <span style="display:block"><span class="sk-w" style="width:28px;height:8px"></span><span class="sk-w" style="width:66%;height:20px;margin-top:8px"></span></span>
+        <span style="display:block"><span class="sk-w" style="width:44px;height:8px"></span><span class="sk-w" style="width:62%;height:20px;margin-top:8px"></span></span>
+      </div>
+      <span class="sk-w" style="margin-top:14px;width:76%;height:12px"></span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showFacts }}">
+  <section aria-label="Key facts" style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:12px">
+    <div style="display:flex;gap:14px;align-items:center">
+      <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti, a grey British Shorthair" style="width:76px;height:76px;flex:none;border-radius:20px;object-fit:cover;object-position:50% 35%;display:block">
+      <div style="min-width:0">
+        <p style="margin:0;font-size:18px;font-weight:600;line-height:1.2">British Shorthair</p>
+        <p style="margin:2px 0 0;font-size:13.5px;line-height:1.35;color:#4F5E57">Cat · blue coat · born 12 Mar 2023</p>
+      </div>
+    </div>
+    <dl style="margin:12px 0 0;padding-top:12px;border-top:1px solid #E3E8DF;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div style="min-width:0;padding-right:8px"><dt class="m lb">Age</dt><dd class="d" style="margin:4px 0 0;font-size:24px;line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap">3<span style="font-size:13px;font-weight:500;letter-spacing:0"> yrs </span>8<span style="font-size:13px;font-weight:500;letter-spacing:0"> mo</span></dd></div>
+      <div style="min-width:0;padding:0 8px 0 10px;border-left:1px solid #E3E8DF"><dt class="m lb">Sex</dt><dd class="d" style="margin:4px 0 0;font-size:22px;line-height:1.05;font-weight:700;letter-spacing:-.03em">Female</dd><dd style="margin:2px 0 0;font-size:12px;color:#4F5E57">Spayed</dd></div>
+      <div style="min-width:0;padding-left:10px;border-left:1px solid #E3E8DF"><dt class="m lb">Weight</dt><dd class="d" style="margin:4px 0 0;font-size:24px;line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap">4.6<span style="font-size:13px;font-weight:500;letter-spacing:0"> kg</span></dd><dd style="margin:3px 0 0;font-size:12px;color:#4F5E57">{{ weighed }}</dd></div>
+    </dl>
+    <div style="margin-top:12px;padding:10px 12px;border-radius:14px;background:#E8ECE4;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span class="m lb">Microchip</span>
+      <span class="m" style="min-width:0;font-size:15px;font-weight:500;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">985 112 004 337 219</span>
+    </div>
+  </section>
+  </sc-if>
+
+  <div style="position:sticky;top:0;z-index:3;margin:0 -16px;padding:10px 16px;background:#E8ECE4">
+    <div role="tablist" aria-label="Record sections" style="height:44px;border-radius:22px;background:#FFFFFF;padding:4px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+      <sc-for list="{{ tabs }}" as="t">
+        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" disabled="{{ isLoading }}" style="min-width:0;border-radius:18px;font-size:13.5px;font-weight:600;background:{{ t.bg }};color:{{ t.fg }};transition:background .2s">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-hidden="true">
+      <div style="background:#FFFFFF;border-radius:22px;padding:14px">
+        <span style="display:flex;justify-content:space-between"><span class="sk-w" style="width:96px;height:9px"></span><span class="sk-w" style="width:90px;height:9px"></span></span>
+        <span class="sk-w" style="margin-top:12px;width:96px;height:30px"></span>
+        <span class="sk-w" style="margin-top:12px;height:64px;border-radius:12px"></span>
+      </div>
+      <span class="sk" style="width:84px;height:13px;margin:20px 4px 10px"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:12px">
+        <span class="sk-w" style="height:64px;border-radius:16px"></span>
+        <span style="display:flex;gap:6px;margin-top:12px"><span class="sk-w" style="width:96px;height:26px;border-radius:13px"></span><span class="sk-w" style="width:84px;height:26px;border-radius:13px"></span><span class="sk-w" style="width:70px;height:26px;border-radius:13px"></span></span>
+      </div>
+      <span class="sk" style="width:104px;height:13px;margin:20px 4px 10px"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+        <sc-for list="{{ skRows }}" as="r">
+          <span style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:{{ r.line }}">
+            <span class="sk-w" style="width:40px;height:40px;border-radius:12px"></span>
+            <span style="display:block;min-width:0"><span class="sk-w" style="height:12px;width:{{ r.a }}"></span><span class="sk-w" style="height:9px;width:{{ r.b }};margin-top:8px"></span></span>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:24px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h4"></path></svg></span>
+      <h2 class="st-t">No records shared yet</h2>
+      <p class="st-b">Nusrat added Mishti’s basics and her allergy, but no vaccines, visits or logs. What you write in this consult starts her record.</p>
+      <button class="st-btn" onClick="{{ askRecords }}" aria-pressed="{{ asked }}">{{ askLabel }}</button>
+    </div>
+  </sc-if>
+
+  <!-- Overview, part 1: weight, vaccines, plan, last consults -->
+  <sc-if value="{{ showOverview }}">
+  <section aria-label="Weight trend" style="background:#FFFFFF;border-radius:22px;padding:14px 14px 12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+      <h2 class="m lb">Weight trend</h2>
+      <span class="m" style="font-size:11px;color:#4F5E57;white-space:nowrap">Ideal 4.2–4.8 kg</span>
+    </div>
+    <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <p class="d" style="margin:0;font-size:38px;line-height:1;font-weight:700;letter-spacing:-.03em">4.6<span style="font-size:16px;font-weight:500;letter-spacing:0"> kg</span></p>
+      <span style="flex:none;height:28px;padding:0 11px;border-radius:14px;background:#DBE8DF;color:#2F5A47;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>In the ideal range</span>
+    </div>
+    <p style="margin:5px 0 0;font-size:13px;color:#4F5E57">+0.2 kg since Aug · body condition 5 / 9</p>
+    <div style="position:relative;margin-top:10px;height:64px">
+      <svg width="100%" height="64" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Weight from June to November: 4.3, 4.4, 4.4, 4.5, 4.5 and 4.6 kg, inside the ideal band" style="display:block">
+        <rect x="0" y="12.8" width="300" height="38.4" fill="#DBE8DF"></rect>
+        <line x1="0" y1="12.8" x2="300" y2="12.8" stroke="#2F5A47" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+        <line x1="0" y1="51.2" x2="300" y2="51.2" stroke="#2F5A47" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+        <polyline points="0,44.8 60,38.4 120,38.4 180,32 240,32 300,25.6" fill="none" stroke="#10261F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+      </svg>
+      <span aria-hidden="true" style="position:absolute;right:0;top:40%;width:12px;height:12px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 2.5px #FFFFFF;transform:translate(50%,-50%)"></span>
+    </div>
+    <div class="m" aria-hidden="true" style="margin-top:6px;display:flex;justify-content:space-between;font-size:10px;color:#4F5E57"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span style="color:#10261F;font-weight:500">Nov</span></div>
+  </section>
+
+  <div class="sh"><h2>Vaccines</h2><button class="lk" onClick="{{ toVaccines }}">All vaccines</button></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:10px">
+    <div style="border-radius:16px;background:#F8E1D8;padding:12px;display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;flex:none;border-radius:50%;background:#C2441F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V6z"></path><path d="M12 8.5v6M9 11.5h6"></path></svg></span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:16px;font-weight:600">Rabies booster</span>
+        <span style="display:block;margin-top:1px;font-size:13.5px;font-weight:600;color:#B23D1B">Due 07 Dec · in 9 days</span>
+      </span>
+    </div>
+    <a href="VetRequest.dc.html" style="margin-top:4px;min-height:52px;padding:6px 4px 6px 6px;display:flex;align-items:center;gap:12px">
+      <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg></span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:14px;font-weight:600">Nusrat asked for a clinic visit</span>
+        <span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57"><span class="m">Sat 5 Dec · 10:30</span> · ৳1,200 paid · reply needed</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="margin:4px 2px 2px;padding-top:10px;border-top:1px dashed #C9D2C5;display:flex;flex-wrap:wrap;gap:6px">
+      <span style="height:28px;padding:0 10px;border-radius:14px;background:#DBE8DF;color:#10261F;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>FVRCP <span class="m" style="font-size:11px;font-weight:400;color:#4F5E57">03 Jan</span></span>
+      <span style="height:28px;padding:0 10px;border-radius:14px;background:#DBE8DF;color:#10261F;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>FeLV <span class="m" style="font-size:11px;font-weight:400;color:#4F5E57">14 Feb</span></span>
+      <span style="height:28px;padding:0 10px;border-radius:14px;background:#DBE8DF;color:#10261F;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Deworm <span class="m" style="font-size:11px;font-weight:400;color:#4F5E57">02 Nov</span></span>
+      <span style="height:28px;padding:0 10px;border-radius:14px;background:#DBE8DF;color:#10261F;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Flea &amp; tick <span class="m" style="font-size:11px;font-weight:400;color:#4F5E57">15 Nov</span></span>
+    </div>
+  </section>
+
+  <div class="sh"><h2>Current plan</h2><span class="m" style="font-size:11px;color:#4F5E57;white-space:nowrap">Rx 18:54 · BVC-04217</span></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <p style="margin:0;padding:12px 0 10px;border-bottom:1px solid #E3E8DF;font-size:13px;color:#4F5E57">For <b style="color:#10261F;font-weight:600">early gingivitis — upper gums</b> · today</p>
+    <div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0">
+      <span style="width:40px;height:40px;border-radius:12px;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 8h5l-.6 11.2a1.9 1.9 0 0 1-3.8 0z"></path><path d="M10.5 8V5.5h3V8M11 3h2"></path></svg></span>
+      <div style="min-width:0">
+        <p style="margin:0;display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600"><span>Enzymatic dental gel</span><span class="m" style="flex:none;font-size:11.5px;font-weight:400;color:#4F5E57;padding-top:2px">to 26 Dec</span></p>
+        <p style="margin:2px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Pea-sized on the upper gums, nightly at <span class="m" style="color:#10261F">21:00</span> for 4 weeks</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid #E3E8DF">
+      <span style="width:40px;height:40px;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M9.5 14.5l2 2 3.5-3.5"></path></svg></span>
+      <div style="min-width:0">
+        <p style="margin:0;font-size:15px;font-weight:600">Re-check <span class="m" style="font-size:13.5px;font-weight:500">Sun 3 Jan</span></p>
+        <p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Chat or clinic, Nusrat chooses</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid #E3E8DF">
+      <span style="width:40px;height:40px;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"></path></svg></span>
+      <div style="min-width:0">
+        <p style="margin:0;font-size:15px;font-weight:600">Flea &amp; tick spot-on</p>
+        <p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Monthly · next <span class="m">15 Dec</span></p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid #E3E8DF">
+      <span style="width:40px;height:40px;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5h18a9 9 0 0 1-18 0z"></path></svg></span>
+      <div style="min-width:0">
+        <p style="margin:0;font-size:15px;font-weight:600">Diet</p>
+        <p style="margin:2px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Wet in the morning, 40 g dry at <span class="m">18:30</span> · salmon, no chicken</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sh"><h2>Last consults</h2><button class="lk" onClick="{{ toHistory }}">History</button></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0">
+      <span style="display:block;text-align:center;padding-top:2px"><span class="m" style="display:block;font-size:10px;letter-spacing:.1em;color:#4F5E57">NOV</span><span class="d" style="display:block;font-size:22px;font-weight:700;line-height:1.1">28</span></span>
+      <div style="min-width:0">
+        <p style="margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600"><span>Chat consult</span><span style="height:20px;padding:0 7px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#F3B33D"></span>Live</span></p>
+        <p style="margin:2px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Early gingivitis — upper gums · gum photo <span class="m">18:44</span> · started <span class="m">18:40</span></p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #E3E8DF">
+      <span style="display:block;text-align:center;padding-top:2px"><span class="m" style="display:block;font-size:10px;letter-spacing:.1em;color:#4F5E57">AUG</span><span class="d" style="display:block;font-size:22px;font-weight:700;line-height:1.1">13</span></span>
+      <div style="min-width:0">
+        <p style="margin:0;font-size:15px;font-weight:600">Clinic visit · check-up</p>
+        <p style="margin:2px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Annual check-up and blood panel · <span class="m">4.4 kg</span> · with you at Pawly Partner Clinic</p>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- History tab -->
+  <sc-if value="{{ showHistory }}">
+  <section aria-label="History" style="background:#FFFFFF;border-radius:22px;padding:6px 14px">
+    <ul style="list-style:none;margin:0;padding:0">
+      <li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:10px 0">
+        <span style="display:flex;flex-direction:column;align-items:center;padding-top:4px"><span style="width:12px;height:12px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 3px #FBE7BC"></span><span style="flex:1;width:2px;margin-top:6px;background:#E3E8DF"></span></span>
+        <div style="min-width:0;padding-bottom:4px">
+          <p class="m" style="margin:0;font-size:11px;color:#4F5E57">Sat 28 Nov · 18:40 · now</p>
+          <p style="margin:3px 0 0;font-size:15.5px;font-weight:600">Chat consult with you</p>
+          <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4F5E57">Early gingivitis — upper gums. Gum photo at <span class="m">18:44</span>. Dental gel prescribed at <span class="m">18:54</span>, re-check <span class="m">Sun 3 Jan</span>. Covered by Pet Plus.</p>
+        </div>
+      </li>
+      <li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:10px 0">
+        <span style="display:flex;flex-direction:column;align-items:center;padding-top:4px"><span style="width:12px;height:12px;border-radius:50%;background:#10261F"></span><span style="flex:1;width:2px;margin-top:6px;background:#E3E8DF"></span></span>
+        <div style="min-width:0;padding-bottom:4px">
+          <p class="m" style="margin:0;font-size:11px;color:#4F5E57">Thu 13 Aug · 11:00</p>
+          <p style="margin:3px 0 0;font-size:15.5px;font-weight:600">Clinic visit with you</p>
+          <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4F5E57">Annual check-up at Pawly Partner Clinic. Weight <span class="m">4.4 kg</span>, body condition 5 / 9. Blood panel sent to the lab, report back 14 Aug.</p>
+        </div>
+      </li>
+      <li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:10px 0">
+        <span style="display:flex;flex-direction:column;align-items:center;padding-top:4px"><span style="width:12px;height:12px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F"></span><span style="flex:1;width:2px;margin-top:6px;background:#E3E8DF"></span></span>
+        <div style="min-width:0;padding-bottom:4px">
+          <p class="m" style="margin:0;font-size:11px;color:#4F5E57">Sat 14 Feb</p>
+          <p style="margin:3px 0 0;font-size:15.5px;font-weight:600">FeLV vaccine</p>
+          <p style="margin:2px 0 0;font-size:13px;color:#4F5E57">From Nusrat’s vaccine card</p>
+        </div>
+      </li>
+      <li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:10px 0">
+        <span style="display:flex;flex-direction:column;align-items:center;padding-top:4px"><span style="width:12px;height:12px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F"></span><span style="flex:1;width:2px;margin-top:6px;background:#E3E8DF"></span></span>
+        <div style="min-width:0;padding-bottom:4px">
+          <p class="m" style="margin:0;font-size:11px;color:#4F5E57">Sat 3 Jan</p>
+          <p style="margin:3px 0 0;font-size:15.5px;font-weight:600">FVRCP vaccine</p>
+          <p style="margin:2px 0 0;font-size:13px;color:#4F5E57">From Nusrat’s vaccine card</p>
+        </div>
+      </li>
+      <li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:10px 0">
+        <span style="display:flex;flex-direction:column;align-items:center;padding-top:4px"><span style="width:12px;height:12px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F"></span></span>
+        <div style="min-width:0">
+          <p class="m" style="margin:0;font-size:11px;color:#4F5E57">07 Dec 2025</p>
+          <p style="margin:3px 0 0;font-size:15.5px;font-weight:600">Rabies vaccine</p>
+          <p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Yearly · the booster is due 07 Dec</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  </sc-if>
+
+  <!-- Vaccines tab -->
+  <sc-if value="{{ showVaccines }}">
+  <section aria-label="Vaccines" style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <div style="padding:12px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+        <p style="margin:0;font-size:16px;font-weight:600">Rabies</p>
+        <span style="flex:none;height:24px;padding:0 9px;border-radius:12px;background:#C2441F;color:#FFFFFF;font-size:12px;font-weight:600;display:flex;align-items:center">Due in 9 days</span>
+      </div>
+      <p style="margin:3px 0 0;font-size:13px;color:#4F5E57">Last <span class="m">07 Dec 2025</span> · due <span class="m" style="color:#B23D1B;font-weight:500">07 Dec 2026</span></p>
+      <a href="VetRequest.dc.html" style="margin-top:8px;min-height:44px;padding:0 12px;border-radius:14px;background:#E8ECE4;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600"><span style="min-width:0">Visit requested · <span class="m" style="font-weight:500">Sat 5 Dec 10:30</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div style="padding:12px 0;border-top:1px solid #E3E8DF;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="min-width:0"><p style="margin:0;font-size:15.5px;font-weight:600">FVRCP</p><p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Given <span class="m">03 Jan 2026</span> · next <span class="m">03 Jan 2027</span></p></div>
+      <span style="flex:none;height:24px;padding:0 9px;border-radius:12px;background:#DBE8DF;color:#2F5A47;font-size:12px;font-weight:600;display:flex;align-items:center">Current</span>
+    </div>
+    <div style="padding:12px 0;border-top:1px solid #E3E8DF;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="min-width:0"><p style="margin:0;font-size:15.5px;font-weight:600">FeLV</p><p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Given <span class="m">14 Feb 2026</span> · next <span class="m">14 Feb 2027</span></p></div>
+      <span style="flex:none;height:24px;padding:0 9px;border-radius:12px;background:#DBE8DF;color:#2F5A47;font-size:12px;font-weight:600;display:flex;align-items:center">Current</span>
+    </div>
+    <div style="padding:12px 0;border-top:1px solid #E3E8DF;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="min-width:0"><p style="margin:0;font-size:15.5px;font-weight:600">Deworming</p><p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Given <span class="m">02 Nov</span> · every 3 months</p></div>
+      <span style="flex:none;height:24px;padding:0 9px;border-radius:12px;background:#DBE8DF;color:#2F5A47;font-size:12px;font-weight:600;display:flex;align-items:center">Current</span>
+    </div>
+    <div style="padding:12px 0;border-top:1px solid #E3E8DF;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="min-width:0"><p style="margin:0;font-size:15.5px;font-weight:600">Flea &amp; tick spot-on</p><p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Given <span class="m">15 Nov</span> · next <span class="m">15 Dec</span></p></div>
+      <span style="flex:none;height:24px;padding:0 9px;border-radius:12px;background:#DBE8DF;color:#2F5A47;font-size:12px;font-weight:600;display:flex;align-items:center">Current</span>
+    </div>
+  </section>
+  <p style="margin:10px 4px 0;font-size:12.5px;color:#4F5E57">From Nusrat’s vaccine card and Pawly visits. Anything you give here is added for her.</p>
+  </sc-if>
+
+  <!-- Last 7 days of logs (Overview and Logs) -->
+  <sc-if value="{{ showWeek }}">
+  <div class="sh"><h2>Last 7 days</h2><span class="m" style="font-size:11px;color:#4F5E57;white-space:nowrap">{{ weekMeta }}</span></div>
+  <section aria-label="Logs from the last 7 days" style="background:#FFFFFF;border-radius:22px;padding:14px">
+    <p style="margin:0;font-size:14px;line-height:1.4"><b style="font-weight:600">Ate slower at dinner on 3 of 7 days.</b> <span style="color:#4F5E57">Today’s 10:00 water refresh was missed.</span></p>
+    <div style="margin-top:12px;display:grid;grid-template-columns:72px repeat(7,minmax(0,1fr));row-gap:4px;align-items:center" aria-hidden="true">
+      <span></span>
+      <sc-for list="{{ days }}" as="dy">
+        <span style="display:flex;flex-direction:column;align-items:center;gap:1px;padding-bottom:4px;border-bottom:2px solid {{ dy.line }}"><span class="m" style="font-size:9.5px;color:#4F5E57">{{ dy.w }}</span><span class="m" style="font-size:11px;font-weight:{{ dy.weight }}">{{ dy.d }}</span></span>
+      </sc-for>
+    </div>
+    <sc-for list="{{ logRows }}" as="lr">
+      <div role="img" aria-label="{{ lr.aria }}" style="display:grid;grid-template-columns:72px repeat(7,minmax(0,1fr));align-items:center;min-height:40px;border-top:{{ lr.line }}">
+        <span style="display:block;min-width:0"><span style="display:block;font-size:13px;font-weight:600">{{ lr.label }}</span><span style="display:block;font-size:10.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ lr.by }}</span></span>
+        <sc-for list="{{ lr.cells }}" as="ce">
+          <span style="display:flex;align-items:center;justify-content:center"><span style="width:{{ ce.s }};height:{{ ce.s }};border-radius:50%;background:{{ ce.bg }};box-shadow:{{ ce.ring }}"></span></span>
+        </sc-for>
+      </div>
+    </sc-for>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #C9D2C5;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#4F5E57" aria-hidden="true">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#2F5A47"></span>As usual</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#F3B33D"></span>Slower or less</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px #C2441F"></span>Missed</span>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4F5E57">
+      <span style="display:flex;flex:none"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block;box-shadow:0 0 0 2px #FFFFFF"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:24px;height:24px;margin-left:-6px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block;box-shadow:0 0 0 2px #FFFFFF"></span>
+      <span style="min-width:0">Logged by Nusrat (18) and Arif (8)</span>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- Logs tab: today's entries -->
+  <sc-if value="{{ showLogs }}">
+  <div class="sh"><h2>Today</h2><span class="m" style="font-size:11px;color:#4F5E57">Sat 28 Nov</span></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <sc-for list="{{ todayLogs }}" as="lg">
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:10px;align-items:center;min-height:58px;padding:8px 0;box-sizing:border-box;border-top:{{ lg.line }}">
+        <span class="m" style="font-size:12.5px;font-weight:500;color:{{ lg.tc }}">{{ lg.t }}</span>
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;color:{{ lg.wc }}">{{ lg.what }}</span><span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57">{{ lg.note }}</span></span>
+        <sc-if value="{{ lg.isNusrat }}"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="Nusrat" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block"></sc-if>
+        <sc-if value="{{ lg.isArif }}"><img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="Arif" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block"></sc-if>
+        <sc-if value="{{ lg.miss }}"><span aria-label="Not logged" style="width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #C2441F;color:#C2441F;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v7M12 18h.01"></path></svg></span></sc-if>
+      </div>
+    </sc-for>
+  </section>
+  </sc-if>
+
+  <!-- Overview, part 2: owner and documents -->
+  <sc-if value="{{ showOverview }}">
+  <div class="sh"><h2>Owner</h2><span class="m" style="font-size:11px;color:#4F5E57">Dhanmondi, Dhaka</span></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:12px 0">
+      <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+      <div style="min-width:0">
+        <p style="margin:0;display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:600"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nusrat Jahan</span><span class="m" style="flex:none;font-size:9.5px;letter-spacing:.1em;padding:3px 6px;border-radius:7px;background:#10261F;color:#F3B33D">PLUS</span></p>
+        <p class="m" style="margin:2px 0 0;font-size:13px;color:#10261F">+880 1711-234482</p>
+      </div>
+      <a href="tel:+8801711234482" aria-label="Call Nusrat Jahan" style="width:44px;height:44px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
+    </div>
+    <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid #E3E8DF">
+      <img src="/_blob/650c69be6722caef0a8a2e79d551fec1" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block">
+      <div style="min-width:0">
+        <p style="margin:0;font-size:15.5px;font-weight:600">Arif Hasan</p>
+        <p style="margin:2px 0 0;font-size:13px;color:#4F5E57">Household member · logs litter and water</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sh"><h2>Documents</h2><span class="m" style="font-size:11px;color:#4F5E57">4 files</span></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:0 14px">
+    <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:58px">
+      <span class="m" style="width:36px;height:40px;border-radius:8px;background:#FBE7BC;font-size:9px;font-weight:500;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box">JPG</span>
+      <div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Gum photo · upper left</p><p class="m" style="margin:1px 0 0;font-size:10.5px;color:#4F5E57">28 Nov 18:44 · from the chat</p></div>
+      <button aria-label="Open gum photo" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
+    </div>
+    <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:58px;border-top:1px solid #E3E8DF">
+      <span class="m" style="width:36px;height:40px;border-radius:8px;background:#FBE7BC;font-size:9px;font-weight:500;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box">PDF</span>
+      <div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Prescription · dental gel</p><p class="m" style="margin:1px 0 0;font-size:10.5px;color:#4F5E57">28 Nov 18:54 · signed BVC-04217</p></div>
+      <a href="VetPrescription.dc.html" aria-label="Open the prescription" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+    </div>
+    <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:58px;border-top:1px solid #E3E8DF">
+      <span class="m" style="width:36px;height:40px;border-radius:8px;background:#E8ECE4;font-size:9px;font-weight:500;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box">PDF</span>
+      <div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Blood panel</p><p class="m" style="margin:1px 0 0;font-size:10.5px;color:#4F5E57">14 Aug 2026 · 1.2 MB</p></div>
+      <button aria-label="Open blood panel" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
+    </div>
+    <div style="display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:58px;border-top:1px solid #E3E8DF">
+      <span class="m" style="width:36px;height:40px;border-radius:8px;background:#E8ECE4;font-size:9px;font-weight:500;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box">JPG</span>
+      <div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vaccine card</p><p class="m" style="margin:1px 0 0;font-size:10.5px;color:#4F5E57">Added by Nusrat · 2 pages</p></div>
+      <button aria-label="Open vaccine card" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
+    </div>
+  </section>
+  <p style="margin:10px 4px 0;font-size:12px;line-height:1.4;color:#74827B">Shared by Nusrat for this consult and its follow-ups. Every view is logged.</p>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px));display:flex;gap:10px">
+    <a href="VetConsult.dc.html" aria-label="Message Nusrat" style="flex:none;height:56px;padding:0 20px 0 18px;border-radius:28px;background:#FFFFFF;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"></path><path d="M8.5 10h7M8.5 13h4.5"></path></svg>Message</a>
+    <sc-if value="{{ canPrescribe }}">
+    <a href="VetPrescription.dc.html" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"></path><path d="M8.5 8.5l7 7"></path></svg>Prescribe</a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+    <span aria-disabled="true" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px"><span class="pw-spin" style="width:16px;height:16px"></span>Prescribe</span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97: every screen designs empty, loading and error states (prop set by the prototype / canvas Tweaks).
+    // Story time: Sat 28 Nov, 18:56 — the chat consult (18:40–19:00) is live and the prescription was signed at 18:54.
+    // The allergy band is pinned above the scroll so it never leaves the screen; while loading it reads "Checking allergies".
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const hasRecord = variant === 'default' || isError;
+    const tab = st.tab || 'overview';
+
+    const T = [['overview', 'Overview'], ['history', 'History'], ['vaccines', 'Vaccines'], ['logs', 'Logs']];
+    const tabs = T.map((x) => {
+      const on = x[0] === tab;
+      return {
+        label: x[1], on: on,
+        bg: on ? '#10261F' : 'transparent',
+        fg: on ? '#FFFFFF' : (isLoading ? '#8C9A93' : '#4F5E57'),
+        pick: () => this.setState({ tab: x[0] })
+      };
+    });
+
+    const DOT = {
+      ok: { s: '12px', bg: '#2F5A47', ring: 'none' },
+      less: { s: '12px', bg: '#F3B33D', ring: 'none' },
+      miss: { s: '12px', bg: 'transparent', ring: 'inset 0 0 0 2px #C2441F' }
+    };
+    const days = [['S', '22'], ['M', '23'], ['T', '24'], ['W', '25'], ['T', '26'], ['F', '27'], ['S', '28']].map((x, i) => ({
+      w: x[0], d: x[1],
+      weight: i === 6 ? 600 : 400,
+      line: i === 6 ? '#F3B33D' : 'transparent'
+    }));
+    const LOG = [
+      { label: 'Appetite', by: 'Nusrat', v: ['ok', 'less', 'ok', 'less', 'ok', 'ok', 'less'], aria: 'Appetite: slower at dinner on Mon 23, Wed 25 and today; as usual on the other days.' },
+      { label: 'Water', by: 'Both', v: ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'miss'], aria: 'Water: refreshed every day; today’s 10:00 refresh was missed.' },
+      { label: 'Litter', by: 'Arif', v: ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok'], aria: 'Litter: normal every day.' },
+      { label: 'Play', by: 'Nusrat', v: ['ok', 'ok', 'ok', 'miss', 'ok', 'ok', 'ok'], aria: 'Play: every day except Wed 25.' }
+    ];
+    const logRows = LOG.map((r, i) => ({
+      label: r.label, by: r.by, aria: r.aria,
+      line: i === 0 ? '0' : '1px solid #E3E8DF',
+      cells: r.v.map((k) => DOT[k])
+    }));
+    const TODAY = [
+      { t: '18:30', what: 'Dinner · 40 g dry', note: 'Ate slowly, left about 10 g', who: 'n' },
+      { t: '14:31', what: 'Litter', note: 'Normal', who: 'a' },
+      { t: '12:00', what: 'Play · 15 min', note: 'Wand toy', who: 'n' },
+      { t: '10:00', what: 'Fresh water · missed', note: 'Not logged by anyone', who: '' },
+      { t: '07:30', what: 'Breakfast · wet food', note: 'Ate it all', who: 'n' }
+    ];
+    const todayLogs = TODAY.map((x, i) => ({
+      t: x.t, what: x.what, note: x.note,
+      line: i === 0 ? '0' : '1px solid #E3E8DF',
+      isNusrat: x.who === 'n', isArif: x.who === 'a', miss: !x.who,
+      tc: x.who ? '#10261F' : '#C2441F',
+      wc: x.who ? '#10261F' : '#B23D1B'
+    }));
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showAllergy: !isLoading,
+      showFacts: !isLoading,
+      weighed: isEmpty ? 'From Nusrat' : 'Ideal 4.2–4.8',
+      tabs: tabs,
+      showOverview: hasRecord && tab === 'overview',
+      showHistory: hasRecord && tab === 'history',
+      showVaccines: hasRecord && tab === 'vaccines',
+      showLogs: hasRecord && tab === 'logs',
+      showWeek: hasRecord && (tab === 'overview' || tab === 'logs'),
+      weekMeta: isError ? 'Saved 18:41' : 'Sun 22 – Sat 28 Nov',
+      days: days,
+      logRows: logRows,
+      todayLogs: todayLogs,
+      toVaccines: () => this.setState({ tab: 'vaccines' }),
+      toHistory: () => this.setState({ tab: 'history' }),
+      canPrescribe: !isLoading,
+      asked: !!st.asked,
+      askLabel: st.asked ? 'Asked · we’ll tell you when she shares' : 'Ask Nusrat to share records',
+      askRecords: () => this.setState({ asked: true }),
+      skRows: [
+        { a: '58%', b: '74%', line: '0' },
+        { a: '44%', b: '52%', line: '1px solid #E3E8DF' },
+        { a: '50%', b: '64%', line: '1px solid #E3E8DF' }
+      ],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -38,7 +38,27 @@ import SignUp from './SignUp';
 import SignUpSecure from './SignUpSecure';
 import Today from './Today';
 import Trial from './Trial';
+import VetAccount from './VetAccount';
+import VetClinic from './VetClinic';
+import VetClinicCalendar from './VetClinicCalendar';
+import VetConsult from './VetConsult';
+import VetCredentials from './VetCredentials';
+import VetEarnings from './VetEarnings';
+import VetFollowUp from './VetFollowUp';
+import VetHome from './VetHome';
+import VetHours from './VetHours';
+import VetInbox from './VetInbox';
+import VetPatient from './VetPatient';
+import VetPatients from './VetPatients';
+import VetPrescription from './VetPrescription';
 import VetProfile from './VetProfile';
+import VetProfileEdit from './VetProfileEdit';
+import VetPublicProfile from './VetPublicProfile';
+import VetRequest from './VetRequest';
+import VetReviews from './VetReviews';
+import VetSchedule from './VetSchedule';
+import VetSignUp from './VetSignUp';
+import VetVerify from './VetVerify';
 import Vets from './Vets';
 import VetsMap from './VetsMap';
 import WaitingRoom from './WaitingRoom';
@@ -84,7 +104,27 @@ export const screenComponents = {
   SignUpSecure,
   Today,
   Trial,
+  VetAccount,
+  VetClinic,
+  VetClinicCalendar,
+  VetConsult,
+  VetCredentials,
+  VetEarnings,
+  VetFollowUp,
+  VetHome,
+  VetHours,
+  VetInbox,
+  VetPatient,
+  VetPatients,
+  VetPrescription,
   VetProfile,
+  VetProfileEdit,
+  VetPublicProfile,
+  VetRequest,
+  VetReviews,
+  VetSchedule,
+  VetSignUp,
+  VetVerify,
   Vets,
   VetsMap,
   WaitingRoom,

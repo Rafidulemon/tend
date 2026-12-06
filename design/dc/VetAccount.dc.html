@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vet · account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;padding:2px 16px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px">
+      <a href="VetHome.dc.html" aria-label="Pawly Vet, home" style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;border-radius:9px;display:block">
+        <span class="d" style="font-size:19px;font-weight:700;letter-spacing:-.02em;white-space:nowrap">Pawly <span style="color:#2F5A47">Vet</span></span>
+      </a>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px">
+      <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Me</h1>
+      <span class="m" style="flex:none;margin-bottom:3px;font-size:12px;color:#4F5E57">Account &amp; settings</span>
+    </div>
+    <sc-if value="{{ showErr }}">
+      <div class="pw-banner" role="alert" style="margin-top:12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>Couldn’t turn on auto-accept.</b> It’s still off, so you’ll keep reviewing each request.</span>
+        <button onClick="{{ retry }}">Retry</button>
+      </div>
+    </sc-if>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <!-- LOADING -->
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your account">
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:16px">
+        <span style="display:flex;align-items:center;gap:14px"><span class="sk-w" style="width:64px;height:64px;border-radius:50%;flex:none"></span><span style="flex:1;min-width:0"><span class="sk-w" style="height:20px;width:72%"></span><span class="sk-w" style="height:12px;width:52%;margin-top:9px"></span><span class="sk-w" style="height:10px;width:44%;margin-top:7px"></span></span></span>
+        <span style="display:flex;align-items:center;gap:12px;height:52px;margin-top:14px;border-top:1px solid #E3E8DF"><span class="sk-w" style="width:19px;height:19px;border-radius:6px;flex:none"></span><span class="sk-w" style="height:13px;width:34%"></span></span>
+        <span style="display:flex;align-items:center;gap:12px;height:52px;border-top:1px solid #E3E8DF"><span class="sk-w" style="width:19px;height:19px;border-radius:6px;flex:none"></span><span class="sk-w" style="height:13px;width:46%"></span></span>
+      </div>
+      <span class="sk" style="height:10px;width:110px;margin:20px 4px 8px"></span>
+      <div style="background:#10261F;border-radius:24px;padding:16px">
+        <span class="sk-d" style="height:10px;width:80px"></span>
+        <span class="sk-d" style="height:22px;width:58%;margin-top:10px"></span>
+        <span class="sk-d" style="height:11px;width:40%;margin-top:9px"></span>
+        <span style="margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><span class="sk-d" style="height:58px;border-radius:16px"></span><span class="sk-d" style="height:58px;border-radius:16px"></span></span>
+      </div>
+      <sc-for list="{{ skGroups }}" as="g">
+        <span class="sk" style="height:10px;width:{{ g.label }};margin:20px 4px 8px"></span>
+        <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+          <sc-for list="{{ g.rows }}" as="r">
+            <div style="height:56px;display:flex;align-items:center;gap:12px;box-shadow:{{ r.line }}">
+              <span class="sk-w" style="width:19px;height:19px;border-radius:6px;flex:none"></span>
+              <span style="flex:1;min-width:0"><span class="sk-w" style="height:12px;width:{{ r.w }}"></span></span>
+              <span class="sk-w" style="height:10px;width:56px;flex:none"></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showData }}">
+
+  <!-- Her card -->
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:16px 16px 4px">
+    <a href="VetProfileEdit.dc.html" aria-label="Dr. Farhana Rahman, BVC verified, BVC-04217. Edit your profile" style="display:flex;align-items:center;gap:14px;padding-bottom:14px">
+      <span style="position:relative;width:64px;height:64px;flex:none;display:block">
+        <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;right:-3px;bottom:-3px;background:#FFFFFF;border-radius:50%"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </span>
+      <span style="flex:1;min-width:0">
+        <span class="d" style="display:block;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em">Dr. Farhana Rahman</span>
+        <span style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:5px;font-size:12.5px;font-weight:600;color:#2F5A47"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>BVC verified<span class="m" style="font-size:11px;font-weight:500;color:#10261F">BVC-04217</span></span>
+        <span style="display:block;margin-top:3px;font-size:12.5px;color:#4F5E57">Feline medicine · 11 yrs · DVM</span>
+      </span>
+    </a>
+    <a href="VetProfileEdit.dc.html" style="min-height:52px;display:flex;align-items:center;gap:12px;border-top:1px solid #E3E8DF;padding:6px 0;box-sizing:border-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Edit profile</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">Speciality, fees, chambers and languages</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="VetPublicProfile.dc.html" style="min-height:52px;display:flex;align-items:center;gap:12px;border-top:1px solid #E3E8DF;padding:6px 0;box-sizing:border-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">View public profile</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">As pet parents see it</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </section>
+
+  <!-- EMPTY: just approved, nothing earned or reviewed yet -->
+  <sc-if value="{{ isEmpty }}">
+    <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span class="st-ic care" style="width:56px;height:56px;margin-bottom:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8"></path></svg></span>
+      <h2 class="d" style="margin:0;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em">You’re live on Pawly</h2>
+      <p style="margin:6px 0 0;max-width:290px;font-size:13.5px;line-height:1.45;color:#4F5E57">Pet parents can find and book you now. Earnings and reviews show up after your first consult: Mishti, Sat 5 Dec at 10:30.</p>
+      <a href="VetRequest.dc.html" class="st-btn" style="margin-top:14px">Open the request</a>
+    </section>
+  </sc-if>
+
+  <!-- Plan and billing -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Plan and billing</p>
+  <section style="background:#10261F;color:#F1F4EE;border-radius:24px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#F3B33D">Your plan</span>
+      <span style="height:24px;padding:0 9px;border-radius:12px;background:#1D3B30;font-size:11.5px;font-weight:600;display:flex;align-items:center">Active</span>
+    </div>
+    <p class="d" style="margin:6px 0 0;font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-.02em">Clinic Basic</p>
+    <p class="m" style="margin:4px 0 0;font-size:13px;color:#F3B33D">Price to be set</p>
+    <p style="margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#A9BDB3">Pawly Partner Clinic · 2 vets and 2 staff. Prices for every vet plan are still being set; billing and invoices show here once they are.</p>
+    <p class="m" style="margin:14px 0 8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Other plans</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+      <div style="min-width:0;background:#1D3B30;border-radius:16px;padding:10px 12px">
+        <span style="display:block;font-size:14px;font-weight:600">Independent Vet</span>
+        <span class="m" style="display:block;margin-top:3px;font-size:11.5px;color:#A9BDB3">Price to be set</span>
+      </div>
+      <div style="min-width:0;background:#1D3B30;border-radius:16px;padding:10px 12px">
+        <span style="display:block;font-size:14px;font-weight:600">Clinic Pro</span>
+        <span class="m" style="display:block;margin-top:3px;font-size:11.5px;color:#A9BDB3">Price to be set</span>
+      </div>
+    </div>
+    <button style="margin-top:12px;width:100%;height:46px;border-radius:23px;box-shadow:inset 0 0 0 1.5px #3C5A4E;color:#F1F4EE;font-size:14px;font-weight:600">Compare plans</button>
+  </section>
+
+  <!-- Money -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Money</p>
+  <nav aria-label="Money" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <a href="VetEarnings.dc.html" style="min-height:58px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;padding:8px 0;box-sizing:border-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 19.5h16"></path><path d="M6.5 16v-4M11 16V8M15.5 16v-6M20 16V5"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Earnings and payouts</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">{{ earnSub }}</span></span>
+      <span class="m" style="flex:none;font-size:12px">{{ earnMeta }}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="VetEarnings.dc.html" style="min-height:58px;display:flex;align-items:center;gap:12px;padding:8px 0;box-sizing:border-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Payout account</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">bKash merchant <span class="m">••482</span> · Farhana Rahman</span></span>
+      <span style="flex:none;height:22px;padding:0 8px;border-radius:11px;background:#DBE8DF;color:#2F5A47;font-size:11px;font-weight:600;display:flex;align-items:center">Verified</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </nav>
+
+  <!-- Practice -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Practice</p>
+  <nav aria-label="Practice" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <a href="VetReviews.dc.html" style="min-height:58px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;padding:8px 0;box-sizing:border-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Reviews</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">{{ reviewSub }}</span></span>
+      <sc-if value="{{ hasNewReviews }}"><span class="m" style="flex:none;height:20px;padding:0 7px;border-radius:10px;background:#F3B33D;font-size:10.5px;display:flex;align-items:center">2 new</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="VetClinic.dc.html" style="min-height:58px;display:flex;align-items:center;gap:12px;padding:8px 0;box-sizing:border-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20V9l8-5 8 5v11"></path><path d="M10 20v-5h4v5"></path><path d="M12 8.5v3M10.5 10h3"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Clinic</span><span style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">{{ clinicSub }}</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </nav>
+
+  <!-- Consult settings -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Consult settings</p>
+  <section style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <div style="min-height:62px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;padding:{{ autoPad }};box-sizing:border-box">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Auto-accept bookings</span><span style="display:block;font-size:12px;line-height:1.35;color:#4F5E57;margin-top:1px">{{ autoSub }}</span><sc-if value="{{ showErr }}"><span class="pw-err-text" style="margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Not saved — still off</span></sc-if></span>
+      <button role="switch" aria-checked="{{ auto.on }}" aria-label="Auto-accept bookings" onClick="{{ auto.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ auto.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ auto.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="padding:12px 0 14px;opacity:{{ winOpacity }}">
+      <span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14.5px;font-weight:600">Reply window</span><span class="m" style="font-size:11px;color:#4F5E57">For new requests</span></span>
+      <div role="radiogroup" aria-label="Reply window" style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+        <sc-for list="{{ windows }}" as="w">
+          <button role="radio" aria-checked="{{ w.on }}" onClick="{{ w.pick }}" disabled="{{ winOff }}" class="m" style="height:44px;border-radius:22px;background:{{ w.bg }};color:{{ w.fg }};box-shadow:{{ w.ring }};font-size:13.5px">{{ w.label }}</button>
+        </sc-for>
+      </div>
+      <p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">{{ winHint }}</p>
+    </div>
+  </section>
+
+  <!-- Notifications -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Notifications</p>
+  <section style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <sc-for list="{{ notifs }}" as="n">
+      <div style="min-height:60px;display:flex;align-items:center;gap:12px;box-shadow:{{ n.line }}">
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">{{ n.label }}</span><span style="display:block;font-size:12px;color:#4F5E57">{{ n.sub }}</span></span>
+        <button role="switch" aria-checked="{{ n.on }}" aria-label="{{ n.label }}" onClick="{{ n.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ n.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ n.x }});transition:transform .2s"></span></button>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- Help and support -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Help and support</p>
+  <nav aria-label="Help and support" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <button style="width:100%;height:52px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;text-align:left">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"></path></svg>
+      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Help centre</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <button style="width:100%;height:52px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;text-align:left">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"></path><path d="M8 10h8M8 13h5"></path></svg>
+      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Chat with Pawly support</span><span class="m" style="font-size:11px;color:#4F5E57">For vets</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <button style="width:100%;height:52px;display:flex;align-items:center;gap:12px;text-align:left">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5.5 21V4.5"></path><path d="M5.5 4.5h11l-2 4 2 4h-11"></path></svg>
+      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Report a problem</span><span class="m" style="font-size:11px;color:#4F5E57">Adds a screenshot</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+  </nav>
+
+  <!-- Legal -->
+  <p class="m" style="margin:20px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Legal</p>
+  <nav aria-label="Legal" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <button style="width:100%;height:48px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;text-align:left"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Terms for vets</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <button style="width:100%;height:48px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF;text-align:left"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Privacy policy</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <button style="width:100%;height:48px;display:flex;align-items:center;gap:12px;text-align:left"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Open-source licences</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </nav>
+
+  <button onClick="{{ askSignOut }}" style="display:block;margin:12px auto 0;height:44px;padding:0 16px;font-size:14px;font-weight:600;color:#B23D1B">Sign out</button>
+  <p class="m" style="margin:2px 0 0;text-align:center;font-size:10.5px;color:#4F5E57">Signed in as farhana.rahman@example.com</p>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;padding:8px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))">
+  <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+    <a href="VetHome.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"></path></svg></a>
+    <a href="VetInbox.dc.html" aria-label="Inbox, 2 requests" style="position:relative;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5l2.2-8h11.6l2.2 8V19H4z"></path><path d="M4 13.5h4.5a3.5 3.5 0 0 0 7 0H20"></path></svg><span class="m" aria-hidden="true" style="position:absolute;top:6px;right:5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#C2441F;color:#FFFFFF;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #10261F">2</span></a>
+    <a href="VetPatients.dc.html" aria-label="Patients" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="7" cy="10.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="10.5" cy="6.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="14.5" cy="6.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="18" cy="10.5" rx="1.8" ry="2.3"></ellipse><path d="M12.5 12c2.6 0 4.6 2.6 4.6 5a2.4 2.4 0 0 1-3.3 2.2c-.5-.2-.9-.3-1.3-.3s-.8.1-1.3.3A2.4 2.4 0 0 1 7.9 17c0-2.4 2-5 4.6-5z"></path></svg></a>
+    <a href="VetSchedule.dc.html" aria-label="Schedule" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></a>
+    <a href="VetAccount.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"></path></svg>Me</a>
+  </nav>
+  </div>
+
+  <!-- Sign out confirmation -->
+  <sc-if value="{{ showSignOut }}">
+  <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end">
+    <button aria-label="Close" onClick="{{ closeSignOut }}" style="position:absolute;inset:0;background:rgba(16,38,31,.45)"></button>
+    <section role="dialog" aria-modal="true" aria-label="Sign out" style="position:relative;background:#FFFFFF;border-radius:28px 28px 0 0;padding:10px 20px max(16px, var(--safe-bottom, 34px));box-shadow:0 -10px 30px rgba(16,38,31,.18)">
+      <span aria-hidden="true" style="display:block;width:40px;height:5px;border-radius:3px;background:#C9D2C5;margin:0 auto 14px"></span>
+      <h2 class="d" style="margin:0;font-size:26px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Sign out of Pawly Vet?</h2>
+      <p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#4F5E57">You won’t get booking requests or consult messages on this phone until you sign in again. {{ signOutNote }}</p>
+      <div style="margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+        <button onClick="{{ closeSignOut }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Stay signed in</button>
+        <a href="VetSignUp.dc.html" style="height:52px;border-radius:26px;background:#C2441F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Sign out</a>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97: every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    // Error: turning auto-accept ON failed to save, so it stays off. Retry applies it; touching the switch clears the error.
+    const showErr = isError && !st.saved && st.auto === undefined;
+    const autoOn = st.auto === undefined ? false : st.auto;
+    const win = st.win || '2 h';
+    const sw = (on, toggle) => ({ on: on, bg: on ? '#10261F' : '#C9D2C5', x: on ? '20px' : '0px', toggle: toggle });
+    const N = [
+      ['bookings', 'Bookings and requests', 'Push and SMS, with the reply deadline'],
+      ['messages', 'Consult messages', 'New messages while a consult is open'],
+      ['payouts', 'Payouts and statements', 'When money is sent, or a payout fails'],
+      ['reviews', 'New reviews', 'Once a day, with the rating']
+    ];
+    const nOn = st.n || { bookings: true, messages: true, payouts: true, reviews: true };
+    const notifs = N.map((x, i) => {
+      const on = !!nOn[x[0]];
+      return Object.assign(sw(on, () => this.setState({ n: Object.assign({}, nOn, { [x[0]]: !on }) })), {
+        label: x[1],
+        sub: x[2],
+        line: i < N.length - 1 ? '0 1px 0 #E3E8DF' : 'none'
+      });
+    });
+    const windows = ['1 h', '2 h', '4 h'].map((label) => {
+      const on = win === label;
+      return {
+        label: label,
+        on: on,
+        bg: on ? '#10261F' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#10261F',
+        ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+        pick: () => this.setState({ win: label })
+      };
+    });
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showData: !isLoading,
+      showErr: showErr,
+      retry: () => this.setState({ saved: true, auto: true }),
+      auto: sw(autoOn, () => this.setState({ auto: !autoOn })),
+      autoPad: showErr ? '10px 0' : '8px 0',
+      autoSub: autoOn ? 'On — bookings in your open slots are confirmed at once' : 'Off — you review each request',
+      windows: windows,
+      winOff: autoOn,
+      winOpacity: autoOn ? '.45' : '1',
+      winHint: autoOn
+        ? 'Not used while auto-accept is on.'
+        : 'Reply within ' + win + ' (or 1 h before the slot). No reply in time: the booking is confirmed for you.',
+      notifs: notifs,
+      earnSub: isEmpty ? 'Your first payout comes after your first consult' : 'Available · next payout Sun 29 Nov',
+      earnMeta: isEmpty ? '৳0' : '৳12,240',
+      reviewSub: isEmpty ? 'No reviews yet' : '★ 4.9 · 312 reviews',
+      hasNewReviews: !isEmpty,
+      clinicSub: isEmpty ? 'Add your clinic, or join one' : 'Pawly Partner Clinic · owner · 4 people',
+      showSignOut: !!st.signOut && !isLoading,
+      signOutNote: isEmpty ? 'Mishti’s request for Sat 5 Dec keeps waiting for your reply.' : 'Tonight’s 19:20 chat with Simba stays booked.',
+      askSignOut: () => this.setState({ signOut: true }),
+      closeSignOut: () => this.setState({ signOut: false }),
+      skGroups: [
+        { label: '64px', rows: [{ w: '52%', line: '0 1px 0 #E3E8DF' }, { w: '44%', line: 'none' }] },
+        { label: '72px', rows: [{ w: '30%', line: '0 1px 0 #E3E8DF' }, { w: '26%', line: 'none' }] },
+        { label: '120px', rows: [{ w: '48%', line: '0 1px 0 #E3E8DF' }, { w: '36%', line: 'none' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

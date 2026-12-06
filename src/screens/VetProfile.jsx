@@ -44,7 +44,7 @@ class VetProfileScreen extends React.Component {
       };
     });
     const taken = isError ? ['10:30', '11:30'] : ['11:30'];
-    const times = ['10:00', '10:30', '11:30', '16:00'].map((t) => {
+    const times = ['10:00', '10:30', '11:30', '12:30'].map((t) => {
       const off = taken.indexOf(t) >= 0;
       const on = !off && t === time;
       return {
@@ -293,7 +293,7 @@ class VetProfileScreen extends React.Component {
                           <b>
                             {"10:30 was just booked by someone else."}
                           </b>
-                          {" You haven’t been charged. 10:00 and 16:00 are still free."}
+                          {" You haven’t been charged. 10:00 and 12:30 are still free."}
                         </span>
                       </div>
                     </>

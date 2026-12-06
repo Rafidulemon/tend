@@ -8,6 +8,11 @@ import { consultStates } from './states/consult';
 import { shopStates } from './states/shop';
 import { vetStates } from './states/vet';
 import { welcomeStates } from './states/welcome';
+import { vetApp_joinStates } from './states/vetapp-join';
+import { vetApp_patientsStates } from './states/vetapp-patients';
+import { vetApp_consultvetStates } from './states/vetapp-consultvet';
+import { vetApp_moneyStates } from './states/vetapp-money';
+import { vetApp_profileStates } from './states/vetapp-profile';
 
 export type StateNotes = Partial<Record<Exclude<Variant, 'default'>, string>>;
 
@@ -17,4 +22,9 @@ export const STATE_NOTES: Record<string, StateNotes> = {
   ...vetStates,
   ...consultStates,
   ...shopStates,
+  ...vetApp_joinStates,
+  ...vetApp_patientsStates,
+  ...vetApp_consultvetStates,
+  ...vetApp_moneyStates,
+  ...vetApp_profileStates,
 };

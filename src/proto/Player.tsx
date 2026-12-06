@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEv
 import { Logo } from '@/components/Logo';
 import { PhoneFrame } from '@/components/PhoneFrame';
 import { DEFAULT_DEVICE, DEVICES, DEVICE_ORDER, VARIANTS, VARIANT_LABEL, deviceVars, frameSize, type DeviceId, type Variant } from './devices';
-import { FLOWS, ORDER, SCREENS, TOUR, bySlug, flowOf, toSlug } from './registry';
+import { APPS, FLOWS, ORDER, SCREENS, TOUR, bySlug, flowOf, toSlug } from './registry';
 import { STATE_NOTES } from './states';
 import { ScreenView } from './ScreenView';
 import { InspectPanel, useInspector } from './Inspector';
@@ -355,8 +355,9 @@ export function Player() {
             {tour.active ? 'End guided tour' : 'Start guided tour'}
           </button>
           <nav aria-label="Screens" className={s.navWrap}>
-            {FLOWS.map((f) => (
+            {FLOWS.map((f, i) => (
               <div key={f.id} className={s.flow}>
+                {(i === 0 || (FLOWS[i - 1].app ?? 'parent') !== (f.app ?? 'parent')) && <p className={s.appTitle}>{APPS[f.app ?? 'parent'].title} app</p>}
                 <p className={s.flowTitle}>{f.title}</p>
                 <ul className={s.navList}>
                   {f.screens.map((n) => (

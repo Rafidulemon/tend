@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — schedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+.lb{margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;font-weight:400}
+.sh{margin:18px 4px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sh h2{margin:0;font-size:16px;font-weight:600}
+.wk{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) 20px;gap:8px;align-items:center}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 20px 0">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px">
+      <span style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;display:block">
+        <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Pawly <span style="color:#2F5A47">Vet</span></span>
+      </span>
+      <a href="VetPublicProfile.dc.html" aria-label="Preview the slots pet parents see" style="flex:none;height:44px;padding:0 16px 0 13px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>Preview</a>
+    </header>
+
+    <div style="margin-top:6px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Schedule</h1>
+      <sc-if value="{{ hasData }}"><span class="m" style="font-size:11.5px;color:#4F5E57;white-space:nowrap">21 booked this week</span></sc-if>
+      <sc-if value="{{ isEmpty }}"><span class="m" style="font-size:11.5px;color:#4F5E57;white-space:nowrap">No hours yet</span></sc-if>
+      <sc-if value="{{ isLoading }}"><span class="sk" style="width:120px;height:11px"></span></sc-if>
+    </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:12px 20px 16px">
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-bottom:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t refresh your schedule.</b> Showing what we saved at 18:20. Bookings made since then may be missing.</span>
+      <button onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your schedule">
+      <div style="background:#FFFFFF;border-radius:24px;padding:14px">
+        <span style="display:flex;justify-content:space-between;align-items:center"><span class="sk-w" style="width:28px;height:28px;border-radius:50%"></span><span style="display:block"><span class="sk-w" style="width:64px;height:8px;margin:0 auto"></span><span class="sk-w" style="width:150px;height:13px;margin-top:8px"></span></span><span class="sk-w" style="width:28px;height:28px;border-radius:50%"></span></span>
+        <sc-for list="{{ skDays }}" as="k">
+          <span class="wk" style="min-height:44px;border-top:{{ k }}">
+            <span class="sk-w" style="width:34px;height:20px"></span>
+            <span class="sk-w" style="height:24px;border-radius:8px"></span>
+            <span class="sk-w" style="height:24px;border-radius:8px"></span>
+            <span class="sk-w" style="width:14px;height:12px"></span>
+          </span>
+        </sc-for>
+      </div>
+      <span class="sk" style="width:110px;height:13px;margin:22px 4px 10px"></span>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="background:#FFFFFF;border-radius:22px;padding:12px 14px;display:flex;gap:12px;align-items:center"><span class="sk-w" style="width:44px;height:44px;flex:none;border-radius:14px"></span><span style="flex:1;display:block"><span class="sk-w" style="width:46%;height:13px"></span><span class="sk-w" style="width:70%;height:10px;margin-top:8px"></span></span></span>
+        <span style="background:#FFFFFF;border-radius:22px;padding:12px 14px;display:flex;gap:12px;align-items:center"><span class="sk-w" style="width:44px;height:44px;flex:none;border-radius:14px"></span><span style="flex:1;display:block"><span class="sk-w" style="width:40%;height:13px"></span><span class="sk-w" style="width:62%;height:10px;margin-top:8px"></span></span></span>
+      </div>
+      <span aria-disabled="true" style="margin-top:8px;height:52px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #C9D2C5;color:#74827B;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600"><span class="pw-spin" style="width:14px;height:14px"></span>Add block</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:28px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M12 13v4M10 15h4"></path></svg></span>
+      <h2 class="st-t">Add your first hours</h2>
+      <p class="st-b">Pet parents can only book inside your hours. Until you add some, your profile shows “No open slots yet”.</p>
+      <a href="VetHours.dc.html" class="st-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add hours</a>
+    </div>
+    <section style="background:#FFFFFF;border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px">
+      <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg></span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Already use Cal.com or Calendly?</span><span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57">Add your link for meetings outside Pawly. Optional.</span></span>
+      <button style="flex:none;height:44px;padding:0 14px;border-radius:22px;background:#E8ECE4;font-size:13.5px;font-weight:600">Add link</button>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ hasData }}">
+  <section aria-label="This week" style="background:#FFFFFF;border-radius:24px;padding:6px 14px 14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <button aria-label="Previous week" disabled style="width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9D2C5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div style="min-width:0;text-align:center">
+        <p class="m lb">This week</p>
+        <p style="margin:2px 0 0;font-size:15.5px;font-weight:600;white-space:nowrap">Sat 28 Nov – Thu 3 Dec</p>
+      </div>
+      <button aria-label="Next week, Sat 5 to Thu 10 Dec" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+
+    <div class="wk" aria-hidden="true" style="margin-top:6px;padding-bottom:6px">
+      <span></span>
+      <span class="m" style="font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;white-space:nowrap;overflow:hidden">Chamber <span style="color:#10261F">10–13</span></span>
+      <span class="m" style="font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;white-space:nowrap;overflow:hidden">Chat <span style="color:#10261F">18–21</span></span>
+      <span></span>
+    </div>
+
+    <sc-for list="{{ week }}" as="dy">
+      <div class="wk" role="img" aria-label="{{ dy.aria }}" style="min-height:46px;border-top:1px solid #E3E8DF">
+        <span style="display:flex;flex-direction:column;line-height:1">
+          <span class="m" style="font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:{{ dy.wc }}">{{ dy.w }}</span>
+          <span class="d" style="margin-top:3px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:{{ dy.dc }}">{{ dy.d }}</span>
+        </span>
+        <sc-if value="{{ dy.open }}">
+          <span style="position:relative;display:block;height:24px;border-radius:8px;background:#DBE8DF;overflow:hidden">
+            <sc-for list="{{ dy.cham }}" as="b"><span style="position:absolute;top:0;bottom:0;left:calc({{ b }} + 1px);width:calc(11.11% - 2px);border-radius:4px;background:#10261F"></span></sc-for>
+          </span>
+          <span style="position:relative;display:block;height:24px;border-radius:8px;background:#FBE7BC;overflow:hidden">
+            <sc-for list="{{ dy.chat }}" as="c"><span style="position:absolute;top:0;bottom:0;left:calc({{ c }} + 1px);width:calc(11.11% - 2px);border-radius:4px;background:#10261F"></span></sc-for>
+          </span>
+          <span class="m" style="font-size:12px;font-weight:500;text-align:right">{{ dy.n }}</span>
+        </sc-if>
+        <sc-if value="{{ dy.off }}">
+          <span style="grid-column:2 / 4;height:24px;border-radius:8px;background:repeating-linear-gradient(135deg,#E8ECE4 0 5px,#FFFFFF 5px 10px);box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#4F5E57;white-space:nowrap">Off · closed Fridays</span>
+          <span></span>
+        </sc-if>
+      </div>
+    </sc-for>
+
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #C9D2C5;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#4F5E57" aria-hidden="true">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#DBE8DF"></span>Chamber</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#FBE7BC"></span>Chat</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#10261F"></span>Booked</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:repeating-linear-gradient(135deg,#C9D2C5 0 2px,#FFFFFF 2px 4px)"></span>Off or leave</span>
+    </div>
+  </section>
+
+  <div class="sh"><h2>Weekly hours</h2><span class="m" style="font-size:11px;color:#4F5E57">Asia/Dhaka</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <a href="VetHours.dc.html" style="background:#FFFFFF;border-radius:22px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center">
+      <span style="width:44px;height:44px;border-radius:14px;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M5 20.5V9l7-5 7 5v11.5"></path><path d="M12 10v5M9.5 12.5h5"></path></svg></span>
+      <span style="min-width:0">
+        <span style="display:block;font-size:15.5px;font-weight:600">Chamber visits</span>
+        <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57">Sat–Thu · <span class="m" style="color:#10261F">10:00–13:00</span></span>
+        <span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pawly Partner Clinic, Road 27, Dhanmondi</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:6px"><span class="m" style="height:22px;padding:0 7px;border-radius:11px;background:#E8ECE4;font-size:10px;letter-spacing:.06em;display:flex;align-items:center">WEEKLY</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </a>
+    <a href="VetHours.dc.html" style="background:#FFFFFF;border-radius:22px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center">
+      <span style="width:44px;height:44px;border-radius:14px;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"></path><path d="M8.5 10h7M8.5 13h4.5"></path></svg></span>
+      <span style="min-width:0">
+        <span style="display:block;font-size:15.5px;font-weight:600">Chat consults</span>
+        <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57">Sat–Thu · <span class="m" style="color:#10261F">18:00–21:00</span></span>
+        <span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57">20-min slots · 9 a day</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:6px"><span class="m" style="height:22px;padding:0 7px;border-radius:11px;background:#E8ECE4;font-size:10px;letter-spacing:.06em;display:flex;align-items:center">WEEKLY</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </a>
+    <a href="VetHours.dc.html" style="height:52px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #C9D2C5;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add block</a>
+  </div>
+
+  <div class="sh"><h2>Leave</h2><span class="m" style="font-size:11px;color:#4F5E57">1 coming up</span></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:12px 14px">
+    <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center">
+      <span style="width:44px;height:44px;border-radius:14px;background:repeating-linear-gradient(135deg,#E8ECE4 0 4px,#FFFFFF 4px 8px);box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M10 13.5l4 4M14 13.5l-4 4"></path></svg></span>
+      <span style="min-width:0">
+        <span style="display:block;font-size:15.5px;font-weight:600">Thu 24 – Sat 26 Dec</span>
+        <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57">3 days · chat and chamber · no bookings</span>
+      </span>
+    </div>
+    <p style="margin:10px 0 0;padding:9px 12px;border-radius:14px;background:#E8ECE4;font-size:12.5px;line-height:1.4;color:#4F5E57">Your profile shows “Away 24–26 Dec · back Sun 27 Dec”.</p>
+    <button style="margin-top:10px;width:100%;height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #C9D2C5;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add leave</button>
+  </section>
+
+  <div class="sh"><h2>Booking link</h2><span class="m" style="font-size:11px;color:#4F5E57">Optional</span></div>
+  <section style="background:#FFFFFF;border-radius:22px;padding:12px 12px 12px 14px">
+    <div style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center">
+      <span style="width:40px;height:40px;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg></span>
+      <span style="min-width:0">
+        <span class="m" style="display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">cal.com/dr-farhana</span>
+        <span style="display:flex;align-items:center;gap:5px;margin-top:2px;font-size:12.5px;font-weight:600;color:#2F5A47"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Cal.com · link works</span>
+      </span>
+      <button onClick="{{ copy }}" style="height:44px;padding:0 14px;border-radius:22px;background:#E8ECE4;font-size:13.5px;font-weight:600">{{ copyLabel }}</button>
+    </div>
+    <p style="margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">For meetings outside Pawly. Pet parents see “Book on Cal.com” on your profile; Pawly doesn’t take payment, send reminders or open a consult room for those.</p>
+  </section>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;padding:8px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))">
+  <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+    <a href="VetHome.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"></path></svg></a>
+    <a href="VetInbox.dc.html" aria-label="{{ inboxAria }}" style="position:relative;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5l2.2-8h11.6l2.2 8V19H4z"></path><path d="M4 13.5h4.5a3.5 3.5 0 0 0 7 0H20"></path></svg><sc-if value="{{ hasRequests }}"><span class="m" style="position:absolute;top:6px;right:5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#C2441F;color:#FFFFFF;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #10261F">2</span></sc-if></a>
+    <a href="VetPatients.dc.html" aria-label="Patients" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="7" cy="10.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="10.5" cy="6.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="14.5" cy="6.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="18" cy="10.5" rx="1.8" ry="2.3"></ellipse><path d="M12.5 12c2.6 0 4.6 2.6 4.6 5a2.4 2.4 0 0 1-3.3 2.2c-.5-.2-.9-.3-1.3-.3s-.8.1-1.3.3A2.4 2.4 0 0 1 7.9 17c0-2.4 2-5 4.6-5z"></path></svg></a>
+    <a href="VetSchedule.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Schedule</a>
+    <a href="VetAccount.dc.html" aria-label="Me" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"></path></svg></a>
+  </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97: every screen designs empty, loading and error states (prop set by the prototype / canvas Tweaks).
+    // Week of Sat 28 Nov (today) – Thu 3 Dec; Friday off. Today's bookings are the brief's; the rest of the week is placeholder.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const hasData = variant === 'default' || isError;
+
+    const toMin = (s) => { const p = s.split(':'); return Number(p[0]) * 60 + Number(p[1]); };
+    // Booked slots sit on the block's 3-hour track; each mark is one 20-minute slot.
+    const pos = (start) => (t) => ((toMin(t) - start) / 180 * 100).toFixed(2) + '%';
+    const W = [
+      { w: 'Sat', d: '28', m: 'Nov', today: true, cham: ['10:00', '11:20'], chat: ['18:40', '19:20'] },
+      { w: 'Sun', d: '29', m: 'Nov', cham: ['10:00', '10:40', '12:00'], chat: ['18:20', '19:40'] },
+      { w: 'Mon', d: '30', m: 'Nov', cham: ['10:30', '11:40'], chat: ['20:00'] },
+      { w: 'Tue', d: '1', m: 'Dec', cham: ['11:00'], chat: ['18:00', '18:20', '20:40'] },
+      { w: 'Wed', d: '2', m: 'Dec', cham: ['10:00', '12:20'], chat: [] },
+      { w: 'Thu', d: '3', m: 'Dec', cham: ['10:40'], chat: ['19:00', '20:20'] },
+      { w: 'Fri', d: '4', m: 'Dec', off: true }
+    ];
+    const week = W.map((x) => {
+      const label = x.w + ' ' + x.d + ' ' + x.m + (x.today ? ', today' : '');
+      const cham = x.cham || [];
+      const chat = x.chat || [];
+      return {
+        w: x.today ? 'Today' : x.w,
+        d: x.d,
+        wc: x.today ? '#B07A12' : '#4F5E57',
+        dc: x.off ? '#8C9A93' : '#10261F',
+        open: !x.off,
+        off: !!x.off,
+        cham: cham.map(pos(600)),
+        chat: chat.map(pos(1080)),
+        n: cham.length + chat.length,
+        aria: x.off
+          ? label + ': off, closed Fridays'
+          : label + ': chamber 10:00 to 13:00, ' + cham.length + ' booked (' + (cham.join(', ') || 'none') + '); chat 18:00 to 21:00, ' + chat.length + ' booked (' + (chat.join(', ') || 'none') + ')'
+      };
+    });
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      hasData: hasData,
+      week: week,
+      hasRequests: !isEmpty,
+      inboxAria: isEmpty ? 'Inbox, nothing new' : 'Inbox, 2 requests',
+      skDays: ['0', '1px solid #E3E8DF', '1px solid #E3E8DF', '1px solid #E3E8DF', '1px solid #E3E8DF', '1px solid #E3E8DF'],
+      copyLabel: st.copied ? 'Copied' : 'Copy',
+      copy: () => this.setState({ copied: true }),
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — clinic calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+.kv{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 1px 0 #E3E8DF;font-size:14px}
+.kl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;flex:none}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 16px 0">
+    <header style="display:flex;align-items:center;gap:12px;height:44px">
+      <a href="VetClinic.dc.html" aria-label="Back to clinic" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Clinic calendar</h1>
+    </header>
+
+    <div style="margin-top:12px;display:flex;align-items:center;gap:8px;height:56px;border-radius:28px;background:#FFFFFF;padding:0 6px">
+      <button onClick="{{ prevDay }}" disabled="{{ atStart }}" aria-label="{{ prevLabel }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;color:{{ prevColor }};display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <div aria-live="polite" style="flex:1;min-width:0;text-align:center">
+        <p class="d" style="margin:0;font-size:19px;line-height:1.1;font-weight:700;letter-spacing:-.02em">{{ dayLabel }}</p>
+        <sc-if value="{{ isLoading }}"><span class="sk-w" style="height:9px;width:120px;margin:5px auto 0"></span></sc-if>
+        <sc-if value="{{ notLoading }}"><p class="m ell" style="margin:3px 0 0;font-size:11px;color:{{ countColor }}">{{ countLine }}</p></sc-if>
+      </div>
+      <button onClick="{{ nextDay }}" disabled="{{ atEnd }}" aria-label="{{ nextLabel }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;color:{{ nextColor }};display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+
+    <div role="radiogroup" aria-label="Filter by vet" data-scroll style="margin:10px -16px 0;padding:0 16px 2px;display:flex;gap:6px;overflow-x:auto">
+      <sc-for list="{{ filters }}" as="f">
+        <button role="radio" aria-checked="{{ f.on }}" onClick="{{ f.pick }}" style="flex:none;height:44px;padding:0 16px;border-radius:22px;background:{{ f.bg }};color:{{ f.fg }};font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .2s">{{ f.t }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px calc(var(--safe-bottom, 34px) + 16px)">
+
+  <sc-if value="{{ showBanner }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t load Dr. Imran’s bookings.</b> Dr. Farhana’s are up to date.</span>
+      <button onClick="{{ retry }}">Retry</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showEmpty }}">
+    <div class="st" style="margin-top:12px;padding:20px 16px 18px;border-radius:22px;background:#FFFFFF">
+      <span class="st-ic care" style="width:52px;height:52px;margin-bottom:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4"></path></svg></span>
+      <h2 class="st-t" style="font-size:20px">Nothing booked on {{ dayLabel }} yet</h2>
+      <p class="st-b" style="margin-top:6px;font-size:13.5px">{{ emptyBody }}</p>
+      <sc-if value="{{ hasNext }}"><button class="st-btn" onClick="{{ nextDay }}" style="margin-top:14px">{{ nextCta }}</button></sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isClosed }}">
+    <div class="st" style="padding-top:56px">
+      <span class="st-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5V9l8-5.5L20 9v11.5z"></path><path d="M9.5 20.5v-6h5v6"></path></svg></span>
+      <h2 class="st-t">Closed on Fridays</h2>
+      <p class="st-b">Pawly Partner Clinic doesn’t open on Fridays, so pet parents can’t book visits. Dr. Farhana’s chat hours are off too.</p>
+      <button class="st-btn" onClick="{{ nextDay }}">See Sat 5 Dec</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading the clinic’s day">
+      <div style="margin-top:14px;display:grid;grid-template-columns:40px repeat(2,minmax(0,1fr));gap:6px">
+        <span></span>
+        <span style="display:flex;align-items:center;gap:8px"><span class="sk" style="width:28px;height:28px;border-radius:50%;flex:none"></span><span style="flex:1;min-width:0"><span class="sk" style="height:11px;width:80%"></span><span class="sk" style="height:8px;width:60%;margin-top:6px"></span></span></span>
+        <span style="display:flex;align-items:center;gap:8px"><span class="sk" style="width:28px;height:28px;border-radius:50%;flex:none"></span><span style="flex:1;min-width:0"><span class="sk" style="height:11px;width:80%"></span><span class="sk" style="height:8px;width:60%;margin-top:6px"></span></span></span>
+      </div>
+      <div style="margin-top:12px;display:grid;grid-template-columns:40px repeat(2,minmax(0,1fr));gap:6px">
+        <span style="display:flex;flex-direction:column;gap:82px;padding-top:2px"><span class="sk" style="height:9px;width:32px"></span><span class="sk" style="height:9px;width:32px"></span><span class="sk" style="height:9px;width:32px"></span><span class="sk" style="height:9px;width:32px"></span></span>
+        <span style="display:flex;flex-direction:column;gap:6px"><span class="sk" style="height:42px;border-radius:12px;margin-top:48px"></span><span class="sk" style="height:42px;border-radius:12px;margin-top:48px"></span><span class="sk" style="height:42px;border-radius:12px"></span></span>
+        <span style="display:flex;flex-direction:column;gap:6px"><span class="sk" style="height:138px;border-radius:12px"></span><span class="sk" style="height:42px;border-radius:12px;margin-top:48px"></span><span class="sk" style="height:42px;border-radius:12px;margin-top:96px"></span></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showGrid }}">
+    <div style="position:sticky;top:0;z-index:3;background:#E8ECE4;padding:12px 0 8px;display:grid;grid-template-columns:40px repeat({{ ncols }},minmax(0,1fr));gap:6px">
+      <span></span>
+      <sc-for list="{{ cols }}" as="c">
+        <span style="min-width:0;display:flex;align-items:center;gap:8px">
+          <sc-if value="{{ c.isF }}"><img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block"></sc-if>
+          <sc-if value="{{ c.isI }}"><img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="" style="width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block"></sc-if>
+          <span style="flex:1;min-width:0"><span class="ell" style="display:block;font-size:13.5px;font-weight:600">{{ c.name }}</span><span class="m ell" style="display:block;font-size:10.5px;color:#4F5E57;margin-top:1px">{{ c.meta }}</span></span>
+        </span>
+      </sc-for>
+    </div>
+
+    <div style="padding-top:6px;display:grid;grid-template-columns:40px repeat({{ ncols }},minmax(0,1fr));gap:6px">
+      <div aria-hidden="true" style="position:relative;height:{{ gridH }}">
+        <sc-for list="{{ hours }}" as="h">
+          <span class="m" style="position:absolute;left:0;top:{{ h.top }};transform:translateY(-50%);font-size:10.5px;color:#4F5E57">{{ h.t }}</span>
+        </sc-for>
+      </div>
+      <sc-for list="{{ cols }}" as="c">
+        <div role="list" aria-label="{{ c.aria }}" style="position:relative;min-width:0;height:{{ gridH }};background:repeating-linear-gradient(to bottom, #D2DACB 0, #D2DACB 1px, transparent 1px, transparent {{ hourPx }})">
+          <sc-if value="{{ c.failed }}">
+            <div role="listitem" style="position:absolute;left:0;right:0;top:0;bottom:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #F8E1D8;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:28px 10px 0;text-align:center">
+              <span class="st-ic err" style="width:44px;height:44px;margin-bottom:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg></span>
+              <span style="font-size:13.5px;font-weight:600;line-height:1.3">Bookings didn’t load</span>
+              <span style="margin-top:4px;font-size:12px;line-height:1.4;color:#4F5E57">Nothing changed for his patients. Try again.</span>
+              <button onClick="{{ retry }}" style="margin-top:12px;height:44px;padding:0 16px;border-radius:22px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600">Retry</button>
+            </div>
+          </sc-if>
+          <sc-for list="{{ c.blocks }}" as="b">
+            <sc-if value="{{ b.isBooking }}">
+              <button role="listitem" onClick="{{ b.open }}" aria-label="{{ b.aria }}" style="position:absolute;left:0;right:0;top:{{ b.top }};height:{{ b.h }};box-sizing:border-box;border-radius:12px;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.ring }};padding:5px 8px 5px 10px;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;transition:background .2s">
+                <span aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:4px;background:{{ b.bar }}"></span>
+                <span style="display:flex;align-items:center;gap:5px;min-width:0;width:100%"><span class="m" style="flex:none;font-size:10.5px;color:{{ b.timeFg }}">{{ b.time }}</span><span class="ell" style="min-width:0;font-size:13px;font-weight:600">{{ b.pet }}</span><sc-if value="{{ b.allergy }}"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px {{ b.bg }}"></span></sc-if></span>
+                <span class="ell" style="display:block;width:100%;font-size:11.5px;line-height:1.3;color:{{ b.subFg }};white-space:{{ b.ws }}">{{ b.sub }}</span>
+                <sc-if value="{{ b.tall }}"><span class="m ell" style="display:block;width:100%;margin-top:3px;font-size:10.5px;color:{{ b.subFg }}">{{ b.extra }}</span></sc-if>
+              </button>
+            </sc-if>
+            <sc-if value="{{ b.isFree }}">
+              <div role="listitem" aria-label="{{ b.aria }}" style="position:absolute;left:0;right:0;top:{{ b.top }};height:{{ b.h }};box-sizing:border-box;border-radius:12px;border:1.5px dashed #B3BDB7;padding:0 8px;display:flex;align-items:center;gap:6px">
+                <span class="m" style="font-size:10.5px;color:#74827B">{{ b.time }}</span><span style="font-size:12px;font-weight:600;color:#74827B">Free</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.isOff }}">
+              <div role="listitem" aria-label="{{ b.aria }}" style="position:absolute;left:0;right:0;top:{{ b.top }};height:{{ b.h }};box-sizing:border-box;border-radius:12px;background:repeating-linear-gradient(135deg, rgba(16,38,31,.07) 0 6px, transparent 6px 12px);padding:8px;display:flex;align-items:flex-start">
+                <span class="m" style="font-size:10.5px;line-height:1.35;color:#4F5E57">{{ b.label }}</span>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+
+    <p style="margin:14px 2px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#4F5E57">
+      <span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:14px;height:10px;border-radius:3px;border:1.5px dashed #B3BDB7;box-sizing:border-box"></span>Free slot</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:14px;height:10px;border-radius:3px;background:repeating-linear-gradient(135deg, rgba(16,38,31,.18) 0 3px, transparent 3px 6px)"></span>Off or lunch</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#C2441F"></span>Allergy on record</span>
+    </p>
+  </sc-if>
+  </div>
+
+  <sc-if value="{{ sheetOpen }}">
+  <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(16,38,31,.42)">
+    <button onClick="{{ closeSheet }}" aria-label="Close booking" tabindex="-1" style="flex:1;min-height:0;cursor:default"></button>
+    <div role="dialog" aria-modal="true" aria-label="{{ sel.aria }}" data-scroll style="flex:none;max-height:calc(100% - var(--safe-top, 54px));overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:8px 20px max(16px, var(--safe-bottom, 34px))">
+      <span aria-hidden="true" style="display:block;width:40px;height:5px;margin:0 auto 8px;border-radius:3px;background:#C9D2C5"></span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <sc-if value="{{ sel.photo }}"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block"></sc-if>
+        <sc-if value="{{ sel.noPhoto }}"><span aria-hidden="true" class="d" style="width:52px;height:52px;flex:none;border-radius:50%;background:{{ sel.avBg }};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700">{{ sel.initial }}</span></sc-if>
+        <span style="flex:1;min-width:0">
+          <span class="d" style="display:block;font-size:23px;line-height:1.05;font-weight:750;letter-spacing:-.03em">{{ sel.pet }}</span>
+          <span style="display:block;margin-top:3px;font-size:13px;color:#4F5E57">{{ sel.species }}</span>
+        </span>
+        <button onClick="{{ closeSheet }}" aria-label="Close" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+
+      <sc-if value="{{ sel.allergy }}">
+        <p role="note" style="margin:14px 0 0;min-height:48px;border-radius:16px;background:#C2441F;color:#FFFFFF;display:flex;align-items:center;gap:10px;padding:8px 14px;box-sizing:border-box;font-size:15px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>Allergy: {{ sel.allergy }}</p>
+      </sc-if>
+
+      <div style="margin-top:10px">
+        <div class="kv"><span class="m kl">When</span><span class="m" style="text-align:right;font-size:13.5px">{{ sel.when }}</span></div>
+        <div class="kv"><span class="m kl">Vet</span><span style="text-align:right">{{ sel.vet }}</span></div>
+        <div class="kv"><span class="m kl">Room</span><span style="text-align:right">{{ sel.room }}</span></div>
+        <div class="kv"><span class="m kl">Reason</span><span style="text-align:right;font-weight:600">{{ sel.reason }}</span></div>
+        <div class="kv"><span class="m kl">Owner</span><span style="text-align:right;min-width:0"><span style="display:block">{{ sel.owner }}</span><sc-if value="{{ sel.phone }}"><span class="m" style="display:block;font-size:12px;color:#4F5E57;margin-top:1px">{{ sel.phone }}</span></sc-if></span></div>
+        <div class="kv" style="box-shadow:none"><span class="m kl">Payment</span><span style="text-align:right;font-size:13.5px">{{ sel.pay }}</span></div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button onClick="{{ toggleCheckIn }}" aria-pressed="{{ checkedIn }}" style="flex:1;min-width:0;height:52px;border-radius:26px;background:{{ checkBg }};color:{{ checkFg }};display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;transition:background .2s"><sc-if value="{{ checkedIn }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ checkLabel }}</button>
+        <sc-if value="{{ sel.record }}">
+          <a href="VetPatient.dc.html" style="flex:1;min-width:0;height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600">Open record<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97 (KAN-196): every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // empty = nothing booked that day (free lanes still drawn); loading = the day loading; error = Dr. Imran's column failed.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmptyV = variant === 'empty';
+    const imranFailed = variant === 'error' && !st.retried;
+
+    const DAYS = ['Thu 3 Dec', 'Fri 4 Dec', 'Sat 5 Dec', 'Sun 6 Dec', 'Mon 7 Dec'];
+    const di = st.day !== undefined ? st.day : 2;
+    const dayLabel = DAYS[di];
+    const isClosed = di === 1;
+    const isSat = di === 2;
+
+    // Timeline 10:00–15:00 (clinic hours Sat–Thu), 96 px an hour; a clinic slot is 20 min + 10 min buffer.
+    const H = 96, START = 10 * 60, END = 15 * 60;
+    const toMin = (t) => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10);
+    const fromMin = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const px = (m) => ((m - START) / 60) * H;
+
+    const BOOK = {
+      mishti: { pet: 'Mishti', vet: 'f', start: '10:30', len: 30, dur: 20, reason: 'Rabies booster + check-up', owner: 'Nusrat Jahan', phone: '+880 1711-234482', room: 'Room 1', species: 'British Shorthair · female · 3 yrs 8 mo · 4.6 kg', allergy: 'chicken protein', pay: '৳1,200 paid in the app · vaccine paid here', photo: true, record: true },
+      bella: { pet: 'Bella', vet: 'f', start: '11:30', len: 30, dur: 20, reason: 'Follow-up from Sat 28 Nov', owner: 'Tahmina Akter', room: 'Room 1', species: 'Persian · 6 yrs', pay: '৳1,200 paid in the app', avBg: '#FBE7BC' },
+      kiwi: { pet: 'Kiwi', vet: 'f', start: '12:00', len: 30, dur: 20, reason: 'Nail and beak trim', owner: 'Sabrina Hossain', room: 'Room 1', species: 'Budgerigar · 1 yr', pay: '৳1,200 paid in the app', avBg: '#DBE8DF' },
+      rocky: { pet: 'Rocky', vet: 'i', start: '10:00', len: 90, dur: 90, reason: 'Dental scale under sedation', owner: 'Faisal Ahmed', room: 'Surgery', extra: 'Surgery · with Hasan Mahmud', species: 'German Shepherd · 4 yrs', pay: 'Procedure paid here', avBg: '#ECE7FC' },
+      simba: { pet: 'Simba', vet: 'i', start: '12:00', len: 30, dur: 20, reason: 'Dental check', owner: 'Rumana Islam', room: 'Room 2', species: 'Domestic shorthair · 2 yrs', pay: '৳1,500 paid in the app', avBg: '#FBE7BC' },
+      rocky2: { pet: 'Rocky', vet: 'i', start: '14:00', len: 30, dur: 20, reason: 'Post-op check, going home', owner: 'Faisal Ahmed', room: 'Room 2', species: 'German Shepherd · 4 yrs', pay: 'No charge · part of the procedure', avBg: '#ECE7FC' }
+    };
+    const VETS = {
+      f: { name: 'Dr. Farhana', full: 'Dr. Farhana Rahman', meta: 'Room 1', metaLong: 'Room 1 · 10:00–13:00', work: [['10:00', '13:00']], off: [['13:00', '15:00', 'Off · chat 18:00–21:00']] },
+      i: { name: 'Dr. Imran', full: 'Dr. Imran Chowdhury', meta: 'Room 2 · Surgery', metaLong: 'Room 2 · Surgery · 10:00–15:00', work: [['10:00', '13:00'], ['14:00', '15:00']], off: [['13:00', '14:00', 'Lunch']] }
+    };
+    const hasBookings = isSat && !isEmptyV;
+    const sel = st.sel || null;
+
+    const buildCol = (k) => {
+      const v = VETS[k];
+      const blocks = [];
+      const bookings = hasBookings ? Object.keys(BOOK).filter((id) => BOOK[id].vet === k).map((id) => Object.assign({ id: id }, BOOK[id])) : [];
+      const busy = (m) => bookings.some((b) => m >= toMin(b.start) && m < toMin(b.start) + b.len);
+      let free = 0;
+      v.work.forEach((w) => {
+        for (let m = toMin(w[0]); m < toMin(w[1]); m += 30) {
+          if (busy(m)) continue;
+          free++;
+          blocks.push({ isFree: true, top: (px(m) + 2) + 'px', h: (H / 2 - 4) + 'px', time: fromMin(m), aria: v.name + ', free slot at ' + fromMin(m) });
+        }
+      });
+      v.off.forEach((o) => blocks.push({ isOff: true, top: (px(toMin(o[0])) + 2) + 'px', h: (px(toMin(o[1])) - px(toMin(o[0])) - 4) + 'px', label: o[2], aria: v.name + ', ' + o[2] + ' from ' + o[0] + ' to ' + o[1] }));
+      const single = st.filter === k;
+      bookings.forEach((b) => {
+        const on = sel === b.id;
+        const s = toMin(b.start);
+        blocks.push({
+          isBooking: true,
+          top: (px(s) + 2) + 'px',
+          h: ((b.len / 60) * H - 4) + 'px',
+          time: b.start,
+          pet: b.pet,
+          sub: single ? b.reason + ' · ' + b.owner : b.reason,
+          extra: b.extra || b.room,
+          tall: b.len >= 60,
+          ws: b.len >= 60 ? 'normal' : 'nowrap',
+          allergy: !!b.allergy,
+          bg: on ? '#10261F' : '#FFFFFF',
+          fg: on ? '#FFFFFF' : '#10261F',
+          subFg: on ? '#A9BDB3' : '#4F5E57',
+          timeFg: on ? '#F3B33D' : '#4F5E57',
+          ring: on ? '0 6px 16px rgba(16,38,31,.22)' : '0 1px 2px rgba(16,38,31,.06)',
+          bar: k === 'f' ? '#2F5A47' : '#F3B33D',
+          aria: b.start + ', ' + b.pet + ', ' + b.reason + ', ' + b.room + (b.allergy ? ', allergy: ' + b.allergy : '') + '. Show booking',
+          open: () => this.setState({ sel: b.id, checked: false })
+        });
+      });
+      return {
+        isF: k === 'f', isI: k === 'i',
+        name: v.name,
+        meta: single ? v.metaLong : v.meta,
+        failed: k === 'i' && imranFailed && !isClosed,
+        blocks: k === 'i' && imranFailed ? [] : blocks,
+        aria: v.full + ', ' + dayLabel,
+        free: free,
+        count: bookings.length
+      };
+    };
+
+    const filter = st.filter || 'all';
+    const keys = filter === 'all' ? ['f', 'i'] : [filter];
+    const cols = keys.map(buildCol);
+    const allCols = ['f', 'i'].map(buildCol);
+    const nBook = allCols.reduce((a, c) => a + (c.failed ? 0 : c.count), 0);
+    const nFree = allCols.reduce((a, c) => a + (c.failed ? 0 : c.free), 0);
+
+    let countLine = nBook + ' bookings · ' + nFree + ' free slots';
+    if (imranFailed && !isClosed) countLine = nBook + ' bookings · Dr. Imran’s didn’t load';
+    if (isClosed) countLine = 'Clinic closed';
+    if (!hasBookings && !isClosed && !imranFailed) countLine = 'No bookings yet · ' + nFree + ' free slots';
+
+    const showGrid = !isLoading && !isClosed;
+    const showEmpty = !isLoading && !isClosed && !hasBookings && !(imranFailed);
+    const fF = allCols[0].free, fI = allCols[1].free;
+    const filters = [['all', 'All vets'], ['f', 'Dr. Farhana'], ['i', 'Dr. Imran']].map((p) => {
+      const on = p[0] === filter;
+      return { t: p[1], on: on, bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', pick: () => this.setState({ filter: p[0] }) };
+    });
+    const hours = [];
+    for (let m = START; m <= END; m += 60) hours.push({ t: fromMin(m), top: (px(m) + (m === START ? 7 : 0)) + 'px' });
+
+    const b = sel ? BOOK[sel] : null;
+    const checked = !!st.checked;
+    return {
+      isLoading: isLoading,
+      notLoading: !isLoading,
+      dayLabel: dayLabel,
+      countLine: countLine,
+      countColor: imranFailed && !isClosed ? '#B23D1B' : '#4F5E57',
+      atStart: di === 0,
+      atEnd: di === DAYS.length - 1,
+      prevColor: di === 0 ? '#B3BDB7' : '#10261F',
+      nextColor: di === DAYS.length - 1 ? '#B3BDB7' : '#10261F',
+      prevLabel: di > 0 ? 'Previous day, ' + DAYS[di - 1] : 'Previous day',
+      nextLabel: di < DAYS.length - 1 ? 'Next day, ' + DAYS[di + 1] : 'Next day',
+      prevDay: () => { if (di > 0) this.setState({ day: di - 1, sel: null }); },
+      nextDay: () => { if (di < DAYS.length - 1) this.setState({ day: di + 1, sel: null }); },
+      hasNext: di < DAYS.length - 1,
+      nextCta: di < DAYS.length - 1 ? 'Next day · ' + DAYS[di + 1] : '',
+      filters: filters,
+      showBanner: imranFailed && !isClosed && !isLoading,
+      retry: () => this.setState({ retried: true }),
+      showEmpty: showEmpty,
+      emptyBody: fF + ' open slots with Dr. Farhana and ' + fI + ' with Dr. Imran. Pet parents book them in the Pawly app.',
+      isClosed: isClosed && !isLoading,
+      showGrid: showGrid,
+      ncols: cols.length,
+      cols: cols,
+      hours: hours,
+      gridH: ((END - START) / 60) * H + 'px',
+      hourPx: H + 'px',
+      sheetOpen: !!b,
+      closeSheet: () => this.setState({ sel: null }),
+      sel: b ? {
+        pet: b.pet,
+        species: b.species,
+        aria: b.pet + ', ' + b.start + ' booking',
+        photo: !!b.photo,
+        noPhoto: !b.photo,
+        initial: b.pet.slice(0, 1),
+        avBg: b.avBg || '#E8ECE4',
+        allergy: b.allergy || '',
+        when: dayLabel + ' · ' + b.start + '–' + fromMin(toMin(b.start) + b.dur),
+        vet: VETS[b.vet].full,
+        room: b.extra || b.room,
+        reason: b.reason,
+        owner: b.owner,
+        phone: b.phone || '',
+        pay: b.pay,
+        record: !!b.record
+      } : {},
+      checkedIn: checked,
+      checkLabel: checked ? 'Checked in' : 'Check in',
+      checkBg: checked ? '#DBE8DF' : '#10261F',
+      checkFg: checked ? '#2F5A47' : '#FFFFFF',
+      toggleCheckIn: () => this.setState({ checked: !checked })
+    };
+  }
+}
+</script>
+</body>
+</html>

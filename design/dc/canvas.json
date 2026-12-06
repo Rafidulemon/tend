@@ -404,6 +404,186 @@
       "title": "43 Membership",
       "is_interactive": true,
       "radius": 44
+    },
+    "VetSignUp.dc.html": {
+      "x": 0,
+      "y": 8708,
+      "w": 390,
+      "h": 844,
+      "title": "44 Vet · join",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetCredentials.dc.html": {
+      "x": 470,
+      "y": 8708,
+      "w": 390,
+      "h": 844,
+      "title": "45 Vet · registration",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetVerify.dc.html": {
+      "x": 940,
+      "y": 8708,
+      "w": 390,
+      "h": 844,
+      "title": "46 Vet · verification",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetHome.dc.html": {
+      "x": 0,
+      "y": 9952,
+      "w": 390,
+      "h": 844,
+      "title": "47 Vet · today",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetRequest.dc.html": {
+      "x": 470,
+      "y": 9952,
+      "w": 390,
+      "h": 844,
+      "title": "48 Vet · booking request",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetInbox.dc.html": {
+      "x": 940,
+      "y": 9952,
+      "w": 390,
+      "h": 844,
+      "title": "53 Vet · consult inbox",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetConsult.dc.html": {
+      "x": 0,
+      "y": 11196,
+      "w": 390,
+      "h": 844,
+      "title": "54 Vet · live consult",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetPrescription.dc.html": {
+      "x": 470,
+      "y": 11196,
+      "w": 390,
+      "h": 844,
+      "title": "55 Vet · prescription",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetFollowUp.dc.html": {
+      "x": 940,
+      "y": 11196,
+      "w": 390,
+      "h": 844,
+      "title": "56 Vet · follow-up",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetPatients.dc.html": {
+      "x": 0,
+      "y": 12440,
+      "w": 390,
+      "h": 844,
+      "title": "49 Vet · patients",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetPatient.dc.html": {
+      "x": 470,
+      "y": 12440,
+      "w": 390,
+      "h": 844,
+      "title": "50 Vet · patient record",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetSchedule.dc.html": {
+      "x": 940,
+      "y": 12440,
+      "w": 390,
+      "h": 844,
+      "title": "51 Vet · schedule",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetHours.dc.html": {
+      "x": 1410,
+      "y": 12440,
+      "w": 390,
+      "h": 844,
+      "title": "52 Vet · edit hours",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetEarnings.dc.html": {
+      "x": 0,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "57 Vet · earnings",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetReviews.dc.html": {
+      "x": 470,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "58 Vet · reviews",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetProfileEdit.dc.html": {
+      "x": 940,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "60 Vet · edit profile",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetPublicProfile.dc.html": {
+      "x": 1410,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "61 Vet · public profile",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetClinic.dc.html": {
+      "x": 1880,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "62 Vet · clinic team",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetClinicCalendar.dc.html": {
+      "x": 2350,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "63 Vet · clinic calendar",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "VetAccount.dc.html": {
+      "x": 2820,
+      "y": 13684,
+      "w": 390,
+      "h": 844,
+      "title": "59 Vet · account",
+      "is_interactive": true,
+      "radius": 44
     }
   },
   "order": [
@@ -450,7 +630,27 @@
     "OrderTracking.dc.html",
     "Profile.dc.html",
     "NotificationSettings.dc.html",
-    "Membership.dc.html"
+    "Membership.dc.html",
+    "VetSignUp.dc.html",
+    "VetCredentials.dc.html",
+    "VetVerify.dc.html",
+    "VetHome.dc.html",
+    "VetRequest.dc.html",
+    "VetInbox.dc.html",
+    "VetConsult.dc.html",
+    "VetPrescription.dc.html",
+    "VetFollowUp.dc.html",
+    "VetPatients.dc.html",
+    "VetPatient.dc.html",
+    "VetSchedule.dc.html",
+    "VetHours.dc.html",
+    "VetEarnings.dc.html",
+    "VetReviews.dc.html",
+    "VetProfileEdit.dc.html",
+    "VetPublicProfile.dc.html",
+    "VetClinic.dc.html",
+    "VetClinicCalendar.dc.html",
+    "VetAccount.dc.html"
   ],
   "notes": {
     "t1": {
@@ -501,6 +701,41 @@
       "text": "Account & membership",
       "kind": "title1",
       "maxW": 1330
+    },
+    "t8": {
+      "x": 0,
+      "y": 8408,
+      "text": "Vet · join and verify",
+      "kind": "title1",
+      "maxW": 1330
+    },
+    "t9": {
+      "x": 0,
+      "y": 9652,
+      "text": "Vet · today and bookings",
+      "kind": "title1",
+      "maxW": 1330
+    },
+    "t10": {
+      "x": 0,
+      "y": 10896,
+      "text": "Vet · consult and prescription",
+      "kind": "title1",
+      "maxW": 1330
+    },
+    "t11": {
+      "x": 0,
+      "y": 12140,
+      "text": "Vet · patients and schedule",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t12": {
+      "x": 0,
+      "y": 13384,
+      "text": "Vet · earnings, profile and clinic",
+      "kind": "title1",
+      "maxW": 3210
     }
   },
   "designSystems": []

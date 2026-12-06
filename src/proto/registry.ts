@@ -11,7 +11,15 @@ export type ScreenMeta = {
   tryThis: string[];
 };
 
-export type Flow = { id: string; title: string; blurb: string; screens: string[] };
+/** Which phone app a flow belongs to: the Pawly pet-parent app (KAN-96) or the Pawly Vet app (KAN-97). */
+export type App = 'parent' | 'vet';
+
+export type Flow = { id: string; title: string; blurb: string; screens: string[]; app?: App };
+
+export const APPS: Record<App, { title: string; blurb: string }> = {
+  parent: { title: 'Pawly', blurb: 'The pet-parent app for iOS and Android.' },
+  vet: { title: 'Pawly Vet', blurb: 'The separate app for BVC-verified vets and clinic staff.' },
+};
 
 export type TourStep = { screen: string; title: string; caption: string };
 
@@ -75,6 +83,27 @@ export const SCREEN_LIST: ScreenMeta[] = [
   S('Profile', 'Profile', 'dark', 'Household, pets, the Pet Plus trial, payment methods, region and currency.', ['Open Notifications or Membership']),
   S('NotificationSettings', 'Notification settings', 'dark', 'Fine-grained notifications with quiet hours.', ['Flip switches and channels']),
   S('Membership', 'Membership', 'light', 'Free or Pet Plus after the trial ends Sun 13 Dec — ৳499 a month or ৳4,990 a year.', ['Switch Monthly / Yearly', 'Pick Free or Pet Plus — the button and fine print follow']),
+  // Pawly Vet app (KAN-97)
+  S('VetSignUp', 'Vet · join', 'dark', 'Join Pawly Vet: name as on the BVC certificate, +880 mobile verified with an SMS code, and the email for statements.', ['Tap “Send code” — the code fills in and Continue unlocks', '“Continue” goes to your registration']),
+  S('VetCredentials', 'Vet · registration', 'dark', 'BVC number, qualification and speciality, then five documents with their upload status: BVC certificate, DVM degree, NID front and back, and a selfie with the NID.', ['Tap “Take selfie” to watch it upload', '“Submit for review”']),
+  S('VetVerify', 'Vet · verification', 'dark', 'Where the review stands. While it runs she can set fees, chambers and hours; her profile goes live on approval.', ['Read the checklist', 'Tap “Refresh status” for the approval', '“Set up your profile”']),
+  S('VetHome', 'Vet · today', 'dark', 'Today at a glance: the consult starting now, new booking requests with a reply timer, today’s timeline, earnings and rating.', ['“Open room” for the 18:40 chat', '“Review request”', 'Tap the earnings card']),
+  S('VetRequest', 'Vet · booking request', 'dark', 'Nusrat’s clinic-visit request for Mishti with the allergy, passport and what she earns after commission: accept, decline with a reason, or propose another time.', ['“Decline” opens the reasons', '“Propose another time”', '“Accept”']),
+  S('VetPatients', 'Vet · patients', 'dark', 'Every pet she has seen, searchable, with what is due next.', ['Search a name or “985 112”', 'Tap “Follow-up due”', 'Open Mishti']),
+  S('VetPatient', 'Vet · patient record', 'dark', 'The patient record, readable mid-consult: allergy, weight, vaccines, history and the last 7 days of logs.', ['Switch tabs', 'The allergy band never scrolls away', '“Prescribe” opens the prescription', '“Live chat” goes back to the consult']),
+  S('VetSchedule', 'Vet · schedule', 'dark', 'Chamber and chat hours by week, leave days and her Cal.com link.', ['Read the week: booked slots are filled', '“Add block” opens the block editor', 'Open the chat block']),
+  S('VetHours', 'Vet · edit hours', 'dark', 'One availability block: type, days, times, slot length and weekly repeat, with a live overlap check.', ['Switch to Chamber: the location appears', 'Set Start to 12:30 to see the overlap', '“Save block”']),
+  S('VetInbox', 'Vet · consult inbox', 'dark', 'The 18:40 chat with Mishti now, booking requests with reply-by times, upcoming consults, follow-ups not booked and today’s past consults.', ['Open the 18:40 consult room', 'Filter to Requests or Follow-ups', '“Remind now” on Bella’s re-check']),
+  S('VetConsult', 'Vet · live consult', 'dark', 'The live chat from the vet’s side, with the patient record pinned and quick actions to prescribe or offer video.', ['Tap the allergy strip for the record', '“Offer video” or Withdraw', 'Templates insert text', '“End” goes to the prescription']),
+  S('VetPrescription', 'Vet · prescription', 'dark', 'The digital prescription: diagnosis, medicine from the list with an allergy check, dose and advice, signed with her BVC number.', ['Preview PDF', '“Send to Nusrat”', 'Error state: “Switch” to the fish flavour']),
+  S('VetFollowUp', 'Vet · follow-up', 'dark', 'Suggest or book the re-check, choose the fee and schedule a check-in message.', ['Pick when, how and a time', 'Turn on “Book it for her”', '“Send suggestion”']),
+  S('VetEarnings', 'Vet · earnings', 'dark', 'Available and pending money, the next Sunday payout to bKash ••482, November by week, every consult with its 15% commission, payout history and monthly statements.', ['“Request payout” opens the confirmation', 'Download the October statement', 'In the Error state, tap “Fix payout account”']),
+  S('VetReviews', 'Vet · reviews', 'dark', 'Her ★ 4.9 across 312 reviews, what pet parents praise, and recent reviews she can answer publicly or report.', ['Filter by stars', '“Reply publicly” on Nusrat’s review', 'The flag reports a review']),
+  S('VetAccount', 'Vet · account', 'dark', 'The Me tab: her verified card, plan and billing (prices to be set), payout account, reviews, clinic, consult settings, notifications, help and sign out.', ['Turn on auto-accept — the reply window greys out', 'Open Earnings or Reviews', 'Sign out asks first']),
+  S('VetProfileEdit', 'Vet · edit profile', 'dark', 'Photo, locked BVC badge, fees checked live (৳300–৳5,000), chambers with a draggable map pin, speciality, experience, languages, about and Cal.com link.', ['Drag the map pin', 'Type 12000 as the clinic fee', '“Save changes”', 'The eye button opens the preview']),
+  S('VetPublicProfile', 'Vet · public profile', 'light', 'Her profile exactly as pet parents see it, marked as a preview.', ['Switch Chat / Clinic — the times change', 'Tap Continue — booking is off in preview', '“Edit profile”']),
+  S('VetClinic', 'Vet · clinic team', 'dark', 'Pawly Partner Clinic: vets and staff, what each role can see, and inviting someone new.', ['Invite staff — enter a number and pick a role', 'Read what each role can see', 'Open the clinic calendar']),
+  S('VetClinicCalendar', 'Vet · clinic calendar', 'dark', 'The clinic’s day across vets: bookings, rooms and gaps.', ['Tap Mishti’s 10:30 booking', 'Filter to one vet', 'Switch the day (Friday is closed)']),
 ];
 
 export const SCREENS: Record<string, ScreenMeta> = Object.fromEntries(SCREEN_LIST.map((m) => [m.name, m]));
@@ -88,9 +117,15 @@ export const FLOWS: Flow[] = [
   { id: 'vet', title: 'Sense AI & vet care', blurb: 'AI guidance that explains itself, then real vets — booked at the clinic or in a live chat that can switch to video.', screens: ['Sense', 'SenseChat', 'Vets', 'VetsMap', 'VetProfile', 'BookingPay', 'Booked', 'WaitingRoom', 'Live', 'LiveVideo', 'ConsultSummary', 'ConsultReview'] },
   { id: 'shop', title: 'Shop', blurb: 'Food, medicine and accessories that fit the pet — paid with bKash, Nagad, card or cash.', screens: ['Shop', 'Category', 'Product', 'Cart', 'Checkout', 'OrderTracking'] },
   { id: 'account', title: 'Account & membership', blurb: 'Household, settings and Pet Plus, the membership that unlocks vets and Sense.', screens: ['Profile', 'NotificationSettings', 'Membership'] },
+  { id: 'vet-join', app: 'vet', title: 'Vet · join and verify', blurb: 'Sign up with a phone code, add the BVC registration and documents, and follow the review.', screens: ['VetSignUp', 'VetCredentials', 'VetVerify'] },
+  { id: 'vet-day', app: 'vet', title: 'Vet · today and bookings', blurb: 'The day at a glance, new booking requests and the consult inbox.', screens: ['VetHome', 'VetRequest', 'VetInbox'] },
+  { id: 'vet-consult', app: 'vet', title: 'Vet · consult and prescription', blurb: 'The live chat with the record pinned, the digital prescription and the follow-up.', screens: ['VetConsult', 'VetPrescription', 'VetFollowUp'] },
+  { id: 'vet-patients', app: 'vet', title: 'Vet · patients and schedule', blurb: 'Patients and their records, chamber and chat hours, and leave.', screens: ['VetPatients', 'VetPatient', 'VetSchedule', 'VetHours'] },
+  { id: 'vet-business', app: 'vet', title: 'Vet · earnings, profile and clinic', blurb: 'Earnings and payouts, reviews, the public profile, the clinic team and calendar, and the account.', screens: ['VetEarnings', 'VetReviews', 'VetProfileEdit', 'VetPublicProfile', 'VetClinic', 'VetClinicCalendar', 'VetAccount'] },
 ];
 
 export const flowOf = (name: string) => FLOWS.find((f) => f.screens.includes(name));
+export const appOf = (name: string): App => flowOf(name)?.app ?? 'parent';
 
 export const TOUR: TourStep[] = [
   { screen: 'Welcome', title: 'Meet Nusrat', caption: 'Nusrat lives in Dhanmondi with Mishti the cat, Lalu the beagle and Tia the budgie. Pawly opens with one welcome screen.' },

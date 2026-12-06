@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — prescription</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,textarea{font:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:#5E6D66}
+input:disabled,textarea:disabled{opacity:.6}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;padding:2px 16px 10px;border-bottom:1px solid #DCE2D7">
+    <div style="display:flex;align-items:center;gap:12px;height:46px">
+      <a href="VetConsult.dc.html" aria-label="Back to the consult" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:28px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Prescription</h1>
+      <a href="VetConsult.dc.html" aria-label="Consult still live, 13:40 of 20 minutes. Back to the chat" class="m" style="flex:none;height:44px;padding:0 14px 0 12px;border-radius:22px;background:#10261F;color:#FFFFFF;font-size:12.5px;display:flex;align-items:center;gap:7px"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#E8664A"></span>13:40</a>
+    </div>
+
+    <div style="margin-top:10px;border-radius:22px;overflow:hidden;background:#FFFFFF">
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 12px">
+        <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">
+        <span style="flex:1;min-width:0">
+          <span style="display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mishti <span style="font-weight:400;color:#4F5E57">· for Nusrat Jahan</span></span>
+          <span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">British Shorthair, female · 3 yrs 8 mo · <span class="m">4.6 kg</span></span>
+        </span>
+      </div>
+      <div role="note" aria-label="Allergy on record: chicken protein" style="background:#C2441F;color:#FFFFFF;padding:9px 14px;display:flex;align-items:center;gap:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span class="m" style="flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase">Allergy</span>
+        <span style="min-width:0;font-size:18px;line-height:1.15;font-weight:700">Chicken protein</span>
+      </div>
+    </div>
+  </header>
+
+  <div data-scroll aria-busy="{{ isLoading }}" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <p class="m" style="margin:14px 4px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.08em;color:#4F5E57"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-RX-2811-0042 · VERSION 1</span><span style="flex:none;color:{{ savedColor }}">{{ savedLabel }}</span></p>
+
+  <p class="m" style="margin:16px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Start from a template</p>
+  <div data-scroll role="radiogroup" aria-label="Templates" style="margin:0 -16px;padding:0 16px;display:flex;gap:6px;overflow-x:auto">
+    <button role="radio" aria-checked="{{ filled }}" disabled="{{ isLoading }}" style="flex:none;height:44px;padding:0 15px 0 12px;border-radius:22px;background:{{ tplBg }};color:{{ tplFg }};font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap"><sc-if value="{{ filled }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>Feline gingivitis — mild</button>
+    <button role="radio" aria-checked="false" disabled="{{ isLoading }}" style="flex:none;height:44px;padding:0 15px;border-radius:22px;background:#FFFFFF;font-size:13.5px;font-weight:500;white-space:nowrap">After dental scaling</button>
+    <button role="radio" aria-checked="false" disabled="{{ isLoading }}" style="flex:none;height:44px;padding:0 15px;border-radius:22px;background:#FFFFFF;font-size:13.5px;font-weight:500;white-space:nowrap">Flea and tick — cat</button>
+    <button role="radio" aria-checked="false" disabled="{{ isLoading }}" style="flex:none;height:44px;padding:0 15px;border-radius:22px;background:#FFFFFF;font-size:13.5px;font-weight:500;white-space:nowrap">Blank</button>
+  </div>
+
+  <label for="rx-dx" class="m" style="display:block;margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Diagnosis</label>
+  <sc-if value="{{ filled }}">
+    <input id="rx-dx" type="text" value="Early gingivitis — upper gums" disabled="{{ isLoading }}" style="width:100%;height:56px;box-sizing:border-box;border:0;outline:0;border-radius:18px;background:#FFFFFF;padding:0 16px;font-size:17px;font-weight:600">
+  </sc-if>
+  <sc-if value="{{ isEmpty }}">
+    <input id="rx-dx" type="text" placeholder="e.g. Early gingivitis — upper gums" style="width:100%;height:56px;box-sizing:border-box;border:0;outline:0;border-radius:18px;background:#FFFFFF;padding:0 16px;font-size:17px;font-weight:600">
+  </sc-if>
+
+  <p class="m" style="margin:18px 4px 8px;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57"><span>Medicine · Pawly list</span><sc-if value="{{ filled }}"><span style="letter-spacing:.06em">1 of up to 10</span></sc-if></p>
+
+  <sc-if value="{{ isEmpty }}">
+    <div style="background:#FFFFFF;border-radius:24px;padding:14px">
+      <label style="height:50px;border-radius:25px;background:#E8ECE4;display:flex;align-items:center;gap:10px;padding:0 16px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input type="text" aria-label="Search the Pawly medicine list" placeholder="Search by brand or generic name" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px">
+      </label>
+      <p style="margin:10px 4px 0;font-size:13px;line-height:1.4;color:#4F5E57">Or pick a template above. Every medicine is checked against Mishti’s chicken allergy before it’s added.</p>
+      <p class="m" style="margin:12px 4px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Your recent picks</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button style="min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:13.5px;font-weight:500;text-align:left">Enzymatic Dental Gel 70 g</button>
+        <button style="min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:13.5px;font-weight:500;text-align:left">Chlorhexidine Oral Gel 0.12%</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ filled }}">
+  <section aria-label="Medicine 1" style="background:#FFFFFF;border-radius:24px;padding:16px;box-shadow:{{ medRing }}">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <img src="/_blob/87999754119adae0ce868335f0477896" alt="" style="width:56px;height:56px;flex:none;border-radius:14px;object-fit:cover;object-position:50% 55%;display:block">
+      <span style="flex:1;min-width:0">
+        <span class="d" style="display:block;font-size:23px;line-height:1.08;font-weight:700;letter-spacing:-.025em">Enzymatic Dental Gel 70 g</span>
+        <span style="display:block;margin-top:4px;font-size:13.5px;color:{{ medSubColor }};font-weight:{{ medSubWeight }}">{{ medSub }}</span>
+      </span>
+      <button aria-label="Change medicine" disabled="{{ isLoading }}" style="width:44px;height:44px;flex:none;margin:-6px -6px 0 0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"></path></svg></button>
+    </div>
+
+    <sc-if value="{{ checkOk }}">
+      <div role="status" style="margin-top:12px;border-radius:16px;background:#DBE8DF;padding:11px 12px;display:flex;align-items:flex-start;gap:10px">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600;color:#2F5A47">Allergy check passed · chicken-free</span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#10261F">No match with chicken protein. No current medicines to interact with.</span></span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ checkBad }}">
+      <div role="alert" style="margin-top:12px;border-radius:16px;background:#F8E1D8;padding:12px">
+        <span style="display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#B23D1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>Allergy match: chicken protein</span>
+        <p style="margin:6px 0 0;font-size:13.5px;line-height:1.42">The poultry flavour contains chicken digest. Mishti’s record lists a chicken protein allergy.</p>
+        <div style="margin-top:10px;background:#FFFFFF;border-radius:14px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Fish flavour</span><span style="display:block;font-size:12.5px;color:#4F5E57">Same enzymes, no poultry</span></span>
+          <button onClick="{{ switchSafe }}" style="flex:none;height:44px;padding:0 18px;border-radius:22px;background:#F3B33D;font-size:14px;font-weight:600">Switch</button>
+        </div>
+        <sc-if value="{{ anywayClosed }}">
+          <button onClick="{{ openAnyway }}" style="margin-top:4px;min-height:44px;padding:0 2px;font-size:13.5px;font-weight:600;color:#B23D1B;text-decoration:underline;text-underline-offset:2px">Prescribe anyway…</button>
+        </sc-if>
+        <sc-if value="{{ anywayOpen }}">
+          <label for="rx-reason" style="display:block;margin-top:12px;font-size:13px;font-weight:600">Reason to prescribe anyway <span style="font-weight:400;color:#4F5E57">(required)</span></label>
+          <textarea id="rx-reason" rows="2" class="{{ reasonCls }}" onInput="{{ onReason }}" placeholder="Printed on the PDF and logged" style="margin-top:6px;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;display:block;border-radius:14px;background:#FFFFFF;padding:10px 12px;font-size:14px;line-height:1.4"></textarea>
+          <sc-if value="{{ reasonMissing }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Add a reason to send with the poultry flavour.</p></sc-if>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <div style="margin-top:14px;border-top:1px solid #E3E8DF">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;padding:12px 0 12px;border-bottom:1px solid #E3E8DF">
+        <span style="min-width:0">
+          <span class="m" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Dose</span>
+          <span class="d" style="display:block;margin-top:3px;font-size:27px;line-height:1.05;font-weight:700;letter-spacing:-.025em">Pea-sized</span>
+          <span style="display:block;margin-top:3px;font-size:13.5px;color:#4F5E57">About 0.5 cm, on the upper gums</span>
+        </span>
+        <button aria-label="Edit dose" disabled="{{ isLoading }}" style="width:44px;height:44px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"></path><path d="M13.5 7.3l3.2 3.2"></path></svg></button>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #E3E8DF">
+        <span style="min-width:0">
+          <span class="m" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">When</span>
+          <span class="d" style="display:block;margin-top:3px;font-size:27px;line-height:1.05;font-weight:700;letter-spacing:-.025em">Nightly · <span class="m" style="font-size:25px;font-weight:500;letter-spacing:-.02em">21:00</span></span>
+          <span style="display:block;margin-top:3px;font-size:13.5px;color:#4F5E57">Once a day, after dinner</span>
+        </span>
+        <button aria-label="Edit frequency and time" disabled="{{ isLoading }}" style="width:44px;height:44px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"></path><path d="M13.5 7.3l3.2 3.2"></path></svg></button>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;padding:12px 0">
+        <span style="min-width:0">
+          <span class="m" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">For</span>
+          <span class="d" style="display:block;margin-top:3px;font-size:27px;line-height:1.05;font-weight:700;letter-spacing:-.025em">4 weeks</span>
+          <span style="display:block;margin-top:3px;font-size:13.5px;color:#4F5E57">Sat 28 Nov – <b style="font-weight:600;color:#10261F">Sat 26 Dec</b></span>
+        </span>
+        <button aria-label="Edit duration" disabled="{{ isLoading }}" style="width:44px;height:44px;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"></path><path d="M13.5 7.3l3.2 3.2"></path></svg></button>
+      </div>
+    </div>
+
+    <button role="switch" aria-checked="{{ routine.on }}" onClick="{{ routine.toggle }}" disabled="{{ isLoading }}" style="margin-top:4px;width:100%;min-height:60px;box-sizing:border-box;background:#E8ECE4;border-radius:18px;padding:10px 12px 10px 14px;display:flex;align-items:center;gap:12px;text-align:left">
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:14.5px;font-weight:600">Suggest for Mishti’s routine</span>
+        <span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57;margin-top:2px">{{ routine.sub }}</span>
+      </span>
+      <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ routine.bg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ routine.x }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+    </button>
+  </section>
+
+  <button disabled="{{ isLoading }}" style="margin-top:8px;width:100%;height:50px;box-sizing:border-box;border-radius:25px;border:1.5px dashed #B7C2B4;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;color:#10261F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add another medicine</button>
+  </sc-if>
+
+  <label for="rx-advice" class="m" style="display:block;margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Advice for Nusrat</label>
+  <sc-if value="{{ filled }}">
+    <textarea id="rx-advice" rows="5" disabled="{{ isLoading }}" value="Lift her lip and rub the gel along the upper gum line after dinner. No food or water for 30 min after. Soft food on days she’s slow with dry food. Message me if her gums bleed or she stops eating." style="width:100%;box-sizing:border-box;border:0;outline:0;resize:none;display:block;border-radius:20px;background:#FFFFFF;padding:14px 16px;font-size:15px;line-height:1.45"></textarea>
+  </sc-if>
+  <sc-if value="{{ isEmpty }}">
+    <textarea id="rx-advice" rows="4" placeholder="How to give it, what to watch for, when to message you" style="width:100%;box-sizing:border-box;border:0;outline:0;resize:none;display:block;border-radius:20px;background:#FFFFFF;padding:14px 16px;font-size:15px;line-height:1.45"></textarea>
+  </sc-if>
+  <p style="margin:6px 4px 0;font-size:12.5px;color:#4F5E57">Printed on the PDF and shown in Nusrat’s app.</p>
+
+  <p class="m" style="margin:18px 4px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Signed by</p>
+  <section style="background:#FFFFFF;border-radius:22px;padding:14px 16px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+      <svg width="148" height="46" viewBox="0 0 148 46" fill="none" stroke="#10261F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Saved signature of Dr. Farhana Rahman" style="flex:none;opacity:{{ sigOpacity }}"><path d="M6 32c6-14 10-24 14-24s-2 22-6 26c8-8 14-12 18-10s-2 8 2 8 8-10 12-10-1 9 3 9 6-7 10-7 2 6 5 6c4 0 7-9 11-9s1 8 5 8 9-11 14-14"></path><path d="M60 38c20-3 46-4 80-2"></path></svg>
+      <span class="m" style="flex:none;height:26px;padding:0 9px;border-radius:13px;background:#DBE8DF;color:#2F5A47;font-size:11px;display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>BVC-04217</span>
+    </div>
+    <p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #E3E8DF;font-size:15px;font-weight:600">Dr. Farhana Rahman, DVM</p>
+    <p style="margin:2px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Feline medicine · Pawly Partner Clinic, Road 27, Dhanmondi</p>
+    <button role="switch" aria-checked="{{ sign.on }}" onClick="{{ sign.toggle }}" disabled="{{ isLoading }}" style="margin-top:10px;width:100%;min-height:52px;box-sizing:border-box;background:#E8ECE4;border-radius:16px;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:12px;text-align:left">
+      <span style="flex:1;min-width:0;font-size:14px;font-weight:600">Sign with my saved signature</span>
+      <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ sign.bg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ sign.x }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+    </button>
+    <p style="margin:8px 2px 0;font-size:12px;line-height:1.4;color:#4F5E57">Dated and locked when you send. A later change makes version 2; Nusrat sees both.</p>
+  </section>
+  </div>
+
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:10px 16px max(12px, var(--safe-bottom, 34px));border-top:1px solid #DCE2D7">
+    <sc-if value="{{ hasHint }}">
+      <p role="status" style="margin:0 0 8px;text-align:center;font-size:12.5px;line-height:1.35;color:{{ hintColor }}">{{ hint }}</p>
+    </sc-if>
+    <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px">
+      <button onClick="{{ openPreview }}" disabled="{{ noPreview }}" style="height:56px;padding:0 16px;border-radius:28px;box-shadow:{{ pvRing }};background:{{ pvBg }};color:{{ pvFg }};font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>Preview PDF</button>
+      <sc-if value="{{ canSend }}">
+        <a href="VetFollowUp.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:600;white-space:nowrap">{{ sendLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </sc-if>
+      <sc-if value="{{ cantSend }}">
+        <span aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ sendLabel }}</span>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ showToast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, var(--safe-bottom, 34px)) + 76px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Switched to fish flavour · allergy check passed</div>
+  </sc-if>
+
+  <sc-if value="{{ previewOpen }}">
+  <div role="dialog" aria-modal="true" aria-labelledby="pv-title" style="position:absolute;inset:0;z-index:20;background:#0B1A15;color:#F1F4EE;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+    <div style="flex:none;display:flex;align-items:center;gap:12px;padding:2px 16px 10px">
+      <button onClick="{{ closePreview }}" aria-label="Close preview" style="width:44px;height:44px;flex:none;border-radius:50%;background:#1D3B30;color:#F1F4EE;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <span style="flex:1;min-width:0"><span id="pv-title" style="display:block;font-size:15.5px;font-weight:600">Preview</span><span class="m" style="display:block;font-size:11px;color:#A9BDB3">Exactly what Nusrat receives · page 1 of 1</span></span>
+      <span class="m" style="flex:none;height:22px;padding:0 7px;border-radius:6px;background:#C2441F;color:#FFFFFF;font-size:10px;letter-spacing:.08em;display:flex;align-items:center">PDF</span>
+    </div>
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 16px">
+      <article aria-label="Prescription PDF" style="background:#FFFFFF;color:#10261F;border-radius:10px;padding:18px 16px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <img src="/_blob/180b32e0b5bada090ec0c557bd1e85a3" alt="Pawly" style="height:24px;width:auto;display:block">
+          <span class="m" style="text-align:right;font-size:9.5px;line-height:1.5;color:#4F5E57">PWL-RX-2811-0042 · v1<br>Sat 28 Nov 2026</span>
+        </div>
+        <p class="m" style="margin:14px 0 0;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Veterinary prescription</p>
+        <p style="margin:4px 0 0;font-size:14px;font-weight:600">Dr. Farhana Rahman, DVM</p>
+        <p style="margin:1px 0 0;font-size:11.5px;line-height:1.45;color:#4F5E57">BVC-04217 · Feline medicine<br>Pawly Partner Clinic, Road 27, Dhanmondi · +880 1819-447120</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #E3E8DF;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;font-size:11.5px;line-height:1.4">
+          <span style="color:#4F5E57">Patient</span><span>Mishti · cat · British Shorthair, female · 3 yrs 8 mo · 4.6 kg</span>
+          <span style="color:#4F5E57">Owner</span><span>Nusrat Jahan · Dhanmondi, Dhaka</span>
+          <span style="color:#4F5E57">Allergy</span><span style="color:#B23D1B;font-weight:600">Chicken protein</span>
+          <span style="color:#4F5E57">Diagnosis</span><span>Early gingivitis — upper gums</span>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:#F4F6F1">
+          <p class="m" style="margin:0;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Rx</p>
+          <p style="margin:4px 0 0;font-size:13px;font-weight:600">1. Enzymatic Dental Gel 70 g — {{ pvFlavour }}</p>
+          <p style="margin:2px 0 0;font-size:11.5px;line-height:1.45">Pea-sized amount on the upper gums, once a day at 21:00, for 4 weeks (Sat 28 Nov – Sat 26 Dec).</p>
+        </div>
+        <p style="margin:10px 0 0;font-size:11.5px;line-height:1.45"><b style="font-weight:600">Advice.</b> Lift her lip and rub the gel along the upper gum line after dinner. No food or water for 30 min after. Soft food on days she’s slow with dry food. Message me if her gums bleed or she stops eating.</p>
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+          <span style="min-width:0">
+            <svg width="110" height="34" viewBox="0 0 148 46" fill="none" stroke="#10261F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M6 32c6-14 10-24 14-24s-2 22-6 26c8-8 14-12 18-10s-2 8 2 8 8-10 12-10-1 9 3 9 6-7 10-7 2 6 5 6c4 0 7-9 11-9s1 8 5 8 9-11 14-14"></path></svg>
+            <span style="display:block;font-size:11px;font-weight:600;margin-top:2px">Dr. Farhana Rahman · BVC-04217</span>
+            <span class="m" style="display:block;font-size:9.5px;color:#4F5E57;margin-top:1px">Signed and dated when sent</span>
+          </span>
+          <span style="flex:none;text-align:center">
+            <svg width="52" height="52" viewBox="0 0 21 21" role="img" aria-label="Verification QR code" style="display:block" fill="#10261F"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"></path><path d="M8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 3h1v3h-1zM8 6h1v2H8zM10 6h1v1h-1zM0 8h2v1H0zM3 8h3v1H3zM7 9h3v1H7zM11 8h2v2h-2zM14 8h1v2h-1zM16 8h3v1h-3zM20 9h1v3h-1zM1 10h2v2H1zM4 10h1v3H4zM8 11h2v2H8zM12 11h3v1h-3zM17 10h2v2h-2zM6 12h1v2H6zM10 13h3v1h-3zM15 13h2v2h-2zM18 13h2v1h-2zM8 15h2v1H8zM11 15h1v3h-1zM13 16h3v1h-3zM17 16h1v2h-1zM19 17h2v1h-2zM8 18h2v3H8zM13 18h2v2h-2zM16 19h3v2h-3zM12 20h1v1h-1z"></path></svg>
+            <span class="m" style="display:block;font-size:8.5px;color:#4F5E57;margin-top:3px">Scan to verify</span>
+          </span>
+        </div>
+      </article>
+    </div>
+    <div style="flex:none;box-sizing:border-box;padding:10px 16px max(12px, var(--safe-bottom, 34px));display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px">
+      <button onClick="{{ closePreview }}" style="height:56px;padding:0 22px;border-radius:28px;box-shadow:inset 0 0 0 1.5px #3A584C;color:#F1F4EE;font-size:15px;font-weight:600">Edit</button>
+      <sc-if value="{{ canSend }}">
+        <a href="VetFollowUp.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:600;white-space:nowrap">{{ sendLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </sc-if>
+      <sc-if value="{{ cantSend }}">
+        <span aria-disabled="true" style="height:56px;border-radius:28px;background:#1D3B30;color:#7F978B;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden">{{ sendLabel }}</span>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97 (built like KAN-96): every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // Empty = the untouched form; loading = signing and sending; error = the allergy check flags a poultry-flavoured gel.
+    const variant = (this.props && this.props.variant) || 'default';
+    const loading = variant === 'loading';
+    const empty = variant === 'empty';
+    const err = variant === 'error';
+    const filled = !empty;
+    const switched = err && !!st.switched;
+    const hit = err && !switched;
+    const anyway = hit && !!st.anyway;
+    const reasonOk = (st.reason || '').trim().length >= 4;
+    const canSend = filled && !loading && (!hit || (anyway && reasonOk));
+    const sw = (key, onSub, offSub) => {
+      const on = st[key] === undefined ? filled : !!st[key];
+      return {
+        on: on,
+        sub: on ? onSub : offSub,
+        bg: on ? '#2F5A47' : '#C9D2C5',
+        x: on ? '23px' : '3px',
+        toggle: () => this.setState({ [key]: !on })
+      };
+    };
+    let hint = '';
+    if (empty) hint = 'Add a diagnosis and a medicine to send.';
+    else if (loading) hint = 'Creating the signed PDF and posting it in the chat…';
+    else if (hit && !anyway) hint = 'Switch to the fish flavour, or give a reason, to send.';
+    else if (hit && !reasonOk) hint = 'Add a reason to send with the poultry flavour.';
+    return {
+      isLoading: loading,
+      isEmpty: empty,
+      isError: err,
+      filled: filled,
+      savedLabel: empty ? 'New · not saved yet' : loading ? 'Sending…' : 'Draft saved 18:53',
+      savedColor: empty ? '#4F5E57' : '#2F5A47',
+      tplBg: filled ? '#10261F' : '#FFFFFF',
+      tplFg: filled ? '#FFFFFF' : '#10261F',
+      medRing: hit ? 'inset 0 0 0 2px #C2441F' : 'none',
+      medSub: hit ? 'Oral gel · poultry flavour' : 'Oral gel · fish flavour · no poultry',
+      medSubColor: hit ? '#B23D1B' : '#4F5E57',
+      medSubWeight: hit ? 600 : 400,
+      checkOk: filled && !hit,
+      checkBad: hit,
+      anywayClosed: hit && !anyway,
+      anywayOpen: anyway,
+      openAnyway: () => this.setState({ anyway: true }),
+      onReason: (e) => this.setState({ reason: e && e.target ? e.target.value : '' }),
+      reasonCls: anyway && !reasonOk ? 'pw-field-err' : '',
+      reasonMissing: anyway && !reasonOk,
+      switchSafe: () => this.setState({ switched: true, anyway: false }),
+      showToast: switched,
+      routine: sw('routineOn', 'Dental gel · nightly 21:00 · until 26 Dec. Nusrat adds it with one tap.', 'Off · Nusrat only gets the PDF'),
+      sign: sw('signOn', '', ''),
+      sigOpacity: (st.signOn === false) ? '.25' : '1',
+      hasHint: hint !== '',
+      hint: hint,
+      hintColor: hit ? '#B23D1B' : '#4F5E57',
+      canSend: canSend,
+      cantSend: !canSend,
+      sendLabel: loading ? 'Signing and sending…' : (anyway && reasonOk) ? 'Send with reason' : 'Send to Nusrat',
+      noPreview: empty || loading,
+      pvRing: empty || loading ? 'none' : 'inset 0 0 0 1.5px #10261F',
+      pvBg: empty || loading ? '#E3E8DF' : 'transparent',
+      pvFg: empty || loading ? '#74827B' : '#10261F',
+      pvFlavour: hit ? 'poultry flavour' : 'fish flavour',
+      previewOpen: !!st.preview && !empty && !loading,
+      openPreview: () => this.setState({ preview: true }),
+      closePreview: () => this.setState({ preview: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

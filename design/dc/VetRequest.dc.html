@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking request</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:not-allowed}
+textarea{font:inherit;color:inherit}
+textarea::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="VetHome.dc.html" aria-label="Back to Home" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Booking request</h1>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading the booking request" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <div style="border-radius:22px;background:#FFFFFF;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:12px"><span class="sk-w" style="width:40px;height:40px;border-radius:50%;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:52%;height:14px"></span><span class="sk-w" style="width:76%;height:10px;margin-top:8px"></span></span></span>
+          <span class="sk-w" style="width:100%;height:6px;border-radius:3px;margin-top:12px"></span>
+        </div>
+        <div style="border-radius:24px;background:#FFFFFF;padding:14px 16px 16px">
+          <span style="display:flex;align-items:center;gap:14px"><span class="sk-w" style="width:64px;height:64px;border-radius:50%;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:40%;height:22px;border-radius:8px"></span><span class="sk-w" style="width:70%;height:10px;margin-top:10px"></span><span class="sk-w" style="width:46%;height:10px;margin-top:7px"></span></span></span>
+          <span class="sk-w" style="width:100%;height:62px;border-radius:16px;margin-top:14px"></span>
+        </div>
+        <div style="border-radius:24px;background:#FFFFFF;padding:16px">
+          <sc-for list="{{ skRows }}" as="r">
+            <span style="display:flex;justify-content:space-between;align-items:center;height:36px"><span class="sk-w" style="width:70px;height:10px"></span><span class="sk-w" style="width:{{ r }};height:12px"></span></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+      <div class="st" style="padding-top:72px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5l2.2-8h11.6l2.2 8V19H4z"></path><path d="M4 13.5h4.5a3.5 3.5 0 0 0 7 0H20"></path></svg></span>
+        <h2 class="st-t">No requests waiting</h2>
+        <p class="st-b">New bookings show up here and on Home. You have 2 hours to reply to each one — after that it’s confirmed automatically.</p>
+        <a href="VetHome.dc.html" class="st-btn">Back to Home</a>
+        <a href="VetInbox.dc.html" class="st-btn2">Open inbox</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showDetail }}">
+
+      <sc-if value="{{ isError }}">
+        <div class="pw-banner" role="alert" style="margin-top:12px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"></path></svg>
+          <span><b>Nusrat cancelled this booking at 18:37.</b> Her ৳1,200 went back to bKash and Sat 5 Dec 10:30 is open again. Nothing for you to do.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isLive }}">
+        <section aria-label="Reply deadline" style="margin-top:12px;border-radius:22px;background:#FBE7BC;padding:12px 14px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9.5 2.5h5"></path></svg></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:650">Reply within <span class="m" style="font-weight:500">1 h 15 m</span></span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">By 19:53 — if you don’t, it’s confirmed automatically.</span></span>
+          </div>
+          <div aria-hidden="true" style="margin-top:12px;height:6px;border-radius:3px;background:rgba(16,38,31,.12);overflow:hidden"><span style="display:block;width:62%;height:100%;border-radius:3px;background:#10261F"></span></div>
+          <p class="m" style="margin:6px 0 0;display:flex;justify-content:space-between;font-size:10.5px;color:#4F5E57"><span>Booked 17:53</span><span>Reply by 19:53</span></p>
+        </section>
+      </sc-if>
+
+      <section aria-label="Patient" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 6px;opacity:{{ dim }}">
+        <div style="display:flex;align-items:center;gap:14px">
+          <img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="Mishti, a grey British Shorthair" style="width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block">
+          <span style="min-width:0">
+            <span class="d" style="display:block;font-size:27px;line-height:1;font-weight:750;letter-spacing:-.035em">Mishti</span>
+            <span style="display:block;margin-top:5px;font-size:13.5px;color:#4F5E57">British Shorthair · female</span>
+            <span class="m" style="display:block;margin-top:2px;font-size:12.5px">3 yrs 8 mo · 4.6 kg</span>
+          </span>
+        </div>
+        <div role="note" aria-label="Allergy on record: chicken protein" style="margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#F8E1D8;box-shadow:inset 0 0 0 1.5px #C2441F">
+          <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#C2441F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6v7M12 18h.01"></path></svg></span>
+          <span style="min-width:0"><span class="m" style="display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#B23D1B">Allergy on record</span><span class="d" style="display:block;margin-top:2px;font-size:21px;line-height:1.05;font-weight:750;letter-spacing:-.02em;color:#B23D1B">Chicken protein</span></span>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid #E3E8DF">
+          <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:34px;height:34px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Nusrat Jahan</span><span style="display:block;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Owner · household member Arif Hasan</span></span>
+          <span class="m" style="flex:none;font-size:9.5px;letter-spacing:.1em;padding:3px 7px;border-radius:8px;background:#10261F;color:#F3B33D">PET PLUS</span>
+        </div>
+      </section>
+
+      <section aria-label="Visit" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 8px;opacity:{{ dim }}">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Clinic visit</p>
+        <p class="d" style="margin:4px 0 0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em;text-decoration:{{ strike }}">Sat 5 Dec · <span class="m" style="font-weight:500;letter-spacing:0">10:30</span></p>
+        <dl style="margin:8px 0 0">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Reason</dt><dd style="margin:0;min-width:0;text-align:right;font-weight:600">Rabies booster + check-up</dd></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Where</dt><dd style="margin:0;min-width:0;text-align:right">Pawly Partner Clinic, Road 27, Dhanmondi</dd></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Booking ID</dt><dd class="m" style="margin:0;font-weight:500">PWL-4F82</dd></div>
+        </dl>
+        <blockquote style="margin:4px 0 0;padding:12px 14px;border-radius:16px;background:#E8ECE4;font-size:14px;line-height:1.45">“Her rabies booster is due on 07 Dec. Could you also give her a general check-up? She gets nervous in the carrier.”<span style="display:block;margin-top:4px;font-size:12px;color:#4F5E57">Nusrat, when booking</span></blockquote>
+        <a href="VetConsult.dc.html" style="margin-top:8px;display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:#4F5E57">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z"></path></svg>
+          <span style="flex:1;min-width:0">Mishti also sees you tonight · <b style="color:#10261F;font-weight:600">18:40 chat</b></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </section>
+
+      <a href="VetPatient.dc.html" aria-label="Pet passport shared by Nusrat. Open Mishti’s record" style="margin-top:10px;display:block;border-radius:24px;background:#FFFFFF;padding:14px 16px;opacity:{{ dim }}">
+        <span style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;white-space:nowrap">Pet passport · shared</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600">Open record<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+        </span>
+        <span style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
+          <span style="min-width:0;border-radius:16px;background:#FBE7BC;padding:10px 12px"><span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Rabies</span><span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Booster due <span class="m" style="font-weight:500">07 Dec</span></span></span>
+          <span style="min-width:0;border-radius:16px;background:#E8ECE4;padding:10px 12px"><span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">FVRCP</span><span style="display:block;margin-top:3px;font-size:14px;font-weight:600">Up to date</span></span>
+          <span style="min-width:0;border-radius:16px;background:#E8ECE4;padding:10px 12px"><span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Weight</span><span style="display:block;margin-top:3px;font-size:14px;font-weight:600"><span class="m" style="font-weight:500">4.6 kg</span> · steady</span></span>
+          <span style="min-width:0;border-radius:16px;background:#E8ECE4;padding:10px 12px"><span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Diet</span><span style="display:block;margin-top:3px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dry · fish-based</span></span>
+        </span>
+        <span style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:#4F5E57"><span>Microchip</span><span class="m" style="color:#10261F">985 112 004 337 219</span></span>
+      </a>
+
+      <section aria-label="Payment" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 16px;opacity:{{ dim }}">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Payment</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px;margin-top:4px;font-size:14px"><span style="color:#4F5E57">{{ pay.paidLabel }}</span><span class="m" style="text-decoration:{{ strike }}">৳1,200</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px;font-size:14px"><span style="color:#4F5E57">Pawly commission · 15% <span style="font-size:12px">(placeholder)</span></span><span class="m" style="text-decoration:{{ strike }}">−৳180</span></div>
+        <div style="margin-top:6px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:15px;font-weight:600">You earn</span><span class="d" style="font-size:24px;font-weight:750;letter-spacing:-.02em">{{ pay.earn }}</span></div>
+        <p style="margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">{{ pay.note }}</p>
+        <p style="margin:4px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">The rabies vaccine is paid at your clinic, outside Pawly.</p>
+      </section>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showDock }}">
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ isLive }}">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <button onClick="{{ openDecline }}" style="height:56px;border-radius:28px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>Decline</button>
+        <a href="VetHome.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Accept</a>
+      </div>
+      <button onClick="{{ openPropose }}" style="width:100%;height:44px;margin-top:4px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Propose another time</button>
+    </sc-if>
+    <sc-if value="{{ dockOff }}">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600">Decline</button>
+        <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>Accept</button>
+      </div>
+      <sc-if value="{{ isLoading }}"><button disabled aria-disabled="true" style="width:100%;height:44px;margin-top:4px;font-size:14px;font-weight:600;color:#74827B">Propose another time</button></sc-if>
+      <sc-if value="{{ isError }}"><a href="VetHome.dc.html" style="height:44px;margin-top:4px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Back to Home</a></sc-if>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetDecline }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(16,38,31,.45)">
+      <button aria-label="Close" onClick="{{ closeSheet }}" style="flex:1 0 40px;cursor:default"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="vr-dec-t" data-scroll style="flex:none;max-height:calc(100% - 40px);overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:10px 20px max(16px, var(--safe-bottom, 34px))">
+        <span style="display:block;width:38px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></span>
+        <h2 id="vr-dec-t" class="d" style="margin:14px 0 0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Decline this booking?</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:#4F5E57">Tell Nusrat why — she’ll see this.</p>
+        <div role="radiogroup" aria-label="Reason" style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ reasons }}" as="rs">
+            <button role="radio" aria-checked="{{ rs.on }}" onClick="{{ rs.pick }}" style="min-height:48px;padding:10px 14px;border-radius:16px;background:{{ rs.bg }};box-shadow:{{ rs.ring }};display:flex;align-items:center;gap:12px;text-align:left;font-size:14.5px;font-weight:500">
+              <span style="width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 {{ rs.dotW }} #10261F;background:#FFFFFF"></span>{{ rs.label }}
+            </button>
+          </sc-for>
+        </div>
+        <label for="vr-msg" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Message · optional</label>
+        <textarea id="vr-msg" rows="2" placeholder="Add a note for Nusrat" style="margin-top:6px;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;border-radius:16px;background:#E8ECE4;padding:12px 14px;font-size:14.5px;line-height:1.4"></textarea>
+        <p style="margin:10px 0 0;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#DBE8DF;font-size:13px;line-height:1.35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 12a8 8 0 1 0 2.3-5.7"></path><path d="M4 4v4.5h4.5"></path></svg><span>Nusrat gets <b class="m" style="font-weight:500">৳1,200</b> back to bKash automatically.</span></p>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button onClick="{{ closeSheet }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Keep it</button>
+          <a href="VetHome.dc.html" style="height:52px;border-radius:26px;background:#C2441F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:0 10px">Decline and refund</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetPropose }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(16,38,31,.45)">
+      <button aria-label="Close" onClick="{{ closeSheet }}" style="flex:1 0 40px;cursor:default"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="vr-pro-t" data-scroll style="flex:none;max-height:calc(100% - 40px);overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:10px 20px max(16px, var(--safe-bottom, 34px))">
+        <span style="display:block;width:38px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></span>
+        <h2 id="vr-pro-t" class="d" style="margin:14px 0 0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Propose another time</h2>
+        <p style="margin:4px 0 0;font-size:14px;line-height:1.4;color:#4F5E57">Nusrat keeps her payment. She can take a new time or cancel for a full refund.</p>
+        <div style="margin-top:14px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Open chamber slots · up to 3</p>
+          <span class="m" style="font-size:11px;color:#4F5E57">{{ slotCount }}</span>
+        </div>
+        <div role="group" aria-label="Open chamber slots, up to 3" style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ slots }}" as="sl">
+            <button aria-pressed="{{ sl.on }}" onClick="{{ sl.toggle }}" style="min-height:56px;padding:8px 12px;border-radius:16px;background:{{ sl.bg }};color:{{ sl.fg }};box-shadow:{{ sl.ring }};display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left">
+              <span style="font-size:13.5px;font-weight:600">{{ sl.day }}</span><span class="m" style="margin-top:2px;font-size:13px">{{ sl.time }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin:8px 2px 0;font-size:12.5px;line-height:1.35;color:#4F5E57">All before her booster is due on 07 Dec. Each is held for 12 h.</p>
+        <label for="vr-pmsg" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Message</label>
+        <textarea id="vr-pmsg" rows="2" value="Could one of these work instead? Same visit, same fee." style="margin-top:6px;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;border-radius:16px;background:#E8ECE4;padding:12px 14px;font-size:14.5px;line-height:1.4"></textarea>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button onClick="{{ closeSheet }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Cancel</button>
+          <sc-if value="{{ canPropose }}"><a href="VetHome.dc.html" style="height:52px;border-radius:26px;background:#10261F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Send proposal</a></sc-if>
+          <sc-if value="{{ cantPropose }}"><button disabled aria-disabled="true" style="height:52px;border-radius:26px;background:#E3E8DF;color:#74827B;font-size:15px;font-weight:600">Send proposal</button></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97: Sat 28 Nov, 18:38 — Nusrat's clinic-visit request for Mishti, booked 17:53, reply by 19:53.
+    // empty = no requests waiting; loading = skeletons, answers disabled; error = Nusrat cancelled while she read it.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const isLive = variant === 'default';
+    const sheet = isLive ? st.sheet : null;
+
+    const REASONS = ['I’m not available at this time', 'Better as a chat consult first', 'Outside my speciality', 'Other'];
+    const reason = st.reason === undefined ? 0 : st.reason;
+    const reasons = REASONS.map((label, k) => ({
+      label: label,
+      on: k === reason,
+      bg: k === reason ? '#FFFFFF' : '#E8ECE4',
+      ring: k === reason ? 'inset 0 0 0 2px #10261F' : 'none',
+      dotW: k === reason ? '6px' : '1.5px',
+      pick: () => this.setState({ reason: k })
+    }));
+
+    const SLOTS = [
+      { day: 'Sat 5 Dec', time: '12:00' },
+      { day: 'Sun 6 Dec', time: '10:30' },
+      { day: 'Sun 6 Dec', time: '12:00' },
+      { day: 'Mon 7 Dec', time: '10:00' }
+    ];
+    const picked = st.slots || [1];
+    const slots = SLOTS.map((s, k) => {
+      const on = picked.indexOf(k) >= 0;
+      const full = !on && picked.length >= 3;
+      return {
+        day: s.day,
+        time: s.time,
+        on: on,
+        bg: on ? '#10261F' : '#E8ECE4',
+        fg: on ? '#FFFFFF' : (full ? '#74827B' : '#10261F'),
+        ring: 'none',
+        toggle: () => {
+          if (on) this.setState({ slots: picked.filter((x) => x !== k) });
+          else if (!full) this.setState({ slots: picked.concat([k]) });
+        }
+      };
+    });
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      isLive: isLive,
+      showDetail: isLive || isError,
+      showDock: !isEmpty,
+      dockOff: isLoading || isError,
+      dim: isError ? 0.6 : 1,
+      strike: isError ? 'line-through' : 'none',
+      pay: isError
+        ? { paidLabel: 'Refunded to Nusrat · bKash', earn: '৳0', note: 'Cancelled before Fri 4 Dec 22:30, so Nusrat got a full refund. Nothing is taken from your earnings.' }
+        : { paidLabel: 'Paid by Nusrat · bKash', earn: '৳1,020', note: 'Available Tue 8 Dec, 3 days after the visit. Paid out Sun 13 Dec to your bKash merchant ••482.' },
+      skRows: ['46%', '62%', '38%', '54%'],
+      openDecline: () => this.setState({ sheet: 'decline' }),
+      openPropose: () => this.setState({ sheet: 'propose' }),
+      closeSheet: () => this.setState({ sheet: null }),
+      sheetDecline: sheet === 'decline',
+      sheetPropose: sheet === 'propose',
+      reasons: reasons,
+      slots: slots,
+      slotCount: picked.length + ' of 3',
+      canPropose: picked.length > 0,
+      cantPropose: picked.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

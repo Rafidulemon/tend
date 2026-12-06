@@ -3,7 +3,7 @@ import { Logo } from '@/components/Logo';
 import { FramedScreen, ScreenThumb } from '@/components/ScreenThumb';
 import { ScaleToFit } from '@/components/ScaleToFit';
 import { ScreenView } from '@/proto/ScreenView';
-import { FLOWS, ORDER, SCREENS, TOUR, toSlug } from '@/proto/registry';
+import { APPS, FLOWS, ORDER, SCREENS, TOUR, toSlug } from '@/proto/registry';
 import s from './page.module.css';
 
 const FEATURES = [
@@ -58,6 +58,56 @@ const FEATURES = [
   },
 ];
 
+const BUSINESS_SITE = 'https://pawly-phi-inky.vercel.app/';
+
+/** Everything that is live, for the team and stakeholders. */
+const LIVE: { title: string; ticket: string; body: string; href: string; label: string; external?: boolean; highlight?: boolean }[] = [
+  {
+    title: 'Business site',
+    ticket: 'KAN-100',
+    body: 'The public Pawly website for pet parents and vets: what Pawly does, how it works, and where to get the app.',
+    href: BUSINESS_SITE,
+    label: 'pawly-phi-inky.vercel.app',
+    external: true,
+    highlight: true,
+  },
+  {
+    title: 'Pawly app',
+    ticket: 'KAN-96',
+    body: 'The pet-parent app: every screen clickable, each in its default, empty, loading and error state.',
+    href: '/prototype/welcome',
+    label: 'Open the prototype',
+  },
+  {
+    title: 'Pawly Vet app',
+    ticket: 'KAN-97',
+    body: 'The separate app for verified vets and clinic staff: today, consults, prescriptions, patients, schedule and earnings.',
+    href: '/prototype/vet-home',
+    label: 'Open the vet prototype',
+  },
+  {
+    title: 'Screen states',
+    ticket: 'KAN-96 · KAN-97',
+    body: 'Every screen of both apps in all four states side by side, on iPhone SE, iPhone 15 and a large Android phone.',
+    href: '/screens',
+    label: 'See all states',
+  },
+  {
+    title: 'User flows',
+    ticket: 'KAN-95',
+    body: 'Every core journey as a flow diagram, lo-fi wireframes and a clickable prototype, with the open questions per ticket.',
+    href: '/flows',
+    label: 'Open the flows',
+  },
+  {
+    title: 'Design system',
+    ticket: 'KAN-94',
+    body: 'Moss & Marigold: tokens, type, icons, illustrations and components, with downloads for the app and web teams.',
+    href: '/design-system',
+    label: 'Open the design system',
+  },
+];
+
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -77,6 +127,9 @@ export default function Home() {
           <Link href="/screens">Screen states</Link>
           <Link href="/flows">User flows</Link>
           <Link href="/design-system">Design system</Link>
+          <a href={BUSINESS_SITE} target="_blank" rel="noreferrer">
+            Business site ↗
+          </a>
         </nav>
         <Link href="/prototype/today" className={s.navCta}>
           Open prototype
@@ -127,6 +180,35 @@ export default function Home() {
           <Link href="/prototype/today" className={s.heroFront} aria-label="Open the Today screen">
             <FramedScreen name="Today" className={s.sizeFront} />
           </Link>
+        </div>
+      </section>
+
+      <section className={s.live} aria-labelledby="live-title">
+        <h2 id="live-title" className={s.liveTitle}>
+          Everything that’s live
+        </h2>
+        <div className={s.liveGrid}>
+          {LIVE.map((l) => {
+            const inner = (
+              <>
+                <span className={s.liveTicket}>{l.ticket}</span>
+                <span className={s.liveName}>{l.title}</span>
+                <span className={s.liveBody}>{l.body}</span>
+                <span className={l.external ? s.liveUrl : s.liveLink}>
+                  {l.label} {l.external ? '↗' : <Arrow />}
+                </span>
+              </>
+            );
+            return l.external ? (
+              <a key={l.title} href={l.href} target="_blank" rel="noreferrer" className={l.highlight ? s.liveCardOn : s.liveCard}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={l.title} href={l.href} className={s.liveCard}>
+                {inner}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -184,10 +266,17 @@ export default function Home() {
       <section id="flows" className={s.flows}>
         <div className={s.sectionHead}>
           <p className={s.eyebrowDark}>All screens</p>
-          <h2 className={s.sectionTitle}>Six flows, {ORDER.length} screens</h2>
+          <h2 className={s.sectionTitle}>
+            Two apps, {FLOWS.length} flows, {ORDER.length} screens
+          </h2>
         </div>
-        {FLOWS.map((f) => (
+        {FLOWS.map((f, i) => (
           <div key={f.id} className={s.flow}>
+            {(i === 0 || (FLOWS[i - 1].app ?? 'parent') !== (f.app ?? 'parent')) && (
+              <p className={s.appHead}>
+                <strong>{APPS[f.app ?? 'parent'].title}</strong> {APPS[f.app ?? 'parent'].blurb}
+              </p>
+            )}
             <div className={s.flowHead}>
               <div>
                 <h3 className={s.flowTitle}>{f.title}</h3>

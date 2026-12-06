@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet — edit profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,textarea{font:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:#5E6D66}
+input:disabled,textarea:disabled{opacity:1}
+.lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
+.sec{margin:18px 4px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.opt{height:18px;padding:0 7px;border-radius:9px;background:#FFFFFF;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center}
+.hint{margin:8px 4px 0;font-size:12.5px;line-height:1.45;color:#4F5E57}
+</style>
+</helmet>
+<div data-pe-root style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="VetAccount.dc.html" aria-label="Back to account" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Edit profile</h1>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 20px">
+
+  <sc-if value="{{ showBanner }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>{{ bannerTitle }}</b> {{ bannerBody }}</span>
+      <button onClick="{{ showFees }}">Show</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showLive }}">
+    <a href="VetPublicProfile.dc.html" style="margin-top:12px;min-height:60px;border-radius:20px;background:#DBE8DF;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;box-sizing:border-box">
+      <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ savingNow }}"><span class="pw-spin" style="width:15px;height:15px"></span></sc-if>
+        <sc-if value="{{ notSaving }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+      </span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-size:14.5px;font-weight:600;color:#10261F">{{ liveTitle }}</span>
+        <span style="display:block;font-size:12.5px;color:#2F5A47;margin-top:1px">{{ liveSub }}</span>
+      </span>
+      <span style="flex:none;display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600;color:#2F5A47">Preview<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <section style="margin-top:12px;border-radius:20px;background:#FBE7BC;display:flex;align-items:flex-start;gap:12px;padding:14px">
+      <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span>
+      <span style="flex:1;min-width:0">
+        <span class="d" style="display:block;font-size:17px;line-height:1.2;font-weight:700;letter-spacing:-.02em">Not live yet. Set up while we check.</span>
+        <span style="display:block;margin-top:3px;font-size:13px;line-height:1.45;color:#4F5E57">Add your two fees and your chamber now. Your profile goes live the moment your BVC registration is approved. We filled in the rest from your sign-up.</span>
+      </span>
+    </section>
+  </sc-if>
+
+  <fieldset disabled="{{ saving }}" style="border:0;margin:0;padding:0;min-width:0;opacity:{{ formOpacity }};transition:opacity .2s">
+
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:16px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button aria-label="Change profile photo" style="position:relative;width:72px;height:72px;flex:none;border-radius:50%">
+        <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block">
+        <span style="position:absolute;right:-3px;bottom:-1px;width:26px;height:26px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 3px #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+      </button>
+      <div style="flex:1;min-width:0">
+        <p class="d" style="margin:0;font-size:20px;line-height:1.1;font-weight:700;letter-spacing:-.02em">Dr. Farhana Rahman</p>
+        <p style="margin:3px 0 0;font-size:13px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ profileLine }}</p>
+        <sc-if value="{{ verified }}">
+        <p style="margin:8px 0 0;min-height:28px;padding:0 9px 0 6px;border-radius:14px;background:#DBE8DF;color:#2F5A47;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;box-sizing:border-box;max-width:100%">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="white-space:nowrap">BVC verified</span><span class="m" style="font-size:11px;font-weight:500;white-space:nowrap">· BVC-04217</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked" role="img" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>
+        </p>
+        </sc-if>
+        <sc-if value="{{ isEmpty }}">
+        <p style="margin:8px 0 0;min-height:28px;padding:0 9px 0 7px;border-radius:14px;background:#FBE7BC;color:#10261F;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;box-sizing:border-box;max-width:100%">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span style="white-space:nowrap">In review</span><span class="m" style="font-size:11px;font-weight:500;white-space:nowrap">· BVC-04217</span>
+        </p>
+        </sc-if>
+      </div>
+    </div>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">{{ bvcNote }}</p>
+    <label style="display:block;margin-top:14px">
+      <span class="m lbl">Name on your profile</span>
+      <input type="text" value="Dr. Farhana Rahman" aria-describedby="pe-name-hint" autocomplete="name" style="margin-top:6px;width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:0;outline:0;background:#E8ECE4;padding:0 14px;font-size:15.5px;font-weight:600">
+    </label>
+    <p id="pe-name-hint" style="margin:6px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">Must match your BVC certificate. A new name is checked by Pawly’s vet team before it shows.</p>
+  </section>
+
+  <p class="m sec"><span>Fees</span><span style="letter-spacing:.06em;text-transform:none">Whole taka · ৳300–৳5,000</span></p>
+  <section data-fee-section style="background:#FFFFFF;border-radius:22px;padding:4px 16px 0">
+    <div style="padding:8px 0 10px;box-shadow:0 1px 0 #E3E8DF">
+      <div style="display:flex;align-items:center;gap:12px;min-height:50px">
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Chat consult</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">20 min · in the app</span></span>
+        <label class="{{ chatCls }}" style="flex:none;width:124px;height:48px;box-sizing:border-box;border-radius:14px;background:#E8ECE4;display:flex;align-items:center;gap:4px;padding:0 12px">
+          <span class="m" aria-hidden="true" style="font-size:16px;color:#4F5E57">৳</span>
+          <input type="text" inputmode="numeric" value="{{ chatInit }}" placeholder="800" aria-label="Chat consult fee in taka" aria-invalid="{{ chatBad }}" onInput="{{ setChat }}" class="m" style="flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;padding:0;text-align:right;font-size:17px;font-weight:500">
+        </label>
+      </div>
+      <sc-if value="{{ chatErr }}"><p class="pw-err-text" role="alert" style="justify-content:flex-end;text-align:right"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>{{ chatErr }}</p></sc-if>
+    </div>
+    <div style="padding:8px 0 10px;box-shadow:0 1px 0 #E3E8DF">
+      <div style="display:flex;align-items:center;gap:12px;min-height:50px">
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Clinic visit</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">At your chamber</span></span>
+        <label class="{{ clinicCls }}" style="flex:none;width:124px;height:48px;box-sizing:border-box;border-radius:14px;background:#E8ECE4;display:flex;align-items:center;gap:4px;padding:0 12px">
+          <span class="m" aria-hidden="true" style="font-size:16px;color:#4F5E57">৳</span>
+          <input data-fee-clinic type="text" inputmode="numeric" value="{{ clinicInit }}" placeholder="1,200" aria-label="Clinic visit fee in taka" aria-invalid="{{ clinicBad }}" onInput="{{ setClinic }}" class="m" style="flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;padding:0;text-align:right;font-size:17px;font-weight:500">
+        </label>
+      </div>
+      <sc-if value="{{ clinicErr }}"><p class="pw-err-text" role="alert" style="justify-content:flex-end;text-align:right"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>{{ clinicErr }}</p></sc-if>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px">
+      <span style="font-size:13px;color:#4F5E57">You receive per consult</span>
+      <span class="m" style="font-size:13px;font-weight:500;white-space:nowrap">{{ netChat }} <span style="color:#8C9A93">·</span> {{ netClinic }}</span>
+    </div>
+  </section>
+  <p class="hint">Pet parents pay exactly these amounts in the app. Pawly’s 15% commission (placeholder) comes off your payout, never on top of the fee.</p>
+
+  <p class="m sec"><span>Chambers</span><span style="letter-spacing:.06em">{{ chamberCount }} of 3</span></p>
+  <section style="background:#FFFFFF;border-radius:22px;padding:14px">
+    <sc-if value="{{ hasChamber }}">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;flex:none;border-radius:13px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5V9l8-5.5L20 9v11.5z"></path><path d="M12 10v6M9 13h6"></path></svg></span>
+        <span style="flex:1;min-width:0">
+          <span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Pawly Partner Clinic</span><span class="m" style="flex:none;height:18px;padding:0 6px;border-radius:9px;background:#10261F;color:#F3B33D;font-size:9.5px;letter-spacing:.1em;display:inline-flex;align-items:center">MAIN</span></span>
+          <span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Road 27, Dhanmondi, Dhaka</span>
+        </span>
+        <button onClick="{{ openSearch }}" style="flex:none;height:44px;padding:0 4px 0 8px;font-size:13.5px;font-weight:600;color:#4F5E57">Change</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showSearch }}">
+      <label style="height:48px;border-radius:24px;background:#E8ECE4;display:flex;align-items:center;gap:10px;padding:0 16px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input type="search" aria-label="Search a clinic or area" placeholder="Search a clinic or area" value="{{ searchInit }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px">
+      </label>
+      <button onClick="{{ pickChamber }}" style="margin-top:6px;width:100%;min-height:56px;border-radius:16px;display:flex;align-items:center;gap:12px;padding:6px 10px;box-sizing:border-box;text-align:left;box-shadow:inset 0 0 0 1px #E3E8DF">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Pawly Partner Clinic</span><span style="display:block;font-size:12.5px;color:#4F5E57">Road 27, Dhanmondi, Dhaka</span></span>
+        <span style="flex:none;font-size:13px;font-weight:600;color:#2F5A47">Use</span>
+      </button>
+    </sc-if>
+
+    <div data-map onClick="{{ tapMap }}" style="position:relative;margin-top:12px;border-radius:16px;overflow:hidden;background:#E2E8DB;cursor:{{ mapCursor }}">
+      <svg viewBox="120 120 290 126" width="100%" role="img" aria-label="Map of Dhanmondi around Road 27, Mirpur Road and Dhanmondi Lake" style="display:block;width:100%;height:auto">
+        <rect x="0" y="0" width="420" height="300" fill="#E2E8DB"></rect>
+        <g stroke="#F6F8F2" stroke-width="6" fill="none">
+          <path d="M0 130H420M0 270H420"></path>
+          <path d="M222 0V300M284 0V300"></path>
+        </g>
+        <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#D0E0C6" stroke-width="46" stroke-linecap="round"></path>
+        <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#BBD3D1" stroke-width="24" stroke-linecap="round"></path>
+        <g fill="none" stroke-linecap="butt">
+          <path d="M330 -10L312 850M-10 208L410 200" stroke="#D2DACB" stroke-width="17"></path>
+          <path d="M330 -10L312 850M-10 208L410 200" stroke="#FFFFFF" stroke-width="13"></path>
+        </g>
+        <text x="196" y="205" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Road 27</text>
+        <text x="0" y="0" transform="translate(326 160) rotate(91)" font-family="DM Mono, monospace" font-size="8" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">Mirpur Rd</text>
+        <text x="198" y="152" font-family="Instrument Sans, sans-serif" font-size="11" font-style="italic" font-weight="500" fill="#4E7A78" stroke="#E2E8DB" stroke-width="3" paint-order="stroke">Dhanmondi Lake</text>
+      </svg>
+      <sc-if value="{{ hasChamber }}">
+        <span aria-hidden="true" style="position:absolute;left:{{ pinL }};top:{{ pinT }};width:16px;height:6px;margin:-3px 0 0 -8px;border-radius:50%;background:rgba(16,38,31,.28)"></span>
+        <button data-pin onPointerDown="{{ startDrag }}" onKeyDown="{{ nudgePin }}" aria-label="Chamber pin at Pawly Partner Clinic. Drag it, or use the arrow keys, to mark your door." style="position:absolute;left:{{ pinL }};top:{{ pinT }};width:44px;height:52px;transform:translate(-50%,-100%) scale({{ pinScale }});transform-origin:50% 100%;display:flex;align-items:flex-start;justify-content:center;touch-action:none;cursor:grab;transition:transform .15s">
+          <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true" style="display:block;filter:drop-shadow(0 4px 6px rgba(16,38,31,.3))"><path d="M17 42.5S3 29.5 3 17.5a14 14 0 0 1 28 0c0 12-14 25-14 25z" fill="#10261F" stroke="#FFFFFF" stroke-width="2.2"></path><circle cx="17" cy="17" r="6" fill="#F3B33D"></circle></svg>
+        </button>
+      </sc-if>
+      <sc-if value="{{ noChamber }}">
+        <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 32px);height:34px;padding:0 14px;box-sizing:border-box;border-radius:17px;background:#FFFFFF;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;white-space:nowrap;box-shadow:0 6px 18px rgba(16,38,31,.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Pick your chamber to drop the pin</span>
+      </sc-if>
+    </div>
+    <sc-if value="{{ hasChamber }}">
+      <p style="margin:8px 2px 0;display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.4;color:{{ pinNoteColor }}">
+        <span style="flex:1;min-width:0">{{ pinNote }}</span>
+        <sc-if value="{{ pinMoved }}"><button onClick="{{ resetPin }}" style="flex:none;height:44px;margin:-12px 0;padding:0 2px 0 8px;font-weight:600;color:#10261F">Reset</button></sc-if>
+      </p>
+    </sc-if>
+  </section>
+
+  <sc-if value="{{ showAdd }}">
+    <button onClick="{{ openAdd }}" style="margin-top:8px;width:100%;height:52px;border-radius:26px;box-sizing:border-box;border:1.5px dashed #8C9A93;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:600;color:#10261F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add another chamber</button>
+  </sc-if>
+  <sc-if value="{{ addOpen }}">
+    <section style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span style="font-size:15px;font-weight:600">Second chamber</span>
+        <button onClick="{{ closeAdd }}" style="height:44px;margin:-10px 0;padding:0 2px 0 8px;font-size:13.5px;font-weight:600;color:#4F5E57">Cancel</button>
+      </div>
+      <label style="margin-top:8px;height:48px;border-radius:24px;background:#E8ECE4;display:flex;align-items:center;gap:10px;padding:0 16px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input type="search" aria-label="Search a clinic or area for your second chamber" placeholder="Search a clinic or area" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px">
+      </label>
+      <p style="margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Each chamber gets its own pin, and its own hours in Schedule.</p>
+    </section>
+  </sc-if>
+
+  <a href="VetSchedule.dc.html" style="margin-top:8px;min-height:60px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 14px;box-sizing:border-box">
+    <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span>
+    <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Hours</span><span class="m" style="display:block;font-size:11.5px;color:#4F5E57;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ hoursLine }}</span></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+  </a>
+
+  <p class="m sec"><span>Practice</span></p>
+  <section style="background:#FFFFFF;border-radius:22px;padding:4px 16px">
+    <div role="group" aria-label="Speciality, up to 3" style="padding:12px 0 14px;box-shadow:0 1px 0 #E3E8DF">
+      <p style="margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px"><span class="m lbl">Speciality</span><span class="m" style="font-size:11px;color:#4F5E57">{{ specCount }}</span></p>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{ specs }}" as="s" hint-placeholder-count="6">
+          <button aria-pressed="{{ s.on }}" onClick="{{ s.toggle }}" style="height:44px;padding:0 14px;border-radius:22px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:background .2s">
+            <sc-if value="{{ s.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ s.label }}
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin:8px 0 0;font-size:12px;color:#4F5E57">Shown on your profile and used in pet parents’ search filters.</p>
+    </div>
+
+    <div role="group" aria-label="Years in practice" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="min-width:0"><span class="m lbl" style="display:block">Experience</span><span style="display:block;margin-top:4px;font-size:12.5px;color:#4F5E57">In practice since 2015</span></span>
+      <span style="height:44px;border-radius:22px;background:#E8ECE4;padding:0 4px;display:flex;align-items:center;flex:none">
+        <button aria-label="One year less" onClick="{{ decYrs }}" style="width:36px;height:36px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <span class="d" aria-live="polite" style="min-width:66px;text-align:center;font-size:18px;font-weight:700;letter-spacing:-.02em">{{ yrs }}<span style="font-size:12.5px;font-weight:500"> yrs</span></span>
+        <button aria-label="One year more" onClick="{{ incYrs }}" style="width:36px;height:36px;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </span>
+    </div>
+
+    <button aria-label="Qualification: DVM, Bangladesh Agricultural University, 2015. Change" style="width:100%;min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 1px 0 #E3E8DF;padding:8px 0;box-sizing:border-box">
+      <span style="flex:1;min-width:0">
+        <span class="m lbl" style="display:block">Qualification</span>
+        <span style="display:block;margin-top:4px;font-size:14.5px;font-weight:600;line-height:1.3">DVM · Bangladesh Agricultural University · 2015</span>
+        <span style="display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12px;color:#2F5A47"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Checked with your documents</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+
+    <div role="group" aria-label="Languages you consult in" style="padding:12px 0 14px">
+      <span class="m lbl">Languages</span>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+          <button aria-pressed="{{ l.on }}" onClick="{{ l.toggle }}" style="height:44px;padding:0 14px;border-radius:22px;background:{{ l.bg }};color:{{ l.fg }};box-shadow:{{ l.ring }};font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:background .2s">
+            <sc-if value="{{ l.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ l.label }}
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <p class="m sec"><span>About you</span><span class="m" style="letter-spacing:.04em">{{ aboutCount }}</span></p>
+  <section style="background:#FFFFFF;border-radius:22px;padding:14px 16px">
+    <textarea value="{{ aboutInit }}" rows="5" maxlength="400" onInput="{{ setAbout }}" aria-label="About you, shown on your public profile" placeholder="How you work, what you treat most, and anything that helps a nervous pet parent." style="display:block;width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0;resize:none;font-size:15px;line-height:1.5"></textarea>
+  </section>
+
+  <p class="m sec"><span>Outside booking link</span><span class="opt">Optional</span></p>
+  <section style="background:#FFFFFF;border-radius:22px;padding:14px 16px">
+    <label style="height:48px;border-radius:14px;background:#E8ECE4;display:flex;align-items:center;gap:10px;padding:0 14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg>
+      <input type="url" inputmode="url" value="{{ calInit }}" placeholder="cal.com/your-name" aria-label="Cal.com or Calendly link" class="m" style="flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0;font-size:14.5px">
+    </label>
+    <p style="margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Pet parents see “Book on Cal.com” on your profile. Pawly doesn’t take payment or send reminders for those meetings.</p>
+  </section>
+
+  </fieldset>
+  </div>
+
+  <div style="flex:none;background:#E8ECE4;box-shadow:0 -1px 0 #DCE2D7;box-sizing:border-box;padding:10px 16px max(12px, var(--safe-bottom, 34px))">
+    <p style="margin:0 0 10px;text-align:center;font-size:12.5px;line-height:1.35;color:{{ hintColor }};font-weight:{{ hintWeight }}">{{ dockHint }}</p>
+    <div style="display:flex;gap:10px">
+      <sc-if value="{{ canPreview }}">
+        <a href="VetPublicProfile.dc.html" aria-label="Preview public profile" style="width:56px;height:56px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+      </sc-if>
+      <sc-if value="{{ noPreview }}">
+        <span role="link" aria-disabled="true" aria-label="Preview public profile" style="width:56px;height:56px;flex:none;border-radius:50%;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+      </sc-if>
+      <sc-if value="{{ canSave }}">
+        <button onClick="{{ save }}" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">{{ saveLabel }}</button>
+      </sc-if>
+      <sc-if value="{{ cantSave }}">
+        <button disabled aria-disabled="true" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><sc-if value="{{ saving }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ saveLabel }}</button>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ toast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, var(--safe-bottom, 34px)) + 104px)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span style="flex:1;min-width:0">{{ toastText }}</span>
+      <a href="VetPublicProfile.dc.html" style="flex:none;font-weight:600;color:#F3B33D">Preview</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-97 (KAN-195): every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // empty = set-up while her BVC check is still in review (no fees, no chamber yet); loading = saving;
+    // error = clinic fee out of range (the same check runs live as she types in any state).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isEmpty = variant === 'empty';
+    const saving = variant === 'loading' || !!st.saving;
+    const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
+
+    // Fees: whole taka, ৳300–৳5,000, checked as she types.
+    const chatInit = isEmpty ? '' : '800';
+    const clinicInit = isEmpty ? '' : (variant === 'error' ? '12,000' : '1,200');
+    const check = (raw) => {
+      const s = String(raw || '').replace(/[৳,\s]/g, '');
+      if (!s) return { n: null, err: '' };
+      if (!/^\d+(\.\d+)?$/.test(s)) return { n: null, err: 'Numbers only, in whole taka.' };
+      if (s.indexOf('.') >= 0) return { n: null, err: 'Whole taka only, no paisa.' };
+      const n = parseInt(s, 10);
+      if (n < 300) return { n: null, err: 'Fees start at ৳300.' };
+      if (n > 5000) {
+        const tenth = n / 10;
+        const guess = n % 10 === 0 && tenth >= 300 && tenth <= 5000 ? ' Did you mean ' + fmt(tenth) + '?' : '';
+        return { n: null, err: 'Fees go up to ৳5,000.' + guess };
+      }
+      return { n: n, err: '' };
+    };
+    const chat = check(st.chat !== undefined ? st.chat : chatInit);
+    const clinic = check(st.clinic !== undefined ? st.clinic : clinicInit);
+    const bad = [];
+    if (chat.err) bad.push('chat consult');
+    if (clinic.err) bad.push('clinic visit');
+
+    // Chamber and its map pin (percent of the map box; the pin's tip marks the door).
+    const hasChamber = st.chamber !== undefined ? st.chamber : !isEmpty;
+    const showSearch = !saving && (!hasChamber || !!st.searching);
+    const pinX = st.pinX !== undefined ? st.pinX : 49;
+    const pinY = st.pinY !== undefined ? st.pinY : 66;
+    const pinMoved = !!st.pinMoved;
+    const canDrag = !saving && hasChamber;
+    const clampPin = (x, y) => ({ pinX: Math.max(5, Math.min(95, x)), pinY: Math.max(30, Math.min(97, y)) });
+    const startDrag = (e) => {
+      if (!canDrag) return;
+      const map = e.currentTarget.closest('[data-map]');
+      if (!map) return;
+      e.preventDefault();
+      const r = map.getBoundingClientRect();
+      const at = (ev) => clampPin(((ev.clientX - r.left) / r.width) * 100, ((ev.clientY - r.top) / r.height) * 100);
+      this.setState({ dragging: true });
+      const move = (ev) => this.setState(Object.assign(at(ev), { pinMoved: true }));
+      const up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        this.setState({ dragging: false });
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    };
+    const tapMap = (e) => {
+      if (!canDrag || (e.target && e.target.closest && e.target.closest('[data-pin]'))) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      this.setState(Object.assign(clampPin(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100), { pinMoved: true }));
+    };
+    const nudgePin = (e) => {
+      const d = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
+      if (!d || !canDrag) return;
+      e.preventDefault();
+      this.setState(Object.assign(clampPin(pinX + d[0], pinY + d[1]), { pinMoved: true }));
+    };
+
+    // Speciality (up to 3) and languages.
+    const specSel = st.specs || ['Feline medicine'];
+    const SPECS = ['Feline medicine', 'Small animals', 'Nutrition', 'Behaviour', 'Surgery & dental', 'Birds & exotics'];
+    const chip = (on) => ({ bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5' });
+    const specs = SPECS.map((label) => {
+      const on = specSel.indexOf(label) >= 0;
+      return Object.assign({ label: label, on: on, toggle: () => {
+        if (on && specSel.length > 1) this.setState({ specs: specSel.filter((x) => x !== label) });
+        if (!on && specSel.length < 3) this.setState({ specs: specSel.concat([label]) });
+      } }, chip(on));
+    });
+    const langSel = st.langs || ['Bangla', 'English'];
+    const langs = ['Bangla', 'English', 'Hindi'].map((label) => {
+      const on = langSel.indexOf(label) >= 0;
+      return Object.assign({ label: label, on: on, toggle: () => {
+        if (on && langSel.length > 1) this.setState({ langs: langSel.filter((x) => x !== label) });
+        if (!on) this.setState({ langs: langSel.concat([label]) });
+      } }, chip(on));
+    });
+    const yrs = st.yrs !== undefined ? st.yrs : 11;
+
+    const ABOUT = 'I’ve looked after cats in Dhanmondi for 11 years: vaccines, dental care, skin and tummy troubles, and the nervous ones who hate the carrier. I take time to explain what I see, in Bangla or English.';
+    const aboutInit = isEmpty ? '' : ABOUT;
+    const aboutLen = st.aboutLen !== undefined ? st.aboutLen : aboutInit.length;
+
+    // Save: needs both fees valid and a chamber.
+    const ready = !!chat.n && !!clinic.n && hasChamber;
+    const canSave = !saving && ready;
+    let dockHint = isEmpty ? 'Saved changes go live when you’re approved.' : 'Changes show on your profile as soon as you save.';
+    if (isEmpty && !ready) dockHint = 'Add both fees and your chamber to save.';
+    if (bad.length) dockHint = bad.length === 1 ? 'Fix the ' + bad[0] + ' fee to save.' : 'Fix both fees to save.';
+    if (saving) dockHint = isEmpty ? 'Saving…' : 'Saving… pet parents see it in a few seconds.';
+    if (st.savedOnce && !saving && !bad.length) dockHint = isEmpty ? 'Saved · goes live when you’re approved' : 'Saved just now · live for pet parents';
+    const save = () => {
+      if (!canSave) return;
+      this.setState({ saving: true, toast: false });
+      setTimeout(() => this.setState({ saving: false, savedOnce: true, toast: true }), 900);
+      setTimeout(() => this.setState({ toast: false }), 4200);
+    };
+
+    return {
+      isEmpty: isEmpty,
+      verified: !isEmpty,
+      bvcNote: isEmpty ? 'Pawly’s vet team is checking your registration, usually within 2 working days.' : 'Your BVC number can’t be changed here. If it’s wrong, contact Pawly support.',
+      toastText: isEmpty ? 'Saved. It goes live when you’re approved.' : 'Saved. Pet parents see the new version now.',
+      saving: saving,
+      savingNow: saving,
+      notSaving: !saving,
+      formOpacity: saving ? 0.6 : 1,
+      showLive: !isEmpty && !bad.length,
+      liveTitle: saving ? 'Saving your changes…' : 'Live for pet parents',
+      liveSub: saving ? 'Your profile updates in a few seconds' : 'Since Sun 4 Oct · see it as they do',
+      showBanner: bad.length > 0,
+      bannerTitle: bad.length === 1 ? 'Check the ' + bad[0] + ' fee.' : 'Check both fees.',
+      bannerBody: (clinic.err || chat.err) + ' Nothing is saved until it’s fixed.',
+      showFees: (e) => {
+        try {
+          const root = e.currentTarget.closest('[data-pe-root]');
+          const sec = root && root.querySelector('[data-fee-section]');
+          if (sec) sec.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          const inp = root && root.querySelector(clinic.err ? '[data-fee-clinic]' : 'input[inputmode="numeric"]');
+          if (inp && inp.focus) inp.focus({ preventScroll: true });
+        } catch (err) { /* nothing to scroll to */ }
+      },
+      profileLine: specSel.join(', ') + ' · ' + yrs + ' yrs',
+      chatInit: chatInit,
+      clinicInit: clinicInit,
+      chatErr: chat.err,
+      clinicErr: clinic.err,
+      chatBad: !!chat.err,
+      clinicBad: !!clinic.err,
+      chatCls: chat.err ? 'pw-field-err' : '',
+      clinicCls: clinic.err ? 'pw-field-err' : '',
+      setChat: (e) => this.setState({ chat: e.target.value }),
+      setClinic: (e) => this.setState({ clinic: e.target.value }),
+      netChat: chat.n ? fmt(chat.n * 0.85) : '৳—',
+      netClinic: clinic.n ? fmt(clinic.n * 0.85) : '৳—',
+      chamberCount: hasChamber ? (st.addOpen ? 2 : 1) : 0,
+      hasChamber: hasChamber,
+      noChamber: !hasChamber,
+      showSearch: showSearch,
+      searchInit: '',
+      openSearch: () => this.setState({ searching: !st.searching }),
+      pickChamber: () => this.setState({ chamber: true, searching: false, pinX: 49, pinY: 66, pinMoved: false }),
+      mapCursor: canDrag ? 'crosshair' : 'default',
+      pinL: pinX + '%',
+      pinT: pinY + '%',
+      pinScale: st.dragging ? 1.12 : 1,
+      startDrag: startDrag,
+      tapMap: tapMap,
+      nudgePin: nudgePin,
+      pinMoved: pinMoved,
+      pinNote: pinMoved ? 'Pin moved. Save to update directions for pet parents.' : (isEmpty && st.chamber ? 'Drag the pin to your door if it’s off.' : 'Drag the pin to your door. Pet parents get directions to this spot.'),
+      pinNoteColor: pinMoved ? '#10261F' : '#4F5E57',
+      resetPin: () => this.setState({ pinX: 49, pinY: 66, pinMoved: false }),
+      showAdd: hasChamber && !st.addOpen,
+      addOpen: hasChamber && !!st.addOpen,
+      openAdd: () => this.setState({ addOpen: true }),
+      closeAdd: () => this.setState({ addOpen: false }),
+      hoursLine: isEmpty ? 'Not set yet · add them so pet parents can book' : 'Clinic Sat–Thu 10:00–13:00 · chat 18:00–21:00',
+      specs: specs,
+      specCount: specSel.length + ' of 3',
+      langs: langs,
+      yrs: yrs,
+      decYrs: () => this.setState({ yrs: Math.max(0, yrs - 1) }),
+      incYrs: () => this.setState({ yrs: Math.min(60, yrs + 1) }),
+      aboutInit: aboutInit,
+      aboutCount: aboutLen + ' / 400',
+      setAbout: (e) => this.setState({ aboutLen: e.target.value.length }),
+      calInit: isEmpty ? '' : 'cal.com/dr-farhana',
+      dockHint: dockHint,
+      hintColor: bad.length ? '#B23D1B' : '#4F5E57',
+      hintWeight: bad.length ? 600 : 400,
+      canPreview: !saving,
+      noPreview: saving,
+      canSave: canSave,
+      cantSave: !canSave,
+      saveLabel: saving ? 'Saving…' : 'Save changes',
+      save: save,
+      toast: !!st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@ export const vetStates: Record<string, StateNotes> = {
   VetProfile: {
     empty: 'No free slots this week: the days are greyed out, her next free time (Thu 10 Dec, 10:00) is offered, or Notify me.',
     loading: 'The profile shows at once; the date strip and time slots are skeletons and Continue waits with a spinner.',
-    error: 'The 10:30 slot was just taken by someone else: it is crossed out, nothing was charged, and she picks 10:00 or 16:00 to continue.',
+    error: 'The 10:30 slot was just taken by someone else: it is crossed out, nothing was charged, and she picks 10:00 or 12:30 to continue.',
   },
   BookingPay: {
     empty: 'No saved payment method yet: nothing is preselected, bKash asks to link a wallet, and Pay waits until she picks one.',
