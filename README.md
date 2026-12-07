@@ -181,6 +181,21 @@ App Store and Google Play assets for Pawly, Pawly Vet and Pawly Seller. The brie
 - Decided: the screens stay English (Bangla is for the store listing), and the apps are phone only at launch, so there
   are no iPad screenshots.
 
+## Marketing kit (KAN-207, `/marketing`)
+
+Reusable marketing templates in English and Bangla. The brief is `design/SPEC-marketing-kit.md`.
+
+- **24 templates:** feed post, Instagram portrait, story, TikTok cover, Facebook cover, link ad; seven Google Display
+  sizes; waitlist and launch banners (hero, square, story); A5 leaflets and A4 one-pagers for vets and sellers; the
+  business card.
+- **Edit in the page:** copy, photo, illustration and one of four AA-checked themes. Text is measured and wrapped, and
+  the editor lists anything that no longer fits. Guides show safe zones, trim and the safe area.
+- **Exports:** SVG with live text (Figma), PNG at the exact size (print at 300 dpi with bleed), PDF from
+  `/marketing/print/<id>` (Canva and printers, crop marks optional), zips per template, group or the whole kit, and a
+  brand-kit zip.
+- Placeholders: store badges, QR codes, contact details, commissions and payout minimums. The files still need importing
+  into the team's Figma or Canva.
+
 ## Design system (`/design-system`)
 
 The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the admin panel and the website:

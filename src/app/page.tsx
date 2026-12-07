@@ -128,6 +128,13 @@ const LIVE: { title: string; ticket: string; body: string; href: string; label: 
     label: 'Open the store assets',
   },
   {
+    title: 'Marketing kit',
+    ticket: 'KAN-207',
+    body: 'Social posts, display ads, waitlist and launch banners, leaflets, one-pagers and business cards in English and Bangla, editable here and exported for Figma, Canva and print.',
+    href: '/marketing',
+    label: 'Open the marketing kit',
+  },
+  {
     title: 'Screen states',
     ticket: 'KAN-96 – KAN-100',
     body: 'Every app and panel screen in all four states, and every website page on desktop, tablet and phone in English and Bangla, side by side.',
