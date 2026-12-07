@@ -1,23 +1,53 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { PhoneFrame } from '@/components/PhoneFrame';
-import { DEFAULT_DEVICE, DEVICES, DEVICE_ORDER, VARIANTS, VARIANT_LABEL, frameSize, type DeviceId } from '@/proto/devices';
-import { FLOWS, ORDER, SCREENS, toSlug } from '@/proto/registry';
-import { ScreenView } from '@/proto/ScreenView';
-import { STATE_NOTES } from '@/proto/states';
-import s from './gallery.module.css';
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PhoneFrame } from "@/components/PhoneFrame";
+import {
+  DEFAULT_DESKTOP,
+  DEFAULT_DEVICE,
+  DESKTOP_ORDER,
+  DEVICES,
+  DEVICE_ORDER,
+  VARIANTS,
+  VARIANT_LABEL,
+  frameSize,
+  type DeviceId,
+} from "@/proto/devices";
+import {
+  APPS,
+  FLOWS,
+  ORDER,
+  SCREENS,
+  addressOf,
+  toSlug,
+} from "@/proto/registry";
+import { ScreenView } from "@/proto/ScreenView";
+import { STATE_NOTES } from "@/proto/states";
+import s from "./gallery.module.css";
 
 const SCALE = 0.42;
+/** Desktop web panels (KAN-99) are 1024–1440 wide, so they preview smaller. */
+const SCALE_DESKTOP = 0.24;
 
 /** Renders its children once the row comes near the viewport (or straight away with ?all). */
-function Lazy({ eager, height, children }: { eager: boolean; height: number; children: ReactNode }) {
+function Lazy({
+  eager,
+  height,
+  children,
+}: {
+  eager: boolean;
+  height: number;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(eager);
   useEffect(() => {
     if (shown || !ref.current) return;
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setShown(true), { rootMargin: '900px 0px' });
+    const io = new IntersectionObserver(
+      (entries) => entries.some((e) => e.isIntersecting) && setShown(true),
+      { rootMargin: "900px 0px" },
+    );
     io.observe(ref.current);
     return () => io.disconnect();
   }, [shown]);
@@ -37,10 +67,10 @@ type Issue = { frame: string; tag: string; text: string; overflow: number };
  */
 function layoutCheck(): Issue[] {
   const issues: Issue[] = [];
-  document.querySelectorAll<HTMLElement>('[data-frame]').forEach((frame) => {
+  document.querySelectorAll<HTMLElement>("[data-frame]").forEach((frame) => {
     const fr = frame.getBoundingClientRect();
     const scale = fr.width / frame.offsetWidth || 1;
-    frame.querySelectorAll<HTMLElement>('.scr *').forEach((el) => {
+    frame.querySelectorAll<HTMLElement>(".scr *").forEach((el) => {
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
       const over = Math.max(r.right - fr.right, fr.left - r.left) / scale;
@@ -49,16 +79,30 @@ function layoutCheck(): Issue[] {
         const cs = getComputedStyle(a);
         if (/(auto|scroll)/.test(cs.overflowX)) return;
         // Carousel tracks park their other slides off-screen on purpose.
-        if (cs.transform !== 'none') return;
-        if (cs.overflowX === 'hidden' || cs.overflowX === 'clip') {
+        if (cs.transform !== "none") return;
+        if (cs.overflowX === "hidden" || cs.overflowX === "clip") {
           const ar = a.getBoundingClientRect();
-          if (ar.right <= fr.right + 1 && ar.left >= fr.left - 1 && ar.width < fr.width - 2) return;
+          if (
+            ar.right <= fr.right + 1 &&
+            ar.left >= fr.left - 1 &&
+            ar.width < fr.width - 2
+          )
+            return;
         }
       }
-      if (getComputedStyle(el).transform !== 'none') return;
-      if (el.closest('[aria-hidden="true"]') && getComputedStyle(el).position === 'absolute') return;
-      if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
-      issues.push({ frame: frame.dataset.frame ?? '', tag: el.tagName.toLowerCase(), text: (el.textContent ?? '').trim().slice(0, 40), overflow: Math.round(over) });
+      if (getComputedStyle(el).transform !== "none") return;
+      if (
+        el.closest('[aria-hidden="true"]') &&
+        getComputedStyle(el).position === "absolute"
+      )
+        return;
+      if (el.closest("svg") && el.tagName.toLowerCase() !== "svg") return;
+      issues.push({
+        frame: frame.dataset.frame ?? "",
+        tag: el.tagName.toLowerCase(),
+        text: (el.textContent ?? "").trim().slice(0, 40),
+        overflow: Math.round(over),
+      });
     });
   });
   // Keep the outermost element per frame + text to avoid listing every child.
@@ -72,30 +116,51 @@ function layoutCheck(): Issue[] {
 }
 
 export function Gallery() {
-  const [{ ready, device, eager }, setCfg] = useState<{ ready: boolean; device: DeviceId; eager: boolean }>({
+  const [{ ready, device, desk, eager }, setCfg] = useState<{
+    ready: boolean;
+    device: DeviceId;
+    desk: DeviceId;
+    eager: boolean;
+  }>({
     ready: false,
     device: DEFAULT_DEVICE,
+    desk: DEFAULT_DESKTOP,
     eager: false,
   });
 
   // Read ?device and ?all once on mount (the page itself is static).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const d = q.get('device');
-    const t = window.setTimeout(() => setCfg({ ready: true, device: d && d in DEVICES ? (d as DeviceId) : DEFAULT_DEVICE, eager: q.has('all') }), 0);
-    (window as unknown as { __pawlyLayoutCheck: typeof layoutCheck }).__pawlyLayoutCheck = layoutCheck;
+    const d = q.get("device");
+    const k = q.get("desk");
+    const isPhone =
+      !!d && d in DEVICES && DEVICES[d as DeviceId].kind === "phone";
+    const isDesk =
+      !!k && k in DEVICES && DEVICES[k as DeviceId].kind === "desktop";
+    const t = window.setTimeout(
+      () =>
+        setCfg({
+          ready: true,
+          device: isPhone ? (d as DeviceId) : DEFAULT_DEVICE,
+          desk: isDesk ? (k as DeviceId) : DEFAULT_DESKTOP,
+          eager: q.has("all"),
+        }),
+      0,
+    );
+    (
+      window as unknown as { __pawlyLayoutCheck: typeof layoutCheck }
+    ).__pawlyLayoutCheck = layoutCheck;
     return () => window.clearTimeout(t);
   }, []);
 
   const pick = (id: DeviceId) => {
-    setCfg((c) => ({ ...c, device: id }));
+    const desktop = DEVICES[id].kind === "desktop";
+    setCfg((c) => (desktop ? { ...c, desk: id } : { ...c, device: id }));
     const url = new URL(window.location.href);
-    url.searchParams.set('device', id);
-    window.history.replaceState(null, '', url);
+    url.searchParams.set(desktop ? "desk" : "device", id);
+    window.history.replaceState(null, "", url);
   };
 
-  const d = DEVICES[device];
-  const f = frameSize(d);
   const total = ORDER.length;
 
   return (
@@ -114,69 +179,137 @@ export function Gallery() {
       <main className={s.main}>
         <section className={s.hero}>
           <p className={s.eyebrow}>KAN-96 · Consumer App UI</p>
-          <h1 className={s.h1}>
-            {total} screens × 4 states, on {d.label}.
-          </h1>
+          <h1 className={s.h1}>{total} screens × 4 states.</h1>
           <p className={s.lead}>
-            Every screen of the Pawly pet-parent app in its default, empty, loading and error state. Switch the device to check small (iPhone SE)
-            and large Android layouts. Click a screen to open it in the clickable prototype.
+            Every screen of the Pawly apps and web panels in its default, empty,
+            loading and error state. Switch the phone size to check small
+            (iPhone SE) and large Android layouts, and the window size for the
+            desktop panels. Click a screen to open it in the clickable
+            prototype.
           </p>
           <div className={s.seg} role="group" aria-label="Device">
             {DEVICE_ORDER.map((id) => (
-              <button key={id} type="button" className={id === device ? s.segOn : s.segBtn} aria-pressed={id === device} onClick={() => pick(id)}>
-                {DEVICES[id].label} <span>{DEVICES[id].w} × {DEVICES[id].h}</span>
+              <button
+                key={id}
+                type="button"
+                className={id === device ? s.segOn : s.segBtn}
+                aria-pressed={id === device}
+                onClick={() => pick(id)}
+              >
+                {DEVICES[id].label}{" "}
+                <span>
+                  {DEVICES[id].w} × {DEVICES[id].h}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className={s.seg} role="group" aria-label="Desktop window">
+            {DESKTOP_ORDER.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={id === desk ? s.segOn : s.segBtn}
+                aria-pressed={id === desk}
+                onClick={() => pick(id)}
+              >
+                {DEVICES[id].label}{" "}
+                <span>
+                  {DEVICES[id].w} × {DEVICES[id].h}
+                </span>
               </button>
             ))}
           </div>
         </section>
 
         {ready &&
-          FLOWS.map((flow) => (
-            <section key={flow.id} className={s.flow}>
-              <h2 className={s.h2}>{flow.title}</h2>
-              <p className={s.flowBlurb}>{flow.blurb}</p>
-              {flow.screens.map((name) => (
-                <article key={name} className={s.row} id={toSlug(name)}>
-                  <div className={s.rowHead}>
-                    <span className={s.no}>{String(ORDER.indexOf(name) + 1).padStart(2, '0')}</span>
-                    <Link href={`/prototype/${toSlug(name)}?device=${device}`} className={s.rowTitle}>
-                      {SCREENS[name].title}
-                    </Link>
-                    <span className={s.rowSummary}>{SCREENS[name].summary}</span>
-                  </div>
-                  <Lazy eager={eager} height={f.h * SCALE + 90}>
-                    <div className={s.frames}>
-                      {VARIANTS.map((v) => (
-                        <figure key={v} className={s.fig}>
-                          <div className={s.frameBox}>
-                            <div style={{ width: f.w * SCALE, height: f.h * SCALE }}>
-                              <div style={{ width: f.w, height: f.h, transform: `scale(${SCALE})`, transformOrigin: '0 0' }} inert>
-                                <PhoneFrame device={device} bar={SCREENS[name].bar}>
-                                  <div data-frame={`${name}:${v}`} style={{ position: 'absolute', inset: 0 }}>
-                                    <ScreenView name={name} variant={v} mode="static" />
-                                  </div>
-                                </PhoneFrame>
-                              </div>
-                            </div>
-                            {/* An overlay, not a wrapper: screens contain their own links. */}
-                            <Link
-                              href={`/prototype/${toSlug(name)}?device=${device}&state=${v}`}
-                              className={s.frameLink}
-                              aria-label={`Open ${SCREENS[name].title}, ${VARIANT_LABEL[v]} state, in the prototype`}
-                            />
-                          </div>
-                          <figcaption className={s.cap}>
-                            <strong>{VARIANT_LABEL[v]}</strong>
-                            <span>{v === 'default' ? 'As designed, with Nusrat’s data.' : (STATE_NOTES[name]?.[v] ?? 'Not designed yet.')}</span>
-                          </figcaption>
-                        </figure>
-                      ))}
+          FLOWS.map((flow) => {
+            const desktop = !!APPS[flow.app ?? "parent"].desktop;
+            const dev = desktop ? desk : device;
+            const fs = frameSize(DEVICES[dev]);
+            const scale = desktop ? SCALE_DESKTOP : SCALE;
+            return (
+              <section key={flow.id} className={s.flow}>
+                <h2 className={s.h2}>{flow.title}</h2>
+                <p className={s.flowBlurb}>{flow.blurb}</p>
+                {flow.screens.map((name) => (
+                  <article key={name} className={s.row} id={toSlug(name)}>
+                    <div className={s.rowHead}>
+                      <span className={s.no}>
+                        {String(ORDER.indexOf(name) + 1).padStart(2, "0")}
+                      </span>
+                      <Link
+                        href={`/prototype/${toSlug(name)}?device=${dev}`}
+                        className={s.rowTitle}
+                      >
+                        {SCREENS[name].title}
+                      </Link>
+                      <span className={s.rowSummary}>
+                        {SCREENS[name].summary}
+                      </span>
                     </div>
-                  </Lazy>
-                </article>
-              ))}
-            </section>
-          ))}
+                    <Lazy eager={eager} height={fs.h * scale + 90}>
+                      <div className={s.frames}>
+                        {VARIANTS.map((v) => (
+                          <figure key={v} className={s.fig}>
+                            <div className={s.frameBox}>
+                              <div
+                                style={{
+                                  width: fs.w * scale,
+                                  height: fs.h * scale,
+                                }}
+                              >
+                                <div
+                                  style={{
+                                    width: fs.w,
+                                    height: fs.h,
+                                    transform: `scale(${scale})`,
+                                    transformOrigin: "0 0",
+                                  }}
+                                  inert
+                                >
+                                  <PhoneFrame
+                                    device={dev}
+                                    bar={SCREENS[name].bar}
+                                    url={addressOf(name)}
+                                  >
+                                    <div
+                                      data-frame={`${name}:${v}`}
+                                      style={{ position: "absolute", inset: 0 }}
+                                    >
+                                      <ScreenView
+                                        name={name}
+                                        variant={v}
+                                        mode="static"
+                                      />
+                                    </div>
+                                  </PhoneFrame>
+                                </div>
+                              </div>
+                              {/* An overlay, not a wrapper: screens contain their own links. */}
+                              <Link
+                                href={`/prototype/${toSlug(name)}?device=${dev}&state=${v}`}
+                                className={s.frameLink}
+                                aria-label={`Open ${SCREENS[name].title}, ${VARIANT_LABEL[v]} state, in the prototype`}
+                              />
+                            </div>
+                            <figcaption className={s.cap}>
+                              <strong>{VARIANT_LABEL[v]}</strong>
+                              <span>
+                                {v === "default"
+                                  ? "As designed, with Nusrat’s data."
+                                  : (STATE_NOTES[name]?.[v] ??
+                                    "Not designed yet.")}
+                              </span>
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </Lazy>
+                  </article>
+                ))}
+              </section>
+            );
+          })}
       </main>
     </div>
   );

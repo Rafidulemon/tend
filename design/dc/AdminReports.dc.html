@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Admin — Reports and exports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.nv{height:36px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#C9D6CF}
+.nv:hover{background:#1D3B30;color:#FFFFFF}
+.nv.on{background:#F3B33D;color:#10261F;font-weight:600}
+.nh{margin:16px 10px 6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7F968B}
+.tr{display:grid;border-bottom:1px solid #EEF1EA}
+.tr.sx{grid-template-columns:minmax(220px,1.6fr) 96px 140px minmax(170px,1.2fr) 130px 120px 172px}
+.tr.hx{grid-template-columns:minmax(250px,1.8fr) minmax(200px,1.4fr) 84px 130px 128px minmax(180px,1.3fr) 120px}
+.tr>span{min-height:52px;padding:0 12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th>span{min-height:40px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#4F5E57;background:#F7F9F5}
+.tr.rw:hover>span{background:#FAFBF8}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.pg{min-width:32px;height:32px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.card{background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF}
+.sh{margin:0;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.chip{height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.bar{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Sidebar: role-based navigation (Sharmin Akter · Operations) -->
+  <nav aria-label="Admin" data-scroll style="flex:none;width:232px;height:100%;box-sizing:border-box;overflow-y:auto;background:#10261F;padding:18px 12px 14px;display:flex;flex-direction:column">
+    <a href="AdminDashboard.dc.html" style="display:flex;align-items:center;gap:10px;padding:2px 8px 10px;color:#FFFFFF">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:30px;height:30px;border-radius:9px;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em">Pawly</span>
+      <span style="padding:2px 8px;border-radius:8px;background:#F3B33D;color:#10261F;font-size:11px;font-weight:700">Admin</span>
+    </a>
+    <p class="nh">Overview</p>
+    <a class="nv" href="AdminDashboard.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>Dashboard</a>
+    <p class="nh">People</p>
+    <a class="nv" href="AdminUsers.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 7.8M18 14.7c2 .6 3.2 2.3 3.6 5.3"></path></svg>Pet parents</a>
+    <a class="nv" href="AdminVetQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-1"></path><circle cx="20" cy="12" r="2"></circle></svg><span style="flex:1">Vets</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">4</span></a>
+    <a class="nv" href="AdminClinics.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg>Clinics</a>
+    <a class="nv" href="AdminSellerQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5z"></path><path d="M8 9V7a4 4 0 0 1 8 0v2"></path></svg><span style="flex:1">Sellers</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">2</span></a>
+    <p class="nh">Commerce</p>
+    <a class="nv" href="AdminCatalogue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>Catalogue</a>
+    <a class="nv" href="AdminOrders.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg>Orders</a>
+    <a class="nv" href="AdminBookings.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Bookings &amp; consults</a>
+    <p class="nh">Money</p>
+    <a class="nv" href="AdminPayments.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg>Payments</a>
+    <a class="nv" href="AdminPayouts.dc.html" title="Finance role: you can view, not approve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19z"></path><path d="M4 7.5 15.5 4v3.5M16.5 14h.01"></path></svg><span style="flex:1">Payouts</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="View only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <a class="nv" href="AdminPlans.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"></path><path d="M14 8.5v10" stroke-dasharray="2 2.5"></path></svg>Plans &amp; promos</a>
+    <p class="nh">Engage</p>
+    <a class="nv" href="AdminContent.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Content</a>
+    <a class="nv" href="AdminCampaigns.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg>Campaigns</a>
+    <p class="nh">Operate</p>
+    <a class="nv" href="AdminSupport.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg><span style="flex:1">Support</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#3B5A4E;color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">7</span></a>
+    <a class="nv on" href="AdminReports.dc.html" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</a>
+    <a class="nv" href="AdminAudit.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Audit log</a>
+    <a class="nv" href="AdminSettings.dc.html" title="Super admin only"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex:1">Settings</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Super admin only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid #2E4A3F;display:flex;align-items:center;gap:10px">
+      <span class="d" style="width:34px;height:34px;flex:none;border-radius:50%;background:#C3B4F4;color:#2B2550;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">SA</span>
+      <span style="min-width:0;flex:1"><span style="display:block;font-size:13px;font-weight:600;color:#FFFFFF">Sharmin Akter</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Operations · 2FA on</span></span>
+      <a href="AdminSignIn.dc.html" aria-label="Sign out" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+    <header style="flex:none;height:60px;box-sizing:border-box;padding:0 28px;background:#FFFFFF;border-bottom:1px solid #E3E8DF;display:flex;align-items:center;gap:16px">
+      <p class="m" style="margin:0;font-size:12px;color:#4F5E57;white-space:nowrap">Operate <span style="color:#A3B0A9">/</span> <span style="color:#10261F">Reports</span></p>
+      <label style="flex:1;max-width:460px;margin-left:auto;height:38px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" aria-label="Search everything" placeholder="Search people, orders, bookings or IDs" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+        <span class="m" style="font-size:11px;color:#4F5E57;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #DCE3D7">Ctrl K</span>
+      </label>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#1D3B30;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Live</span>
+      <a href="AdminSupport.dc.html" aria-label="Notifications, 3 new" style="position:relative;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F4F6F1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px #F4F6F1"></span></a>
+    </header>
+
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:24px 28px 36px">
+
+      <div style="display:flex;align-items:flex-end;gap:10px 12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Reports</h1>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#4F5E57">{{ subtitle }}</p>
+        </div>
+        <a href="AdminAudit.dc.html" class="fb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Audit log</a>
+        <a href="AdminSettings.dc.html" class="fb" title="Super admin only"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Export settings</a>
+      </div>
+
+      <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+        <div class="pw-banner" role="alert" style="margin-top:14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>Figures are 25 minutes behind.</b> The reporting database is catching up (request RPT-2E19). You’re seeing numbers up to 17:20; one export failed and new ones wait until it’s current.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <!-- Report catalogue -->
+      <div role="radiogroup" aria-label="Reports" style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+        <sc-for list="{{ catalogue }}" as="c" hint-placeholder-count="5">
+          <button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="min-height:96px;padding:12px 14px;border-radius:16px;text-align:left;background:{{ c.bg }};box-shadow:inset 0 0 0 {{ c.ringW }} {{ c.ring }};display:flex;flex-direction:column;justify-content:space-between;gap:6px">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13.5px;font-weight:600">{{ c.label }}<span class="m" style="font-size:10.5px;font-weight:400;color:#4F5E57">{{ c.scope }}</span></span>
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span class="sk-w" style="width:96px;height:22px"></span></sc-if>
+            <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><span class="d" style="font-size:22px;line-height:1;font-weight:700;letter-spacing:-.02em">{{ c.value }}</span></sc-if>
+            <span style="font-size:12px;color:#4F5E57">{{ c.sub }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- Report view -->
+      <section class="card" aria-label="{{ rTitle }} report" style="margin-top:14px;padding:18px 18px 0;overflow:hidden">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px">
+          <div style="flex:1;min-width:240px">
+            <h2 class="h2">{{ rTitle }}</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">{{ rDesc }}</p>
+          </div>
+          <button class="fb" onClick="{{ toggleExport }}" aria-expanded="{{ exportOpen }}" disabled="{{ noExport }}" style="opacity:{{ exportOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Export</button>
+          <button class="fb" onClick="{{ scheduleThis }}" disabled="{{ isLoading }}">Schedule this report</button>
+        </div>
+
+        <sc-if value="{{ exportOpen }}" hint-placeholder-val="{{ false }}">
+          <div role="dialog" aria-label="Export {{ rTitle }}" style="margin-top:10px;margin-left:auto;width:360px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF">
+            <p style="margin:0;font-size:14px;font-weight:600">Export {{ exportName }}</p>
+            <p style="margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">The date range, filters and sort apply. Phone numbers and emails are never included. The file is kept for 7 days, and every download is logged with your name.</p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button onClick="{{ exportCsv }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600">Download CSV</button>
+              <button onClick="{{ exportXlsx }}" class="fb">Excel (.xlsx)</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Range and filters -->
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <div role="radiogroup" aria-label="Date range" style="display:flex;gap:2px;padding:3px;border-radius:11px;background:#EEF1EA">
+            <sc-for list="{{ ranges }}" as="rg" hint-placeholder-count="4">
+              <button role="radio" aria-checked="{{ rg.on }}" onClick="{{ rg.pick }}" disabled="{{ rg.dis }}" style="height:32px;padding:0 11px;border-radius:8px;background:{{ rg.bg }};box-shadow:{{ rg.sh }};font-size:12.5px;font-weight:600;color:{{ rg.fg }};white-space:nowrap">{{ rg.label }}</button>
+            </sc-for>
+          </div>
+          <span class="m" style="font-size:12px;color:#4F5E57;padding:0 4px">{{ rangeText }}</span>
+          <span style="flex:1"></span>
+          <sc-for list="{{ rFilters }}" as="ft" hint-placeholder-count="2">
+            <button class="fb" onClick="{{ ft.cycle }}" aria-label="{{ ft.aria }}" disabled="{{ isLoading }}"><span style="color:#4F5E57">{{ ft.label }}:</span> {{ ft.value }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          </sc-for>
+        </div>
+
+        <!-- Metrics -->
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+          <sc-for list="{{ metrics }}" as="mt" hint-placeholder-count="3">
+            <div style="padding:10px 12px;border-radius:12px;background:#F4F6F1">
+              <span style="display:block;font-size:12px;color:#4F5E57">{{ mt.label }}</span>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span class="sk-w" style="margin-top:6px;width:90px;height:20px"></span></sc-if>
+              <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><span class="d" style="display:block;margin-top:2px;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ mt.value }}</span><span style="display:block;font-size:11.5px;color:#4F5E57">{{ mt.sub }}</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- Chart: one series, bars by day (hour for Today) -->
+        <sc-if value="{{ showChart }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+            <p style="margin:0;font-size:13px;font-weight:600">{{ chartTitle }}</p>
+            <p class="m" style="margin:0;font-size:11px;color:#4F5E57">{{ chartNote }}</p>
+          </div>
+          <div role="img" aria-label="{{ chartAria }}" style="margin-top:8px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px">
+            <div class="m" aria-hidden="true" style="position:relative;width:64px;height:170px;font-size:10.5px;color:#4F5E57;white-space:nowrap">
+              <span style="position:absolute;right:0;top:0;transform:translateY(-50%)">{{ yTop }}</span>
+              <span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">{{ yMid }}</span>
+              <span style="position:absolute;right:0;bottom:0;transform:translateY(50%)">0</span>
+            </div>
+            <div style="position:relative;height:170px">
+              <span style="position:absolute;left:0;right:0;top:0;border-top:1px solid #EEF1EA" aria-hidden="true"></span>
+              <span style="position:absolute;left:0;right:0;top:50%;border-top:1px solid #EEF1EA" aria-hidden="true"></span>
+              <span style="position:absolute;left:0;right:0;bottom:0;border-top:1px solid #C9D2C5" aria-hidden="true"></span>
+              <div style="position:absolute;inset:0;display:flex;gap:2px;align-items:flex-end">
+                <sc-for list="{{ bars }}" as="br" hint-placeholder-count="28">
+                  <div class="bar" onMouseEnter="{{ br.enter }}" onMouseLeave="{{ unhover }}" title="{{ br.tip }}"><span style="display:block;width:100%;height:{{ br.h }};min-height:{{ br.minH }};border-radius:4px 4px 0 0;background:{{ br.fill }}"></span></div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
+                <div role="status" style="position:absolute;top:-6px;left:{{ tipLeft }};transform:translate(-50%,-100%);padding:6px 10px;border-radius:8px;background:#10261F;color:#F1F4EE;font-size:12px;white-space:nowrap;pointer-events:none"><span class="m">{{ tipText }}</span></div>
+              </sc-if>
+            </div>
+            <span></span>
+            <div class="m" aria-hidden="true" style="margin-top:6px;display:flex;justify-content:space-between;font-size:10.5px;color:#4F5E57">
+              <sc-for list="{{ xLabels }}" as="xl" hint-placeholder-count="5"><span>{{ xl }}</span></sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+          <div aria-busy="true" aria-label="Loading the chart" style="margin-top:16px;height:196px;display:flex;align-items:flex-end;gap:2px">
+            <sc-for list="{{ skBars }}" as="sb" hint-placeholder-count="28"><span class="sk-w" style="flex:1;height:{{ sb }};border-radius:4px 4px 0 0"></span></sc-for>
+          </div>
+        </sc-if>
+
+        <!-- Report table -->
+        <div style="margin:16px -18px 0;border-top:1px solid #EEF1EA">
+          <div style="padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <p style="margin:0;font-size:13px;font-weight:600;margin-right:auto">{{ tableTitle }}</p>
+            <label class="fb" style="flex:0 1 300px;min-width:220px;cursor:text">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+              <input type="search" aria-label="Search {{ tableTitle }}" placeholder="{{ tableSearchPh }}" value="{{ tQuery }}" onInput="{{ onTQuery }}" disabled="{{ isLoading }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px">
+            </label>
+          </div>
+          <div data-scroll style="overflow-x:auto">
+            <div role="table" aria-label="{{ tableTitle }}" aria-busy="{{ isLoading }}" aria-rowcount="{{ tAriaRows }}" style="min-width:820px;font-size:13.5px">
+              <div role="row" class="tr th" style="grid-template-columns:{{ tCols }}">
+                <sc-for list="{{ tHead }}" as="hd" hint-placeholder-count="6">
+                  <span role="columnheader" aria-sort="{{ hd.sort }}" style="justify-content:{{ hd.just }}"><sc-if value="{{ hd.can }}" hint-placeholder-val="{{ true }}"><button onClick="{{ hd.go }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">{{ hd.label }}<span class="m" aria-hidden="true" style="font-size:11px;color:{{ hd.arrowFg }}">{{ hd.arrow }}</span></button></sc-if><sc-if value="{{ hd.cant }}" hint-placeholder-val="{{ false }}">{{ hd.label }}</sc-if></span>
+                </sc-for>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="5">
+                  <div role="row" class="tr" style="grid-template-columns:{{ tCols }}">
+                    <span role="cell"><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:50px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:80px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:70px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:70px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:80px;height:11px"></span></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ tRows }}" as="tr" hint-placeholder-count="6">
+                <div role="row" class="tr rw" style="grid-template-columns:{{ tCols }}">
+                  <sc-for list="{{ tr.cells }}" as="cl" hint-placeholder-count="6">
+                    <span role="cell" class="{{ cl.cls }}" style="justify-content:{{ cl.just }};font-weight:{{ cl.fw }};font-size:{{ cl.fs }}">{{ cl.text }}</span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ showReportEmpty }}" hint-placeholder-val="{{ false }}">
+            <div class="st" style="padding:36px 24px 32px">
+              <span class="st-ic care"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg></span>
+              <h3 class="st-t" style="font-size:20px">{{ reportEmptyTitle }}</h3>
+              <p class="st-b" style="max-width:380px">{{ reportEmptyLine }}</p>
+              <button class="st-btn" onClick="{{ reportEmptyAction }}">{{ reportEmptyCta }}</button>
+            </div>
+          </sc-if>
+          <div style="min-height:52px;box-sizing:border-box;padding:8px 18px;border-top:1px solid #EEF1EA;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:#4F5E57">
+            <span>{{ tRange }}</span>
+            <label style="display:inline-flex;align-items:center;gap:6px">Rows per page
+              <button class="fb" style="height:30px;padding:0 10px" onClick="{{ cycleSize }}" aria-label="Rows per page, {{ pageSize }}">{{ pageSize }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            </label>
+            <span style="flex:1"></span>
+            <nav aria-label="Pages" style="display:flex;align-items:center;gap:4px">
+              <button class="pg" onClick="{{ prevPage }}" disabled="{{ atFirst }}" aria-label="Previous page" style="opacity:{{ prevOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+              <sc-for list="{{ pages }}" as="pgi" hint-placeholder-count="5">
+                <button class="pg m" onClick="{{ pgi.go }}" aria-current="{{ pgi.current }}" disabled="{{ pgi.gap }}" style="background:{{ pgi.bg }};color:{{ pgi.fg }}">{{ pgi.label }}</button>
+              </sc-for>
+              <button class="pg" onClick="{{ nextPage }}" disabled="{{ atLast }}" aria-label="Next page" style="opacity:{{ nextOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scheduled exports -->
+      <section aria-label="Scheduled exports" style="margin-top:22px">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px">
+          <div style="flex:1;min-width:240px">
+            <h2 class="h2">Scheduled exports</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">Sent by email as CSV or Excel. Only pawly.app addresses can receive them.</p>
+          </div>
+          <button onClick="{{ newSchedule }}" disabled="{{ isLoading }}" style="height:36px;padding:0 14px;border-radius:10px;background:{{ newBg }};color:{{ newFg }};font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New schedule</button>
+        </div>
+        <div class="card" style="margin-top:12px;overflow:hidden">
+          <div data-scroll style="overflow-x:auto">
+            <div role="table" aria-label="Scheduled exports" aria-busy="{{ isLoading }}" style="min-width:980px;font-size:13.5px">
+              <div role="row" class="tr th sx">
+                <span role="columnheader">Export</span>
+                <span role="columnheader">Format</span>
+                <span role="columnheader">When</span>
+                <span role="columnheader">Sent to</span>
+                <span role="columnheader">Owner</span>
+                <span role="columnheader">Last sent</span>
+                <span role="columnheader" aria-label="Actions"></span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skShort }}" as="sk" hint-placeholder-count="3">
+                  <div role="row" class="tr sx">
+                    <span role="cell"><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:44px;height:20px;border-radius:10px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:100px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:120px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:90px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:80px;height:11px"></span></span>
+                    <span role="cell"></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ schedules }}" as="sc" hint-placeholder-count="4">
+                <div role="row" class="tr rw sx">
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span style="font-weight:600">{{ sc.name }}</span><span style="font-size:11.5px;color:#4F5E57">{{ sc.filters }}</span></span>
+                  <span role="cell"><span class="chip m" style="background:#EEF1EA;font-weight:500">{{ sc.fmt }}</span></span>
+                  <span role="cell" style="font-size:13px">{{ sc.when }}</span>
+                  <span role="cell" class="m" style="font-size:12.5px">{{ sc.to }}</span>
+                  <span role="cell" style="font-size:13px">{{ sc.owner }}</span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span class="m" style="font-size:12.5px">{{ sc.last }}</span><span style="font-size:11.5px;color:{{ sc.stFg }};font-weight:600">{{ sc.state }}</span></span>
+                  <span role="cell" style="gap:6px;justify-content:flex-end">
+                    <button class="fb" onClick="{{ sc.toggle }}" style="height:32px;padding:0 10px">{{ sc.toggleLabel }}</button>
+                    <button onClick="{{ sc.del }}" aria-label="Delete {{ sc.name }}" style="width:32px;height:32px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #E3B5A5;color:#B23D1B;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg></button>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ noSchedules }}" hint-placeholder-val="{{ false }}">
+            <div class="st" style="padding:28px 24px 26px">
+              <h3 class="st-t" style="font-size:18px">No scheduled exports</h3>
+              <p class="st-b" style="max-width:360px">Schedule a report and it arrives by email on time, with the same filters every time.</p>
+              <button class="st-btn" onClick="{{ newSchedule }}">New schedule</button>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+
+      <!-- Export history -->
+      <section aria-label="Export history" style="margin-top:22px">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px">
+          <div style="flex:1;min-width:240px">
+            <h2 class="h2">Export history</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">Who exported and downloaded what. Files are kept for 7 days; the log is kept for 2 years.</p>
+          </div>
+          <a href="AdminAudit.dc.html" style="height:36px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Full trail in the audit log</a>
+        </div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <label class="fb" style="flex:1;min-width:240px;max-width:360px;cursor:text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input type="search" aria-label="Search export history" placeholder="File name, report or person" value="{{ hQuery }}" onInput="{{ onHQuery }}" disabled="{{ isLoading }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px">
+          </label>
+          <sc-for list="{{ hFilters }}" as="hf" hint-placeholder-count="2">
+            <button class="fb" onClick="{{ hf.cycle }}" aria-label="{{ hf.aria }}" disabled="{{ isLoading }}"><span style="color:#4F5E57">{{ hf.label }}:</span> {{ hf.value }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          </sc-for>
+          <sc-if value="{{ hFiltered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hClear }}" style="height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Clear filters</button></sc-if>
+          <span style="flex:1"></span>
+          <button class="fb" onClick="{{ exportHistory }}" disabled="{{ isLoading }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Export log</button>
+        </div>
+        <div class="card" style="margin-top:12px;overflow:hidden">
+          <div data-scroll style="overflow-x:auto">
+            <div role="table" aria-label="Export history" aria-busy="{{ isLoading }}" aria-rowcount="{{ hAriaRows }}" style="min-width:1060px;font-size:13.5px">
+              <div role="row" class="tr th hx">
+                <span role="columnheader">File</span>
+                <span role="columnheader">Report and filters</span>
+                <span role="columnheader">Rows</span>
+                <span role="columnheader">Exported by</span>
+                <span role="columnheader" aria-sort="{{ hSort }}"><button onClick="{{ hSortGo }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">When<span class="m" aria-hidden="true" style="font-size:11px">{{ hArrow }}</span></button></span>
+                <span role="columnheader">Downloaded by</span>
+                <span role="columnheader">File status</span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="5">
+                  <div role="row" class="tr hx">
+                    <span role="cell"><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:150px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:40px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:90px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:90px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:130px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:70px;height:20px;border-radius:10px"></span></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ history }}" as="h" hint-placeholder-count="6">
+                <div role="row" class="tr rw hx">
+                  <span role="cell" style="gap:10px"><span class="m" style="width:38px;height:24px;flex:none;border-radius:6px;background:{{ h.fmtBg }};font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center">{{ h.fmt }}</span><span class="m" style="min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px">{{ h.file }}</span></span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span style="font-weight:600;font-size:13px">{{ h.report }}</span><span style="max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#4F5E57">{{ h.filters }}</span></span>
+                  <span role="cell" class="m" style="font-size:12.5px">{{ h.rows }}</span>
+                  <span role="cell" style="font-size:13px">{{ h.by }}</span>
+                  <span role="cell" class="m" style="font-size:12.5px">{{ h.when }}</span>
+                  <span role="cell" style="font-size:12.5px;color:#33443C">{{ h.dl }}</span>
+                  <span role="cell"><span class="chip" style="background:{{ h.stBg }};color:{{ h.stFg }}">{{ h.status }}</span></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ hEmpty }}" hint-placeholder-val="{{ false }}">
+            <div class="st" style="padding:28px 24px 26px">
+              <h3 class="st-t" style="font-size:18px">No exports match</h3>
+              <p class="st-b">Try another person or format.</p>
+              <button class="st-btn" onClick="{{ hClear }}">Clear filters</button>
+            </div>
+          </sc-if>
+          <div style="min-height:52px;box-sizing:border-box;padding:8px 14px;border-top:1px solid #EEF1EA;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:#4F5E57">
+            <span>{{ hRange }}</span>
+            <span style="flex:1"></span>
+            <nav aria-label="Pages" style="display:flex;align-items:center;gap:4px">
+              <button class="pg" onClick="{{ hPrev }}" disabled="{{ hAtFirst }}" aria-label="Previous page" style="opacity:{{ hPrevOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+              <sc-for list="{{ hPages }}" as="hp" hint-placeholder-count="5">
+                <button class="pg m" onClick="{{ hp.go }}" aria-current="{{ hp.current }}" disabled="{{ hp.gap }}" style="background:{{ hp.bg }};color:{{ hp.fg }}">{{ hp.label }}</button>
+              </sc-for>
+              <button class="pg" onClick="{{ hNext }}" disabled="{{ hAtLast }}" aria-label="Next page" style="opacity:{{ hNextOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related -->
+      <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+        <a href="AdminAudit.dc.html" class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#DBE8DF;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Audit log</span><span style="display:block;font-size:12.5px;color:#4F5E57">Every admin action, export and download with who, when and before / after.</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        </a>
+        <a href="AdminSettings.dc.html" class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#EEF1EA;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Settings · exports and roles</span><span style="display:block;font-size:12.5px;color:#4F5E57">Who can export, masked fields, file expiry. Super admin only.</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- New scheduled export drawer -->
+  <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.28)" onClick="{{ closeForm }}"></div>
+    <aside role="dialog" aria-label="New scheduled export" data-scroll style="position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;box-sizing:border-box;overflow-y:auto;background:#FFFFFF;box-shadow:-18px 0 40px rgba(16,38,31,.16);padding:22px 24px 28px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="d" style="flex:1;font-size:20px;font-weight:700;letter-spacing:-.02em">New scheduled export</span>
+        <button onClick="{{ closeForm }}" aria-label="Close" style="width:36px;height:36px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p class="sh" style="margin-top:18px">Report</p>
+      <div role="radiogroup" aria-label="Report" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{ fReports }}" as="fr" hint-placeholder-count="5">
+          <button role="radio" aria-checked="{{ fr.on }}" onClick="{{ fr.pick }}" style="height:34px;padding:0 12px;border-radius:17px;background:{{ fr.bg }};color:{{ fr.fg }};box-shadow:inset 0 0 0 1px {{ fr.ring }};font-size:13px;font-weight:500">{{ fr.label }}</button>
+        </sc-for>
+      </div>
+      <p style="margin:8px 0 0;font-size:12px;color:#4F5E57">{{ fFilterNote }}</p>
+      <p class="sh" style="margin-top:18px">Format</p>
+      <div role="radiogroup" aria-label="Format" style="margin-top:8px;display:flex;gap:6px">
+        <sc-for list="{{ fFormats }}" as="ff" hint-placeholder-count="2">
+          <button role="radio" aria-checked="{{ ff.on }}" onClick="{{ ff.pick }}" style="height:34px;padding:0 14px;border-radius:17px;background:{{ ff.bg }};color:{{ ff.fg }};box-shadow:inset 0 0 0 1px {{ ff.ring }};font-size:13px;font-weight:500">{{ ff.label }}</button>
+        </sc-for>
+      </div>
+      <p class="sh" style="margin-top:18px">When</p>
+      <div role="radiogroup" aria-label="When" style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ fFreqs }}" as="fq" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{ fq.on }}" onClick="{{ fq.pick }}" style="min-height:40px;padding:0 12px;border-radius:10px;text-align:left;background:{{ fq.bg }};box-shadow:inset 0 0 0 {{ fq.ringW }} {{ fq.ring }};font-size:13px;font-weight:500">{{ fq.label }}</button>
+        </sc-for>
+      </div>
+      <label style="display:block;margin-top:18px"><span class="sh">Send to</span>
+        <input class="{{ rcptCls }}" value="{{ fRcpt }}" onInput="{{ onRcpt }}" aria-invalid="{{ rcptBad }}" placeholder="name@pawly.app, team@pawly.app" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;height:40px;padding:0 12px;border:0;outline:0;border-radius:10px;background:#F4F6F1;font-size:13.5px">
+      </label>
+      <sc-if value="{{ rcptBad }}" hint-placeholder-val="{{ false }}"><p class="pw-err-text">{{ rcptErr }}</p></sc-if>
+      <p style="margin:8px 0 0;font-size:12px;color:#4F5E57">Each email has a download link that works for 7 days and asks the person to sign in. Downloads are logged.</p>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:8px">
+        <button class="fb" onClick="{{ closeForm }}" style="height:40px;padding:0 16px">Cancel</button>
+        <button onClick="{{ saveSchedule }}" disabled="{{ noSave }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ saveBg }};color:{{ saveFg }};font-size:13.5px;font-weight:600">Save schedule</button>
+      </div>
+    </aside>
+  </sc-if>
+
+  <!-- Confirm: delete a scheduled export -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="alertdialog" aria-modal="true" aria-label="{{ confirmTitle }}" style="width:460px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <span style="width:44px;height:44px;border-radius:50%;background:#F8E1D8;color:#B23D1B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg></span>
+        <h2 class="d" style="margin:12px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ confirmTitle }}</h2>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#33443C">
+          <sc-for list="{{ confirmLines }}" as="cl" hint-placeholder-count="3"><li>{{ cl }}</li></sc-for>
+        </ul>
+        <p style="margin:14px 0 6px;font-size:13px;font-weight:600">Reason <span style="color:#B23D1B">· required</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ reasons }}" as="rs" hint-placeholder-count="4">
+            <button onClick="{{ rs.pick }}" aria-pressed="{{ rs.on }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ rs.bg }};color:{{ rs.fg }};box-shadow:inset 0 0 0 1px {{ rs.ring }};font-size:12.5px;font-weight:500">{{ rs.label }}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
+          <button onClick="{{ cancelConfirm }}" class="fb" style="height:40px;padding:0 16px">Cancel</button>
+          <button onClick="{{ doDelete }}" disabled="{{ noReason }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ confirmBg }};color:{{ confirmFg }};font-size:13.5px;font-weight:600">{{ confirmCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 48px);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#10261F;color:#F1F4EE;font-size:13.5px;box-shadow:0 12px 30px rgba(16,38,31,.28);white-space:nowrap">{{ toast }}<sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ undo }}" style="font-weight:600;color:#F3B33D">Undo</button></sc-if></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99: every screen designs empty, loading and error states (prop set by the prototype or the canvas Tweaks).
+    // empty = the picked report has no rows for its range and filter (Nagad refunds today); loading = skeleton
+    // numbers, bars and rows under the real header and filters; error = figures 25 min behind and one export failed.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    const isEmpty = variant === 'empty';
+    const fmt = (n) => Math.round(n).toLocaleString('en-US');
+    const tk = (n) => '৳' + fmt(n);
+
+    // ---------- Daily series for 1–28 Nov (index 0 = Sun 1 Nov, 27 = today, Sat 28 Nov until 17:45) ----------
+    // Same figures as AdminDashboard and AdminPayouts. Shop GMV: today ৳448,620 from 214 orders (৳2,096 average), last
+    // 7 days ৳2,981,400 from 1,412, 1–28 Nov ৳12,246,800 from 5,826 (up 11% on 1–28 Oct). Refunds: today ৳4,650 from 3,
+    // last 7 days ৳31,280 from 19, November ৳118,940 from 74 (1.3% of orders). Chats 96 / 641 / 2,604 and clinic visits
+    // 41 / 268 / 1,094. Signups 38 / 262 / 1,126. Payout runs are AdminPayouts' November runs; next are RUN-V-1129
+    // (vets, Sun 29 Nov, ৳486,200 to 115 vets, waiting for Finance) and RUN-S-1201 (sellers, Tue 1 Dec, ৳318,460 to
+    // 52 sellers, draft). Today is drawn by hour, 06:00–17:00, like the dashboard.
+    const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayLabel = (i) => WD[i % 7] + ' ' + (i + 1) + ' Nov';
+    const rng = (k) => { let x = k; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; };
+    const sumOf = (arr) => arr.reduce((p, q) => p + q, 0);
+    // n seeded days that add up to total exactly.
+    const fill = (k, total, n, shape, amp) => {
+      const w = amp || 0.3;
+      const r = rng(k);
+      const raw = Array.from({ length: n }, (_, i) => (1 - w + r() * 2 * w) * (shape ? shape(i) : 1));
+      const t = sumOf(raw);
+      const out = raw.map((v) => Math.round((v / t) * total));
+      out[n - 1] += total - sumOf(out);
+      return out;
+    };
+    // 1–21 Nov share what's left of the month after the known last 7 days.
+    const month28 = (k, total, week, shape, amp) => fill(k, total - sumOf(week), 21, shape, amp).concat(week);
+        const HOURS = ['06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+    const RUNS_PAID = { 0: 512380, 2: 331560, 7: 430100, 9: 352780, 14: 452540, 16: 371905, 21: 471580, 23: 396214 };
+    // Same seed as sales, so each day keeps an average order near ৳2,100.
+    const ORDERS = month28(7, 5826, [192, 208, 187, 198, 211, 202, 214], null, 0.12);
+    const ORDER_HOURS = [3, 6, 11, 15, 18, 20, 22, 24, 23, 25, 24, 23];
+    const REFUND_COUNTS = month28(18, 74, [2, 3, 3, 4, 2, 2, 3]);
+    const REFUND_HOURS = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0];
+    const REPORTS = {
+      sales: {
+        label: 'Sales', unit: 'money', title: 'Sales', desc: 'Gross order value in the shop, before refunds and commission.',
+        daily: month28(7, 12246800, [402100, 438600, 391200, 415800, 447300, 437780, 448620], null, 0.12),
+        hours: [6200, 12800, 24100, 31500, 38900, 42600, 47300, 51200, 49800, 52400, 46100, 45720],
+        chartTitle: 'Gross sales by day', tableTitle: 'By category', searchPh: 'Category', total: 4, totalWord: 'categories',
+        f1: { label: 'Provider', opts: ['All', 'bKash', 'Nagad', 'SSLCommerz', 'Cash on delivery'], share: [1, 0.46, 0.22, 0.14, 0.18] },
+        f2: { label: 'Category', opts: ['All', 'Food', 'Health', 'Toys and accessories', 'Grooming'], share: [1, 6368300 / 12246800, 2571800 / 12246800, 2082000 / 12246800, 1224700 / 12246800] },
+        cols: [{ l: 'Category' }, { l: 'Orders', n: true }, { l: 'Gross sales', n: true, money: true, strong: true }, { l: 'Average order', n: true, money: true, keep: true }, { l: 'Share of sales' }],
+        grid: 'minmax(220px,2fr) 110px 150px 140px 130px',
+        rows: [
+          ['Food', 3148, 6368300, 2023, '52%'],
+          ['Health', 1092, 2571800, 2355, '21%'],
+          ['Toys and accessories', 1003, 2082000, 2076, '17%'],
+          ['Grooming', 583, 1224700, 2101, '10%']
+        ]
+      },
+      payouts: {
+        label: 'Payouts', unit: 'money', title: 'Payouts', desc: 'Money paid to vets (Sundays) and sellers (Tuesdays), after commission.',
+        daily: Array.from({ length: 28 }, (_, i) => RUNS_PAID[i] || 0), hours: HOURS.map(() => 0),
+        chartTitle: 'Paid out by day · runs on Sundays and Tuesdays', tableTitle: 'By payee', searchPh: 'Vet, clinic or seller', total: 167, totalWord: 'payees',
+        // The Payee filter picks run days (vets on Sundays, sellers on Tuesdays) instead of scaling.
+        f1: { label: 'Payee', opts: ['All', 'Vets', 'Sellers'], share: [1, 1, 1] },
+        f2: { label: 'Method', opts: ['All', 'bKash', 'Nagad', 'Bank'], share: [1, 0.76, 0.13, 0.11] },
+        // Payees in the next runs by method (AdminPayouts): vets bKash 88, Nagad 17, bank 10; sellers 39, 7, 6.
+        counts: [[167, 127, 24, 16], [115, 88, 17, 10], [52, 39, 7, 6]],
+        // What each payee got in the last 7 days' runs (RUN-V-1122 on Sun 22 Nov, RUN-S-1124 on Tue 24 Nov).
+        week: { 'Paws & Claws Pet Shop': 14902, 'Meow Mart': 11240, 'Pet Zone BD': 9310, 'Dr. Farhana Rahman': 10880, 'Dr. Imran Chowdhury': 9420, 'Dr. Tanvir Hossain': 7910, 'Dr. Sadia Karim': 6950 },
+        cols: [{ l: 'Payee' }, { l: 'Type' }, { l: 'Paid out', n: true, money: true }, { l: 'Available now', n: true, money: true, strong: true, keep: true }, { l: 'Next run' }, { l: 'Method' }],
+        grid: 'minmax(220px,2fr) 90px 140px 140px 120px 170px',
+        rows: [
+          ['Paws & Claws Pet Shop', 'Seller', 70637, 13799, 'Tue 1 Dec', 'bKash merchant ••7741'],
+          ['Meow Mart', 'Seller', 49210, 11558, 'Tue 1 Dec', 'Nagad ••4471'],
+          ['Pet Zone BD', 'Seller', 41370, 9855, 'Tue 1 Dec', 'City Bank ••6120'],
+          ['Dr. Farhana Rahman', 'Vet', 41820, 12240, 'Sun 29 Nov', 'bKash merchant ••482'],
+          ['Dr. Imran Chowdhury', 'Vet', 36480, 9860, 'Sun 29 Nov', 'bKash ••6630'],
+          ['Dr. Tanvir Hossain', 'Vet', 28160, 8840, 'Sun 29 Nov', 'Nagad ••1184'],
+          ['Dr. Sadia Karim', 'Vet', 24940, 8160, 'Sun 29 Nov', 'BRAC Bank ••9021']
+        ]
+      },
+      consults: {
+        label: 'Consults', unit: 'count', title: 'Consults and visits', desc: 'Chat consults (৳800) and clinic visits (৳1,200) booked in the app.',
+        daily: month28(11, 2604, [88, 94, 85, 91, 93, 94, 96], null, 0.15), hours: [1, 2, 4, 6, 8, 9, 9, 10, 11, 12, 12, 12],
+        visits: { today: 41, '7d': 268, month: 1094 },
+        chartTitle: 'Chat consults by day', tableTitle: 'By vet', searchPh: 'Vet name', total: 142, totalWord: 'vets',
+        f1: { label: 'Pet', opts: ['All', 'Cats', 'Dogs', 'Birds and others'], share: [1, 0.56, 0.36, 0.08] },
+        f2: { label: 'Plan', opts: ['All', 'Pet Plus', 'Free'], share: [1, 0.58, 0.42] },
+        cols: [{ l: 'Vet' }, { l: 'Chats', n: true }, { l: 'Clinic visits', n: true }, { l: 'Rating', n: true }, { l: 'Booked value', n: true, money: true }, { l: 'Vet earns (85%)', n: true, money: true, strong: true }],
+        grid: 'minmax(220px,2fr) 100px 120px 90px 150px 150px',
+        rows: [
+          ['Dr. Farhana Rahman', 44, 18, '4.9', 56800, 48280],
+          ['Dr. Imran Chowdhury', 36, 16, '4.8', 48000, 40800],
+          ['Dr. Tanvir Hossain', 34, 13, '4.8', 42800, 36380],
+          ['Dr. Sadia Karim', 33, 11, '4.9', 39600, 33660],
+          ['Dr. Mahbub Alam', 30, 9, '4.7', 34800, 29580],
+          ['Dr. Shirin Akhter', 31, 7, '4.8', 33200, 28220]
+        ]
+      },
+      signups: {
+        label: 'Signups', unit: 'count', title: 'Signups', desc: 'New pet-parent accounts (email verified) and what they did next.',
+        daily: fill(13, 318, 7, null, 0.2).concat(fill(14, 315, 7, null, 0.2), fill(15, 231, 7, null, 0.2), [36, 41, 33, 38, 35, 41, 38]),
+        hours: [0, 1, 2, 3, 4, 3, 5, 4, 4, 5, 3, 4],
+        trials: { today: 13, '7d': 92, month: 394 }, paid: { today: 0, '7d': 1, month: 79 },
+        chartTitle: 'New accounts by day', tableTitle: 'By week', searchPh: 'Week', total: 4, totalWord: 'weeks',
+        f1: { label: 'Source', opts: ['All', 'App Store', 'Google Play', 'Website'], share: [1, 0.31, 0.58, 0.11] },
+        f2: { label: 'City', opts: ['All', 'Dhaka', 'Chattogram', 'Other'], share: [1, 0.78, 0.13, 0.09] },
+        cols: [{ l: 'Week' }, { l: 'New accounts', n: true }, { l: 'Added a pet', n: true }, { l: 'Started trial', n: true }, { l: 'Became paid', n: true, strong: true }],
+        grid: 'minmax(200px,1.6fr) 140px 130px 130px 130px',
+        rows: [
+          ['Sun 1 – Sat 7 Nov', 318, 290, 112, 41],
+          ['Sun 8 – Sat 14 Nov', 315, 286, 109, 33],
+          ['Sun 15 – Sat 21 Nov', 231, 211, 81, 4],
+          ['Sun 22 – Sat 28 Nov (so far)', 262, 236, 92, 1]
+        ]
+      },
+      refunds: {
+        label: 'Refunds', unit: 'money', title: 'Refunds', desc: 'Refunds sent through bKash, Nagad and SSLCommerz, and manual COD refunds.',
+        daily: month28(17, 118940, [3900, 5120, 4380, 6250, 3640, 3340, 4650]), hours: [0, 0, 0, 1150, 0, 0, 0, 1850, 0, 0, 1650, 0],
+        chartTitle: 'Amount refunded by day', tableTitle: 'By reason', searchPh: 'Reason', total: 6, totalWord: 'reasons',
+        f1: { label: 'Provider', opts: ['All', 'bKash', 'Nagad', 'SSLCommerz', 'Cash on delivery'], share: [1, 0.5, 0.2, 0.12, 0.18] },
+        f2: { label: 'Who started it', opts: ['All', 'Automatic', 'Support', 'Seller'], share: [1, 0.44, 0.38, 0.18] },
+        cols: [{ l: 'Reason' }, { l: 'Refunds', n: true }, { l: 'Amount', n: true, money: true, strong: true }, { l: 'Median time' }, { l: 'Second approver' }],
+        grid: 'minmax(220px,2fr) 100px 140px 130px 150px',
+        rows: [
+          ['Out of stock after ordering', 24, 39180, '2 min', 'Not needed'],
+          ['Return accepted', 16, 31640, '1 day', 'Over ৳5,000'],
+          ['Consult not completed', 14, 11200, '3 h', 'Not needed'],
+          ['Damaged in delivery', 9, 17460, '6 h', 'Over ৳5,000'],
+          ['Charged twice', 6, 5980, '4 h', 'Not needed'],
+          ['Cash on delivery, manual', 5, 13480, '2 days', 'Always']
+        ]
+      }
+    };
+    const order = ['sales', 'payouts', 'consults', 'signups', 'refunds'];
+    const rk = st.report || (isEmpty ? 'refunds' : 'sales');
+    const R = REPORTS[rk];
+    const range = st.range || (isEmpty ? 'today' : 'month');
+    const f1i = st.f1i !== undefined ? st.f1i : (isEmpty ? 2 : 0);
+    const f2i = st.f2i || 0;
+    const daily = rk === 'payouts' && f1i ? R.daily.map((v, i) => ((i % 7 === 0) === (f1i === 1) ? v : 0)) : R.daily;
+    const share = R.f1.share[f1i] * R.f2.share[f2i];
+    // The empty variant's case: no Nagad refunds today.
+    const zeroCase = rk === 'refunds' && range === 'today' && f1i === 2;
+    const scale = (arr) => arr.map((v) => (zeroCase ? 0 : Math.round(v * share)));
+    const vals = range === 'today' ? scale(R.hours) : range === '7d' ? scale(daily.slice(21)) : scale(daily);
+    const sum = sumOf(vals);
+    const inRange = (d, h) => (range === 'today' ? sumOf(h) : range === '7d' ? sumOf(d.slice(21)) : sumOf(d));
+    // The figure beside the chart: the range total times the filter share, not the sum of rounded bars.
+    const total = zeroCase ? 0 : Math.round(inRange(daily, R.hours) * share);
+    const pct = (x, y) => (y ? (Math.round((x / y) * 1000) / 10).toFixed(1) : '0.0') + '%';
+    const labelsFor = range === 'today' ? HOURS : range === '7d' ? Array.from({ length: 7 }, (_, j) => dayLabel(21 + j)) : Array.from({ length: 28 }, (_, i) => dayLabel(i));
+    const max = Math.max(1, ...vals);
+    const mag = Math.pow(10, Math.floor(Math.log10(max)));
+    const stepN = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((x) => x * mag * 2 >= max) || 10;
+    const niceMax = stepN * mag * 2;
+    const money = R.unit === 'money';
+    const fv = (v) => (money ? tk(v) : fmt(v));
+    const hover = st.hover;
+    const hasTip = hover !== undefined && hover !== null && hover < vals.length && !isLoading;
+    const rangeText = range === 'today' ? 'Sat 28 Nov · 00:00–17:45' : range === '7d' ? 'Sun 22 – Sat 28 Nov' : 'Sun 1 – Sat 28 Nov';
+    const rangeWord = range === 'today' ? 'today' : range === '7d' ? 'in the last 7 days' : 'in November so far';
+    const filterWords = [R.f1.opts[f1i], R.f2.opts[f2i]].filter((x) => x !== 'All').join(' · ');
+    const showData = !isLoading && sum > 0;
+
+    // Metrics per report
+    let metrics = [];
+    if (rk === 'sales') {
+      // A category filter uses that category's own order count, so the average matches its table row.
+      const orders = Math.round(inRange(ORDERS, ORDER_HOURS) * R.f1.share[f1i] * (f2i ? R.rows[f2i - 1][1] / 5826 : 1));
+      const refundAmt = Math.round(inRange(REPORTS.refunds.daily, REPORTS.refunds.hours) * share);
+      const refundN = Math.round(inRange(REFUND_COUNTS, REFUND_HOURS) * share);
+      const upS = range === 'today' ? 'Up 6% on last Saturday' : range === '7d' ? 'Up 4% on the 7 days before' : 'Up 11% on 1–28 Oct';
+      const upO = range === 'today' ? '9 more than last Saturday' : range === '7d' ? 'Up 3% on the 7 days before' : 'Up 9% on 1–28 Oct';
+      metrics = [
+        { label: 'Gross sales', value: tk(total), sub: filterWords ? rangeText : upS },
+        { label: 'Orders', value: fmt(orders), sub: filterWords ? 'With these filters' : upO },
+        { label: 'Average order', value: tk(orders ? total / orders : 0), sub: 'Before refunds' },
+        { label: 'Refunded', value: tk(refundAmt), sub: fmt(refundN) + (refundN === 1 ? ' refund · ' : ' refunds · ') + pct(refundN, orders) + ' of orders' }
+      ];
+    } else if (rk === 'payouts') {
+      metrics = [
+        { label: 'Paid out', value: tk(total), sub: rangeText },
+        { label: 'Payout runs', value: String(vals.filter((v) => v > 0).length), sub: 'Each approved by Finance and a second approver' }
+      ];
+      if (f1i !== 2) metrics.push({ label: 'Next vet run', value: tk(486200), sub: 'RUN-V-1129 · 115 vets · Sun 29 Nov · waiting for Finance' });
+      if (f1i !== 1) metrics.push({ label: 'Next seller run', value: tk(318460), sub: 'RUN-S-1201 · 52 sellers so far · Tue 1 Dec · draft' });
+    } else if (rk === 'consults') {
+      metrics = [
+        { label: 'Chat consults', value: fmt(total), sub: range === 'today' ? 'Today so far' : '৳800 each, 2 a month included in Pet Plus' },
+        { label: 'Clinic visits booked', value: fmt(R.visits[range] * share), sub: '৳1,200, paid when booking' },
+        { label: 'Average rating', value: '4.8', sub: 'From 1,904 reviews' }
+      ];
+    } else if (rk === 'signups') {
+      metrics = [
+        { label: 'New pet parents', value: fmt(total), sub: filterWords ? rangeText : range === 'month' ? '18,204 accounts in total · 948 in 1–28 Oct' : range === '7d' ? '231 in the 7 days before' : '31 joined last Saturday' },
+        { label: 'Started a Pet Plus trial', value: fmt(R.trials[range] * share), sub: '15 days, no payment method' },
+        { label: 'Became paid members', value: fmt(R.paid[range] * share), sub: 'When the trial ended, or earlier' }
+      ];
+    } else {
+      const n = zeroCase ? 0 : Math.round(inRange(REFUND_COUNTS, REFUND_HOURS) * share);
+      const orders = inRange(ORDERS, ORDER_HOURS);
+      metrics = [
+        { label: 'Amount refunded', value: tk(total), sub: rangeText },
+        { label: 'Refunds', value: fmt(n), sub: filterWords ? 'With these filters' : pct(n, orders) + ' of ' + fmt(orders) + ' orders' },
+        { label: 'Waiting for a second approver', value: zeroCase ? '0' : '2', sub: 'COD and refunds over ৳5,000' }
+      ];
+    }
+
+    // Report table. Rows are November figures. Sales rows are categories and payout rows are payees, so those filters
+    // pick rows; other filters and shorter ranges scale the November rows.
+    const tq = (st.tQuery || '').trim().toLowerCase();
+    const tSort = st.tSort !== undefined ? st.tSort : (R.cols.findIndex((c) => c.money) >= 0 ? R.cols.findIndex((c) => c.money) : 1);
+    const tDir = st.tDir || 'desc';
+    const monthAll = sumOf(daily);
+    const rangeFrac = range === 'month' ? 1 : monthAll ? inRange(daily, R.hours) / monthAll : 0;
+    const rowScale = rk === 'payouts' ? 1 : rangeFrac * (rk === 'sales' ? R.f1.share[f1i] : share);
+    let tRowsRaw = R.rows.map((row) => row.map((c, j) => (R.cols[j].n && !R.cols[j].keep && typeof c === 'number' && rk !== 'signups' ? Math.round(c * rowScale) : c)));
+    if (rk === 'payouts' && range === '7d') tRowsRaw = tRowsRaw.map((row) => [row[0], row[1], R.week[row[0]]].concat(row.slice(3)));
+    if (rk === 'sales' && f2i) tRowsRaw = tRowsRaw.filter((row) => row[0] === R.f2.opts[f2i]);
+    if (rk === 'payouts' && f1i) tRowsRaw = tRowsRaw.filter((row) => row[1] === (f1i === 1 ? 'Vet' : 'Seller'));
+    if (rk === 'payouts' && f2i) tRowsRaw = tRowsRaw.filter((row) => row[5].indexOf(R.f2.opts[f2i]) >= 0);
+    if (rk === 'signups' && range !== 'month') tRowsRaw = tRowsRaw.slice(-1);
+    const fullCount = rk === 'payouts' ? R.counts[f1i][f2i] : rk === 'sales' || rk === 'signups' ? tRowsRaw.length : R.total;
+    if (tq) tRowsRaw = tRowsRaw.filter((row) => String(row[0]).toLowerCase().indexOf(tq) >= 0);
+    tRowsRaw.sort((x, y) => {
+      const p = x[tSort];
+      const q = y[tSort];
+      const v = typeof p === 'number' && typeof q === 'number' ? p - q : String(p).localeCompare(String(q));
+      return tDir === 'asc' ? v : -v;
+    });
+    if (!showData) tRowsRaw = [];
+    const tTotal = !showData ? 0 : tq ? tRowsRaw.length : fullCount;
+    const sizes = [10, 25, 50];
+    const pageSize = st.pageSize || 10;
+    const pagesTotal = Math.max(1, Math.ceil(tTotal / pageSize));
+    const page = Math.min(st.page || 1, pagesTotal);
+    const tShown = tTotal === tRowsRaw.length ? tRowsRaw.slice((page - 1) * pageSize, page * pageSize) : tRowsRaw.slice(0, pageSize);
+    const tFrom = tTotal === 0 ? 0 : (page - 1) * pageSize + 1;
+    const tTo = Math.min(tTotal, page * pageSize);
+    const pageList = pagesTotal <= 5 ? Array.from({ length: pagesTotal }, (_, i) => i + 1) : [1, 2, 3, '…', pagesTotal];
+
+    // ---------- Scheduled exports ----------
+    const SCHED = [
+      { id: 's1', name: 'Daily sales', filters: 'Sales · yesterday · all providers and categories', fmt: 'CSV', when: 'Every day 07:00', to: 'ops@pawly.app', owner: 'Sharmin Akter', last: 'Today 07:00' },
+      { id: 's2', name: 'Weekly payouts', filters: 'Payouts · last week · vets and sellers', fmt: 'XLSX', when: 'Mondays 08:00', to: 'finance@pawly.app', owner: 'Rakib Ahmed', last: 'Mon 23 Nov 08:00' },
+      { id: 's3', name: 'Refunds over ৳5,000', filters: 'Refunds · yesterday · amount over ৳5,000', fmt: 'XLSX', when: 'Every day 18:00', to: 'finance@pawly.app', owner: 'Rakib Ahmed', last: 'Fri 27 Nov 18:00' },
+      { id: 's4', name: 'Monthly signups', filters: 'Signups · last month · by source', fmt: 'CSV', when: '1st of the month 09:00', to: 'leadership@pawly.app', owner: 'Mehedi Hasan', last: 'Sun 1 Nov 09:00' }
+    ];
+    const paused = st.paused || {};
+    const deleted = st.deleted || {};
+    const addedS = st.addedS || [];
+    const schedAll = addedS.concat(SCHED).filter((s) => !deleted[s.id]);
+    const delS = st.confirmDel ? schedAll.find((s) => s.id === st.confirmDel) || SCHED.find((s) => s.id === st.confirmDel) : null;
+    const reason = st.reason || '';
+    const reasonList = ['No longer needed', 'Replaced by another export', 'Wrong recipients', 'Person left the team'];
+    const nextSend = (s) => s.when.indexOf('Every day 07') === 0 ? 'Sun 29 Nov 07:00' : s.when.indexOf('Every day 18') === 0 ? 'Sat 28 Nov 18:00' : s.when.indexOf('Mondays') === 0 ? 'Mon 30 Nov 08:00' : 'Tue 1 Dec 09:00';
+
+    // New schedule form
+    const fRep = st.fRep || rk;
+    const fFmt = st.fFmt || 'XLSX';
+    const freqs = ['Every day 07:00', 'Mondays 08:00', '1st of the month 09:00'];
+    const fFreq = st.fFreq || 'Mondays 08:00';
+    const rcpt = st.rcpt !== undefined ? st.rcpt : 'ops@pawly.app';
+    const addrs = rcpt.split(/[,\s]+/).filter(Boolean);
+    const outside = addrs.filter((a) => !/@pawly\.app$/i.test(a));
+    const rcptBad = addrs.length > 0 && outside.length > 0;
+
+    // ---------- Export history ----------
+    const HIST = [
+      { file: 'sales-by-day_2026-11-01_28.xlsx', fmt: 'XLSX', report: 'Sales · by day', filters: '1–28 Nov · all providers · all categories', rows: '28', by: 'Sharmin Akter', when: 'Today 17:12', t: 11281712, dl: 'Sharmin Akter · 17:12', status: 'Ready · 7 days' },
+      { file: 'payouts_RUN-V-1129.csv', fmt: 'CSV', report: 'Payouts · vet run', filters: 'RUN-V-1129 · Sun 29 Nov · 115 vets · ৳486,200', rows: '115', by: 'Rakib Ahmed', when: 'Today 16:40', t: 11281640, dl: 'Rakib Ahmed, Mehedi Hasan', status: 'Ready · 7 days' },
+      { file: 'refunds-over-5000_2026-11-27.xlsx', fmt: 'XLSX', report: 'Refunds over ৳5,000', filters: 'Scheduled · Fri 27 Nov', rows: '4', by: 'Schedule · Rakib Ahmed', when: 'Fri 27 Nov 18:00', t: 11271800, dl: 'Emailed · opened by Rakib Ahmed', status: 'Ready · 6 days' },
+      { file: 'pet-parents_pet-plus.csv', fmt: 'CSV', report: 'Pet parents', filters: 'Plan: Pet Plus · phone numbers masked', rows: '3,488', by: 'Sharmin Akter', when: 'Thu 26 Nov 11:20', t: 11261120, dl: 'Sharmin Akter · 11:21', status: 'Ready · 5 days' },
+      { file: 'support-tickets_week-47.csv', fmt: 'CSV', report: 'Support tickets', filters: 'Sun 15 – Sat 21 Nov · all channels', rows: '81', by: 'Tanzila Rahman', when: 'Sun 22 Nov 09:05', t: 11220905, dl: 'Tanzila Rahman · 09:06', status: 'Ready · 1 day' },
+      { file: 'consults-by-vet_2026-10.xlsx', fmt: 'XLSX', report: 'Consults · by vet', filters: 'October · all vets', rows: '142', by: 'Mehedi Hasan', when: 'Sun 1 Nov 10:30', t: 11011030, dl: 'Mehedi Hasan, Rakib Ahmed', status: 'Expired' }
+    ];
+    const FAILED = { file: 'sales-by-day_2026-01-01_11-28.xlsx', fmt: 'XLSX', report: 'Sales · by day', filters: '1 Jan – 28 Nov · all providers', rows: '—', by: 'Sharmin Akter', when: 'Today 17:31', t: 11281731, dl: 'Not downloaded', status: 'Failed · data behind' };
+    const newEx = st.newEx || [];
+    let hist = newEx.concat(isError ? [FAILED] : []).concat(HIST);
+    const people = ['Anyone', 'Sharmin Akter', 'Rakib Ahmed', 'Mehedi Hasan', 'Tanzila Rahman'];
+    const formats = ['All', 'CSV', 'XLSX'];
+    const hBy = st.hBy || 'Anyone';
+    const hFmt = st.hFmt || 'All';
+    const hq = (st.hQuery || '').trim().toLowerCase();
+    const hDir = st.hDir || 'desc';
+    if (hBy !== 'Anyone') hist = hist.filter((h) => h.by.indexOf(hBy) >= 0 || h.dl.indexOf(hBy) >= 0);
+    if (hFmt !== 'All') hist = hist.filter((h) => h.fmt === hFmt);
+    if (hq) hist = hist.filter((h) => (h.file + ' ' + h.report + ' ' + h.by + ' ' + h.dl).toLowerCase().indexOf(hq) >= 0);
+    hist.sort((a, b) => (hDir === 'desc' ? b.t - a.t : a.t - b.t));
+    const hFiltered = hBy !== 'Anyone' || hFmt !== 'All' || !!hq;
+    const hTotal = isLoading ? 0 : hFiltered ? hist.length : 187 + newEx.length + (isError ? 1 : 0);
+    const hSize = 6;
+    const hPagesTotal = Math.max(1, Math.ceil(hTotal / hSize));
+    const hPage = Math.min(st.hPage || 1, hPagesTotal);
+    const hShown = isLoading ? [] : hTotal === hist.length ? hist.slice((hPage - 1) * hSize, hPage * hSize) : hist.slice(0, hSize);
+    const hPageList = hPagesTotal <= 5 ? Array.from({ length: hPagesTotal }, (_, i) => i + 1) : [1, 2, 3, '…', hPagesTotal];
+    const doExport = (kind) => {
+      const name = rk + '_' + (range === 'today' ? '2026-11-28' : range === '7d' ? '2026-11-22_28' : '2026-11-01_28') + (kind === 'XLSX' ? '.xlsx' : '.csv');
+      const row = { file: name, fmt: kind, report: R.title + ' · ' + R.tableTitle.toLowerCase(), filters: rangeText + (filterWords ? ' · ' + filterWords : ' · no filters'), rows: fmt(tTotal), by: 'Sharmin Akter', when: 'Today 17:45', t: 11281745 + newEx.length, dl: 'Sharmin Akter · 17:45', status: 'Ready · 7 days' };
+      this.setState({ exportOpen: false, newEx: [row].concat(newEx), toast: name + ' downloaded · logged in export history', toastUndo: false });
+    };
+
+    return {
+      isLoading, isError, notLoading: !isLoading,
+      subtitle: isLoading ? 'Loading reports…' : isError ? 'Numbers up to 17:20 · every export is logged' : 'Sales, payouts, consults, signups and refunds · every export is logged',
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      catalogue: order.map((k) => {
+        const X = REPORTS[k];
+        const on = k === rk;
+        const s = sumOf(X.daily);
+        const value = X.unit === 'money' ? tk(s) : fmt(s);
+        const sub = k === 'sales' ? '5,826 orders · 214 today' : k === 'payouts' ? 'Next: ৳486,200 to vets, Sun 29 Nov' : k === 'consults' ? '96 chats and 41 visits today' : k === 'signups' ? 'New pet parents · 38 today' : '74 refunds · 1.3% of orders';
+        return { label: X.label, scope: '1–28 Nov', value, sub, on, bg: on ? '#FBF3E2' : '#FFFFFF', ringW: on ? '2px' : '1px', ring: on ? '#10261F' : '#E3E8DF', pick: () => this.setState({ report: k, f1i: 0, f2i: 0, tSort: undefined, tDir: 'desc', tQuery: '', page: 1, hover: null, exportOpen: false }) };
+      }),
+      rTitle: R.title,
+      rDesc: R.desc,
+      exportOpen: !!st.exportOpen && showData,
+      noExport: !showData,
+      exportOpacity: showData ? 1 : 0.5,
+      toggleExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      exportName: R.title.toLowerCase() + ' · ' + rangeText + (filterWords ? ' · ' + filterWords : ''),
+      exportCsv: () => doExport('CSV'),
+      exportXlsx: () => doExport('XLSX'),
+      scheduleThis: () => this.setState({ formOpen: true, fRep: rk }),
+      ranges: [{ k: 'today', label: 'Today' }, { k: '7d', label: 'Last 7 days' }, { k: 'month', label: 'This month' }, { k: 'custom', label: 'Custom…' }].map((x) => {
+        const on = x.k === range;
+        return { label: x.label, on, dis: x.k === 'custom' || isLoading, bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 3px rgba(16,38,31,.12)' : 'none', fg: x.k === 'custom' ? '#8C9A93' : on ? '#10261F' : '#4F5E57', pick: () => { if (x.k !== 'custom') this.setState({ range: x.k, page: 1, hover: null }); } };
+      }),
+      rangeText,
+      rFilters: [R.f1, R.f2].map((F, j) => {
+        const cur = j === 0 ? f1i : f2i;
+        const key = j === 0 ? 'f1i' : 'f2i';
+        return { label: F.label, value: F.opts[cur], aria: F.label + ' filter: ' + F.opts[cur] + '. Click to change.', cycle: () => this.setState({ [key]: (cur + 1) % F.opts.length, page: 1, hover: null }) };
+      }),
+      metrics,
+      showChart: showData,
+      chartTitle: R.chartTitle.replace(' by day', range === 'today' ? ' by hour' : ' by day'),
+      chartNote: filterWords ? 'Filtered: ' + filterWords : 'All ' + (rk === 'sales' ? 'providers and categories' : 'of Pawly'),
+      chartAria: R.chartTitle + ', ' + rangeText + ': total ' + fv(sum) + ', highest ' + fv(max) + ' on ' + labelsFor[vals.indexOf(max)] + '. The table below has the numbers.',
+      yTop: fv(niceMax), yMid: fv(niceMax / 2),
+      bars: vals.map((v, i) => ({
+        h: (v / niceMax * 100).toFixed(2) + '%',
+        minH: v > 0 ? '2px' : '0px',
+        fill: hover === i ? '#10261F' : '#2F5A47',
+        tip: labelsFor[i] + ' · ' + fv(v),
+        enter: () => this.setState({ hover: i })
+      })),
+      unhover: () => this.setState({ hover: null }),
+      hasTip,
+      tipLeft: hasTip ? (((hover + 0.5) / vals.length) * 100).toFixed(2) + '%' : '0%',
+      tipText: hasTip ? labelsFor[hover] + ' · ' + fv(vals[hover]) : '',
+      xLabels: range === 'today' ? ['06:00', '12:00', '17:00'] : range === '7d' ? ['Sun 22', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat 28'] : ['1 Nov', '8', '15', '22', '28 Nov'],
+      skBars: ['40%', '55%', '48%', '62%', '70%', '52%', '45%', '58%', '66%', '50%', '72%', '60%', '54%', '68%', '75%', '57%', '49%', '63%', '71%', '59%', '53%', '67%', '78%', '61%', '56%', '69%', '74%', '44%'],
+      tableTitle: R.tableTitle + (rk === 'signups' && range !== 'month' ? ' · this week' : ''),
+      tableSearchPh: R.searchPh,
+      tQuery: st.tQuery || '',
+      onTQuery: (e) => this.setState({ tQuery: e.target.value, page: 1 }),
+      tCols: R.grid,
+      tAriaRows: String(tShown.length + 1),
+      tHead: R.cols.map((c, j) => {
+        const on = j === tSort;
+        const can = !!c.n || j === 0;
+        return {
+          label: c.l, can, cant: !can, just: c.n ? 'flex-end' : 'flex-start',
+          sort: on ? (tDir === 'asc' ? 'ascending' : 'descending') : 'none',
+          arrow: on ? (tDir === 'asc' ? '↑' : '↓') : '↕',
+          arrowFg: on ? '#10261F' : '#A3B0A9',
+          go: () => this.setState({ tSort: j, tDir: on && tDir === 'desc' ? 'asc' : 'desc' })
+        };
+      }),
+      skRows: ['62%', '48%', '70%', '55%', '66%'],
+      skShort: ['55%', '42%', '60%'],
+      tRows: tShown.map((row) => ({
+        cells: row.map((c, j) => {
+          const col = R.cols[j];
+          const text = typeof c === 'number' ? (col.money ? tk(c) : fmt(c)) : String(c);
+          return { text, cls: col.n ? 'm' : '', just: col.n ? 'flex-end' : 'flex-start', fw: col.strong || j === 0 ? 600 : 400, fs: col.n ? '12.5px' : '13.5px' };
+        })
+      })),
+      showReportEmpty: !isLoading && !showData,
+      reportEmptyTitle: zeroCase ? 'No Nagad refunds today' : rk === 'payouts' && range === 'today' ? 'No payout run today' : 'Nothing ' + rangeWord,
+      reportEmptyLine: zeroCase ? 'Today’s 3 refunds went through bKash and cash on delivery. There were 4 Nagad refunds in the last 7 days.' : rk === 'payouts' && range === 'today' ? 'Vets are paid on Sundays and sellers on Tuesdays. Next is RUN-V-1129: ৳486,200 to 115 vets tomorrow, Sun 29 Nov, once Finance approves it. RUN-S-1201 for sellers (Tue 1 Dec) is still a draft.' : 'There’s no ' + R.label.toLowerCase() + ' data for this range and these filters yet.',
+      reportEmptyCta: zeroCase ? 'Show all providers' : 'Show this month',
+      reportEmptyAction: zeroCase ? () => this.setState({ f1i: 0 }) : () => this.setState({ range: 'month', f1i: 0, f2i: 0 }),
+      tRange: isLoading ? 'Loading…' : tTotal === 0 ? 'No results' : 'Showing ' + fmt(tFrom) + '–' + fmt(tTo) + ' of ' + fmt(tTotal) + ' ' + (tTotal === 1 ? R.totalWord.replace(/ies$/, 'y').replace(/s$/, '') : R.totalWord),
+      pageSize,
+      cycleSize: () => this.setState({ pageSize: sizes[(sizes.indexOf(pageSize) + 1) % sizes.length], page: 1 }),
+      atFirst: page <= 1, atLast: page >= pagesTotal,
+      prevOpacity: page <= 1 ? 0.4 : 1, nextOpacity: page >= pagesTotal ? 0.4 : 1,
+      prevPage: () => this.setState({ page: Math.max(1, page - 1) }),
+      nextPage: () => this.setState({ page: Math.min(pagesTotal, page + 1) }),
+      pages: pageList.map((p) => ({
+        label: typeof p === 'number' ? fmt(p) : p, gap: typeof p !== 'number', current: p === page ? 'page' : 'false',
+        bg: p === page ? '#10261F' : 'transparent', fg: p === page ? '#FFFFFF' : '#33443C',
+        go: () => { if (typeof p === 'number') this.setState({ page: p }); }
+      })),
+      // scheduled exports
+      newSchedule: () => this.setState({ formOpen: true }),
+      newBg: isLoading ? '#E3E8DF' : '#10261F',
+      newFg: isLoading ? '#74827B' : '#FFFFFF',
+      schedules: isLoading ? [] : schedAll.map((s) => {
+        const p = !!paused[s.id];
+        return {
+          ...s,
+          state: p ? 'Paused' : (isError && s.id === 's1' ? 'Next one waits for current data' : 'Next ' + nextSend(s)),
+          stFg: p ? '#B23D1B' : '#4F5E57',
+          toggleLabel: p ? 'Resume' : 'Pause',
+          toggle: () => this.setState({ paused: { ...paused, [s.id]: !p }, toast: s.name + (p ? ' resumed' : ' paused · nothing is sent until you resume') + ' · logged', toastUndo: false }),
+          del: () => this.setState({ confirmDel: s.id, reason: '' })
+        };
+      }),
+      noSchedules: !isLoading && schedAll.length === 0,
+      // form
+      formOpen: !!st.formOpen && !isLoading,
+      closeForm: () => this.setState({ formOpen: false }),
+      fReports: order.map((k) => ({ label: REPORTS[k].label, on: k === fRep, bg: k === fRep ? '#10261F' : '#FFFFFF', fg: k === fRep ? '#FFFFFF' : '#10261F', ring: k === fRep ? '#10261F' : '#DCE3D7', pick: () => this.setState({ fRep: k }) })),
+      fFilterNote: fRep === rk && filterWords ? 'Uses the filters you have now: ' + filterWords + '.' : 'Uses ' + REPORTS[fRep].label.toLowerCase() + ' with no filters; the range is the period since the last send.',
+      fFormats: ['CSV', 'XLSX'].map((x) => ({ label: x === 'XLSX' ? 'Excel (.xlsx)' : 'CSV', on: x === fFmt, bg: x === fFmt ? '#10261F' : '#FFFFFF', fg: x === fFmt ? '#FFFFFF' : '#10261F', ring: x === fFmt ? '#10261F' : '#DCE3D7', pick: () => this.setState({ fFmt: x }) })),
+      fFreqs: freqs.map((x) => ({ label: x, on: x === fFreq, bg: x === fFreq ? '#FBF3E2' : '#FFFFFF', ringW: x === fFreq ? '2px' : '1px', ring: x === fFreq ? '#10261F' : '#DCE3D7', pick: () => this.setState({ fFreq: x }) })),
+      fRcpt: rcpt,
+      onRcpt: (e) => this.setState({ rcpt: e.target.value }),
+      rcptBad,
+      rcptCls: rcptBad ? 'pw-field-err' : '',
+      rcptErr: rcptBad ? outside.join(', ') + (outside.length === 1 ? ' isn’t' : ' aren’t') + ' a pawly.app address. Exports can only go to the team.' : '',
+      noSave: rcptBad || addrs.length === 0,
+      saveBg: rcptBad || addrs.length === 0 ? '#E3E8DF' : '#10261F',
+      saveFg: rcptBad || addrs.length === 0 ? '#74827B' : '#FFFFFF',
+      saveSchedule: () => {
+        if (rcptBad || !addrs.length) return;
+        const s = { id: 'n' + (addedS.length + 1), name: REPORTS[fRep].label + (fFreq.indexOf('Every day') === 0 ? ' · daily' : fFreq.indexOf('Mondays') === 0 ? ' · weekly' : ' · monthly'), filters: REPORTS[fRep].label + (fRep === rk && filterWords ? ' · ' + filterWords : ' · no filters'), fmt: fFmt, when: fFreq, to: addrs.join(', '), owner: 'Sharmin Akter', last: 'Not sent yet' };
+        this.setState({ formOpen: false, addedS: [s].concat(addedS), toast: s.name + ' scheduled · first email ' + nextSend(s) + ' · logged', toastUndo: false });
+      },
+      // confirm delete
+      confirmOpen: !!delS,
+      confirmTitle: delS ? 'Delete “' + delS.name + '”?' : '',
+      confirmLines: delS ? [
+        delS.to + ' stops getting it; the next one (' + nextSend(delS) + ') won’t be sent.',
+        'Files already sent stay in people’s inboxes; their download links still expire after 7 days.',
+        'The schedule and its filters are gone for good. The deletion is added to the audit log.'
+      ] : [],
+      reasons: reasonList.map((r) => ({ label: r, on: r === reason, bg: r === reason ? '#10261F' : '#FFFFFF', fg: r === reason ? '#FFFFFF' : '#10261F', ring: r === reason ? '#10261F' : '#DCE3D7', pick: () => this.setState({ reason: r }) })),
+      noReason: !reason,
+      confirmBg: reason ? '#C2441F' : '#E3E8DF',
+      confirmFg: reason ? '#FFFFFF' : '#74827B',
+      confirmCta: reason ? 'Delete schedule' : 'Pick a reason to continue',
+      cancelConfirm: () => this.setState({ confirmDel: null }),
+      doDelete: () => {
+        if (!reason || !delS) return;
+        this.setState({ confirmDel: null, deleted: { ...deleted, [delS.id]: true }, prevDeleted: deleted, toastUndo: true, toast: delS.name + ' deleted · logged as ' + reason.toLowerCase() });
+      },
+      // history
+      hQuery: st.hQuery || '',
+      onHQuery: (e) => this.setState({ hQuery: e.target.value, hPage: 1 }),
+      hFilters: [
+        { label: 'Person', value: hBy, aria: 'Person filter: ' + hBy + '. Click to change.', cycle: () => this.setState({ hBy: people[(people.indexOf(hBy) + 1) % people.length], hPage: 1 }) },
+        { label: 'Format', value: hFmt, aria: 'Format filter: ' + hFmt + '. Click to change.', cycle: () => this.setState({ hFmt: formats[(formats.indexOf(hFmt) + 1) % formats.length], hPage: 1 }) }
+      ],
+      hFiltered,
+      hClear: () => this.setState({ hBy: 'Anyone', hFmt: 'All', hQuery: '', hPage: 1 }),
+      exportHistory: () => this.setState({ toast: 'Export log downloaded as CSV · this download is logged too', toastUndo: false }),
+      hAriaRows: String(hShown.length + 1),
+      hSort: hDir === 'desc' ? 'descending' : 'ascending',
+      hArrow: hDir === 'desc' ? '↓' : '↑',
+      hSortGo: () => this.setState({ hDir: hDir === 'desc' ? 'asc' : 'desc' }),
+      history: hShown.map((h) => ({
+        ...h,
+        fmtBg: h.fmt === 'CSV' ? '#DBE8DF' : '#FBE7BC',
+        stBg: h.status.indexOf('Failed') === 0 ? '#F8E1D8' : h.status === 'Expired' ? '#EEF1EA' : '#DBE8DF',
+        stFg: h.status.indexOf('Failed') === 0 ? '#B23D1B' : h.status === 'Expired' ? '#4F5E57' : '#1D3B30'
+      })),
+      hEmpty: !isLoading && hShown.length === 0,
+      hRange: isLoading ? 'Loading…' : hTotal === 0 ? 'No results' : 'Showing ' + ((hPage - 1) * hSize + 1) + '–' + Math.min(hTotal, hPage * hSize) + ' of ' + fmt(hTotal),
+      hAtFirst: hPage <= 1, hAtLast: hPage >= hPagesTotal,
+      hPrevOpacity: hPage <= 1 ? 0.4 : 1, hNextOpacity: hPage >= hPagesTotal ? 0.4 : 1,
+      hPrev: () => this.setState({ hPage: Math.max(1, hPage - 1) }),
+      hNext: () => this.setState({ hPage: Math.min(hPagesTotal, hPage + 1) }),
+      hPages: hPageList.map((p) => ({
+        label: typeof p === 'number' ? fmt(p) : p, gap: typeof p !== 'number', current: p === hPage ? 'page' : 'false',
+        bg: p === hPage ? '#10261F' : 'transparent', fg: p === hPage ? '#FFFFFF' : '#33443C',
+        go: () => { if (typeof p === 'number') this.setState({ hPage: p }); }
+      })),
+      toast: st.toast || '',
+      toastUndo: !!st.toastUndo,
+      undo: () => this.setState({ deleted: st.prevDeleted || {}, toast: '', toastUndo: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

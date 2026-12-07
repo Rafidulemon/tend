@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Admin — Catalogue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,select,textarea{font:inherit;color:inherit}
+.nv{height:36px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#C9D6CF}
+.nv:hover{background:#1D3B30;color:#FFFFFF}
+.nv.on{background:#F3B33D;color:#10261F;font-weight:600}
+.nh{margin:16px 10px 6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7F968B}
+.tr{display:grid;grid-template-columns:44px minmax(240px,2fr) minmax(150px,1.1fr) minmax(170px,1.2fr) 120px 104px 156px 112px 96px;border-bottom:1px solid #EEF1EA}
+.tr.ta{grid-template-columns:130px minmax(220px,1.6fr) 130px 150px minmax(240px,1.7fr)}
+.tr>span{min-height:56px;padding:0 12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th>span{min-height:40px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#4F5E57;background:#F7F9F5}
+.tr.rw:hover>span{background:#FAFBF8}
+.tr.sel>span{background:#FBF3E2}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.pg{min-width:32px;height:32px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.mi{min-height:34px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;white-space:nowrap}
+.mi:hover{background:#F4F6F1}
+.chip{height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.cd{background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF}
+.ct{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.lb{margin:0;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.kv{display:grid;grid-template-columns:minmax(96px,128px) minmax(0,1fr);column-gap:12px;row-gap:8px;margin:0;font-size:13.5px}
+.kv dt{color:#4F5E57}
+.kv dd{margin:0;min-width:0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #EEF1EA}
+.tri{display:flex;align-items:center;gap:4px;min-height:40px;border-radius:10px}
+.tri:hover{background:#F7F9F5}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Sidebar: role-based navigation (Sharmin Akter · Operations) -->
+  <nav aria-label="Admin" data-scroll style="flex:none;width:232px;height:100%;box-sizing:border-box;overflow-y:auto;background:#10261F;padding:18px 12px 14px;display:flex;flex-direction:column">
+    <a href="AdminDashboard.dc.html" style="display:flex;align-items:center;gap:10px;padding:2px 8px 10px;color:#FFFFFF">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:30px;height:30px;border-radius:9px;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em">Pawly</span>
+      <span style="padding:2px 8px;border-radius:8px;background:#F3B33D;color:#10261F;font-size:11px;font-weight:700">Admin</span>
+    </a>
+    <p class="nh">Overview</p>
+    <a class="nv" href="AdminDashboard.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>Dashboard</a>
+    <p class="nh">People</p>
+    <a class="nv" href="AdminUsers.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 7.8M18 14.7c2 .6 3.2 2.3 3.6 5.3"></path></svg>Pet parents</a>
+    <a class="nv" href="AdminVetQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-1"></path><circle cx="20" cy="12" r="2"></circle></svg><span style="flex:1">Vets</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">4</span></a>
+    <a class="nv" href="AdminClinics.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg>Clinics</a>
+    <a class="nv" href="AdminSellerQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5z"></path><path d="M8 9V7a4 4 0 0 1 8 0v2"></path></svg><span style="flex:1">Sellers</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">2</span></a>
+    <p class="nh">Commerce</p>
+    <a class="nv on" href="AdminCatalogue.dc.html" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>Catalogue</a>
+    <a class="nv" href="AdminOrders.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg>Orders</a>
+    <a class="nv" href="AdminBookings.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Bookings &amp; consults</a>
+    <p class="nh">Money</p>
+    <a class="nv" href="AdminPayments.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg>Payments</a>
+    <a class="nv" href="AdminPayouts.dc.html" title="Finance role: you can view, not approve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19z"></path><path d="M4 7.5 15.5 4v3.5M16.5 14h.01"></path></svg><span style="flex:1">Payouts</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="View only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <a class="nv" href="AdminPlans.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"></path><path d="M14 8.5v10" stroke-dasharray="2 2.5"></path></svg>Plans &amp; promos</a>
+    <p class="nh">Engage</p>
+    <a class="nv" href="AdminContent.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Content</a>
+    <a class="nv" href="AdminCampaigns.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg>Campaigns</a>
+    <p class="nh">Operate</p>
+    <a class="nv" href="AdminSupport.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg><span style="flex:1">Support</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#3B5A4E;color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">7</span></a>
+    <a class="nv" href="AdminReports.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</a>
+    <a class="nv" href="AdminAudit.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Audit log</a>
+    <a class="nv" href="AdminSettings.dc.html" title="Super admin only"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex:1">Settings</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Super admin only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid #2E4A3F;display:flex;align-items:center;gap:10px">
+      <span class="d" style="width:34px;height:34px;flex:none;border-radius:50%;background:#C3B4F4;color:#2B2550;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">SA</span>
+      <span style="min-width:0;flex:1"><span style="display:block;font-size:13px;font-weight:600;color:#FFFFFF">Sharmin Akter</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Operations · 2FA on</span></span>
+      <a href="AdminSignIn.dc.html" aria-label="Sign out" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+    <header style="flex:none;height:60px;box-sizing:border-box;padding:0 28px;background:#FFFFFF;border-bottom:1px solid #E3E8DF;display:flex;align-items:center;gap:16px">
+      <p class="m" style="margin:0;font-size:12px;color:#4F5E57;white-space:nowrap">Commerce <span style="color:#A3B0A9">/</span> <span style="color:#10261F">Catalogue</span></p>
+      <label style="flex:1;max-width:460px;margin-left:auto;height:38px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" aria-label="Search everything" placeholder="Search people, orders, bookings or IDs" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+        <span class="m" style="font-size:11px;color:#4F5E57;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #DCE3D7">Ctrl K</span>
+      </label>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#1D3B30;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Live</span>
+      <a href="AdminSupport.dc.html" aria-label="Notifications, 3 new" style="position:relative;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F4F6F1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px #F4F6F1"></span></a>
+    </header>
+
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:24px 28px 36px">
+
+      <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Catalogue</h1>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#4F5E57">{{ subtitle }}</p>
+        </div>
+        <button class="fb" onClick="{{ toggleExport }}" aria-expanded="{{ exportOpen }}" disabled="{{ isLoading }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Export</button>
+        <a href="AdminAudit.dc.html" class="fb">Audit trail</a>
+      </div>
+
+      <sc-if value="{{ exportOpen }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Export" style="margin-top:10px;margin-left:auto;width:340px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF">
+          <p style="margin:0;font-size:14px;font-weight:600">Export {{ exportWhat }}</p>
+          <p style="margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">The current tab, filters and sort are applied. The export is logged.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onClick="{{ doExport }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600">Download CSV</button>
+            <button onClick="{{ doExport }}" class="fb">Excel (.xlsx)</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Tabs -->
+      <div role="tablist" aria-label="Catalogue" style="margin-top:18px;display:flex;gap:4px;border-bottom:1px solid #E3E8DF;overflow-x:auto" data-scroll>
+        <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="height:40px;padding:0 12px;font-size:13.5px;font-weight:{{ tb.weight }};color:{{ tb.fg }};box-shadow:{{ tb.line }};white-space:nowrap;display:inline-flex;align-items:center;gap:6px">{{ tb.label }}<span class="m" style="min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:{{ tb.nBg }};color:{{ tb.nFg }};font-size:11px;display:inline-flex;align-items:center;justify-content:center">{{ tb.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ showBanner }}" hint-placeholder-val="{{ false }}">
+        <div class="pw-banner" role="alert" style="margin-top:14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>{{ bannerTitle }}</b> {{ bannerText }}</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <!-- ============ Tab: Listings in review ============ -->
+      <sc-if value="{{ tabReview }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+
+          <section aria-label="Review queue" style="flex:0 1 270px;min-width:240px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><p class="lb">Waiting · {{ queueCount }}</p><span style="font-size:12px;color:#4F5E57">Oldest first</span></div>
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+              <div class="cd" aria-busy="true" aria-label="Loading the queue" style="padding:12px;display:flex;gap:10px"><span class="sk-w" style="width:48px;height:48px;border-radius:12px;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:70%;height:12px"></span><span class="sk-w" style="width:50%;height:10px;margin-top:8px"></span><span class="sk-w" style="width:100%;height:5px;border-radius:3px;margin-top:12px"></span></span></div>
+            </sc-if>
+            <sc-if value="{{ hasItem }}" hint-placeholder-val="{{ true }}">
+              <button aria-current="true" style="text-align:left;padding:12px;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #10261F;display:block">
+                <span style="display:flex;gap:10px">
+                  <img src="/_blob/0c9a572f0d6d82749fa44e5af7681052" alt="" style="width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover;display:block">
+                  <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Pet First Aid Kit</span><span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57">Paws &amp; Claws · <span class="m">৳1,350</span></span></span>
+                </span>
+                <span aria-hidden="true" style="display:block;margin-top:10px;height:5px;border-radius:3px;background:#EEF1EA;overflow:hidden"><span style="display:block;width:79%;height:100%;border-radius:3px;background:#F3B33D"></span></span>
+                <span class="m" style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#4F5E57"><span>Sent 16:10 · 1 h 35 min</span><span style="color:#8A5A00">Due 18:10</span></span>
+              </button>
+            </sc-if>
+            <sc-if value="{{ queueEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:13px;line-height:1.45;color:#4F5E57">Nothing waiting. New listings land here as sellers send them.</p>
+            </sc-if>
+            <div class="cd" style="padding:12px 14px">
+              <p class="lb">Today</p>
+              <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:left">
+                <span><span class="d" style="display:block;font-size:20px;font-weight:700">{{ statReviewed }}</span><span style="font-size:11.5px;color:#4F5E57">Reviewed</span></span>
+                <span><span class="d" style="display:block;font-size:20px;font-weight:700">{{ statApproved }}</span><span style="font-size:11.5px;color:#4F5E57">Approved</span></span>
+                <span><span class="d" style="display:block;font-size:20px;font-weight:700">{{ statBack }}</span><span style="font-size:11.5px;color:#4F5E57">Sent back</span></span>
+              </div>
+              <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#4F5E57">Median wait 38 min. Target: under 2 hours, 09:00–21:00. Price and stock edits on live products skip review.</p>
+            </div>
+          </section>
+
+          <section aria-label="Listing review" class="cd" style="flex:1 1 460px;min-width:0;overflow:hidden">
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+              <div aria-busy="true" aria-label="Loading the listing" style="padding:20px">
+                <span class="sk-w" style="width:40%;height:18px"></span><span class="sk-w" style="width:60%;height:11px;margin-top:10px"></span>
+                <div style="margin-top:18px;display:flex;gap:16px;flex-wrap:wrap"><span class="sk-w" style="flex:1 1 220px;height:220px;border-radius:14px"></span><span style="flex:1 1 220px"><sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="5"><span style="display:flex;gap:12px;height:30px;align-items:center"><span class="sk-w" style="width:80px;height:10px"></span><span class="sk-w" style="width:{{ sk }};height:11px"></span></span></sc-for></span></div>
+                <span class="sk-w" style="width:100%;height:120px;border-radius:12px;margin-top:18px"></span>
+                <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px"><span class="sk-w" style="width:90px;height:38px;border-radius:10px"></span><span class="sk-w" style="width:140px;height:38px;border-radius:10px"></span><span class="sk-w" style="width:110px;height:38px;border-radius:10px"></span></div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showCaughtUp }}" hint-placeholder-val="{{ false }}">
+              <div class="st" style="padding:52px 24px 48px">
+                <span class="st-ic care"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+                <h2 class="st-t" style="font-size:20px">All caught up</h2>
+                <p class="st-b" style="max-width:380px">No listings are waiting for review. They usually arrive in the evening; each one should be checked within 2 hours.</p>
+                <button class="st-btn" onClick="{{ goProducts }}">See all products</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showOutcome }}" hint-placeholder-val="{{ false }}">
+              <div class="st" style="padding:52px 24px 48px">
+                <span class="st-ic" style="background:{{ outBg }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ outFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ outIcon }}"></path></svg></span>
+                <h2 class="st-t" style="font-size:20px">{{ outTitle }}</h2>
+                <p class="st-b" style="max-width:400px">{{ outText }}</p>
+                <button class="st-btn" onClick="{{ goProducts }}">See all products</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ hasItem }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:18px 20px 0;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+                <div style="flex:1;min-width:240px">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 class="d" style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Pet First Aid Kit</h2><span class="chip" style="background:#FBE7BC;color:#10261F">In review</span></div>
+                  <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">New listing from Paws &amp; Claws Pet Shop · sent today 16:10 by Kamrul Hasan · <span class="m">PRD-48213</span></p>
+                </div>
+                <span class="m" style="height:26px;padding:0 10px;border-radius:13px;background:#FBE7BC;font-size:11.5px;display:inline-flex;align-items:center;white-space:nowrap">Due 18:10 · 25 min left</span>
+              </div>
+
+              <div style="padding:16px 20px 0;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+                <div style="flex:1 1 230px;min-width:0;max-width:360px">
+                  <div style="position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#F4F6F1">
+                    <img src="/_blob/0c9a572f0d6d82749fa44e5af7681052" alt="{{ photoAlt }}" style="width:100%;height:100%;object-fit:cover;display:block;object-position:{{ photoPos }};transform:{{ photoScale }};transform-origin:{{ photoOrigin }}">
+                    <span class="m" style="position:absolute;left:10px;top:10px;height:22px;padding:0 8px;border-radius:11px;background:rgba(16,38,31,.8);color:#FFFFFF;font-size:10.5px;display:flex;align-items:center">{{ photoTag }}</span>
+                  </div>
+                  <div role="group" aria-label="Photos" style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+                    <sc-for list="{{ thumbs }}" as="th" hint-placeholder-count="3">
+                      <button onClick="{{ th.pick }}" aria-pressed="{{ th.on }}" aria-label="{{ th.aria }}" style="border-radius:10px;overflow:hidden;aspect-ratio:1/1;box-shadow:{{ th.ring }};background:#F4F6F1"><img src="/_blob/0c9a572f0d6d82749fa44e5af7681052" alt="" style="width:100%;height:100%;object-fit:cover;display:block;object-position:{{ th.pos }};transform:{{ th.scale }};transform-origin:{{ th.origin }}"></button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="flex:1.3 1 260px;min-width:0">
+                  <p class="lb">Details</p>
+                  <dl class="kv" style="margin-top:10px">
+                    <dt>Seller</dt><dd>Paws &amp; Claws Pet Shop · <span class="m">SEL-00186</span> · ★ 4.7</dd>
+                    <dt>Category</dt><dd>Health › First aid <span style="font-size:12px;color:#4F5E57">(seller picked Health)</span></dd>
+                    <dt>For</dt><dd>Cat &amp; dog</dd>
+                    <dt>Size and price</dt><dd>1 size · <span class="m">৳1,350</span> · no Pet Plus price</dd>
+                    <dt>Stock</dt><dd><span class="m">6</span></dd>
+                    <dt>SKU</dt><dd class="m">PC-FAK-01</dd>
+                  </dl>
+                  <p class="lb" style="margin-top:14px">Description from the seller</p>
+                  <p style="margin:6px 0 0;padding:10px 12px;border-radius:12px;background:#F4F6F1;font-size:13.5px;line-height:1.5">Everything for small emergencies at home or on the road: gauze pads, a bandage roll, antiseptic wipes, a tick remover, blunt-tip scissors and a foil blanket. <mark style="background:#FBE7BC;color:inherit;padding:0 2px;border-radius:3px">Vet recommended.</mark></p>
+                </div>
+              </div>
+
+              <div style="margin:16px 20px 0;padding:12px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E8DF">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><p class="lb">Allergen tags</p><span style="font-size:12px;color:#4F5E57">Not asked for Health products</span></div>
+                <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+                  <sc-for list="{{ allergenTags }}" as="ag" hint-placeholder-count="8">
+                    <span class="chip" style="height:26px;padding:0 10px;border-radius:13px;background:#FFFFFF;color:#74827B;box-shadow:inset 0 0 0 1px #DCE3D7;font-weight:500">{{ ag }}</span>
+                  </sc-for>
+                </div>
+                <p style="margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Sellers tag allergens on Dry food, Wet food and Treats only. A first aid kit isn’t eaten, so no pet’s allergy check runs on it.</p>
+              </div>
+
+              <div style="margin:16px 20px 0">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><p class="lb">Policy checks</p><span style="font-size:12px;color:{{ checksSumFg }};font-weight:600">{{ checksSummary }}</span></div>
+                <sc-if value="{{ checksReady }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:6px">
+                    <sc-for list="{{ checks }}" as="ck" hint-placeholder-count="7">
+                      <div class="ck">
+                        <span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:50%;background:{{ ck.bg }};color:{{ ck.fg }};display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ck.icon }}"></path></svg></span>
+                        <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">{{ ck.title }}<span style="font-weight:500;color:{{ ck.fg }}"> · {{ ck.state }}</span></span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:#4F5E57">{{ ck.detail }}</span></span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ checksFailed }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:8px;padding:16px;border-radius:12px;background:#F8E1D8;display:flex;gap:12px;align-items:flex-start">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5M12 16h.01"></path></svg>
+                    <span style="flex:1;min-width:0;font-size:13px;line-height:1.45"><b style="font-weight:600">The auto-check didn’t finish.</b> Banned items, price, duplicates and photo text weren’t checked (request ADM-3D19). Look at the photos and description yourself; Approve stays off until the checks run. Request changes and Reject still work.</span>
+                    <button onClick="{{ retry }}" class="fb" style="flex:none;height:32px">{{ retryLabel }}</button>
+                  </div>
+                </sc-if>
+              </div>
+
+              <!-- Decision -->
+              <sc-if value="{{ reqClosed }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top:18px;padding:14px 20px;border-top:1px solid #EEF1EA;background:#FAFBF8;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span style="flex:1;min-width:200px;font-size:12.5px;line-height:1.4;color:#4F5E57">{{ decisionHint }}</span>
+                  <button onClick="{{ askReject }}" style="height:38px;padding:0 14px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #C2441F;color:#B23D1B;font-size:13.5px;font-weight:600;background:#FFFFFF">Reject…</button>
+                  <button onClick="{{ openReq }}" class="fb" style="height:38px">Request changes…</button>
+                  <button onClick="{{ approve }}" disabled="{{ approveOff }}" style="height:38px;padding:0 18px;border-radius:10px;background:{{ approveBg }};color:{{ approveFg }};font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Approve</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ reqOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:18px;padding:16px 20px 18px;border-top:1px solid #EEF1EA;background:#FAFBF8">
+                  <h3 style="margin:0;font-size:15px;font-weight:650">What should Kamrul fix?</h3>
+                  <p style="margin:2px 0 0;font-size:12.5px;color:#4F5E57">Only the ticked points reopen in his Seller app. When he sends it again, it comes back to the top of this queue.</p>
+                  <div role="group" aria-label="Changes to ask for" style="margin-top:8px;display:flex;flex-direction:column">
+                    <sc-for list="{{ fixes }}" as="fx" hint-placeholder-count="4">
+                      <button role="checkbox" aria-checked="{{ fx.on }}" onClick="{{ fx.toggle }}" style="min-height:40px;display:flex;align-items:center;gap:10px;text-align:left;font-size:13.5px">
+                        <span aria-hidden="true" style="width:18px;height:18px;flex:none;border-radius:5px;box-shadow:inset 0 0 0 1.5px {{ fx.ring }};background:{{ fx.box }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ fx.on }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></span>{{ fx.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                  <label style="display:block;margin-top:10px;font-size:13px;font-weight:600">Message to Kamrul
+                    <textarea rows="2" value="Thanks Kamrul, nearly there. Please fix the ticked points and send it again." style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:0;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;font:inherit;font-size:13px;resize:none"></textarea>
+                  </label>
+                  <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px">
+                    <button onClick="{{ closeReq }}" class="fb" style="height:38px;padding:0 14px">Cancel</button>
+                    <button onClick="{{ sendReq }}" disabled="{{ noFix }}" style="height:38px;padding:0 16px;border-radius:10px;background:{{ sendBg }};color:{{ sendFg }};font-size:13.5px;font-weight:600">{{ sendLabel }}</button>
+                  </div>
+                </div>
+              </sc-if>
+            </sc-if>
+          </section>
+        </div>
+      </sc-if>
+
+      <!-- ============ Tab: All products ============ -->
+      <sc-if value="{{ tabProducts }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <label class="fb" style="flex:1;min-width:240px;max-width:360px;cursor:text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input type="search" aria-label="Search products" placeholder="Product name, ID, SKU or seller" value="{{ pQuery }}" onInput="{{ onPQuery }}" disabled="{{ isLoading }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px">
+          </label>
+          <sc-for list="{{ pFilters }}" as="ft" hint-placeholder-count="3">
+            <span style="position:relative;display:inline-flex">
+              <button class="fb" onClick="{{ ft.toggle }}" aria-haspopup="menu" aria-expanded="{{ ft.open }}" aria-label="{{ ft.aria }}" disabled="{{ isLoading }}"><span style="color:#4F5E57">{{ ft.label }}:</span> {{ ft.value }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <sc-if value="{{ ft.open }}" hint-placeholder-val="{{ false }}">
+                <span role="menu" aria-label="{{ ft.label }}" style="position:absolute;top:42px;left:0;z-index:20;min-width:210px;padding:6px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;box-shadow:0 12px 32px rgba(16,38,31,.16),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column;gap:2px">
+                  <sc-for list="{{ ft.opts }}" as="op" hint-placeholder-count="4">
+                    <button class="mi" role="menuitemradio" aria-checked="{{ op.on }}" onClick="{{ op.pick }}" style="font-weight:{{ op.fw }}"><span aria-hidden="true" style="width:16px;flex:none;display:flex"><sc-if value="{{ op.on }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></span>{{ op.label }}</button>
+                  </sc-for>
+                </span>
+              </sc-if>
+            </span>
+          </sc-for>
+          <sc-if value="{{ pFiltered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pClear }}" style="height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Clear filters</button></sc-if>
+        </div>
+
+        <sc-if value="{{ pHasSel }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;height:44px;box-sizing:border-box;padding:0 8px 0 14px;border-radius:12px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;gap:10px;font-size:13.5px">
+            <span style="font-weight:600">{{ pSelLabel }}</span>
+            <span style="flex:1"></span>
+            <button onClick="{{ doExport }}" style="height:32px;padding:0 12px;border-radius:8px;background:#1D3B30;color:#FFFFFF;font-size:13px">Export selected</button>
+            <button onClick="{{ askHideSel }}" style="height:32px;padding:0 12px;border-radius:8px;background:#C2441F;color:#FFFFFF;font-size:13px;font-weight:600">Hide from the shop…</button>
+            <button onClick="{{ pClearSel }}" aria-label="Clear selection" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:12px;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;overflow:hidden">
+          <div data-scroll style="overflow-x:auto">
+            <div role="table" aria-label="All products" aria-busy="{{ isLoading }}" aria-rowcount="{{ pAriaRows }}" style="min-width:1110px;font-size:13.5px">
+              <div role="row" class="tr th">
+                <span role="columnheader"><button role="checkbox" aria-checked="{{ pAll }}" aria-label="Select all on this page" onClick="{{ pToggleAll }}" disabled="{{ pNoRows }}" style="width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px {{ pAllRing }};background:{{ pAllBg }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ pAll }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></button></span>
+                <span role="columnheader">Product</span>
+                <span role="columnheader">Seller</span>
+                <span role="columnheader">Category</span>
+                <span role="columnheader" aria-sort="{{ sortPrice }}"><button onClick="{{ sortByPrice }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Price<span class="m" aria-hidden="true" style="font-size:11px;color:{{ priceArrowColor }}">{{ priceArrow }}</span></button></span>
+                <span role="columnheader">Stock</span>
+                <span role="columnheader">Status</span>
+                <span role="columnheader" aria-sort="{{ sortUpd }}"><button onClick="{{ sortByUpd }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Updated<span class="m" aria-hidden="true" style="font-size:11px;color:{{ updArrowColor }}">{{ updArrow }}</span></button></span>
+                <span role="columnheader" aria-label="Actions"></span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="6">
+                  <div role="row" class="tr">
+                    <span role="cell"><span class="sk-w" style="width:18px;height:18px;border-radius:5px"></span></span>
+                    <span role="cell" style="gap:10px"><span class="sk-w" style="width:36px;height:36px;border-radius:10px;flex:none"></span><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:120px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:130px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:60px;height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:40px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:80px;height:22px;border-radius:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:70px;height:11px"></span></span>
+                    <span role="cell"></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ products }}" as="p" hint-placeholder-count="10">
+                <div role="row" class="{{ p.cls }}">
+                  <span role="cell"><button role="checkbox" aria-checked="{{ p.sel }}" aria-label="Select {{ p.name }}" onClick="{{ p.toggle }}" style="width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px {{ p.ring }};background:{{ p.box }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ p.sel }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></button></span>
+                  <span role="cell" style="gap:10px">
+                    <span style="width:36px;height:36px;flex:none;border-radius:10px;overflow:hidden;background:#EEF1EA;display:flex;align-items:center;justify-content:center">
+                      <sc-if value="{{ p.isAid }}" hint-placeholder-val="{{ false }}"><img src="/_blob/0c9a572f0d6d82749fa44e5af7681052" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ p.isKib }}" hint-placeholder-val="{{ false }}"><img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ p.isEat }}" hint-placeholder-val="{{ false }}"><img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 80%;display:block"></sc-if>
+                      <sc-if value="{{ p.isScr }}" hint-placeholder-val="{{ false }}"><img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:100%;height:100%;object-fit:cover;display:block;filter:{{ p.imgFilter }}"></sc-if>
+                      <sc-if value="{{ p.isDen }}" hint-placeholder-val="{{ false }}"><img src="/_blob/87999754119adae0ce868335f0477896" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block"></sc-if>
+                      <sc-if value="{{ p.isTrt }}" hint-placeholder-val="{{ false }}"><img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ p.isBed }}" hint-placeholder-val="{{ false }}"><img src="/_blob/2ee7b9e244a08934444783905ad1517d" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ p.isPil }}" hint-placeholder-val="{{ false }}"><img src="/_blob/7d0a6f58195087223118b080bcc71859" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ p.isBrs }}" hint-placeholder-val="{{ false }}"><img src="/_blob/fe95101f843d5e53d9bc516013e58758" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ p.noPh }}" hint-placeholder-val="{{ false }}"><span class="d" style="font-size:12px;font-weight:700;color:#4F5E57">{{ p.ini }}</span></sc-if>
+                    </span>
+                    <span style="min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span class="m" style="font-size:11px;color:#4F5E57">{{ p.id }}</span></span>
+                  </span>
+                  <span role="cell">{{ p.seller }}</span>
+                  <span role="cell" style="color:#33443C">{{ p.cat }}</span>
+                  <span role="cell" class="m" style="font-size:13px;font-weight:500">{{ p.priceLabel }}</span>
+                  <span role="cell" class="m" style="font-size:12.5px;color:{{ p.stockFg }}">{{ p.stock }}</span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:3px"><span class="chip" style="background:{{ p.stBg }};color:{{ p.stFg }}">{{ p.status }}</span><span style="max-width:100%;font-size:11.5px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis">{{ p.note }}</span></span>
+                  <span role="cell" style="font-size:12.5px;color:#4F5E57">{{ p.upd }}</span>
+                  <span role="cell">
+                    <sc-if value="{{ p.canReview }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goReview }}" style="height:30px;padding:0 10px;border-radius:8px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:600">Review</button></sc-if>
+                    <sc-if value="{{ p.canHide }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.hide }}" aria-label="Hide {{ p.name }} from the shop" style="height:30px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:12.5px;font-weight:600;color:#B23D1B">Hide…</button></sc-if>
+                    <sc-if value="{{ p.canShow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.show }}" aria-label="Show {{ p.name }} in the shop again" style="height:30px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:12.5px;font-weight:600">Show</button></sc-if>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ pShowEmpty }}" hint-placeholder-val="{{ false }}">
+            <div class="st" style="padding:40px 24px 36px">
+              <span class="st-ic care"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg></span>
+              <h2 class="st-t" style="font-size:20px">No products match these filters</h2>
+              <p class="st-b" style="max-width:420px">{{ pEmptyLine }}</p>
+              <button class="st-btn" onClick="{{ pClear }}">Clear filters</button>
+            </div>
+          </sc-if>
+          <div style="min-height:52px;box-sizing:border-box;padding:8px 14px;border-top:1px solid #EEF1EA;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:#4F5E57">
+            <span>{{ pRange }}</span>
+            <label style="display:inline-flex;align-items:center;gap:6px">Rows per page
+              <button class="fb" style="height:30px;padding:0 10px" onClick="{{ pCycleSize }}" aria-label="Rows per page, {{ pSize }}" disabled="{{ isLoading }}">{{ pSize }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            </label>
+            <span style="flex:1"></span>
+            <nav aria-label="Pages" style="display:flex;align-items:center;gap:4px">
+              <button class="pg" onClick="{{ pPrev }}" disabled="{{ pAtFirst }}" aria-label="Previous page" style="opacity:{{ pPrevOp }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+              <sc-for list="{{ pPages }}" as="pgi" hint-placeholder-count="5">
+                <button class="pg m" onClick="{{ pgi.go }}" aria-current="{{ pgi.current }}" disabled="{{ pgi.gap }}" style="background:{{ pgi.bg }};color:{{ pgi.fg }}">{{ pgi.label }}</button>
+              </sc-for>
+              <button class="pg" onClick="{{ pNext }}" disabled="{{ pAtLast }}" aria-label="Next page" style="opacity:{{ pNextOp }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+            </nav>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ Tab: Categories ============ -->
+      <sc-if value="{{ tabCats }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+          <section aria-label="Category tree" class="cd" style="flex:1.3 1 420px;min-width:0;padding:16px 14px 12px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 6px">
+              <h2 class="ct" style="flex:1;min-width:160px">Category tree</h2>
+              <button class="fb" onClick="{{ expandAll }}" disabled="{{ isLoading }}">Expand all</button>
+              <button onClick="{{ addCat }}" disabled="{{ isLoading }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add category</button>
+            </div>
+            <p style="margin:6px 6px 10px;font-size:12.5px;line-height:1.45;color:#4F5E57">Drag the handle to reorder or move a category. The shop and the seller app’s Add product show them in this order. Changes go live at once and are logged.</p>
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+              <div aria-busy="true" aria-label="Loading categories">
+                <sc-for list="{{ skTree }}" as="sk" hint-placeholder-count="8">
+                  <span style="display:flex;align-items:center;gap:10px;height:40px;padding-left:{{ sk.pad }}"><span class="sk-w" style="width:14px;height:18px;border-radius:4px"></span><span class="sk-w" style="width:{{ sk.w }};height:12px"></span><span class="sk-w" style="width:40px;height:11px;margin-left:auto"></span></span>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div role="tree" aria-label="Categories">
+              <sc-for list="{{ tree }}" as="c" hint-placeholder-count="12">
+                <div role="treeitem" aria-level="{{ c.level }}" aria-expanded="{{ c.ariaExp }}" aria-selected="{{ c.on }}" class="tri" style="padding:0 8px 0 {{ c.pad }};background:{{ c.bg }};box-shadow:{{ c.ring }};margin-top:{{ c.gap }}">
+                  <button aria-label="Move {{ c.name }}: drag, or press Space and use the arrow keys" style="width:22px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;color:#A3B0A9;cursor:grab"><svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.4"></circle><circle cx="9" cy="3" r="1.4"></circle><circle cx="3" cy="8" r="1.4"></circle><circle cx="9" cy="8" r="1.4"></circle><circle cx="3" cy="13" r="1.4"></circle><circle cx="9" cy="13" r="1.4"></circle></svg></button>
+                  <sc-if value="{{ c.hasKids }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.toggle }}" aria-label="{{ c.expLabel }}" style="width:28px;height:32px;flex:none;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate({{ c.rot }})"><path d="m9 6 6 6-6 6"></path></svg></button></sc-if>
+                  <sc-if value="{{ c.leaf }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:28px;flex:none"></span></sc-if>
+                  <button onClick="{{ c.pick }}" style="flex:1;min-width:0;height:36px;display:flex;align-items:center;gap:8px;text-align:left;font-size:{{ c.size }};font-weight:{{ c.fw }};color:{{ c.fg }}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span><sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}"><span class="chip" style="height:20px;padding:0 7px;font-size:11px;background:#ECE7FC;color:#2B2550">{{ c.note }}</span></sc-if><sc-if value="{{ c.off }}" hint-placeholder-val="{{ false }}"><span class="chip" style="height:20px;padding:0 7px;font-size:11px;background:#E3E8DF;color:#4F5E57">Hidden</span></sc-if></button>
+                  <sc-if value="{{ c.top }}" hint-placeholder-val="{{ false }}"><span class="chip" style="height:20px;padding:0 7px;font-size:11px;background:#F4F6F1;color:#33443C;font-weight:500">{{ c.comm }}</span></sc-if>
+                  <span class="m" style="width:56px;flex:none;text-align:right;font-size:12px;color:#4F5E57">{{ c.countLabel }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section aria-label="Category details" class="cd" style="flex:1 1 300px;min-width:0;padding:18px 20px">
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span class="sk-w" style="width:60%;height:16px"></span><span class="sk-w" style="width:90%;height:11px;margin-top:12px"></span><span class="sk-w" style="width:80%;height:11px;margin-top:8px"></span><span class="sk-w" style="width:70%;height:11px;margin-top:8px"></span></sc-if>
+            <sc-if value="{{ catReady }}" hint-placeholder-val="{{ true }}">
+              <p class="lb">{{ cPath }}</p>
+              <h2 class="d" style="margin:6px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ cName }}</h2>
+              <label style="display:block;margin-top:14px;font-size:13px;font-weight:600">Name
+                <input type="text" value="{{ cName }}" aria-describedby="cat-name-hint" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;height:38px;padding:0 12px;border:0;border-radius:10px;background:#F4F6F1;font-size:13.5px">
+              </label>
+              <p id="cat-name-hint" style="margin:4px 0 0;font-size:12px;color:#4F5E57">Shoppers see it in the shop menu and on the category page.</p>
+              <dl class="kv" style="margin-top:14px">
+                <dt>Products</dt><dd><span class="m">{{ cCount }}</span> <sc-if value="{{ cHasProducts }}" hint-placeholder-val="{{ true }}">· <button onClick="{{ goProducts }}" style="font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">See them</button></sc-if></dd>
+                <dt>Commission</dt><dd>{{ cComm }}</dd>
+                <dt>Allergen tags</dt><dd>{{ cAllergen }}</dd>
+                <dt>Fit check</dt><dd>{{ cFit }}</dd>
+              </dl>
+              <div style="margin-top:14px;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;gap:12px">
+                <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">Shown in the shop</span><span style="display:block;margin-top:2px;font-size:12.5px;color:#4F5E57">{{ cVisSub }}</span></span>
+                <button role="switch" aria-checked="{{ cVisible }}" aria-label="Show {{ cName }} in the shop" onClick="{{ toggleVis }}" style="width:44px;height:26px;flex:none;border-radius:13px;background:{{ cSwBg }};position:relative"><span style="position:absolute;top:3px;left:{{ cSwLeft }};width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.3)"></span></button>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+                <button onClick="{{ saveCat }}" style="height:38px;padding:0 16px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600">Save</button>
+                <button onClick="{{ addSub }}" class="fb" style="height:38px">Add subcategory</button>
+                <button onClick="{{ askRemove }}" disabled="{{ cNoRemove }}" style="height:38px;padding:0 14px;border-radius:10px;box-shadow:inset 0 0 0 1.5px {{ cRemRing }};color:{{ cRemFg }};font-size:13.5px;font-weight:600">Remove…</button>
+              </div>
+              <p style="margin:8px 0 0;font-size:12px;line-height:1.45;color:#4F5E57">{{ cRemoveHint }}</p>
+            </sc-if>
+          </section>
+        </div>
+      </sc-if>
+
+      <!-- ============ Tab: Allergen list ============ -->
+      <sc-if value="{{ tabAllergens }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+          <p style="flex:1;min-width:280px;margin:0;font-size:13.5px;line-height:1.5;color:#33443C">One shared list for every seller. Sellers tick these on Dry food, Wet food and Treats; pets with a matching allergy see a warning in the shop, and Sense AI leaves the product out. <span style="color:#4F5E57">2,140 food listings · 96 marked Not sure.</span></p>
+          <button onClick="{{ toggleAdd }}" disabled="{{ isLoading }}" aria-expanded="{{ addOpen }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add allergen</button>
+        </div>
+        <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="cd" style="margin-top:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+            <label style="flex:1 1 160px;font-size:13px;font-weight:600">Tag
+              <input type="text" value="{{ newTag }}" onInput="{{ onNewTag }}" placeholder="e.g. Lamb" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;height:38px;padding:0 12px;border:0;border-radius:10px;background:#F4F6F1;font-size:13.5px">
+            </label>
+            <label style="flex:2 1 240px;font-size:13px;font-weight:600">Also matches in recipes
+              <input type="text" placeholder="lamb, mutton, lamb meal" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;height:38px;padding:0 12px;border:0;border-radius:10px;background:#F4F6F1;font-size:13.5px">
+            </label>
+            <button onClick="{{ askAdd }}" disabled="{{ noNewTag }}" style="height:38px;padding:0 16px;border-radius:10px;background:{{ addBg }};color:{{ addFg }};font-size:13.5px;font-weight:600">Add to the list…</button>
+          </div>
+        </sc-if>
+        <div style="margin-top:12px;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;overflow:hidden">
+          <div data-scroll style="overflow-x:auto">
+            <div role="table" aria-label="Allergen list" aria-busy="{{ isLoading }}" style="min-width:880px;font-size:13.5px">
+              <div role="row" class="tr ta th">
+                <span role="columnheader">Tag</span>
+                <span role="columnheader">Also matches in recipes</span>
+                <span role="columnheader">Food listings</span>
+                <span role="columnheader">Pets with it</span>
+                <span role="columnheader">What it does</span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="6">
+                  <div role="row" class="tr ta">
+                    <span role="cell"><span class="sk-w" style="width:70px;height:24px;border-radius:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:{{ sk }};height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:50px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:50px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:180px;height:11px"></span></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ allergens }}" as="al" hint-placeholder-count="8">
+                <div role="row" class="tr ta rw">
+                  <span role="cell" style="gap:6px"><span class="chip" style="height:26px;padding:0 11px;border-radius:13px;background:{{ al.bg }};color:{{ al.fg }}">{{ al.tag }}</span><sc-if value="{{ al.isNew }}" hint-placeholder-val="{{ false }}"><span class="chip" style="height:20px;padding:0 7px;font-size:11px;background:#ECE7FC;color:#2B2550">New</span></sc-if></span>
+                  <span role="cell" style="color:#33443C">{{ al.also }}</span>
+                  <span role="cell" class="m" style="font-size:12.5px">{{ al.n }}</span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span class="m" style="font-size:12.5px">{{ al.pets }}</span><span style="font-size:11.5px;color:#4F5E57">{{ al.petsNote }}</span></span>
+                  <span role="cell" style="white-space:normal;font-size:12.5px;line-height:1.4;color:#4F5E57;padding-top:8px;padding-bottom:8px">{{ al.does }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <p style="margin:10px 2px 0;font-size:12px;color:#4F5E57">Tags in use can’t be deleted: products and pet profiles point at them. Rename a tag or add what it also matches instead.</p>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- Confirm (reject a listing, hide products, remove a category, add an allergen) -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="alertdialog" aria-modal="true" aria-label="{{ cfTitle }}" style="width:460px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <span style="width:44px;height:44px;border-radius:50%;background:{{ cfIcBg }};color:{{ cfIcFg }};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ cfIcon }}"></path></svg></span>
+        <h2 class="d" style="margin:12px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ cfTitle }}</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">{{ cfSub }}</p>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#33443C">
+          <sc-for list="{{ cfBullets }}" as="cb" hint-placeholder-count="3">
+            <li>{{ cb }}</li>
+          </sc-for>
+        </ul>
+        <p style="margin:14px 0 6px;font-size:13px;font-weight:600">Reason <span style="color:#B23D1B">· required</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ cfReasons }}" as="rs" hint-placeholder-count="4">
+            <button onClick="{{ rs.pick }}" aria-pressed="{{ rs.on }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ rs.bg }};color:{{ rs.fg }};box-shadow:inset 0 0 0 1px {{ rs.ring }};font-size:12.5px;font-weight:500">{{ rs.label }}</button>
+          </sc-for>
+        </div>
+        <label style="display:block;margin-top:12px;font-size:13px;font-weight:600">{{ cfNoteLabel }}
+          <textarea rows="2" placeholder="{{ cfNotePh }}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:0;border-radius:10px;background:#F4F6F1;font:inherit;font-size:13px;resize:none"></textarea>
+        </label>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ cfCancel }}" class="fb" style="height:40px;padding:0 16px">Cancel</button>
+          <button onClick="{{ cfDo }}" disabled="{{ cfNoReason }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ cfBtnBg }};color:{{ cfBtnFg }};font-size:13.5px;font-weight:600">{{ cfCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#10261F;color:#F1F4EE;font-size:13.5px;box-shadow:0 12px 30px rgba(16,38,31,.28);white-space:nowrap">{{ toast }}<sc-if value="{{ canUndo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ undo }}" style="font-weight:600;color:#F3B33D">Undo</button></sc-if><sc-if value="{{ noUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ dismissToast }}" style="font-weight:600;color:#F3B33D">OK</button></sc-if></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99 · KAN-179: the product catalogue, Sat 28 Nov 2026, 17:45. One listing waits for review: Paws & Claws’
+    // Pet First Aid Kit (৳1,350, sent 16:10, due by 18:10). Tabs: review, all products (a full data table), the
+    // category tree and the shared allergen list. empty = nothing waiting (products: filters match nothing);
+    // loading = skeletons under the real header and tabs; error = the listing’s auto-check didn’t finish, so
+    // Approve stays off (other tabs: the refresh failed, the 17:38 data stays).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    const isEmptyV = variant === 'empty';
+    const tab = st.tab || 'review';
+    const fmt = (n) => n.toLocaleString('en-US');
+    const tk = (n) => '৳' + fmt(n);
+    const PC = 'Paws & Claws Pet Shop';
+    const pick = (on) => ({ bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', ring: on ? '#10261F' : '#DCE3D7' });
+    const ICON = {
+      ok: 'm5 12.5 4.5 4.5L19 7.5',
+      warn: 'M12 7v6M12 17h.01',
+      x: 'M7 7l10 10M17 7 7 17',
+      stop: 'M6 6l12 12M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z',
+      plus: 'M12 5v14M5 12h14',
+      hide: 'M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.3-3.2 3.6M6.6 7.6C4.7 8.9 3.3 10.8 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.8-.4 4-1',
+      back: 'M9 14l-5-5 5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11'
+    };
+
+    // ---------- Review ----------
+    const decided = st.decided || '';
+    const checksBack = !!st.checksBack;
+    const checksFailed = isError && !checksBack;
+    const hasItem = !isLoading && !isEmptyV && !decided;
+    const reqOpen = hasItem && !!st.reqOpen;
+    const photo = st.photo || 0;
+    const PHOTOS = [
+      { tag: '1 / 3 · front', alt: 'Pet First Aid Kit, front of the bag', pos: '50% 50%', scale: 'none', origin: '50% 50%' },
+      { tag: '2 / 3 · close-up', alt: 'Close-up of the zip and logo', pos: '35% 35%', scale: 'scale(1.7)', origin: '35% 35%' },
+      { tag: '3 / 3 · side', alt: 'Side of the bag', pos: '70% 60%', scale: 'scale(1.35)', origin: '70% 60%' }
+    ];
+    const CHECKS = [
+      { s: 'ok', title: 'No prescription-only medicines', detail: 'Contents: gauze pads, bandage roll, antiseptic wipes, tick remover, scissors, foil blanket. Nothing needs a DGDA licence.' },
+      { s: 'ok', title: 'No banned items', detail: 'Nothing on Pawly’s banned list for pet shops.' },
+      { s: 'ok', title: 'Price in range', detail: '৳1,350; 6 similar kits on Pawly sell for ৳1,200–৳1,650.' },
+      { s: 'ok', title: 'Not a duplicate', detail: 'No matching listing in Paws & Claws’ 23 products or elsewhere in the shop.' },
+      { s: 'ok', title: 'Photos are clean', detail: 'No text overlays, watermarks, phone numbers or other shops’ logos.' },
+      { s: 'warn', title: 'Health claim needs a source', detail: 'The description says “Vet recommended”. Ask for the vet’s name and BVC number, or remove the claim.' },
+      { s: 'ok', title: 'Seller in good standing', detail: 'Trade licence valid to 30 Jun 2027 · ★ 4.7 · no open warnings.' }
+    ];
+    const FIXES = [
+      { k: 'claim', label: 'Remove “Vet recommended”, or name the vet and their BVC number' },
+      { k: 'inside', label: 'Add a photo of what’s inside the kit' },
+      { k: 'list', label: 'List every item and how many in the description' },
+      { k: 'expiry', label: 'Add the expiry date of the antiseptic wipes' }
+    ];
+    const fix = st.fix || { claim: true };
+    const fixCount = FIXES.filter((f) => fix[f.k]).length;
+    const OUT = {
+      approved: { title: 'Pet First Aid Kit is live', text: 'Kamrul is told. It shows in Health › First aid and in search within a few minutes.', bg: '#DBE8DF', fg: '#1D3B30', icon: ICON.ok },
+      changes: { title: 'Sent back to Kamrul', text: 'He sees what to fix in the Seller app. When he sends it again, it comes back to the top of this queue.', bg: '#FBE7BC', fg: '#10261F', icon: ICON.back },
+      rejected: { title: 'Pet First Aid Kit rejected', text: 'Kamrul sees your reason in the Seller app. The same listing can’t be sent again unchanged.', bg: '#F8E1D8', fg: '#B23D1B', icon: ICON.x }
+    }[decided] || { title: '', text: '', bg: '#FFFFFF', fg: '#10261F', icon: ICON.ok };
+    const queueCount = isLoading ? '…' : (hasItem ? '1' : '0');
+
+    // ---------- Products ----------
+    const P = [
+      { id: 'PRD-48213', name: 'Pet First Aid Kit', ph: 'aid', seller: PC, cat: 'Health › First aid', top: 'Health', price: 1350, stock: '6', status: 'In review', upd: 'Today 16:10', u: 11281610, note: 'Due 18:10' },
+      { id: 'PRD-47950', name: 'Whiskas Adult Ocean Fish 1.2 kg', ph: 'eat', seller: PC, cat: 'Food › Cat › Dry', top: 'Food', price: 1250, stock: '3 · low', low: true, status: 'Live', upd: 'Today 15:20', u: 11281520, note: '' },
+      { id: 'PRD-46988', name: 'Cactus Scratching Post 72 cm', ph: 'scr', seller: PC, cat: 'Toys & play › Scratchers', top: 'Toys & play', price: 1950, stock: '0', low: true, status: 'Out of stock', upd: 'Fri 27 Nov', u: 11271751, note: 'Hidden until restocked' },
+      { id: 'PRD-46102', name: 'Salmon & Pea Adult Dry', ph: 'kib', seller: PC, cat: 'Food › Cat › Dry', top: 'Food', price: 1150, priceLabel: '৳1,150–৳4,600', stock: '8 / 14 / 6', status: 'Live', upd: 'Fri 27 Nov', u: 11270900, note: '3 sizes · contains Fish' },
+      { id: 'PRD-47311', name: 'Multivitamin 90 tabs', ph: 'pil', seller: 'Purrfect Pets', cat: 'Health › Supplements', top: 'Health', price: 650, stock: '30', status: 'Changes requested', upd: 'Thu 26 Nov', u: 11261530, note: 'Dose per weight missing' },
+      { id: 'PRD-46115', name: 'Enzymatic Dental Gel 70 g', ph: 'den', seller: PC, cat: 'Health › Dental', top: 'Health', price: 850, stock: '9', status: 'Live', upd: 'Thu 26 Nov', u: 11261200, note: '' },
+      { id: 'PRD-46120', name: 'Bone Treats for dogs 500 g', ph: 'trt', seller: PC, cat: 'Food › Dog › Treats', top: 'Food', price: 450, stock: '22', status: 'Live', upd: 'Wed 25 Nov', u: 11251000, note: 'Contains Beef, Grain' },
+      { id: 'PRD-47288', name: 'Kitten Starter Dry 2 kg', ph: '', ini: 'KS', seller: 'Purrfect Pets', cat: 'Food › Cat › Dry', top: 'Food', price: 2380, stock: '17', status: 'Live', upd: 'Tue 24 Nov', u: 11241100, note: 'Contains Chicken, Fish' },
+      { id: 'PRD-46134', name: 'Donut Bed medium', ph: 'bed', seller: PC, cat: 'Accessories › Beds', top: 'Accessories', price: 2100, stock: '5', status: 'Live', upd: 'Mon 23 Nov', u: 11231000, note: '' },
+      { id: 'PRD-47602', name: 'Slicker Brush', ph: 'brs', seller: 'Bark & Bowl', cat: 'Grooming › Brushes & combs', top: 'Grooming', price: 690, stock: '14', status: 'Live', upd: 'Sun 22 Nov', u: 11221000, note: '' },
+      { id: 'PRD-47615', name: 'Flea & Tick Spot-on, dogs 10–20 kg', ph: '', ini: 'FT', seller: 'Bark & Bowl', cat: 'Health › Medicines', top: 'Health', price: 980, stock: '11', status: 'Hidden', upd: 'Sat 21 Nov', u: 11211000, note: 'Needs a DGDA drug licence' },
+      { id: 'PRD-47620', name: 'Large Dog Crate', ph: '', ini: 'DC', seller: 'Bark & Bowl', cat: 'Accessories › Carriers & crates', top: 'Accessories', price: 6450, stock: '2', status: 'Live', upd: 'Sat 21 Nov', u: 11210900, note: '' }
+    ];
+    const PLOOK = {
+      Live: { bg: '#DBE8DF', fg: '#1D3B30' },
+      'In review': { bg: '#FBE7BC', fg: '#10261F' },
+      'Changes requested': { bg: '#ECE7FC', fg: '#2B2550' },
+      'Out of stock': { bg: '#F8E1D8', fg: '#B23D1B' },
+      Hidden: { bg: '#E3E8DF', fg: '#4F5E57' },
+      Rejected: { bg: '#F8E1D8', fg: '#B23D1B' }
+    };
+    const hiddenP = st.hiddenP || {};
+    const prodBase = P.map((p) => {
+      let r = p;
+      if (p.id === 'PRD-48213' && decided) r = Object.assign({}, p, { status: { approved: 'Live', changes: 'Changes requested', rejected: 'Rejected' }[decided], note: { approved: 'Approved 17:46', changes: 'Sent back 17:46', rejected: 'Rejected 17:46' }[decided], upd: 'Today 17:46', u: 11281746 });
+      if (hiddenP[p.id] === 'hide') r = Object.assign({}, r, { status: 'Hidden', note: 'Hidden by Sharmin Akter' });
+      if (hiddenP[p.id] === 'show') r = Object.assign({}, r, { status: 'Live', note: 'Shown again by Sharmin Akter' });
+      return r;
+    });
+    const pEmptyMode = isEmptyV && !st.pCleared;
+    const pStatus = st.pStatus || 'Any';
+    const pCat = pEmptyMode ? 'Litter' : (st.pCat || 'Any');
+    const pSeller = pEmptyMode ? 'Bark & Bowl' : (st.pSeller || 'Any');
+    const pq = (st.pq || '').trim().toLowerCase();
+    const pSortKey = st.pSortKey || 'upd';
+    const pSortDir = st.pSortDir || 'desc';
+    const pSel = st.pSel || {};
+    const openF = st.openF || '';
+    let prods = prodBase.slice();
+    if (pStatus !== 'Any') prods = prods.filter((p) => p.status === pStatus);
+    if (pCat !== 'Any') prods = prods.filter((p) => p.top === pCat);
+    if (pSeller !== 'Any') prods = prods.filter((p) => p.seller === pSeller);
+    if (pq) prods = prods.filter((p) => (p.name + ' ' + p.id + ' ' + p.seller + ' ' + p.cat).toLowerCase().indexOf(pq) >= 0);
+    prods.sort((a, b) => {
+      const v = pSortKey === 'price' ? a.price - b.price : a.u - b.u;
+      return pSortDir === 'asc' ? v : -v;
+    });
+    const pShown = isLoading ? [] : prods;
+    const pFiltered = pStatus !== 'Any' || pCat !== 'Any' || pSeller !== 'Any' || !!pq;
+    const pSelIds = Object.keys(pSel).filter((k) => pSel[k]);
+    const pAll = pShown.length > 0 && pShown.every((p) => pSel[p.id]);
+    const pPage = st.pPage || 1;
+    const pSizes = [10, 25, 50];
+    const pSize = st.pSize || 25;
+    const pTotal = pFiltered ? pShown.length : 4862;
+    const pPagesTotal = Math.max(1, Math.ceil(pTotal / pSize));
+    const pFrom = pTotal === 0 ? 0 : (pPage - 1) * pSize + 1;
+    const pTo = Math.min(pTotal, pPage * pSize);
+    const pPageList = pPagesTotal <= 5 ? Array.from({ length: pPagesTotal }, (_, i) => i + 1) : [1, 2, 3, '…', pPagesTotal];
+    const PF = [
+      { key: 'pStatus', label: 'Status', cur: pStatus, opts: ['Any', 'Live', 'In review', 'Changes requested', 'Out of stock', 'Hidden'] },
+      { key: 'pCat', label: 'Category', cur: pCat, opts: ['Any', 'Food', 'Health', 'Grooming', 'Toys & play', 'Accessories', 'Litter'] },
+      { key: 'pSeller', label: 'Seller', cur: pSeller, opts: ['Any', PC, 'Purrfect Pets', 'Bark & Bowl'] }
+    ];
+
+    // ---------- Categories ----------
+    const CATS = [
+      { id: 'food', name: 'Food', parent: '', count: 2140, comm: '10%', allergen: true },
+      { id: 'food-cat', name: 'Cat', parent: 'food', count: 1264, fit: 'Cat' },
+      { id: 'food-cat-dry', name: 'Dry', parent: 'food-cat', count: 612, fit: 'Cat' },
+      { id: 'food-cat-wet', name: 'Wet', parent: 'food-cat', count: 418, fit: 'Cat' },
+      { id: 'food-cat-treats', name: 'Treats', parent: 'food-cat', count: 234, fit: 'Cat' },
+      { id: 'food-dog', name: 'Dog', parent: 'food', count: 802, fit: 'Dog' },
+      { id: 'food-dog-dry', name: 'Dry', parent: 'food-dog', count: 401, fit: 'Dog' },
+      { id: 'food-dog-wet', name: 'Wet', parent: 'food-dog', count: 196, fit: 'Dog' },
+      { id: 'food-dog-treats', name: 'Treats', parent: 'food-dog', count: 205, fit: 'Dog' },
+      { id: 'food-small', name: 'Birds & small pets', parent: 'food', count: 74, fit: 'Bird, small pets' },
+      { id: 'food-small-seed', name: 'Seed mix', parent: 'food-small', count: 74, fit: 'Bird, small pets' },
+      { id: 'food-small-pellets', name: 'Pellets', parent: 'food-small', count: 0, fit: 'Bird, small pets' },
+      { id: 'health', name: 'Health', parent: '', count: 968, comm: '10%', allergen: false },
+      { id: 'health-aid', name: 'First aid', parent: 'health', count: 41 },
+      { id: 'health-dental', name: 'Dental', parent: 'health', count: 122 },
+      { id: 'health-supp', name: 'Supplements', parent: 'health', count: 386 },
+      { id: 'health-para', name: 'Parasite control', parent: 'health', count: 297 },
+      { id: 'health-med', name: 'Medicines', parent: 'health', count: 122, note: 'Pharmacies only' },
+      { id: 'groom', name: 'Grooming', parent: '', count: 412, comm: '10%', allergen: false },
+      { id: 'groom-brush', name: 'Brushes & combs', parent: 'groom', count: 188 },
+      { id: 'groom-shampoo', name: 'Shampoo & care', parent: 'groom', count: 224 },
+      { id: 'toys', name: 'Toys & play', parent: '', count: 604, comm: '12%', allergen: false },
+      { id: 'toys-scratch', name: 'Scratchers', parent: 'toys', count: 156 },
+      { id: 'toys-toys', name: 'Toys', parent: 'toys', count: 448 },
+      { id: 'acc', name: 'Accessories', parent: '', count: 538, comm: '12%', allergen: false },
+      { id: 'acc-beds', name: 'Beds', parent: 'acc', count: 172 },
+      { id: 'acc-carriers', name: 'Carriers & crates', parent: 'acc', count: 121 },
+      { id: 'acc-collars', name: 'Collars & harnesses', parent: 'acc', count: 245 },
+      { id: 'litter', name: 'Litter', parent: '', count: 200, comm: '10%', allergen: false }
+    ];
+    const removed = st.removedCats || {};
+    const catHidden = st.catHidden || {};
+    const cats = CATS.filter((c) => !removed[c.id]);
+    const byId = {};
+    cats.forEach((c) => { byId[c.id] = c; });
+    const chain = (c) => { const out = []; let x = c; while (x) { out.unshift(x); x = x.parent ? byId[x.parent] : null; } return out; };
+    const exp = st.exp || { food: true, 'food-cat': true };
+    const selCat = byId[st.cat || 'food-cat-dry'] || byId['food-cat-dry'];
+    const hasKids = (id) => cats.some((c) => c.parent === id);
+    const visible = (c) => chain(c).slice(0, -1).every((a) => exp[a.id]);
+    const selChain = chain(selCat);
+    const topCat = selChain[0];
+    const selHidden = !!catHidden[selCat.id] || selChain.some((a) => catHidden[a.id]);
+
+    // ---------- Allergens ----------
+    const ALG = [
+      { tag: 'Chicken', also: 'chicken, poultry meal, chicken fat, hydrolysed chicken', n: '1,142', pets: '1,286', petsNote: 'including Mishti' },
+      { tag: 'Beef', also: 'beef, bovine, beef fat', n: '486', pets: '214', petsNote: '' },
+      { tag: 'Fish', also: 'fish, salmon, tuna, ocean fish, fish oil', n: '1,034', pets: '162', petsNote: '' },
+      { tag: 'Grain', also: 'wheat, corn, rice, barley, oats', n: '1,205', pets: '398', petsNote: '' },
+      { tag: 'Dairy', also: 'milk, lactose, cheese, whey', n: '233', pets: '145', petsNote: '' },
+      { tag: 'Egg', also: 'egg, dried egg product', n: '318', pets: '66', petsNote: '' },
+      { tag: 'Soy', also: 'soy, soybean meal, soy protein', n: '274', pets: '58', petsNote: '' }
+    ];
+    const added = st.added || [];
+    const newTag = (st.newTag || '').trim();
+
+    // ---------- Confirm ----------
+    const cf = st.cf || '';
+    const cfReason = st.cfReason || '';
+    const hideIds = st.hideIds || [];
+    const hideNames = hideIds.map((id) => (P.filter((p) => p.id === id)[0] || {}).name).filter(Boolean);
+    const CF = {
+      reject: {
+        title: 'Reject Pet First Aid Kit?', sub: 'Paws & Claws Pet Shop · ৳1,350 · sent today 16:10',
+        bullets: ['It won’t go live and leaves the review queue.', 'Kamrul sees your reason in the Seller app; the same listing can’t be sent again unchanged.', 'If a fix would make it fine, use Request changes instead.'],
+        reasons: ['Prescription-only or banned item', 'Misleading claims', 'Unsafe or counterfeit', 'Not a pet product', 'Duplicate listing'],
+        cta: 'Reject listing', danger: true, icon: ICON.stop, note: 'Note for Kamrul and the audit log', ph: 'What he would need to change'
+      },
+      hide: {
+        title: hideNames.length === 1 ? 'Hide ' + hideNames[0] + ' from the shop?' : 'Hide ' + hideNames.length + ' products from the shop?',
+        sub: hideNames.length === 1 ? 'It stays in the catalogue; only shoppers stop seeing it.' : hideNames.join(' · '),
+        bullets: ['Shoppers can’t find or buy it; orders already placed still ship.', 'The seller is told why and can fix it and ask to show it again.', 'You can show it again at any time.'],
+        reasons: ['Unsafe or recalled', 'Misleading listing', 'Needs a licence the seller doesn’t have', 'Seller asked'],
+        cta: hideNames.length === 1 ? 'Hide product' : 'Hide ' + hideNames.length + ' products', danger: true, icon: ICON.hide, note: 'Note for the seller and the audit log', ph: 'Ticket number, what to fix'
+      },
+      remove: {
+        title: 'Remove ' + chain(selCat).map((c) => c.name).join(' › ') + '?', sub: 'No products use it.',
+        bullets: ['It disappears from the shop menu and from Add product in the seller app.', 'Nothing moves: no products are in it.', 'The audit log keeps it; you can add it again.'],
+        reasons: ['Not used', 'Duplicate of another category', 'Merged into another category'],
+        cta: 'Remove category', danger: true, icon: ICON.x, note: 'Note for the audit log', ph: 'Why it goes'
+      },
+      add: {
+        title: 'Add “' + newTag + '” to the allergen list?', sub: 'Every seller sees the new tag at once.',
+        bullets: ['It shows on Add product for Dry food, Wet food and Treats, for every seller.', 'Existing listings aren’t tagged automatically: sellers are asked to check theirs.', 'Pets with this allergy are matched once listings carry the tag.'],
+        reasons: ['Vets asked for it', 'Pet parents report it', 'A seller asked'],
+        cta: 'Add to the list', danger: false, icon: ICON.plus, note: 'Note for the audit log', ph: 'Who asked, ticket number'
+      }
+    }[cf] || { title: '', sub: '', bullets: [], reasons: [], cta: '', danger: true, icon: ICON.x, note: '', ph: '' };
+
+    const firstCatTitle = 'Category tree';
+    const subtitle = {
+      review: '4,862 products from 61 sellers · ' + (hasItem ? '1 listing waiting for review' : 'no listings waiting'),
+      products: '4,862 products from 61 sellers · 4,602 live',
+      cats: '29 categories in 6 groups · commission placeholders 10% and 12%',
+      allergens: '8 allergen tags shared by every seller'
+    }[tab];
+
+    const undoFns = {
+      decided: () => this.setState({ decided: '', toast: '', undo: '' }),
+      hide: () => this.setState({ hiddenP: st.prevHidden || {}, toast: '', undo: '' }),
+      remove: () => this.setState({ removedCats: st.prevRemoved || {}, toast: '', undo: '' }),
+      add: () => this.setState({ added: added.slice(0, -1), toast: '', undo: '' }),
+      vis: () => this.setState({ catHidden: st.prevCatHidden || {}, toast: '', undo: '' })
+    };
+
+    return {
+      isLoading,
+      subtitle,
+      exportOpen: !!st.exportOpen,
+      toggleExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      exportWhat: tab === 'products' ? (pSelIds.length ? pSelIds.length + ' selected products' : (pFiltered ? fmt(pTotal) + ' filtered products' : '4,862 products')) : tab === 'cats' ? 'the category tree' : tab === 'allergens' ? 'the allergen list' : 'the review queue and today’s decisions',
+      doExport: () => this.setState({ exportOpen: false, toast: 'Export started · it’s in Reports when ready · logged', undo: '' }),
+      tabs: [
+        { k: 'review', label: 'Listings in review', count: queueCount, hot: hasItem },
+        { k: 'products', label: 'All products', count: '4,862' },
+        { k: 'cats', label: 'Categories', count: String(cats.length) },
+        { k: 'allergens', label: 'Allergen list', count: String(8 + added.length) }
+      ].map((t) => ({
+        label: t.label, count: t.count, on: t.k === tab,
+        weight: t.k === tab ? 600 : 500,
+        fg: t.k === tab ? '#10261F' : '#4F5E57',
+        line: t.k === tab ? 'inset 0 -2px 0 #10261F' : 'none',
+        nBg: t.hot ? '#F3B33D' : '#EEF1EA',
+        nFg: '#10261F',
+        pick: () => this.setState({ tab: t.k, openF: '', exportOpen: false })
+      })),
+      tabReview: tab === 'review',
+      tabProducts: tab === 'products',
+      tabCats: tab === 'cats',
+      tabAllergens: tab === 'allergens',
+      showBanner: isError && tab !== 'review' && !st.refreshed,
+      bannerTitle: 'Couldn’t refresh the catalogue.',
+      bannerText: 'The catalogue service didn’t answer in time (request ADM-3D19). Showing what loaded at 17:38; your filters are kept.',
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => {
+        this.setState({ retrying: true });
+        setTimeout(() => this.setState({ retrying: false, checksBack: true, refreshed: true }), 900);
+      },
+      skRows: ['62%', '48%', '70%', '55%', '66%', '44%'],
+
+      // review
+      queueCount,
+      hasItem,
+      queueEmpty: !isLoading && !hasItem,
+      statReviewed: decided ? '15' : '14',
+      statApproved: decided === 'approved' ? '13' : '12',
+      statBack: decided === 'changes' || decided === 'rejected' ? '3' : '2',
+      showCaughtUp: !isLoading && isEmptyV,
+      showOutcome: !isLoading && !isEmptyV && !!decided,
+      outTitle: OUT.title, outText: OUT.text, outBg: OUT.bg, outFg: OUT.fg, outIcon: OUT.icon,
+      goProducts: () => this.setState({ tab: 'products', pCat: tab === 'cats' ? topCat.name : (st.pCat || 'Any'), pCleared: true, openF: '' }),
+      goReview: () => this.setState({ tab: 'review' }),
+      photoAlt: PHOTOS[photo].alt, photoTag: PHOTOS[photo].tag, photoPos: PHOTOS[photo].pos, photoScale: PHOTOS[photo].scale, photoOrigin: PHOTOS[photo].origin,
+      thumbs: PHOTOS.map((p, i) => ({
+        pos: p.pos, scale: p.scale, origin: p.origin, on: i === photo, aria: 'Show photo ' + (i + 1) + ': ' + p.alt,
+        ring: i === photo ? 'inset 0 0 0 2px #10261F' : 'none',
+        pick: () => this.setState({ photo: i })
+      })),
+      allergenTags: ['Chicken', 'Beef', 'Fish', 'Grain', 'Dairy', 'Egg', 'Soy', 'Not sure'],
+      checksReady: !checksFailed,
+      checksFailed,
+      checksSummary: checksFailed ? 'Not run' : '6 of 7 passed · 1 needs you',
+      checksSumFg: checksFailed ? '#B23D1B' : '#8A5A00',
+      checks: CHECKS.map((c) => ({
+        title: c.title, detail: c.detail,
+        state: c.s === 'ok' ? 'Passed' : 'Needs you',
+        bg: c.s === 'ok' ? '#DBE8DF' : '#FBE7BC',
+        fg: c.s === 'ok' ? '#2F5A47' : '#8A5A00',
+        icon: c.s === 'ok' ? ICON.ok : ICON.warn
+      })),
+      reqOpen,
+      reqClosed: hasItem && !reqOpen,
+      decisionHint: checksFailed ? 'Approve is off until the auto-check has run.' : '1 check needs you: approving keeps “Vet recommended” as written.',
+      approveOff: checksFailed,
+      approveBg: checksFailed ? '#E3E8DF' : '#10261F',
+      approveFg: checksFailed ? '#74827B' : '#FFFFFF',
+      approve: () => { if (!checksFailed) this.setState({ decided: 'approved', toast: 'Pet First Aid Kit is live · Kamrul is told · logged as listing.approve', undo: 'decided' }); },
+      askReject: () => this.setState({ cf: 'reject', cfReason: '' }),
+      openReq: () => this.setState({ reqOpen: true }),
+      closeReq: () => this.setState({ reqOpen: false }),
+      fixes: FIXES.map((f) => ({
+        label: f.label, on: !!fix[f.k],
+        ring: fix[f.k] ? '#10261F' : '#B6C2BB',
+        box: fix[f.k] ? '#10261F' : '#FFFFFF',
+        toggle: () => this.setState({ fix: Object.assign({}, fix, { [f.k]: !fix[f.k] }) })
+      })),
+      noFix: fixCount === 0,
+      sendBg: fixCount ? '#10261F' : '#E3E8DF',
+      sendFg: fixCount ? '#FFFFFF' : '#74827B',
+      sendLabel: fixCount ? 'Send ' + fixCount + (fixCount === 1 ? ' change' : ' changes') + ' to Kamrul' : 'Tick at least one change',
+      sendReq: () => { if (fixCount) this.setState({ decided: 'changes', reqOpen: false, toast: 'Changes requested · Kamrul sees ' + fixCount + (fixCount === 1 ? ' point' : ' points') + ' to fix · logged', undo: 'decided' }); },
+
+      // products
+      pQuery: st.pq || '',
+      onPQuery: (e) => this.setState({ pq: e.target.value, pPage: 1, pCleared: true }),
+      pFilters: PF.map((f) => ({
+        label: f.label, value: f.cur, open: openF === f.key,
+        aria: f.label + ' filter: ' + f.cur + '. Opens a menu.',
+        toggle: () => this.setState({ openF: openF === f.key ? '' : f.key }),
+        opts: f.opts.map((o) => ({ label: o, on: o === f.cur, fw: o === f.cur ? 600 : 500, pick: () => this.setState({ [f.key]: o, openF: '', pPage: 1, pCleared: true }) }))
+      })),
+      pFiltered,
+      pClear: () => this.setState({ pStatus: 'Any', pCat: 'Any', pSeller: 'Any', pq: '', pPage: 1, openF: '', pCleared: true }),
+      pHasSel: pSelIds.length > 0 && !isLoading,
+      pSelLabel: pSelIds.length + ' selected',
+      pClearSel: () => this.setState({ pSel: {} }),
+      askHideSel: () => this.setState({ cf: 'hide', cfReason: '', hideIds: pSelIds }),
+      pAriaRows: String(pShown.length + 1),
+      pAll,
+      pAllRing: pAll ? '#10261F' : '#B6C2BB',
+      pAllBg: pAll ? '#10261F' : '#FFFFFF',
+      pNoRows: pShown.length === 0,
+      pToggleAll: () => {
+        const next = Object.assign({}, pSel);
+        pShown.forEach((p) => { next[p.id] = !pAll; });
+        this.setState({ pSel: next });
+      },
+      sortPrice: pSortKey === 'price' ? (pSortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      sortUpd: pSortKey === 'upd' ? (pSortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      priceArrow: pSortKey === 'price' ? (pSortDir === 'asc' ? '↑' : '↓') : '↕',
+      updArrow: pSortKey === 'upd' ? (pSortDir === 'asc' ? '↑' : '↓') : '↕',
+      priceArrowColor: pSortKey === 'price' ? '#10261F' : '#A3B0A9',
+      updArrowColor: pSortKey === 'upd' ? '#10261F' : '#A3B0A9',
+      sortByPrice: () => this.setState({ pSortKey: 'price', pSortDir: pSortKey === 'price' && pSortDir === 'asc' ? 'desc' : 'asc' }),
+      sortByUpd: () => this.setState({ pSortKey: 'upd', pSortDir: pSortKey === 'upd' && pSortDir === 'desc' ? 'asc' : 'desc' }),
+      products: pShown.map((p) => {
+        const s = !!pSel[p.id];
+        const look = PLOOK[p.status] || PLOOK.Live;
+        return {
+          id: p.id, name: p.name, seller: p.seller, cat: p.cat, status: p.status, note: p.note, upd: p.upd, ini: p.ini || '',
+          priceLabel: p.priceLabel || tk(p.price), stock: p.stock, stockFg: p.low ? '#B23D1B' : '#10261F',
+          stBg: look.bg, stFg: look.fg,
+          isAid: p.ph === 'aid', isKib: p.ph === 'kib', isEat: p.ph === 'eat', isScr: p.ph === 'scr', isDen: p.ph === 'den',
+          isTrt: p.ph === 'trt', isBed: p.ph === 'bed', isPil: p.ph === 'pil', isBrs: p.ph === 'brs', noPh: !p.ph,
+          imgFilter: p.status === 'Out of stock' ? 'saturate(.4)' : 'none',
+          canReview: p.status === 'In review',
+          canHide: p.status === 'Live' || p.status === 'Out of stock',
+          canShow: p.status === 'Hidden' && p.id !== 'PRD-47615',
+          hide: () => this.setState({ cf: 'hide', cfReason: '', hideIds: [p.id] }),
+          show: () => this.setState({ prevHidden: hiddenP, hiddenP: Object.assign({}, hiddenP, { [p.id]: 'show' }), toast: p.name + ' is back in the shop · logged', undo: 'hide' }),
+          sel: s, cls: s ? 'tr rw sel' : 'tr rw',
+          ring: s ? '#10261F' : '#B6C2BB', box: s ? '#10261F' : '#FFFFFF',
+          toggle: () => this.setState({ pSel: Object.assign({}, pSel, { [p.id]: !s }) })
+        };
+      }),
+      pShowEmpty: !isLoading && pShown.length === 0,
+      pEmptyLine: pEmptyMode ? 'Bark & Bowl doesn’t sell litter. Try another seller or category, or clear the filters.' : 'Try fewer filters, or search by product ID or SKU.',
+      pRange: isLoading ? 'Loading…' : pTotal === 0 ? 'No results' : 'Showing ' + fmt(pFrom) + '–' + fmt(pTo) + ' of ' + fmt(pTotal),
+      pSize,
+      pCycleSize: () => this.setState({ pSize: pSizes[(pSizes.indexOf(pSize) + 1) % pSizes.length], pPage: 1 }),
+      pAtFirst: pPage <= 1,
+      pAtLast: pPage >= pPagesTotal,
+      pPrevOp: pPage <= 1 ? 0.4 : 1,
+      pNextOp: pPage >= pPagesTotal ? 0.4 : 1,
+      pPrev: () => this.setState({ pPage: Math.max(1, pPage - 1) }),
+      pNext: () => this.setState({ pPage: Math.min(pPagesTotal, pPage + 1) }),
+      pPages: pPageList.map((n) => ({
+        label: typeof n === 'number' ? fmt(n) : n, gap: typeof n !== 'number',
+        current: n === pPage ? 'page' : 'false',
+        bg: n === pPage ? '#10261F' : 'transparent', fg: n === pPage ? '#FFFFFF' : '#33443C',
+        go: () => { if (typeof n === 'number') this.setState({ pPage: n }); }
+      })),
+
+      // categories
+      firstCatTitle,
+      expandAll: () => { const all = {}; cats.forEach((c) => { all[c.id] = true; }); this.setState({ exp: all }); },
+      addCat: () => this.setState({ toast: 'New category draft added at the end of the tree · name it to publish', undo: '' }),
+      skTree: [{ pad: '0px', w: '90px' }, { pad: '28px', w: '60px' }, { pad: '56px', w: '50px' }, { pad: '56px', w: '44px' }, { pad: '56px', w: '64px' }, { pad: '28px', w: '56px' }, { pad: '0px', w: '80px' }, { pad: '0px', w: '96px' }],
+      tree: isLoading ? [] : cats.filter(visible).map((c) => {
+        const lvl = chain(c).length;
+        const kids = hasKids(c.id);
+        const on = c.id === selCat.id;
+        return {
+          name: c.name, level: lvl, on,
+          ariaExp: kids ? (exp[c.id] ? 'true' : 'false') : undefined,
+          pad: (lvl - 1) * 26 + 'px',
+          gap: lvl === 1 && c.parent === '' && c.id !== 'food' ? '6px' : '0px',
+          bg: on ? '#FBF3E2' : 'transparent',
+          ring: on ? 'inset 0 0 0 1.5px #F3B33D' : 'none',
+          size: lvl === 1 ? '14px' : '13.5px',
+          fw: lvl === 1 ? 650 : (on ? 600 : 500),
+          fg: catHidden[c.id] ? '#74827B' : '#10261F',
+          hasKids: kids, leaf: !kids,
+          rot: exp[c.id] ? '90deg' : '0deg',
+          expLabel: (exp[c.id] ? 'Collapse ' : 'Expand ') + c.name,
+          toggle: () => this.setState({ exp: Object.assign({}, exp, { [c.id]: !exp[c.id] }) }),
+          pick: () => this.setState({ cat: c.id }),
+          top: lvl === 1, comm: (c.comm || '') + ' commission',
+          hasNote: !!c.note, note: c.note || '',
+          off: !!catHidden[c.id],
+          countLabel: fmt(c.count)
+        };
+      }),
+      catReady: !isLoading,
+      cPath: selChain.map((c) => c.name).join(' › '),
+      cName: selCat.name,
+      cCount: fmt(selCat.count),
+      cHasProducts: selCat.count > 0,
+      cComm: (topCat.comm || '10%') + (selCat.id === topCat.id ? ' (placeholder)' : ' · from ' + topCat.name + ' (placeholder)'),
+      cAllergen: topCat.allergen ? 'Required on every listing' + (selCat.id === topCat.id ? '' : ' · from Food') : 'Not asked (not a food)',
+      cFit: selCat.fit ? 'Only shown for ' + selCat.fit : 'Set on each product (cat, dog, bird, fish, small pets)',
+      cVisible: !selHidden,
+      cVisSub: selHidden ? 'Hidden · its products can’t be found from the menu' : 'Visible in the menu and on category pages',
+      cSwBg: selHidden ? '#C9D2C5' : '#2F5A47',
+      cSwLeft: selHidden ? '3px' : '21px',
+      toggleVis: () => this.setState({ prevCatHidden: catHidden, catHidden: Object.assign({}, catHidden, { [selCat.id]: !catHidden[selCat.id] }), toast: selCat.name + (catHidden[selCat.id] ? ' is shown in the shop again' : ' is hidden from the shop menu') + ' · logged', undo: 'vis' }),
+      saveCat: () => this.setState({ toast: chain(selCat).map((c) => c.name).join(' › ') + ' saved · logged', undo: '' }),
+      addSub: () => this.setState({ exp: Object.assign({}, exp, { [selCat.id]: true }), toast: 'New subcategory draft under ' + selCat.name + ' · name it to publish', undo: '' }),
+      cNoRemove: selCat.count > 0 || hasKids(selCat.id),
+      cRemRing: selCat.count > 0 || hasKids(selCat.id) ? '#E3E8DF' : '#C2441F',
+      cRemFg: selCat.count > 0 || hasKids(selCat.id) ? '#74827B' : '#B23D1B',
+      cRemoveHint: hasKids(selCat.id)
+        ? 'Remove is off while it has subcategories. Move or remove them first.'
+        : selCat.count > 0
+          ? 'Remove is off while ' + fmt(selCat.count) + ' products use it. Move them to another category first.'
+          : 'No products use it, so it can be removed.',
+      askRemove: () => this.setState({ cf: 'remove', cfReason: '' }),
+
+      // allergens
+      addOpen: !!st.addOpen,
+      toggleAdd: () => this.setState({ addOpen: !st.addOpen }),
+      newTag: st.newTag || '',
+      onNewTag: (e) => this.setState({ newTag: e.target.value }),
+      noNewTag: !newTag,
+      addBg: newTag ? '#10261F' : '#E3E8DF',
+      addFg: newTag ? '#FFFFFF' : '#74827B',
+      askAdd: () => { if (newTag) this.setState({ cf: 'add', cfReason: '' }); },
+      allergens: isLoading ? [] : ALG.map((a) => ({
+        tag: a.tag, also: a.also, n: a.n, pets: a.pets, petsNote: a.petsNote, isNew: false,
+        bg: '#FBE7BC', fg: '#10261F',
+        does: 'Shoppers whose pet has this allergy see “Contains ' + a.tag.toLowerCase() + '”; Sense AI leaves the product out.'
+      })).concat(added.map((t) => ({
+        tag: t, also: 'Added today', n: '0', pets: '—', petsNote: 'pet profiles can pick it now', isNew: true,
+        bg: '#FBE7BC', fg: '#10261F',
+        does: 'Sellers see it on new and edited food listings from now on.'
+      }))).concat([{
+        tag: 'Not sure', also: '—', n: '96', pets: '—', petsNote: '', isNew: false,
+        bg: '#E3E8DF', fg: '#4F5E57',
+        does: 'Turns the allergy check off for that product; the seller is reminded to update it.'
+      }]),
+
+      // confirm
+      confirmOpen: !!cf,
+      cfTitle: CF.title, cfSub: CF.sub, cfBullets: CF.bullets,
+      cfIcon: CF.icon,
+      cfIcBg: CF.danger ? '#F8E1D8' : '#FBE7BC',
+      cfIcFg: CF.danger ? '#B23D1B' : '#10261F',
+      cfNoteLabel: CF.note, cfNotePh: CF.ph,
+      cfReasons: CF.reasons.map((r) => Object.assign({ label: r, on: r === cfReason, pick: () => this.setState({ cfReason: r }) }, pick(r === cfReason))),
+      cfNoReason: !cfReason,
+      cfBtnBg: !cfReason ? '#E3E8DF' : (CF.danger ? '#C2441F' : '#10261F'),
+      cfBtnFg: !cfReason ? '#74827B' : '#FFFFFF',
+      cfCta: cfReason ? CF.cta : 'Pick a reason to continue',
+      cfCancel: () => this.setState({ cf: '' }),
+      cfDo: () => {
+        if (!cfReason) return;
+        if (cf === 'reject') this.setState({ cf: '', decided: 'rejected', toast: 'Pet First Aid Kit rejected · ' + cfReason.toLowerCase() + ' · Kamrul is told · logged', undo: 'decided' });
+        if (cf === 'hide') {
+          const next = Object.assign({}, hiddenP);
+          hideIds.forEach((id) => { next[id] = 'hide'; });
+          this.setState({ cf: '', prevHidden: hiddenP, hiddenP: next, pSel: {}, toast: (hideNames.length === 1 ? hideNames[0] + ' is' : hideNames.length + ' products are') + ' hidden from the shop · sellers told · logged', undo: 'hide' });
+        }
+        if (cf === 'remove') this.setState({ cf: '', prevRemoved: removed, removedCats: Object.assign({}, removed, { [selCat.id]: true }), cat: selCat.parent || 'food', toast: chain(selCat).map((c) => c.name).join(' › ') + ' removed · logged', undo: 'remove' });
+        if (cf === 'add') this.setState({ cf: '', added: added.concat([newTag]), newTag: '', addOpen: false, toast: newTag + ' added to the allergen list · sellers see it now · logged', undo: 'add' });
+      },
+      toast: st.toast || '',
+      canUndo: !!st.undo,
+      noUndo: !st.undo,
+      undo: () => { const f = undoFns[st.undo]; if (f) f(); },
+      dismissToast: () => this.setState({ toast: '', undo: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

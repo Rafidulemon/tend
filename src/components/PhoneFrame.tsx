@@ -31,10 +31,32 @@ const Battery = () => (
   </svg>
 );
 
-/** A device frame around a fluid screen: bezel, camera cut-out, status bar and home indicator. */
-export function PhoneFrame({ children, bar = 'dark', device = DEFAULT_DEVICE }: { children: ReactNode; bar?: Bar; device?: DeviceId }) {
+/** A browser window around a desktop web panel (KAN-99): toolbar with the panel's address. */
+function BrowserFrame({ children, device, url }: { children: ReactNode; device: DeviceId; url: string }) {
   const d = DEVICES[device];
   const f = frameSize(d);
+  return (
+    <div className={s.browser} data-device={d.id} style={{ width: f.w, height: f.h, borderRadius: d.frameRadius }}>
+      <div className={s.browserBar} style={{ height: d.bezel.top - 1 }} aria-hidden="true">
+        <span className={s.lights}>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className={s.address}>{url}</span>
+      </div>
+      <div className={s.screen} style={{ width: d.w, height: d.h, borderRadius: 0, ...deviceVars(d) }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** A device frame around a fluid screen: bezel, camera cut-out, status bar and home indicator (or a browser window for desktop devices). */
+export function PhoneFrame({ children, bar = 'dark', device = DEFAULT_DEVICE, url = 'admin.pawly.app' }: { children: ReactNode; bar?: Bar; device?: DeviceId; url?: string }) {
+  const d = DEVICES[device];
+  const f = frameSize(d);
+  if (d.kind === 'desktop') return <BrowserFrame device={device} url={url}>{children}</BrowserFrame>;
   return (
     <div
       className={s.device}

@@ -4,10 +4,14 @@
 
 import type { CSSProperties } from 'react';
 
-export type DeviceId = 'iphone-15' | 'iphone-se' | 'android-large';
+export type DeviceId = 'iphone-15' | 'iphone-se' | 'android-large' | 'laptop-1440' | 'laptop-1280' | 'tablet-1024';
+
+/** Phone apps use phone frames; the Admin Panel and the vet web panel use browser windows (KAN-99). */
+export type DeviceKind = 'phone' | 'desktop';
 
 export type Device = {
   id: DeviceId;
+  kind: DeviceKind;
   label: string;
   /** Screen size in CSS px. */
   w: number;
@@ -20,13 +24,14 @@ export type Device = {
   safeTop: number;
   /** Home indicator / gesture bar area at the bottom. */
   safeBottom: number;
-  cutout: 'island' | 'none' | 'punch';
-  nav: 'home-indicator' | 'home-button' | 'gesture';
+  cutout: 'island' | 'none' | 'punch' | 'browser';
+  nav: 'home-indicator' | 'home-button' | 'gesture' | 'none';
 };
 
 export const DEVICES: Record<DeviceId, Device> = {
   'iphone-15': {
     id: 'iphone-15',
+    kind: 'phone',
     label: 'iPhone 15',
     w: 390,
     h: 844,
@@ -40,6 +45,7 @@ export const DEVICES: Record<DeviceId, Device> = {
   },
   'iphone-se': {
     id: 'iphone-se',
+    kind: 'phone',
     label: 'iPhone SE',
     w: 375,
     h: 667,
@@ -53,6 +59,7 @@ export const DEVICES: Record<DeviceId, Device> = {
   },
   'android-large': {
     id: 'android-large',
+    kind: 'phone',
     label: 'Large Android',
     w: 412,
     h: 915,
@@ -64,10 +71,57 @@ export const DEVICES: Record<DeviceId, Device> = {
     cutout: 'punch',
     nav: 'gesture',
   },
+  // Desktop browser windows (web panels). The bezel is the window border and its toolbar.
+  'laptop-1440': {
+    id: 'laptop-1440',
+    kind: 'desktop',
+    label: 'Laptop 1440',
+    w: 1440,
+    h: 900,
+    bezel: { x: 1, top: 41, bottom: 1 },
+    frameRadius: 14,
+    screenRadius: 0,
+    safeTop: 0,
+    safeBottom: 0,
+    cutout: 'browser',
+    nav: 'none',
+  },
+  'laptop-1280': {
+    id: 'laptop-1280',
+    kind: 'desktop',
+    label: 'Laptop 1280',
+    w: 1280,
+    h: 800,
+    bezel: { x: 1, top: 41, bottom: 1 },
+    frameRadius: 14,
+    screenRadius: 0,
+    safeTop: 0,
+    safeBottom: 0,
+    cutout: 'browser',
+    nav: 'none',
+  },
+  'tablet-1024': {
+    id: 'tablet-1024',
+    kind: 'desktop',
+    label: 'Tablet 1024',
+    w: 1024,
+    h: 768,
+    bezel: { x: 1, top: 41, bottom: 1 },
+    frameRadius: 14,
+    screenRadius: 0,
+    safeTop: 0,
+    safeBottom: 0,
+    cutout: 'browser',
+    nav: 'none',
+  },
 };
 
 export const DEVICE_ORDER: DeviceId[] = ['iphone-15', 'iphone-se', 'android-large'];
 export const DEFAULT_DEVICE: DeviceId = 'iphone-15';
+export const DESKTOP_ORDER: DeviceId[] = ['laptop-1440', 'laptop-1280', 'tablet-1024'];
+export const DEFAULT_DESKTOP: DeviceId = 'laptop-1440';
+export const devicesFor = (kind: DeviceKind) => (kind === 'desktop' ? DESKTOP_ORDER : DEVICE_ORDER);
+export const defaultFor = (kind: DeviceKind) => (kind === 'desktop' ? DEFAULT_DESKTOP : DEFAULT_DEVICE);
 
 export const frameSize = (d: Device) => ({ w: d.w + d.bezel.x * 2, h: d.h + d.bezel.top + d.bezel.bottom });
 

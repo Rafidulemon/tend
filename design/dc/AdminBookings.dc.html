@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Admin — Bookings &amp; consults</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,select,textarea{font:inherit;color:inherit}
+.nv{height:36px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#C9D6CF}
+.nv:hover{background:#1D3B30;color:#FFFFFF}
+.nv.on{background:#F3B33D;color:#10261F;font-weight:600}
+.nh{margin:16px 10px 6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7F968B}
+.tr{display:grid;grid-template-columns:minmax(170px,1.05fr) minmax(200px,1.25fr) minmax(210px,1.3fr) minmax(170px,1fr) 128px 210px 92px;border-bottom:1px solid #EEF1EA}
+.tr.rv{grid-template-columns:minmax(340px,2.6fr) 108px minmax(190px,1.2fr) minmax(150px,.9fr) 200px 180px}
+.tr>span{min-height:60px;padding:0 12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th>span{min-height:40px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#4F5E57;background:#F7F9F5}
+.tr.rw:hover>span{background:#FAFBF8}
+.tr.fl>span{background:#FFFBF2}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.pg{min-width:32px;height:32px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.mi{min-height:34px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;white-space:nowrap}
+.mi:hover{background:#F4F6F1}
+.chip{height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lb{margin:0;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.av{width:28px;height:28px;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}
+.ln{display:flex;gap:10px;padding:8px 0;border-top:1px solid #EEF1EA;font-size:13px;line-height:1.45}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Sidebar: role-based navigation (Sharmin Akter · Operations) -->
+  <nav aria-label="Admin" data-scroll style="flex:none;width:232px;height:100%;box-sizing:border-box;overflow-y:auto;background:#10261F;padding:18px 12px 14px;display:flex;flex-direction:column">
+    <a href="AdminDashboard.dc.html" style="display:flex;align-items:center;gap:10px;padding:2px 8px 10px;color:#FFFFFF">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:30px;height:30px;border-radius:9px;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em">Pawly</span>
+      <span style="padding:2px 8px;border-radius:8px;background:#F3B33D;color:#10261F;font-size:11px;font-weight:700">Admin</span>
+    </a>
+    <p class="nh">Overview</p>
+    <a class="nv" href="AdminDashboard.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>Dashboard</a>
+    <p class="nh">People</p>
+    <a class="nv" href="AdminUsers.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 7.8M18 14.7c2 .6 3.2 2.3 3.6 5.3"></path></svg>Pet parents</a>
+    <a class="nv" href="AdminVetQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-1"></path><circle cx="20" cy="12" r="2"></circle></svg><span style="flex:1">Vets</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">4</span></a>
+    <a class="nv" href="AdminClinics.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg>Clinics</a>
+    <a class="nv" href="AdminSellerQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5z"></path><path d="M8 9V7a4 4 0 0 1 8 0v2"></path></svg><span style="flex:1">Sellers</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">2</span></a>
+    <p class="nh">Commerce</p>
+    <a class="nv" href="AdminCatalogue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>Catalogue</a>
+    <a class="nv" href="AdminOrders.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg>Orders</a>
+    <a class="nv on" href="AdminBookings.dc.html" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Bookings &amp; consults</a>
+    <p class="nh">Money</p>
+    <a class="nv" href="AdminPayments.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg>Payments</a>
+    <a class="nv" href="AdminPayouts.dc.html" title="Finance role: you can view, not approve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19z"></path><path d="M4 7.5 15.5 4v3.5M16.5 14h.01"></path></svg><span style="flex:1">Payouts</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="View only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <a class="nv" href="AdminPlans.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"></path><path d="M14 8.5v10" stroke-dasharray="2 2.5"></path></svg>Plans &amp; promos</a>
+    <p class="nh">Engage</p>
+    <a class="nv" href="AdminContent.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Content</a>
+    <a class="nv" href="AdminCampaigns.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg>Campaigns</a>
+    <p class="nh">Operate</p>
+    <a class="nv" href="AdminSupport.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg><span style="flex:1">Support</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#3B5A4E;color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">7</span></a>
+    <a class="nv" href="AdminReports.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</a>
+    <a class="nv" href="AdminAudit.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Audit log</a>
+    <a class="nv" href="AdminSettings.dc.html" title="Super admin only"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex:1">Settings</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Super admin only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid #2E4A3F;display:flex;align-items:center;gap:10px">
+      <span class="d" style="width:34px;height:34px;flex:none;border-radius:50%;background:#C3B4F4;color:#2B2550;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">SA</span>
+      <span style="min-width:0;flex:1"><span style="display:block;font-size:13px;font-weight:600;color:#FFFFFF">Sharmin Akter</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Operations · 2FA on</span></span>
+      <a href="AdminSignIn.dc.html" aria-label="Sign out" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+    <header style="flex:none;height:60px;box-sizing:border-box;padding:0 28px;background:#FFFFFF;border-bottom:1px solid #E3E8DF;display:flex;align-items:center;gap:16px">
+      <p class="m" style="margin:0;font-size:12px;color:#4F5E57;white-space:nowrap">Commerce <span style="color:#A3B0A9">/</span> <span style="color:#10261F">Bookings &amp; consults</span></p>
+      <label style="flex:1;max-width:460px;margin-left:auto;height:38px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" aria-label="Search everything" placeholder="Search people, orders, bookings or IDs" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+        <span class="m" style="font-size:11px;color:#4F5E57;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #DCE3D7">Ctrl K</span>
+      </label>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#1D3B30;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Live</span>
+      <a href="AdminSupport.dc.html" aria-label="Notifications, 3 new" style="position:relative;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F4F6F1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px #F4F6F1"></span></a>
+    </header>
+
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:24px 28px 36px">
+
+      <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Bookings &amp; consults</h1>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#4F5E57">{{ subtitle }}</p>
+        </div>
+        <button class="fb" onClick="{{ toggleExport }}" aria-expanded="{{ exportOpen }}" disabled="{{ isLoading }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Export</button>
+        <a href="AdminAudit.dc.html" class="fb">Audit trail</a>
+      </div>
+
+      <sc-if value="{{ exportOpen }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Export" style="margin-top:10px;margin-left:auto;width:340px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF">
+          <p style="margin:0;font-size:14px;font-weight:600">Export {{ exportWhat }}</p>
+          <p style="margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Filters and sort are applied. Chat transcripts are never exported. The export is logged.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onClick="{{ doExport }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600">Download CSV</button>
+            <button onClick="{{ doExport }}" class="fb">Excel (.xlsx)</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Tabs -->
+      <div role="tablist" aria-label="Bookings and consults" style="margin-top:18px;display:flex;gap:4px;border-bottom:1px solid #E3E8DF;overflow-x:auto" data-scroll>
+        <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="height:40px;padding:0 12px;font-size:13.5px;font-weight:{{ tb.weight }};color:{{ tb.fg }};box-shadow:{{ tb.line }};white-space:nowrap;display:inline-flex;align-items:center;gap:6px">{{ tb.label }}<span class="m" style="min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:{{ tb.nBg }};font-size:11px;display:inline-flex;align-items:center;justify-content:center">{{ tb.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <!-- Quick filters -->
+      <div role="group" aria-label="Quick filters" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="6">
+          <button onClick="{{ ch.pick }}" aria-pressed="{{ ch.on }}" disabled="{{ isLoading }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ ch.bg }};color:{{ ch.fg }};box-shadow:inset 0 0 0 1px {{ ch.ring }};font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px">{{ ch.label }}<span class="m" style="font-size:11px;opacity:.8">{{ ch.n }}</span></button>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <label class="fb" style="flex:1;min-width:240px;max-width:380px;cursor:text">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+          <input type="search" aria-label="{{ searchLabel }}" placeholder="{{ searchPh }}" value="{{ query }}" onInput="{{ onQuery }}" disabled="{{ isLoading }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px">
+        </label>
+        <sc-for list="{{ menus }}" as="ft" hint-placeholder-count="2">
+          <span style="position:relative;display:inline-flex">
+            <button class="fb" onClick="{{ ft.toggle }}" aria-haspopup="menu" aria-expanded="{{ ft.open }}" aria-label="{{ ft.aria }}" disabled="{{ isLoading }}"><span style="color:#4F5E57">{{ ft.label }}:</span> {{ ft.value }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <sc-if value="{{ ft.open }}" hint-placeholder-val="{{ false }}">
+              <span role="menu" aria-label="{{ ft.label }}" style="position:absolute;top:42px;left:0;z-index:20;min-width:210px;padding:6px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;box-shadow:0 12px 32px rgba(16,38,31,.16),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ ft.opts }}" as="op" hint-placeholder-count="5">
+                  <button class="mi" role="menuitemradio" aria-checked="{{ op.on }}" onClick="{{ op.pick }}" style="font-weight:{{ op.fw }}"><span aria-hidden="true" style="width:16px;flex:none;display:flex"><sc-if value="{{ op.on }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></span>{{ op.label }}</button>
+                </sc-for>
+              </span>
+            </sc-if>
+          </span>
+        </sc-for>
+        <sc-if value="{{ filtered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAll }}" style="height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Clear filters</button></sc-if>
+        <span style="flex:1"></span>
+        <span style="font-size:12.5px;color:#4F5E57">{{ rulesLine }}</span>
+      </div>
+
+      <sc-if value="{{ showBanner }}" hint-placeholder-val="{{ false }}">
+        <div class="pw-banner" role="alert" style="margin-top:12px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>Couldn’t refresh {{ tabNoun }}.</b> The bookings service didn’t answer in time (request ADM-7E52). Showing what loaded at 17:38; new bookings, payments and flags since then aren’t here.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;overflow:hidden">
+        <div data-scroll style="overflow-x:auto">
+
+          <!-- Bookings and consults table -->
+          <sc-if value="{{ tabSessions }}" hint-placeholder-val="{{ true }}">
+            <div role="table" aria-label="{{ tableLabel }}" aria-busy="{{ isLoading }}" aria-rowcount="{{ ariaRows }}" style="min-width:1180px;font-size:13.5px;opacity:{{ staleOp }}">
+              <div role="row" class="tr th">
+                <span role="columnheader" aria-sort="{{ sortWhen }}"><button onClick="{{ sortByWhen }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">{{ colWhen }}<span class="m" aria-hidden="true" style="font-size:11px">{{ whenArrow }}</span></button></span>
+                <span role="columnheader">Pet · parent</span>
+                <span role="columnheader">{{ colVet }}</span>
+                <span role="columnheader">{{ colWhy }}</span>
+                <span role="columnheader">Paid</span>
+                <span role="columnheader">Status</span>
+                <span role="columnheader" aria-label="Actions"></span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="7">
+                  <div role="row" class="tr">
+                    <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:7px"><span class="sk-w" style="width:96px;height:12px"></span><span class="sk-w" style="width:70px;height:10px"></span></span>
+                    <span role="cell" style="gap:10px"><span class="sk-w" style="width:28px;height:28px;border-radius:50%;flex:none"></span><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                    <span role="cell" style="gap:10px"><span class="sk-w" style="width:28px;height:28px;border-radius:50%;flex:none"></span><span class="sk-w" style="width:120px;height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:110px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:70px;height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:96px;height:22px;border-radius:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:56px;height:30px;border-radius:8px"></span></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="9">
+                <div role="row" class="{{ r.cls }}">
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><span style="font-weight:600">{{ r.when }}</span><span class="m" style="font-size:11px;color:#4F5E57">{{ r.idLine }}</span></span>
+                  <span role="cell" style="gap:10px">
+                    <span class="av" style="background:{{ r.petBg }}"><sc-if value="{{ r.isMishti }}" hint-placeholder-val="{{ false }}"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ r.petIni }}" hint-placeholder-val="{{ true }}"><span>{{ r.petIni }}</span></sc-if></span>
+                    <span style="min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis">{{ r.pet }} <span style="font-weight:400;color:#4F5E57">· {{ r.species }}</span></span><span style="font-size:12.5px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis">{{ r.parent }}</span></span>
+                  </span>
+                  <span role="cell" style="gap:10px">
+                    <span class="av" style="background:#EEF1EA">
+                      <sc-if value="{{ r.vFar }}" hint-placeholder-val="{{ false }}"><img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ r.vImr }}" hint-placeholder-val="{{ false }}"><img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ r.vSad }}" hint-placeholder-val="{{ false }}"><img src="/_blob/677d3a269ee8eb59e6f1588843fb214e" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ r.vTan }}" hint-placeholder-val="{{ false }}"><img src="/_blob/fdd9d93399732253d9ca35bb6fc6d81d" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ r.vIni }}" hint-placeholder-val="{{ false }}"><span>{{ r.vIni }}</span></sc-if>
+                    </span>
+                    <span style="min-width:0;display:flex;flex-direction:column"><span style="overflow:hidden;text-overflow:ellipsis">{{ r.vet }}</span><span style="font-size:12px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis">{{ r.place }}</span></span>
+                  </span>
+                  <span role="cell" style="color:#33443C">{{ r.reason }}</span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:1px"><span class="m" style="font-size:13px;font-weight:500">{{ r.priceLabel }}</span><span style="font-size:11.5px;color:#4F5E57">{{ r.pay }}</span></span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:3px">
+                    <span class="chip" style="background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.status }}</span>
+                    <span style="max-width:100%;font-size:11.5px;color:{{ r.noteFg }};overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px"><sc-if value="{{ r.flagged }}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="#B23D1B" aria-label="Flagged"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"></path></svg></sc-if>{{ r.note }}</span>
+                  </span>
+                  <span role="cell"><button onClick="{{ r.open }}" aria-label="Open {{ r.aria }}" style="height:30px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:12.5px;font-weight:600">Open</button></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- Reviews table -->
+          <sc-if value="{{ tabReviews }}" hint-placeholder-val="{{ false }}">
+            <div role="table" aria-label="Reviews of vets and clinics" aria-busy="{{ isLoading }}" aria-rowcount="{{ ariaRows }}" style="min-width:1170px;font-size:13.5px;opacity:{{ staleOp }}">
+              <div role="row" class="tr rv th">
+                <span role="columnheader">Review</span>
+                <span role="columnheader">Rating</span>
+                <span role="columnheader">For</span>
+                <span role="columnheader" aria-sort="{{ sortWhen }}"><button onClick="{{ sortByWhen }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">By · when<span class="m" aria-hidden="true" style="font-size:11px">{{ whenArrow }}</span></button></span>
+                <span role="columnheader">Status</span>
+                <span role="columnheader">Moderation</span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="7">
+                  <div role="row" class="tr rv">
+                    <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:7px"><span class="sk-w" style="width:{{ sk }};height:12px"></span><span class="sk-w" style="width:40%;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:66px;height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:130px;height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:100px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:90px;height:22px;border-radius:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:120px;height:30px;border-radius:8px"></span></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ reviews }}" as="v" hint-placeholder-count="8">
+                <div role="row" class="{{ v.cls }}">
+                  <span role="cell" style="white-space:normal;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding-top:12px;padding-bottom:12px">
+                    <span style="font-size:13.5px;line-height:1.45;color:{{ v.textFg }}">“{{ v.text }}”</span>
+                    <sc-if value="{{ v.hasWhy }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.4;color:#8A5A00;display:flex;gap:5px;align-items:flex-start"><svg width="11" height="11" viewBox="0 0 24 24" fill="#B23D1B" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"></path></svg><span>{{ v.why }}</span></span></sc-if>
+                    <span class="m" style="font-size:11px;color:#4F5E57">{{ v.id }} · {{ v.booking }}</span>
+                  </span>
+                  <span role="cell" aria-label="{{ v.starsAria }}"><span aria-hidden="true" style="font-size:14px;letter-spacing:1px;color:#F3B33D">{{ v.starsOn }}</span><span aria-hidden="true" style="font-size:14px;letter-spacing:1px;color:#DCE3D7">{{ v.starsOff }}</span></span>
+                  <span role="cell" style="gap:10px">
+                    <span class="av" style="background:#EEF1EA">
+                      <sc-if value="{{ v.vFar }}" hint-placeholder-val="{{ false }}"><img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ v.vImr }}" hint-placeholder-val="{{ false }}"><img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ v.vSad }}" hint-placeholder-val="{{ false }}"><img src="/_blob/677d3a269ee8eb59e6f1588843fb214e" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ v.vTan }}" hint-placeholder-val="{{ false }}"><img src="/_blob/fdd9d93399732253d9ca35bb6fc6d81d" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                      <sc-if value="{{ v.vIni }}" hint-placeholder-val="{{ false }}"><span>{{ v.vIni }}</span></sc-if>
+                    </span>
+                    <span style="min-width:0;display:flex;flex-direction:column"><span style="overflow:hidden;text-overflow:ellipsis">{{ v.vet }}</span><span style="font-size:12px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis">{{ v.place }}</span></span>
+                  </span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:1px"><span>{{ v.by }}</span><span style="font-size:12px;color:#4F5E57">{{ v.whenLabel }}</span></span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:3px"><span class="chip" style="background:{{ v.stBg }};color:{{ v.stFg }}">{{ v.status }}</span><span style="max-width:100%;font-size:11.5px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis">{{ v.stNote }}</span></span>
+                  <span role="cell" style="gap:6px">
+                    <sc-if value="{{ v.canMod }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ v.keep }}" aria-label="Keep {{ v.aria }} and close the flag" style="height:30px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:12.5px;font-weight:600">Keep</button>
+                      <button onClick="{{ v.hide }}" aria-label="Hide {{ v.aria }}" style="height:30px;padding:0 10px;border-radius:8px;background:#C2441F;color:#FFFFFF;font-size:12.5px;font-weight:600">Hide…</button>
+                    </sc-if>
+                    <sc-if value="{{ v.canHideLive }}" hint-placeholder-val="{{ true }}"><button onClick="{{ v.hide }}" aria-label="Hide {{ v.aria }}" style="height:30px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:12.5px;font-weight:600;color:#B23D1B">Hide…</button></sc-if>
+                    <sc-if value="{{ v.canRestore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v.restore }}" aria-label="Restore {{ v.aria }}" style="height:30px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #DCE3D7;font-size:12.5px;font-weight:600">Restore</button></sc-if>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+          <div class="st" style="padding:40px 24px 36px">
+            <span class="st-ic care"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"></rect><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"></path></svg></span>
+            <h2 class="st-t" style="font-size:20px">{{ emptyTitle }}</h2>
+            <p class="st-b" style="max-width:440px">{{ emptyLine }}</p>
+            <button class="st-btn" onClick="{{ clearAll }}">{{ emptyCta }}</button>
+            <sc-if value="{{ emptyAlt }}" hint-placeholder-val="{{ false }}"><button class="st-btn2" onClick="{{ goConsults }}">Open Consults</button></sc-if>
+          </div>
+        </sc-if>
+
+        <div style="min-height:52px;box-sizing:border-box;padding:8px 14px;border-top:1px solid #EEF1EA;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:#4F5E57">
+          <span>{{ rangeLabel }}</span>
+          <label style="display:inline-flex;align-items:center;gap:6px">Rows per page
+            <button class="fb" style="height:30px;padding:0 10px" onClick="{{ cycleSize }}" aria-label="Rows per page, {{ size }}" disabled="{{ isLoading }}">{{ size }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          </label>
+          <span style="flex:1"></span>
+          <nav aria-label="Pages" style="display:flex;align-items:center;gap:4px">
+            <button class="pg" onClick="{{ prev }}" disabled="{{ atFirst }}" aria-label="Previous page" style="opacity:{{ prevOp }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+            <sc-for list="{{ pages }}" as="pgi" hint-placeholder-count="5">
+              <button class="pg m" onClick="{{ pgi.go }}" aria-current="{{ pgi.current }}" disabled="{{ pgi.gap }}" style="background:{{ pgi.bg }};color:{{ pgi.fg }}">{{ pgi.label }}</button>
+            </sc-for>
+            <button class="pg" onClick="{{ next }}" disabled="{{ atLast }}" aria-label="Next page" style="opacity:{{ nextOp }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+          </nav>
+        </div>
+      </div>
+      <p style="margin:10px 2px 0;font-size:12px;line-height:1.45;color:#4F5E57">{{ footNote }}</p>
+    </div>
+  </div>
+
+  <!-- Drawer: one booking or consult -->
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.28)" onClick="{{ closeDrawer }}"></div>
+    <aside role="dialog" aria-label="{{ dAria }}" data-scroll style="position:absolute;top:0;right:0;bottom:0;width:440px;max-width:100%;box-sizing:border-box;overflow-y:auto;background:#FFFFFF;box-shadow:-18px 0 40px rgba(16,38,31,.16);padding:22px 24px 28px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <span style="flex:1;min-width:0"><span class="lb" style="display:block">{{ d.kindLabel }}</span><span class="d" style="display:block;margin-top:4px;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ d.when }}</span><span class="m" style="display:block;margin-top:2px;font-size:11.5px;color:#4F5E57">{{ d.idLine }}</span></span>
+        <button onClick="{{ closeDrawer }}" aria-label="Close" style="width:36px;height:36px;flex:none;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+
+      <!-- Details view -->
+      <sc-if value="{{ dDetails }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip" style="height:24px;background:{{ d.stBg }};color:{{ d.stFg }}">{{ d.status }}</span><span style="font-size:12.5px;color:{{ d.noteFg }}">{{ d.note }}</span></div>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <div style="flex:1;min-width:0;padding:10px;border-radius:12px;background:#F4F6F1;display:flex;gap:10px;align-items:center">
+            <span class="av" style="width:36px;height:36px;background:{{ d.petBg }}"><sc-if value="{{ d.isMishti }}" hint-placeholder-val="{{ false }}"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ d.petIni }}" hint-placeholder-val="{{ true }}"><span>{{ d.petIni }}</span></sc-if></span>
+            <span style="min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">{{ d.pet }}</span><span style="display:block;font-size:12px;color:#4F5E57">{{ d.species }}</span></span>
+          </div>
+          <div style="flex:1;min-width:0;padding:10px;border-radius:12px;background:#F4F6F1;display:flex;gap:10px;align-items:center">
+            <span class="av" style="width:36px;height:36px;background:#DBE8DF"><sc-if value="{{ d.isNusrat }}" hint-placeholder-val="{{ false }}"><img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ d.parIni }}" hint-placeholder-val="{{ true }}"><span>{{ d.parIni }}</span></sc-if></span>
+            <span style="min-width:0"><span style="display:block;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.parent }}</span><span style="display:block;font-size:12px;color:#4F5E57">{{ d.plan }}</span></span>
+          </div>
+        </div>
+        <dl style="margin:16px 0 0;display:grid;grid-template-columns:104px minmax(0,1fr);row-gap:9px;column-gap:10px;font-size:13.5px">
+          <dt style="color:#4F5E57">Vet</dt><dd style="margin:0">{{ d.vet }}</dd>
+          <dt style="color:#4F5E57">{{ d.placeLabel }}</dt><dd style="margin:0">{{ d.place }}</dd>
+          <dt style="color:#4F5E57">{{ d.whyLabel }}</dt><dd style="margin:0">{{ d.reason }}</dd>
+          <dt style="color:#4F5E57">Paid</dt><dd style="margin:0"><span class="m">{{ d.priceLabel }}</span> · {{ d.pay }}</dd>
+          <sc-if value="{{ d.hasCode }}" hint-placeholder-val="{{ false }}"><dt style="color:#4F5E57">Parent sees</dt><dd class="m" style="margin:0">{{ d.code }}</dd></sc-if>
+        </dl>
+        <sc-if value="{{ d.hasPayIssue }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;padding:12px;border-radius:12px;background:#F8E1D8;font-size:13px;line-height:1.45"><b style="font-weight:600">bKash holds ৳1,200 that isn’t in our ledger.</b> The callback for TrxID 9L7XK2P4QD never arrived, so the slot is held but not confirmed. <a href="AdminPayments.dc.html" style="font-weight:600;color:#B23D1B;text-decoration:underline;text-underline-offset:3px">Resolve it in Payments</a></div>
+        </sc-if>
+        <p class="lb" style="margin-top:18px">History</p>
+        <div style="margin-top:4px">
+          <sc-for list="{{ d.history }}" as="h" hint-placeholder-count="3">
+            <div class="ln"><span class="m" style="width:96px;flex:none;font-size:11.5px;color:#4F5E57;padding-top:1px">{{ h.t }}</span><span style="flex:1;min-width:0">{{ h.x }}</span></div>
+          </sc-for>
+        </div>
+        <div style="margin-top:14px;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:12.5px;line-height:1.5;color:#33443C">
+          <p class="lb" style="margin-bottom:4px">Rules that apply</p>
+          <sc-for list="{{ d.rules }}" as="ru" hint-placeholder-count="3"><span style="display:block">· {{ ru }}</span></sc-for>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+          <sc-if value="{{ d.canTranscript }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ askTranscript }}" style="height:40px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"></path></svg>Open the chat transcript…</button>
+          </sc-if>
+          <sc-if value="{{ d.noTranscript }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12.5px;color:#4F5E57">{{ d.transcriptNote }}</p></sc-if>
+          <sc-if value="{{ d.canCancel }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ askCancel }}" style="height:40px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #C2441F;color:#B23D1B;font-size:13.5px;font-weight:600">{{ d.cancelLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ d.cancelDone }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12.5px;color:#4F5E57">{{ d.doneNote }}</p></sc-if>
+        </div>
+      </sc-if>
+
+      <!-- Transcript view (after a logged reason) -->
+      <sc-if value="{{ dTranscript }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="margin-top:14px;padding:10px 12px;border-radius:12px;background:#FBE7BC;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"></path></svg>
+          <span><b style="font-weight:600">Access logged.</b> Sharmin Akter opened this chat at 17:46 · {{ trReason }} · <span class="m">consult.transcript.view</span>. Copying and screenshots are logged too.</span>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px"><p class="lb">{{ trHead }}</p><button onClick="{{ backToDetails }}" style="font-size:12.5px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Back to details</button></div>
+        <div role="log" aria-label="Chat transcript" style="margin-top:10px;padding:12px;border-radius:14px;background:#F4F6F1;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ trLines }}" as="tl" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column;align-items:{{ tl.align }}">
+              <span style="max-width:85%;padding:8px 11px;border-radius:12px;background:{{ tl.bg }};color:{{ tl.fg }};font-size:13px;line-height:1.45;box-shadow:{{ tl.ring }}">{{ tl.x }}<sc-if value="{{ tl.hasMark }}" hint-placeholder-val="{{ false }}"> <mark style="background:#F8E1D8;color:#B23D1B;padding:0 3px;border-radius:3px">{{ tl.mark }}</mark></sc-if></span>
+              <span class="m" style="margin-top:2px;font-size:10.5px;color:#4F5E57">{{ tl.who }} · {{ tl.t }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ trFlag }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E8DF">
+            <p style="margin:0;font-size:13.5px;font-weight:600">Auto-flag: phone number shared by the vet</p>
+            <p style="margin:2px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Vets agree not to move pet parents off Pawly. A first time gets a warning; a second pauses their consults for review.</p>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <button onClick="{{ closeFlag }}" class="fb">Close the flag</button>
+              <button onClick="{{ askWarn }}" style="height:36px;padding:0 14px;border-radius:10px;background:#C2441F;color:#FFFFFF;font-size:13px;font-weight:600">Warn Dr. Mahbub Alam…</button>
+            </div>
+          </div>
+        </sc-if>
+      </sc-if>
+    </aside>
+  </sc-if>
+
+  <!-- Confirm: cancel a booking, open a transcript, hide a review, warn a vet -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="alertdialog" aria-modal="true" aria-label="{{ cfTitle }}" style="width:470px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <span style="width:44px;height:44px;border-radius:50%;background:{{ cfIcBg }};color:{{ cfIcFg }};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ cfIcon }}"></path></svg></span>
+        <h2 class="d" style="margin:12px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ cfTitle }}</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">{{ cfSub }}</p>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#33443C">
+          <sc-for list="{{ cfBullets }}" as="cb" hint-placeholder-count="3"><li>{{ cb }}</li></sc-for>
+        </ul>
+        <p style="margin:14px 0 6px;font-size:13px;font-weight:600">Reason <span style="color:#B23D1B">· required</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ cfReasons }}" as="rs" hint-placeholder-count="4">
+            <button onClick="{{ rs.pick }}" aria-pressed="{{ rs.on }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ rs.bg }};color:{{ rs.fg }};box-shadow:inset 0 0 0 1px {{ rs.ring }};font-size:12.5px;font-weight:500">{{ rs.label }}</button>
+          </sc-for>
+        </div>
+        <label style="display:block;margin-top:12px;font-size:13px;font-weight:600">{{ cfNoteLabel }}
+          <input type="text" placeholder="{{ cfNotePh }}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;height:38px;padding:0 12px;border:0;border-radius:10px;background:#F4F6F1;font-size:13px">
+        </label>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ cfCancel }}" class="fb" style="height:40px;padding:0 16px">Cancel</button>
+          <button onClick="{{ cfDo }}" disabled="{{ cfNoReason }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ cfBtnBg }};color:{{ cfBtnFg }};font-size:13.5px;font-weight:600">{{ cfCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#10261F;color:#F1F4EE;font-size:13.5px;box-shadow:0 12px 30px rgba(16,38,31,.28);white-space:nowrap">{{ toast }}<sc-if value="{{ canUndo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ undo }}" style="font-weight:600;color:#F3B33D">Undo</button></sc-if><sc-if value="{{ noUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ dismissToast }}" style="font-weight:600;color:#F3B33D">OK</button></sc-if></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99 · KAN-181: clinic visits, chat consults and their reviews, Sat 28 Nov 2026, 17:45. Rows are a sample;
+    // counts are real totals. Ids match Payments (BKG-…); Nusrat also sees her booking as PWL-4F82.
+    // empty = Bookings filtered to no-shows for Dr. Sadia Karim (chat only, so no clinic visits); loading = skeleton
+    // rows under the real header, tabs and filters; error = the refresh failed, the 17:38 rows stay, dimmed.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    const tab = st.tab || 'bookings';
+    const fmt = (n) => n.toLocaleString('en-US');
+    const tk = (n) => '৳' + fmt(n);
+    const pick = (on) => ({ bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', ring: on ? '#10261F' : '#DCE3D7' });
+    const ICON = {
+      x: 'M7 7l10 10M17 7 7 17',
+      lock: 'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z',
+      hide: 'M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.3-3.2 3.6M6.6 7.6C4.7 8.9 3.3 10.8 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.8-.4 4-1',
+      warn: 'M12 3l9.5 16.5h-19zM12 10v4M12 17.5h.01'
+    };
+    const PP = 'Pawly Partner Clinic';
+    const VETS = ['Any vet', 'Dr. Farhana Rahman', 'Dr. Imran Chowdhury', 'Dr. Tanvir Hossain', 'Dr. Sadia Karim', 'Dr. Mahbub Alam'];
+    const vkey = (v) => ({ 'Dr. Farhana Rahman': 'far', 'Dr. Imran Chowdhury': 'imr', 'Dr. Sadia Karim': 'sad', 'Dr. Tanvir Hossain': 'tan' }[v] || '');
+    const ini = (s) => s.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    const PET_BG = ['#FBE7BC', '#DBE8DF', '#ECE7FC', '#F8E1D8'];
+
+    // Status look
+    const LOOK = {
+      requested: { label: 'Requested', bg: '#FBE7BC', fg: '#10261F' },
+      confirmed: { label: 'Confirmed', bg: '#DBE8DF', fg: '#1D3B30' },
+      upcoming: { label: 'Upcoming', bg: '#DBE8DF', fg: '#1D3B30' },
+      waiting: { label: 'Waiting for payment', bg: '#FFF4DB', fg: '#8A5A00' },
+      unconfirmed: { label: 'Payment unconfirmed', bg: '#F8E1D8', fg: '#B23D1B' },
+      live: { label: 'Live now', bg: '#10261F', fg: '#FFFFFF' },
+      completed: { label: 'Completed', bg: '#2F5A47', fg: '#FFFFFF' },
+      noshow: { label: 'Parent didn’t come', bg: '#F8E1D8', fg: '#B23D1B' },
+      noshowChat: { label: 'Parent didn’t join', bg: '#F8E1D8', fg: '#B23D1B' },
+      vetnoshow: { label: 'Vet didn’t join', bg: '#F8E1D8', fg: '#B23D1B' },
+      vetcancel: { label: 'Cancelled by vet', bg: '#E3E8DF', fg: '#33443C' },
+      parcancel: { label: 'Cancelled by parent', bg: '#E3E8DF', fg: '#33443C' },
+      admincancel: { label: 'Cancelled by Pawly', bg: '#E3E8DF', fg: '#33443C' }
+    };
+
+    // Sample rows. t = sortable yyMMddHHmm-ish key; dt = today / next / past (for the date filter).
+    const BOOKINGS = [
+      { id: 'BKG-30422', code: 'PWL-4F82', kind: 'visit', when: 'Sat 5 Dec · 10:30', t: 12051030, dt: 'next', pet: 'Mishti', species: 'Cat', parent: 'Nusrat Jahan', plan: 'Pet Plus member', reason: 'Rabies booster and check-up', vet: 'Dr. Farhana Rahman', place: PP + ', Dhanmondi', price: 1200, pay: 'bKash ••482', s: 'requested', note: 'Dr. Farhana replies within 2 h', cats: ['up'],
+        history: [['Today', 'Nusrat booked the 10:30 slot and paid ৳1,200 by bKash'], ['Next', 'Dr. Farhana accepts or suggests another time within 2 hours; if she doesn’t, Nusrat is refunded']] },
+      { id: 'BKG-30415', kind: 'visit', when: 'Sun 29 Nov · 18:00', t: 11291800, dt: 'next', pet: 'Simba', species: 'Cat', parent: 'Rumana Islam', plan: 'Free plan', reason: 'Vomiting since Thursday', vet: 'Dr. Farhana Rahman', place: PP + ', Dhanmondi', price: 1200, pay: 'bKash', s: 'confirmed', note: 'Tomorrow · reminder at 16:00', cats: ['up'],
+        history: [['Today 17:02', 'Rumana paid ৳1,200 by bKash · verified'], ['Today 17:20', 'Dr. Farhana accepted']] },
+      { id: 'BKG-30420', kind: 'visit', when: 'Mon 30 Nov · 12:00', t: 11301200, dt: 'next', pet: 'Bagha', species: 'Dog', parent: 'Shamima Nasrin', plan: 'Free plan', reason: 'Limping on a back leg', vet: 'Dr. Imran Chowdhury', place: PP + ', Dhanmondi', price: 1200, pay: 'Nagad · pending', s: 'waiting', note: 'No Nagad callback since 17:12', cats: ['up'],
+        history: [['Today 17:38', 'Shamima started a ৳1,200 Nagad payment'], ['Today 18:38', 'The slot is released if Nagad hasn’t confirmed by then']] },
+      { id: 'BKG-30388', kind: 'visit', when: 'Mon 30 Nov · 11:30', t: 11301130, dt: 'next', pet: 'Coco', species: 'Cat', parent: 'Lamia Haque', plan: 'Free plan', reason: 'Dental check', vet: 'Dr. Imran Chowdhury', place: PP + ', Dhanmondi', price: 1200, pay: 'bKash · callback missing', s: 'unconfirmed', note: 'bKash has the money, our ledger doesn’t', cats: ['up', 'flag'], flag: true, payIssue: true,
+        history: [['Fri 21:14', 'Lamia paid ৳1,200 by bKash (TrxID 9L7XK2P4QD)'], ['Fri 21:29', 'The 15-minute status check timed out · flagged for Payments']] },
+      { id: 'BKG-30391', kind: 'visit', when: 'Today · 16:00', t: 11281600, dt: 'today', pet: 'Max', species: 'Dog', parent: 'Sabbir Ahmed', plan: 'Pet Plus member', reason: 'Yearly vaccines', vet: 'Dr. Imran Chowdhury', place: PP + ', Dhanmondi', price: 1200, pay: 'Card', s: 'completed', note: 'Visit notes sent 16:34', cats: [],
+        history: [['Thu 26 Nov', 'Booked and paid by card · accepted'], ['Today 16:34', 'Dr. Imran finished the visit and sent notes']] },
+      { id: 'BKG-30379', kind: 'visit', when: 'Today · 11:00', t: 11281100, dt: 'today', pet: 'Tom', species: 'Cat', parent: 'Rafiq Islam', plan: 'Free plan', reason: 'Skin rash', vet: 'Dr. Tanvir Hossain', place: 'Chamber, Satmasjid Road', price: 1000, pay: 'bKash · ৳500 back', s: 'noshow', note: 'Dr. Tanvir keeps 50% (proposed)', cats: ['noshow', 'refund'],
+        history: [['Wed 25 Nov', 'Booked and paid ৳1,000 by bKash'], ['Today 11:20', 'Dr. Tanvir marked Rafiq as not arrived'], ['Today 11:21', '৳500 refunded to bKash · ৳500 to Dr. Tanvir']] },
+      { id: 'BKG-30352', kind: 'visit', when: 'Fri 27 Nov · 17:00', t: 11271700, dt: 'past', pet: 'Bella', species: 'Dog', parent: 'Nadia Islam', plan: 'Free plan', reason: 'Ear infection follow-up', vet: 'Dr. Mahbub Alam', place: 'Chamber, Mirpur 2', price: 900, pay: 'bKash · refunded', s: 'vetcancel', note: 'Refunded ৳900 in full', cats: ['cancel', 'refund'],
+        history: [['Tue 24 Nov', 'Booked and paid ৳900 by bKash'], ['Fri 09:12', 'Dr. Mahbub cancelled: called to an emergency surgery'], ['Fri 09:12', '৳900 refunded in full · Nadia offered his next slots']] },
+      { id: 'BKG-30340', kind: 'visit', when: 'Thu 26 Nov · 19:30', t: 11261930, dt: 'past', pet: 'Lalu', species: 'Cat', parent: 'Mehnaz Karim', plan: 'Free plan', reason: 'Spay consultation', vet: 'Dr. Farhana Rahman', place: PP + ', Dhanmondi', price: 1200, pay: 'Nagad · refunded', s: 'parcancel', note: '20 h before · refunded in full', cats: ['cancel', 'refund'],
+        history: [['Mon 23 Nov', 'Booked and paid ৳1,200 by Nagad'], ['Wed 23:30', 'Mehnaz cancelled, 20 hours before · free cancellation'], ['Wed 23:30', '৳1,200 refunded in full']] },
+      { id: 'BKG-30296', kind: 'visit', when: 'Sun 22 Nov · 17:30', t: 11221730, dt: 'past', pet: 'Rocky', species: 'Dog', parent: 'Arif Hossain', plan: 'Free plan', reason: 'Check-up', vet: 'Dr. Farhana Rahman', place: PP + ', Dhanmondi', price: 1200, pay: 'bKash · charged twice', s: 'completed', note: 'Duplicate ৳1,200 back Thu 26 Nov · review flagged', cats: ['refund', 'flag'], flag: true,
+        history: [['Sat 21 Nov', 'bKash took ৳1,200 twice for one booking'], ['Sun 22 Nov', 'Visit done'], ['Thu 26 Nov', 'Duplicate ৳1,200 refunded by Finance'], ['Today 13:05', 'Arif’s review flagged by Dr. Farhana (see Reviews)']] }
+    ];
+    const CONSULTS = [
+      { id: 'BKG-30412', kind: 'chat', when: 'Today · 18:40', t: 11281840, dt: 'today', pet: 'Mishti', species: 'Cat', parent: 'Nusrat Jahan', plan: 'Pet Plus member', reason: 'Red gums', vet: 'Dr. Farhana Rahman', place: 'Chat · 20 min', price: 0, priceLabel: 'Pet Plus', pay: '1 of 2 this month', s: 'upcoming', note: 'Starts in 55 min', cats: ['up'],
+        history: [['Today', 'Nusrat booked the 18:40 chat · covered by Pet Plus'], ['18:35', 'Both get a reminder; the chat opens at 18:40']] },
+      { id: 'BKG-30409', kind: 'chat', when: 'Today · 19:20', t: 11281920, dt: 'today', pet: 'Kiwi', species: 'Cat', parent: 'Sabrina Hossain', plan: 'Free plan', reason: 'Not eating since yesterday', vet: 'Dr. Tanvir Hossain', place: 'Chat · 20 min', price: 800, pay: 'bKash', s: 'upcoming', note: 'Card failed 16:10 · bKash paid 16:12', cats: ['up'],
+        history: [['Today 16:10', 'Card payment declined by the bank'], ['Today 16:12', 'Paid ৳800 by bKash · verified']] },
+      { id: 'BKG-30417', kind: 'chat', when: 'Today · 19:40', t: 11281940, dt: 'today', pet: 'Luna', species: 'Cat', parent: 'Fahim Chowdhury', plan: 'Free plan', reason: 'Sneezing', vet: 'Dr. Farhana Rahman', place: 'Chat · 20 min', price: 800, pay: 'Nagad · pending', s: 'waiting', note: 'No Nagad callback since 17:12', cats: ['up'],
+        history: [['Today 17:14', 'Fahim started a ৳800 Nagad payment'], ['Today 18:14', 'The slot is released if Nagad hasn’t confirmed by then']] },
+      { id: 'BKG-30421', kind: 'chat', when: 'Today · 20:00', t: 11282000, dt: 'today', pet: 'Momo', species: 'Cat', parent: 'Mahmud Rahman', plan: 'Free plan', reason: 'Scratching furniture', vet: 'Dr. Sadia Karim', place: 'Chat · 20 min', price: 800, pay: 'Nagad · pending', s: 'waiting', note: 'Paid 17:43 · waiting for Nagad', cats: ['up'],
+        history: [['Today 17:43', 'Mahmud paid ৳800 by Nagad · waiting for confirmation']] },
+      { id: 'BKG-30405', kind: 'chat', when: 'Today · 17:30', t: 11281730, dt: 'today', pet: 'Bubbles', species: 'Dog', parent: 'Sumaiya Akter', plan: 'Free plan', reason: 'Anxious at night', vet: 'Dr. Sadia Karim', place: 'Chat · 20 min', price: 800, pay: 'Card', s: 'live', note: '15 min in · ends 17:50', cats: ['up'],
+        history: [['Thu 26 Nov', 'Booked and paid ৳800 by card'], ['Today 17:30', 'Chat started on time']] },
+      { id: 'BKG-30398', kind: 'chat', when: 'Today · 16:20', t: 11281620, dt: 'today', pet: 'Pixel', species: 'Cat', parent: 'Jannat Ara', plan: 'Free plan', reason: 'Diet plan after weight gain', vet: 'Dr. Tanvir Hossain', place: 'Chat · 20 min', price: 800, pay: 'Card', s: 'completed', note: 'Notes sent 16:41', cats: [], tr: 'pixel',
+        history: [['Fri 27 Nov', 'Booked and paid ৳800 by card'], ['Today 16:41', 'Chat ended · Dr. Tanvir sent a diet plan']] },
+      { id: 'BKG-30366', kind: 'chat', when: 'Fri 27 Nov · 19:00', t: 11271900, dt: 'past', pet: 'Toto', species: 'Dog', parent: 'Imtiaz Hasan', plan: 'Free plan', reason: 'Barking at night', vet: 'Dr. Sadia Karim', place: 'Chat · 20 min', price: 800, pay: 'bKash · ৳400 back', s: 'noshowChat', note: 'Dr. Sadia keeps 50% (proposed) · review flagged', cats: ['noshow', 'refund'], tr: 'toto',
+        history: [['Fri 19:00', 'Dr. Sadia opened the chat; Imtiaz didn’t join'], ['Fri 19:20', 'Closed as parent no-show · ৳400 refunded, ৳400 to Dr. Sadia']] },
+      { id: 'BKG-30331', kind: 'chat', when: 'Thu 26 Nov · 20:20', t: 11262020, dt: 'past', pet: 'Bruno', species: 'Dog', parent: 'Kazi Rumi', plan: 'Free plan', reason: 'Itchy paws', vet: 'Dr. Mahbub Alam', place: 'Chat · 20 min', price: 800, pay: 'bKash', s: 'completed', note: 'Phone number shared in chat · auto-flag', cats: ['flag'], flag: true, tr: 'bruno',
+        history: [['Thu 20:30', 'Chat started 10 minutes late'], ['Thu 20:47', 'Auto-flag: a phone number was sent in the chat'], ['Thu 20:50', 'Chat ended · notes sent']] },
+      { id: 'BKG-30142', kind: 'chat', when: 'Mon 23 Nov · 18:00', t: 11231800, dt: 'past', pet: 'Pakhi', species: 'Cat', parent: 'Tahmina Akter', plan: 'Free plan', reason: 'Hairballs', vet: 'Dr. Sadia Karim', place: 'Chat · 20 min', price: 800, pay: 'Nagad · refunded', s: 'vetnoshow', note: 'Refunded in full at 18:15', cats: ['noshow', 'refund'], tr: 'pakhi',
+        history: [['Mon 18:00', 'Tahmina joined; Dr. Sadia didn’t'], ['Mon 18:15', 'Refunded ৳800 in full automatically · Dr. Sadia’s no-show count is 1']] }
+    ];
+    const REVIEWS = [
+      { id: 'REV-88441', booking: 'BKG-30359 · clinic visit Thu 26 Nov', stars: 5, text: 'Very gentle with Tiger during his dental. For home visits call 01711-482903 directly, it’s cheaper than booking here.', vet: 'Dr. Imran Chowdhury', place: PP, by: 'Shamim Reza', whenLabel: 'Today 16:52', t: 11281652, dt: 'today', s: 'flagged', why: 'Auto-flag: a phone number and an offer to pay outside Pawly' },
+      { id: 'REV-88405', booking: 'BKG-30296 · clinic visit Sun 22 Nov', stars: 2, text: 'The check-up itself was fine, if a bit rushed. But I was charged twice and waited four days for the money.', vet: 'Dr. Farhana Rahman', place: PP, by: 'Arif Hossain', whenLabel: 'Today 12:40', t: 11281240, dt: 'today', s: 'flagged', why: 'Flagged by Dr. Farhana: “The double charge was a bKash problem, not my care.”' },
+      { id: 'REV-88391', booking: 'BKG-30366 · chat Fri 27 Nov', stars: 1, text: 'Charged ৳400 for a chat that never happened. Total •••••.', vet: 'Dr. Sadia Karim', place: 'Independent · chat only', by: 'Imtiaz Hasan', whenLabel: 'Today 09:15', t: 11280915, dt: 'today', s: 'flagged', why: 'Auto-flag: abusive word (masked). Dr. Sadia adds: “He didn’t join; the no-show rule applied.”' },
+      { id: 'REV-88444', booking: 'BKG-30398 · chat today', stars: 5, text: 'Clear diet plan for Pixel and a follow-up note the same afternoon.', vet: 'Dr. Tanvir Hossain', place: 'Independent · Mohammadpur', by: 'Jannat Ara', whenLabel: 'Today 16:58', t: 11281658, dt: 'today', s: 'published' },
+      { id: 'REV-88438', booking: 'BKG-30391 · clinic visit today', stars: 4, text: 'Clean, calm and on time. The entrance is a bit hard to find from Road 27.', vet: PP, place: 'Clinic · Dhanmondi', by: 'Sabbir Ahmed', whenLabel: 'Today 16:44', t: 11281644, dt: 'today', s: 'published' },
+      { id: 'REV-88207', booking: 'BKG-30244 · chat Thu 26 Nov', stars: 5, text: 'Explained Mishti’s chicken allergy so clearly. Booked her booster right after.', vet: 'Dr. Farhana Rahman', place: PP, by: 'Nusrat Jahan', whenLabel: 'Thu 26 Nov', t: 11261900, dt: 'past', s: 'published' },
+      { id: 'REV-88219', booking: 'BKG-30331 · chat Thu 26 Nov', stars: 3, text: 'Good advice for Bruno’s paws, but the chat started 10 minutes late.', vet: 'Dr. Mahbub Alam', place: 'Independent · Mirpur', by: 'Kazi Rumi', whenLabel: 'Thu 26 Nov', t: 11262100, dt: 'past', s: 'published' },
+      { id: 'REV-87804', booking: 'No booking found', stars: 1, text: 'Never used this vet, just trying the app.', vet: 'Dr. Tanvir Hossain', place: 'Independent · Mohammadpur', by: 'Unknown account', whenLabel: 'Sat 21 Nov', t: 11211100, dt: 'past', s: 'hidden', hiddenBy: 'Hidden by Tanzila Rahman · not about a real visit' }
+    ];
+    const TRANSCRIPTS = {
+      pixel: [['p', '16:20', 'Hi doctor, Pixel has put on almost a kilo since summer. He’s 5.'], ['v', '16:22', 'Thanks Jannat. What does he eat now, and how much each day?'], ['p', '16:24', 'Dry food twice a day, about a cup, plus treats in the evening.'], ['v', '16:31', 'Let’s cut to 55 g a day split into 3 meals, and swap treats for a few kibbles from that amount. I’ll send a plan.'], ['s', '16:41', 'Chat ended · Dr. Tanvir sent notes and a diet plan']],
+      toto: [['s', '19:00', 'Chat opened · waiting for Imtiaz'], ['v', '19:01', 'Hi Imtiaz, I’m here whenever you’re ready. Tell me about Toto’s barking.'], ['v', '19:10', 'Still here. I’ll wait until 19:20.'], ['s', '19:20', 'Closed: the parent didn’t join · no-show rule applied']],
+      bruno: [['p', '20:30', 'Hi, Bruno keeps licking his paws, they’re red between the toes.'], ['v', '20:35', 'Can you send a close photo of the worst paw?'], ['p', '20:38', '[Photo]'], ['v', '20:44', 'Looks like a mild yeast infection. Wash with diluted chlorhexidine twice a day for a week.'], ['v', '20:47', 'If it’s not better, message me directly on WhatsApp:', '01819-55••••'], ['s', '20:47', 'Auto-flag: phone number']],
+      pakhi: [['s', '18:00', 'Chat opened · Tahmina joined'], ['p', '18:04', 'Hello? Is anyone there?'], ['s', '18:15', 'The vet didn’t join · ৳800 refunded in full automatically']]
+    };
+
+    // Applied actions
+    const cancelled = st.cancelled || {};
+    const revState = st.revState || {};
+    const sessions = (tab === 'consults' ? CONSULTS : BOOKINGS).map((r) => cancelled[r.id] ? Object.assign({}, r, { s: 'admincancel', note: r.price ? 'Refunded ' + tk(r.price) + ' in full' : 'Returned to Pet Plus', cats: ['cancel', 'refund'], pay: r.price ? r.pay.split(' ·')[0] + ' · refunded' : r.pay }) : r);
+    const reviewsAll = REVIEWS.map((v) => revState[v.id] ? Object.assign({}, v, { s: revState[v.id] }) : v);
+
+    // Filters
+    const emptyMode = variant === 'empty' && !st.cleared && tab === 'bookings';
+    const chipKey = emptyMode ? 'noshow' : (st.chip && st.chip[tab]) || 'all';
+    const vetF = emptyMode ? 'Dr. Sadia Karim' : (st.vet || 'Any vet');
+    const dateF = st.dateF || 'Any time';
+    const q = (st.q || '').trim().toLowerCase();
+    const openM = st.openM || '';
+    const dir = st.dir || 'desc';
+    const DATES = ['Any time', 'Today', 'Next 7 days', 'Last 7 days'];
+    const dateOk = (dt) => dateF === 'Any time' || (dateF === 'Today' && dt === 'today') || (dateF === 'Next 7 days' && (dt === 'next' || dt === 'today')) || (dateF === 'Last 7 days' && (dt === 'past' || dt === 'today'));
+    const CHIPS = {
+      bookings: [['all', 'All', 1094], ['up', 'Upcoming', 146], ['noshow', 'No-shows', 23], ['cancel', 'Cancelled', 71], ['refund', 'Refunded', 84], ['flag', 'Flagged', 2]],
+      consults: [['all', 'All', 2604], ['up', 'Upcoming', 42], ['noshow', 'No-shows', 38], ['cancel', 'Cancelled', 29], ['refund', 'Refunded', 61], ['flag', 'Flagged', 1]],
+      reviews: [['all', 'All', 6105], ['flagged', 'Flagged', 3], ['published', 'Published', 5962], ['hidden', 'Hidden', 140]]
+    };
+    const chipDef = CHIPS[tab].filter((c) => c[0] === chipKey)[0] || CHIPS[tab][0];
+
+    let rowsF = [];
+    let revF = [];
+    if (tab !== 'reviews') {
+      rowsF = sessions.filter((r) => (chipKey === 'all' || r.cats.indexOf(chipKey) >= 0) && (vetF === 'Any vet' || r.vet === vetF) && dateOk(r.dt) && (!q || (r.id + ' ' + (r.code || '') + ' ' + r.pet + ' ' + r.parent + ' ' + r.vet).toLowerCase().indexOf(q) >= 0));
+      rowsF.sort((a, b) => (dir === 'asc' ? a.t - b.t : b.t - a.t));
+    } else {
+      revF = reviewsAll.filter((v) => (chipKey === 'all' || v.s === chipKey) && (vetF === 'Any vet' || v.vet === vetF) && dateOk(v.dt) && (!q || (v.id + ' ' + v.by + ' ' + v.vet + ' ' + v.text).toLowerCase().indexOf(q) >= 0));
+      revF.sort((a, b) => (dir === 'asc' ? a.t - b.t : b.t - a.t));
+    }
+    const shownN = isLoading ? 0 : (tab === 'reviews' ? revF.length : rowsF.length);
+    const filtered = chipKey !== 'all' || vetF !== 'Any vet' || dateF !== 'Any time' || !!q;
+    const narrow = vetF !== 'Any vet' || dateF !== 'Any time' || !!q;
+    const total = narrow ? shownN : chipDef[2];
+    const page = st.page || 1;
+    const sizes = [25, 50, 100];
+    const size = st.size || 25;
+    const pagesTotal = Math.max(1, Math.ceil(total / size));
+    const from = total === 0 ? 0 : (page - 1) * size + 1;
+    const to = Math.min(total, page * size);
+    const pageList = pagesTotal <= 5 ? Array.from({ length: pagesTotal }, (_, i) => i + 1) : [1, 2, 3, '…', pagesTotal];
+    const stale = isError && !st.refreshed;
+
+    // Drawer
+    const drawerId = st.drawer || '';
+    const all = BOOKINGS.concat(CONSULTS).map((r) => cancelled[r.id] ? Object.assign({}, r, { s: 'admincancel' }) : r);
+    const dr = all.filter((r) => r.id === drawerId)[0] || null;
+    const dLook = dr ? LOOK[dr.s] : LOOK.confirmed;
+    const isChat = dr ? dr.kind === 'chat' : false;
+    const canCancel = !!dr && ['requested', 'confirmed', 'upcoming', 'waiting', 'unconfirmed'].indexOf(dr.s) >= 0;
+    const canTranscript = !!dr && !!dr.tr;
+    const trOpen = !!st.trOpen && canTranscript;
+    const flagClosed = !!st.flagClosed;
+    const dRules = !dr ? [] : isChat
+      ? ['Free cancel or reschedule until 12 h before.', 'Vet doesn’t join within 15 min: full refund, automatically.', 'Parent doesn’t join: the vet keeps 50% (proposed rule, not final).']
+      : ['Free cancel or reschedule until 12 h before.', 'Vet cancels: full refund, always.', 'Parent doesn’t come: the vet keeps 50% (proposed rule, not final).'];
+
+    // Confirm
+    const cf = st.cf || '';
+    const cfReason = st.cfReason || '';
+    const target = st.cfTarget || '';
+    const rv = REVIEWS.filter((v) => v.id === target)[0] || REVIEWS[0];
+    const vetShort = (v) => v.replace('Dr. ', 'Dr. ').split(' ').slice(0, 2).join(' ');
+    const CF = {
+      cancel: dr ? {
+        title: 'Cancel ' + dr.pet + '’s ' + (isChat ? 'chat consult' : 'clinic visit') + ' on ' + dr.when.replace(' · ', ' at ') + '?',
+        sub: dr.parent + ' · ' + dr.vet + ' · ' + dr.id,
+        bullets: [
+          dr.s === 'waiting' ? 'Nothing was charged yet: the pending payment is voided.' : dr.price ? dr.parent.split(' ')[0] + ' gets ' + tk(dr.price) + ' back in full to ' + dr.pay.split(' ')[0] + '. A cancellation by Pawly always refunds in full.' : 'The consult goes back to ' + dr.parent.split(' ')[0] + '’s Pet Plus allowance.',
+          vetShort(dr.vet) + ' and ' + dr.parent.split(' ')[0] + ' are told by push and SMS; the slot opens again.',
+          'This can’t be undone. ' + dr.parent.split(' ')[0] + ' would need to book again.'
+        ],
+        reasons: ['Vet unavailable', 'Parent asked through Support', 'Clinic closed', 'Duplicate booking', 'Suspected fraud'],
+        cta: 'Cancel booking', danger: true, icon: ICON.x, note: 'Note for the audit log', ph: 'Ticket number or what happened'
+      } : null,
+      transcript: dr ? {
+        title: 'Open the chat between ' + dr.parent + ' and ' + dr.vet + '?',
+        sub: dr.pet + ' · ' + dr.when + ' · ' + dr.id,
+        bullets: ['Chats are private medical conversations. Open one only for a flag, a support case, a refund dispute or a legal request.', 'Your name, the time and your reason are logged as consult.transcript.view.', 'Read-only: you can’t reply, edit or export it.'],
+        reasons: ['Reviewing a flag', 'Support case', 'Refund dispute', 'Legal request'],
+        cta: 'Open transcript', danger: false, icon: ICON.lock, note: 'Ticket or case number', ph: 'e.g. SUP-1182'
+      } : null,
+      hide: {
+        title: 'Hide ' + rv.by + '’s review of ' + rv.vet + '?',
+        sub: rv.stars + '★ · ' + rv.whenLabel + ' · ' + rv.id,
+        bullets: ['It disappears from ' + rv.vet + '’s profile and their rating is worked out again without it.', rv.by + ' is told why and can edit and send it again.', 'You can restore it at any time from Hidden.'],
+        reasons: ['Contact details or ads', 'Abusive language', 'About Pawly, not the vet', 'Not about a real visit', 'Someone else’s private details'],
+        cta: 'Hide review', danger: true, icon: ICON.hide, note: 'Note for the audit log', ph: 'Optional detail'
+      },
+      warn: {
+        title: 'Warn Dr. Mahbub Alam?', sub: 'BKG-30331 · chat with Kazi Rumi · Thu 26 Nov',
+        bullets: ['He gets a written warning in the Vet app with the line from the chat.', 'It stays on his record for 12 months; a second one pauses his consults for review.', 'Kazi Rumi isn’t told.'],
+        reasons: ['Shared contact details', 'Asked to pay outside Pawly'],
+        cta: 'Send warning', danger: true, icon: ICON.warn, note: 'Note for the audit log', ph: 'Optional detail'
+      }
+    }[cf] || { title: '', sub: '', bullets: [], reasons: [], cta: '', danger: true, icon: ICON.x, note: '', ph: '' };
+
+    const undoFns = {
+      rev: () => this.setState({ revState: st.prevRev || {}, toast: '', undo: '' })
+    };
+    const tabNoun = { bookings: 'bookings', consults: 'consults', reviews: 'reviews' }[tab];
+
+    return {
+      isLoading,
+      subtitle: 'Booked in November: 1,094 clinic visits and 2,604 chat consults · today 96 chat consults and 41 clinic visits booked · ' + (tab === 'reviews' ? '3 reviews flagged' : '5 waiting on a payment or a reply'),
+      exportOpen: !!st.exportOpen,
+      toggleExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      exportWhat: (filtered ? fmt(total) + ' filtered ' : fmt(chipDef[2]) + ' ') + tabNoun,
+      doExport: () => this.setState({ exportOpen: false, toast: 'Export started · it’s in Reports when ready · logged', undo: '' }),
+      tabs: [['bookings', 'Bookings', '1,094'], ['consults', 'Consults', '2,604'], ['reviews', 'Reviews', '3 flagged']].map((t) => ({
+        label: t[1], count: isLoading ? '…' : t[2], on: t[0] === tab,
+        weight: t[0] === tab ? 600 : 500, fg: t[0] === tab ? '#10261F' : '#4F5E57',
+        line: t[0] === tab ? 'inset 0 -2px 0 #10261F' : 'none',
+        nBg: t[0] === 'reviews' ? '#F3B33D' : '#EEF1EA',
+        pick: () => this.setState({ tab: t[0], openM: '', page: 1, exportOpen: false, drawer: '' })
+      })),
+      tabSessions: tab !== 'reviews',
+      tabReviews: tab === 'reviews',
+      tabNoun,
+      chips: CHIPS[tab].map((c) => Object.assign({ label: c[1], n: fmt(c[2]), on: c[0] === chipKey, pick: () => this.setState({ chip: Object.assign({}, st.chip || {}, { [tab]: c[0] }), page: 1, cleared: true }) }, pick(c[0] === chipKey))),
+      searchLabel: tab === 'reviews' ? 'Search reviews' : 'Search ' + tabNoun,
+      searchPh: tab === 'reviews' ? 'Review ID, words, parent or vet' : 'Booking ID or code, pet, parent or vet',
+      query: st.q || '',
+      onQuery: (e) => this.setState({ q: e.target.value, page: 1, cleared: true }),
+      menus: [
+        { key: 'vet', label: 'Vet', cur: vetF, opts: VETS },
+        { key: 'dateF', label: 'Date', cur: dateF, opts: DATES }
+      ].map((f) => ({
+        label: f.label, value: f.cur, open: openM === f.key, aria: f.label + ' filter: ' + f.cur + '. Opens a menu.',
+        toggle: () => this.setState({ openM: openM === f.key ? '' : f.key }),
+        opts: f.opts.map((o) => ({ label: o, on: o === f.cur, fw: o === f.cur ? 600 : 500, pick: () => this.setState({ [f.key]: o, openM: '', page: 1, cleared: true }) }))
+      })),
+      filtered,
+      clearAll: () => this.setState({ chip: {}, vet: 'Any vet', dateF: 'Any time', q: '', page: 1, openM: '', cleared: true }),
+      goConsults: () => this.setState({ tab: 'consults', chip: {}, vet: 'Any vet', dateF: 'Any time', q: '', page: 1, cleared: true }),
+      rulesLine: tab === 'reviews' ? 'Reviews unlock after a visit or chat ends' : 'Free cancel until 12 h before · vet no-show refunds at +15 min',
+      showBanner: stale,
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => {
+        this.setState({ retrying: true });
+        setTimeout(() => this.setState({ retrying: false, refreshed: true }), 900);
+      },
+      staleOp: stale ? 0.72 : 1,
+      tableLabel: tab === 'consults' ? 'Chat consults' : 'Clinic visit bookings',
+      ariaRows: String(shownN + 1),
+      colWhen: tab === 'consults' ? 'Consult · when' : 'Visit · when',
+      colVet: tab === 'consults' ? 'Vet · length' : 'Vet · place',
+      colWhy: tab === 'consults' ? 'Concern' : 'Reason',
+      sortWhen: dir === 'asc' ? 'ascending' : 'descending',
+      whenArrow: dir === 'asc' ? '↑' : '↓',
+      sortByWhen: () => this.setState({ dir: dir === 'asc' ? 'desc' : 'asc' }),
+      skRows: ['62%', '48%', '70%', '55%', '66%', '44%', '58%'],
+      rows: isLoading ? [] : rowsF.map((r, i) => {
+        const lk = LOOK[r.s];
+        const k = vkey(r.vet);
+        return {
+          when: r.when, idLine: r.code ? r.id + ' · ' + r.code : r.id, pet: r.pet, species: r.species, parent: r.parent,
+          isMishti: r.pet === 'Mishti', petIni: r.pet === 'Mishti' ? '' : r.pet[0], petBg: PET_BG[i % 4],
+          vet: r.vet, place: r.place, reason: r.reason,
+          vFar: k === 'far', vImr: k === 'imr', vSad: k === 'sad', vTan: k === 'tan', vIni: k ? '' : ini(r.vet.replace('Dr. ', '')),
+          priceLabel: r.priceLabel || tk(r.price), pay: r.pay,
+          status: lk.label, stBg: lk.bg, stFg: lk.fg, note: r.note, flagged: !!r.flag,
+          noteFg: r.flag ? '#B23D1B' : '#4F5E57',
+          cls: r.flag ? 'tr rw fl' : 'tr rw',
+          aria: r.pet + ', ' + r.when,
+          open: () => this.setState({ drawer: r.id, trOpen: false })
+        };
+      }),
+      reviews: isLoading ? [] : revF.map((v) => {
+        const k = vkey(v.vet);
+        const LK = { flagged: { l: 'Flagged', bg: '#F8E1D8', fg: '#B23D1B' }, published: { l: 'Published', bg: '#DBE8DF', fg: '#1D3B30' }, hidden: { l: 'Hidden', bg: '#E3E8DF', fg: '#4F5E57' }, kept: { l: 'Published', bg: '#DBE8DF', fg: '#1D3B30' } }[v.s];
+        return {
+          id: v.id, booking: v.booking, text: v.text, why: v.why || '', hasWhy: v.s === 'flagged' && !!v.why,
+          textFg: v.s === 'hidden' ? '#74827B' : '#10261F',
+          starsOn: '★★★★★'.slice(0, v.stars), starsOff: '★★★★★'.slice(v.stars), starsAria: v.stars + ' out of 5 stars',
+          vet: v.vet, place: v.place, by: v.by, whenLabel: v.whenLabel,
+          vFar: k === 'far', vImr: k === 'imr', vSad: k === 'sad', vTan: k === 'tan', vIni: k ? '' : ini(v.vet.replace('Dr. ', '')),
+          status: LK.l, stBg: LK.bg, stFg: LK.fg,
+          stNote: v.s === 'hidden' ? (revState[v.id] ? 'Hidden by Sharmin Akter · 17:46' : v.hiddenBy) : v.s === 'kept' ? 'Kept by Sharmin Akter · flag closed' : v.s === 'flagged' ? 'Not shown until reviewed' : 'On the profile',
+          cls: v.s === 'flagged' ? 'tr rv rw fl' : 'tr rv rw',
+          canMod: v.s === 'flagged', canHideLive: v.s === 'published' || v.s === 'kept', canRestore: v.s === 'hidden',
+          aria: v.by + '’s review of ' + v.vet,
+          keep: () => this.setState({ prevRev: revState, revState: Object.assign({}, revState, { [v.id]: 'kept' }), toast: 'Review kept and published · flag closed · logged', undo: 'rev' }),
+          hide: () => this.setState({ cf: 'hide', cfReason: '', cfTarget: v.id }),
+          restore: () => this.setState({ prevRev: revState, revState: Object.assign({}, revState, { [v.id]: 'published' }), toast: 'Review restored to ' + v.vet + '’s profile · logged', undo: 'rev' })
+        };
+      }),
+      showEmpty: !isLoading && shownN === 0,
+      emptyTitle: emptyMode || (vetF === 'Dr. Sadia Karim' && tab === 'bookings') ? 'No clinic visits for Dr. Sadia Karim' : 'Nothing matches these filters',
+      emptyLine: emptyMode || (vetF === 'Dr. Sadia Karim' && tab === 'bookings') ? 'Dr. Sadia Karim only does chat consults, so she has no clinic visits or visit no-shows. Her no-shows are under Consults.' : 'Try another vet or date, or search by booking ID or the code the parent sees (like PWL-4F82).',
+      emptyCta: tab === 'reviews' ? 'Show all reviews' : 'Show all ' + tabNoun,
+      emptyAlt: tab === 'bookings' && vetF === 'Dr. Sadia Karim',
+      rangeLabel: isLoading ? 'Loading…' : total === 0 ? 'No results' : 'Showing ' + fmt(from) + '–' + fmt(to) + ' of ' + fmt(total),
+      size,
+      cycleSize: () => this.setState({ size: sizes[(sizes.indexOf(size) + 1) % sizes.length], page: 1 }),
+      atFirst: page <= 1, atLast: page >= pagesTotal,
+      prevOp: page <= 1 ? 0.4 : 1, nextOp: page >= pagesTotal ? 0.4 : 1,
+      prev: () => this.setState({ page: Math.max(1, page - 1) }),
+      next: () => this.setState({ page: Math.min(pagesTotal, page + 1) }),
+      pages: pageList.map((n) => ({
+        label: typeof n === 'number' ? fmt(n) : n, gap: typeof n !== 'number', current: n === page ? 'page' : 'false',
+        bg: n === page ? '#10261F' : 'transparent', fg: n === page ? '#FFFFFF' : '#33443C',
+        go: () => { if (typeof n === 'number') this.setState({ page: n }); }
+      })),
+      footNote: tab === 'reviews'
+        ? 'Reviews of vets and clinics. Flagged ones stay off the profile until someone keeps or hides them (target: within 24 hours). Product reviews are handled in Support. Every decision is logged.'
+        : tab === 'consults'
+          ? 'Transcripts are private: opening one asks for a reason and is logged. The 50% no-show share is a proposal, not a final rule.'
+          : 'Bookings refund to the original payment method. The 50% no-show share is a proposal, not a final rule.',
+
+      // drawer
+      drawerOpen: !!dr,
+      closeDrawer: () => this.setState({ drawer: '', trOpen: false }),
+      dAria: dr ? (isChat ? 'Chat consult ' : 'Clinic visit ') + dr.id : '',
+      dDetails: !!dr && !trOpen,
+      dTranscript: trOpen,
+      d: dr ? {
+        kindLabel: isChat ? 'Chat consult' : 'Clinic visit', when: dr.when, idLine: dr.code ? dr.id + ' · parent sees ' + dr.code : dr.id,
+        status: dLook.label, stBg: dLook.bg, stFg: dLook.fg,
+        note: cancelled[dr.id] ? 'Cancelled by Sharmin Akter · 17:46' : dr.note, noteFg: dr.flag ? '#B23D1B' : '#4F5E57',
+        pet: dr.pet, species: dr.species, isMishti: dr.pet === 'Mishti', petIni: dr.pet === 'Mishti' ? '' : dr.pet[0], petBg: '#FBE7BC',
+        parent: dr.parent, plan: dr.plan, isNusrat: dr.parent === 'Nusrat Jahan', parIni: dr.parent === 'Nusrat Jahan' ? '' : ini(dr.parent),
+        vet: dr.vet, placeLabel: isChat ? 'Where' : 'Clinic', place: dr.place, whyLabel: isChat ? 'Concern' : 'Reason', reason: dr.reason,
+        priceLabel: dr.priceLabel || tk(dr.price), pay: dr.pay,
+        hasCode: !!dr.code, code: dr.code || '',
+        hasPayIssue: !!dr.payIssue && !cancelled[dr.id],
+        history: dr.history.map((h) => ({ t: h[0], x: h[1] })).concat(cancelled[dr.id] ? [{ t: 'Today 17:46', x: 'Cancelled by Sharmin Akter (' + (cancelled[dr.id] || '').toLowerCase() + ')' }] : []),
+        rules: dRules,
+        canTranscript,
+        noTranscript: isChat && !canTranscript,
+        transcriptNote: dr.s === 'live' ? 'The transcript opens once the chat ends. Admins can’t watch a live chat.' : 'No chat yet: the transcript is available after the consult.',
+        canCancel,
+        cancelLabel: dr.s === 'waiting' ? 'Cancel and void the payment…' : 'Cancel booking…',
+        cancelDone: !canCancel && !!cancelled[dr.id],
+        doneNote: 'Cancelled and refunded. Logged as booking.cancel.'
+      } : { kindLabel: '', when: '', idLine: '', status: '', stBg: '', stFg: '', note: '', noteFg: '', pet: '', species: '', isMishti: false, petIni: '', petBg: '', parent: '', plan: '', isNusrat: false, parIni: '', vet: '', placeLabel: '', place: '', whyLabel: '', reason: '', priceLabel: '', pay: '', hasCode: false, code: '', hasPayIssue: false, history: [], rules: [], canTranscript: false, noTranscript: false, transcriptNote: '', canCancel: false, cancelLabel: '', cancelDone: false, doneNote: '' },
+      askCancel: () => this.setState({ cf: 'cancel', cfReason: '' }),
+      askTranscript: () => this.setState({ cf: 'transcript', cfReason: '' }),
+      backToDetails: () => this.setState({ trOpen: false }),
+      trReason: (st.trReason || '').toLowerCase(),
+      trHead: dr ? dr.parent + ' and ' + dr.vet + ' · read-only' : '',
+      trLines: (dr && dr.tr ? TRANSCRIPTS[dr.tr] : []).map((l) => ({
+        x: l[2], who: l[0] === 'p' ? (dr ? dr.parent : '') : l[0] === 'v' ? (dr ? dr.vet : '') : 'Pawly', t: l[1],
+        align: l[0] === 'p' ? 'flex-start' : l[0] === 'v' ? 'flex-end' : 'center',
+        bg: l[0] === 'p' ? '#FFFFFF' : l[0] === 'v' ? '#DBE8DF' : 'transparent',
+        fg: l[0] === 's' ? '#4F5E57' : '#10261F',
+        ring: l[0] === 's' ? 'inset 0 0 0 1px #DCE3D7' : 'none',
+        hasMark: !!l[3], mark: l[3] || ''
+      })),
+      trFlag: !!dr && dr.tr === 'bruno' && !flagClosed,
+      closeFlag: () => this.setState({ flagClosed: true, toast: 'Flag closed on BKG-30331 · no action · logged', undo: '' }),
+      askWarn: () => this.setState({ cf: 'warn', cfReason: '' }),
+
+      // confirm
+      confirmOpen: !!cf && !!CF.title,
+      cfTitle: CF.title, cfSub: CF.sub, cfBullets: CF.bullets, cfIcon: CF.icon,
+      cfIcBg: CF.danger ? '#F8E1D8' : '#FBE7BC',
+      cfIcFg: CF.danger ? '#B23D1B' : '#10261F',
+      cfNoteLabel: CF.note, cfNotePh: CF.ph,
+      cfReasons: CF.reasons.map((r) => Object.assign({ label: r, on: r === cfReason, pick: () => this.setState({ cfReason: r }) }, pick(r === cfReason))),
+      cfNoReason: !cfReason,
+      cfBtnBg: !cfReason ? '#E3E8DF' : (CF.danger ? '#C2441F' : '#10261F'),
+      cfBtnFg: !cfReason ? '#74827B' : '#FFFFFF',
+      cfCta: cfReason ? CF.cta : 'Pick a reason to continue',
+      cfCancel: () => this.setState({ cf: '' }),
+      cfDo: () => {
+        if (!cfReason) return;
+        if (cf === 'cancel' && dr) this.setState({ cf: '', cancelled: Object.assign({}, cancelled, { [dr.id]: cfReason }), toast: dr.id + ' cancelled · ' + (dr.s === 'waiting' ? 'payment voided' : dr.price ? tk(dr.price) + ' refunded' : 'returned to Pet Plus') + ' · both told · logged', undo: '' });
+        if (cf === 'transcript') this.setState({ cf: '', trOpen: true, trReason: cfReason });
+        if (cf === 'hide') this.setState({ cf: '', prevRev: revState, revState: Object.assign({}, revState, { [target]: 'hidden' }), toast: 'Review hidden · ' + cfReason.toLowerCase() + ' · ' + rv.by + ' is told · logged', undo: 'rev' });
+        if (cf === 'warn') this.setState({ cf: '', flagClosed: true, toast: 'Warning sent to Dr. Mahbub Alam · flag closed · logged', undo: '' });
+      },
+      toast: st.toast || '',
+      canUndo: !!st.undo,
+      noUndo: !st.undo,
+      undo: () => { const f = undoFns[st.undo]; if (f) f(); },
+      dismissToast: () => this.setState({ toast: '', undo: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

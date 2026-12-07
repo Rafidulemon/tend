@@ -4,8 +4,10 @@ A Next.js showcase for **Pawly**, a pet-care app for Bangladesh: a 15-day free t
 profiles, a dashboard with date-based records and record alerts, Sense (AI guidance), live vet
 consults (chat, with video when the vet offers it), a pet shop and the Pet Plus membership — plus
 **Pawly Vet**, the separate app for verified vets and clinic staff, and **Pawly Seller** for pet
-shops and brands. All 82 designed screens across the three apps are live and clickable, in their default, empty, loading and error states, on an
-iPhone SE, an iPhone 15 or a large Android phone. The public business site is at
+shops and brands. The **Pawly Admin Panel** and the **Pawly Vet web panel** are the desktop web
+tools for Pawly's team and for vets at their desks. All 108 designed screens are live and clickable, in their default, empty, loading
+and error states: the apps on an iPhone SE, an iPhone 15 or a large Android phone, and the web panels in a 1440 or 1280 laptop
+browser or a 1024 tablet. The public business site is at
 https://pawly-phi-inky.vercel.app/ (linked from the home page).
 
 ## Run it
@@ -23,6 +25,7 @@ Open http://localhost:3000.
   - add `?present=1` to start in present mode, `?device=iphone-se` (or `iphone-15`, `android-large`) for a device, `?state=empty` (or `loading`, `error`) for a screen state.
 - **Pawly Vet (`/prototype/vet-home`)** — the vet app in the same presenter, listed under "Pawly Vet app" in the sidebar.
 - **Pawly Seller (`/prototype/seller-home`)** — the seller app, listed under "Pawly Seller app".
+- **Pawly Admin (`/prototype/admin-dashboard`)** and **Pawly Vet web (`/prototype/vet-web-overview`)** — the web panels, shown in a browser frame. `?device=laptop-1440` (or `laptop-1280`, `tablet-1024`) picks the browser size.
 - **Screen states (`/screens`)** — every screen in all four states side by side, for any device. Click a frame to open it in the prototype.
 
 ### Presenter shortcuts
@@ -35,7 +38,7 @@ Open http://localhost:3000.
 | P | Present mode — only the phone |
 | F | Fullscreen |
 | I | Inspect CSS (developer mode) |
-| D | Device size: iPhone 15 → iPhone SE → large Android |
+| D | Device size: iPhone 15 → iPhone SE → large Android (web panels: 1440 → 1280 → 1024 browser) |
 | S | Screen state: default → empty → loading → error |
 | Esc | Leave present mode / close the screen list / clear the inspected element |
 
@@ -102,6 +105,24 @@ The final hi-fi designs for the pet-parent app. The brief, decisions and contrac
 - **One ledger:** today's 7 orders, the balance and the payouts add up the same on Home, Orders, Payouts, the statement and reports.
 - **Design canvas:** the same artboards are on a Pawly Seller design Artifact (private to the owner until shared).
 - Placeholders still to decide: commission 10% (12% toys and accessories), Tuesday payouts with a ৳500 minimum, the ৳60 return pickup fee.
+
+## Admin Panel and Vet web panel (KAN-99)
+
+The desktop-first web panels. The brief, data and contracts are in `design/SPEC-admin-panel.md`.
+
+- **26 screens** in six flows:
+  - Access: sign-in with an authenticator code and backup codes, the KPI dashboard, the audit log, roles and settings.
+  - People and approvals: pet parents, clinics, the vet verification queue and application, the seller approval queue and application, each with a document viewer.
+  - Commerce: the catalogue and categories, orders, an order with a refund, bookings and consults.
+  - Money: payments, payout runs and commissions, plans and promo codes.
+  - Content and support: the website and app content editor, notifications and campaigns, support tickets and moderation, reports.
+  - Vet web panel: overview, weekly hours, patients, the live consult and the profile.
+- **Role-based navigation:** Super admin, Operations, Finance, Support and Content each see their own sidebar; anything outside a role is locked with the reason.
+- **Data tables** search, filter, sort, page and export, with saved views and bulk actions. They are ARIA grids (`role="table"`) so the template loops render.
+- **Destructive actions confirm first:** the dialog names the target, says what happens, asks for a reason, asks a second person when money moves, and the action lands in the audit log with an undo where one is possible.
+- **Desktop presenter:** the web panels open in a browser frame (`src/components/PhoneFrame.tsx` → `BrowserFrame`) at 1440 × 900, 1280 × 800 or 1024 × 768. Phone and browser sizes are remembered separately, and `/screens` has its own browser-size switch.
+- **Design canvas:** the same artboards are on a Pawly Admin Panel design Artifact (private to the owner until shared).
+- Placeholders still to decide: commissions (vets 15%, sellers 10% / 12%), payout days and minimums, and the session limits (12 hours, 30 minutes idle).
 
 ## Design system (`/design-system`)
 

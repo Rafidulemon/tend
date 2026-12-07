@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Admin — Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.lb{display:block;margin:0 0 6px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
+.in{height:46px;border-radius:12px;background:#F7F9F5;box-shadow:inset 0 0 0 1.5px #DCE3D7;display:flex;align-items:center}
+.in:focus-within{box-shadow:inset 0 0 0 2px #10261F;background:#FFFFFF}
+.in input{flex:1;min-width:0;height:100%;box-sizing:border-box;border:0;outline:0;background:transparent;padding:0 14px;font-size:14.5px}
+.otp:focus-within .bx-cur{box-shadow:inset 0 0 0 2px #10261F}
+.cta{width:100%;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;box-sizing:border-box}
+.lk{font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Brand panel (no sidebar before sign-in) -->
+  <aside aria-label="About Pawly Admin" style="flex:0 0 42%;max-width:560px;min-width:340px;height:100%;box-sizing:border-box;position:relative;overflow:hidden;background:#10261F;color:#F1F4EE;padding:30px 40px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+    <svg width="420" height="420" viewBox="0 0 24 24" fill="none" stroke="#1D3B30" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:-150px;bottom:-140px"><circle cx="12" cy="12" r="10.5"></circle><circle cx="12" cy="12" r="7.5"></circle><circle cx="12" cy="12" r="4.5"></circle></svg>
+    <div style="position:relative;display:flex;align-items:center;gap:10px">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:34px;height:34px;border-radius:10px;display:block">
+      <span class="d" style="font-size:22px;font-weight:750;letter-spacing:-.03em;color:#FFFFFF">Pawly</span>
+      <span style="padding:2px 9px;border-radius:8px;background:#F3B33D;color:#10261F;font-size:12px;font-weight:700">Admin</span>
+    </div>
+    <div style="position:relative">
+      <h2 class="d" style="margin:0;font-size:38px;line-height:1.04;font-weight:750;letter-spacing:-.035em;color:#FFFFFF">Run Pawly,<br>carefully.</h2>
+      <p style="margin:12px 0 0;max-width:360px;font-size:14.5px;line-height:1.5;color:#C9D6CF">The web panel for Pawly’s operations, finance, support and content teams.</p>
+      <ul style="margin:26px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;max-width:380px">
+        <li style="display:flex;gap:12px;align-items:flex-start">
+          <span style="width:34px;height:34px;flex:none;border-radius:10px;background:#1D3B30;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg></span>
+          <span style="font-size:13.5px;line-height:1.45;color:#C9D6CF"><b style="display:block;font-weight:600;color:#FFFFFF">Two-step sign-in for everyone</b>A code from your authenticator app, with one-time backup codes.</span>
+        </li>
+        <li style="display:flex;gap:12px;align-items:flex-start">
+          <span style="width:34px;height:34px;flex:none;border-radius:10px;background:#1D3B30;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="10" rx="2"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg></span>
+          <span style="font-size:13.5px;line-height:1.45;color:#C9D6CF"><b style="display:block;font-weight:600;color:#FFFFFF">Sessions end on their own</b>After 12 hours, or 30 minutes without activity. No device is remembered.</span>
+        </li>
+        <li style="display:flex;gap:12px;align-items:flex-start">
+          <span style="width:34px;height:34px;flex:none;border-radius:10px;background:#1D3B30;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg></span>
+          <span style="font-size:13.5px;line-height:1.45;color:#C9D6CF"><b style="display:block;font-weight:600;color:#FFFFFF">Everything is in the audit log</b>Sign-ins, views of personal data and every decision, with IP and device.</span>
+        </li>
+      </ul>
+    </div>
+    <p class="m" style="position:relative;margin:0;font-size:11.5px;line-height:1.5;color:#7F968B">admin.pawly.app · For Pawly staff only.<br>Access is monitored and logged.</p>
+  </aside>
+
+  <!-- Form column -->
+  <main data-scroll style="flex:1;min-width:0;height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;padding:24px 32px 22px;display:flex;flex-direction:column">
+    <p style="margin:0;align-self:flex-end;font-size:13px;color:#4F5E57">No account? <span style="color:#10261F;font-weight:600">Ask a Super admin to invite you.</span></p>
+
+    <div style="margin:auto 0;padding:24px 0;display:flex;justify-content:center">
+      <div style="width:100%;max-width:420px;box-sizing:border-box;background:#FFFFFF;border-radius:22px;padding:28px 28px 24px;box-shadow:0 18px 44px rgba(16,38,31,.08),inset 0 0 0 1px #E3E8DF">
+
+        <!-- Locked after 5 wrong codes -->
+        <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="display:flex;flex-direction:column;align-items:flex-start">
+            <span class="st-ic err" style="width:56px;height:56px;margin:0 0 14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="10" rx="2"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"></path></svg></span>
+            <h1 class="d" style="margin:0;font-size:26px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Sign-in is locked</h1>
+            <p style="margin:10px 0 0;font-size:14px;line-height:1.5;color:#33443C">That was the 5th wrong code in a row, so sign-in for <b style="font-weight:600">{{ email }}</b> is locked until <b class="m" style="font-weight:500">18:16</b>.</p>
+            <ul style="margin:12px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#33443C">
+              <li>We’ve emailed you, and the attempts are in the audit log with the IP and device.</li>
+              <li>If this wasn’t you, tell Mehedi Hasan (Super admin) now. He can unlock the account sooner and reset your 2FA.</li>
+            </ul>
+            <a href="mailto:mehedi.hasan@pawly.app" class="cta" style="margin-top:20px;background:#10261F;color:#FFFFFF">Email Mehedi Hasan</a>
+            <button onClick="{{ restart }}" class="cta" style="margin-top:8px;box-shadow:inset 0 0 0 1.5px #DCE3D7;font-size:14px">Back to sign-in</button>
+          </div>
+        </sc-if>
+
+        <!-- Step 1: work email and password -->
+        <sc-if value="{{ showCreds }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submitCreds }}" aria-label="Sign in to Pawly Admin">
+            <p class="m" style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Step 1 of 2</p>
+            <h1 class="d" style="margin:6px 0 0;font-size:28px;line-height:1.08;font-weight:750;letter-spacing:-.03em">Sign in</h1>
+            <p style="margin:8px 0 0;font-size:13.5px;line-height:1.5;color:#4F5E57">Use your Pawly work email. Admin accounts are only created by invitation.</p>
+            <label class="lb" for="as-email" style="margin-top:20px">Work email</label>
+            <div class="in"><input id="as-email" type="email" autocomplete="username" placeholder="name@pawly.app" value="{{ email }}" onInput="{{ onEmail }}"></div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <label class="lb" for="as-pw" style="margin:0">Password</label>
+              <button type="button" onClick="{{ toggleForgot }}" aria-expanded="{{ forgotOpen }}" style="height:32px;font-size:12.5px;font-weight:600;color:#2F5A47">Forgot password?</button>
+            </div>
+            <div class="in" style="margin-top:6px">
+              <input id="as-pw" type="{{ pwType }}" autocomplete="current-password" placeholder="Your password" onInput="{{ onPw }}">
+              <button type="button" onClick="{{ togglePw }}" aria-label="{{ pwEyeLabel }}" aria-pressed="{{ showPw }}" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+            </div>
+            <sc-if value="{{ forgotOpen }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#F4F6F1;font-size:12.5px;line-height:1.5;color:#33443C">Ask Mehedi Hasan (Super admin) to send you a reset link. For safety, admin passwords can’t be reset by email alone.</p>
+            </sc-if>
+            <button type="submit" class="cta" disabled="{{ credsOff }}" style="margin-top:20px;background:{{ credsBg }};color:{{ credsFg }}">Continue</button>
+            <sc-if value="{{ credsOff }}" hint-placeholder-val="{{ true }}">
+              <p style="margin:8px 0 0;font-size:12.5px;color:#4F5E57;text-align:center">Enter your work email and password to continue</p>
+            </sc-if>
+          </form>
+        </sc-if>
+
+        <!-- Step 2: two-step verification -->
+        <sc-if value="{{ showCode }}" hint-placeholder-val="{{ false }}">
+          <div aria-busy="{{ isLoading }}">
+            <p class="m" style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Step 2 of 2</p>
+            <h1 class="d" style="margin:6px 0 0;font-size:28px;line-height:1.08;font-weight:750;letter-spacing:-.03em">Two-step verification</h1>
+            <div style="margin-top:14px;padding:8px 8px 8px 10px;border-radius:12px;background:#F4F6F1;display:flex;align-items:center;gap:10px">
+              <span class="d" style="width:30px;height:30px;flex:none;border-radius:50%;background:#C3B4F4;color:#2B2550;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ ini }}</span>
+              <span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ email }}</span><span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#1D3B30"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Password checked</span></span>
+              <button type="button" onClick="{{ notYou }}" disabled="{{ isLoading }}" style="height:32px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:#2F5A47">Not you?</button>
+            </div>
+
+            <sc-if value="{{ appMode }}" hint-placeholder-val="{{ true }}">
+              <p style="margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#33443C">Open your authenticator app and enter the 6-digit code for <b style="font-weight:600">Pawly Admin</b>.</p>
+              <div class="otp" role="group" aria-label="6-digit code" style="position:relative;margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 10px repeat(3,minmax(0,1fr));gap:8px;align-items:center">
+                <sc-for list="{{ boxes }}" as="bx" hint-placeholder-count="7">
+                  <span class="m {{ bx.cls }}" aria-hidden="true" style="height:{{ bx.h }};border-radius:12px;background:{{ bx.bg }};box-shadow:{{ bx.ring }};color:{{ bx.fg }};display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500">{{ bx.d }}</span>
+                </sc-for>
+                <input aria-label="6-digit code from your authenticator app" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ code }}" onInput="{{ onCode }}" disabled="{{ isLoading }}" aria-invalid="{{ codeBad }}" style="position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;margin:0;border:0;padding:0;opacity:0;font-size:1px;color:transparent;caret-color:transparent;cursor:text">
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ backupMode }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#33443C">Enter one of the backup codes you saved when you set up 2FA.</p>
+              <label class="lb" for="as-backup" style="margin-top:12px">Backup code</label>
+              <div class="in"><input id="as-backup" class="m" autocomplete="one-time-code" maxlength="9" placeholder="e.g. 7KQ4-M2XD" onInput="{{ onBackup }}" style="letter-spacing:.12em;text-transform:uppercase"></div>
+              <p style="margin:8px 0 0;font-size:12.5px;color:#4F5E57">Each code works once. You have 8 left; using one is logged.</p>
+            </sc-if>
+
+            <sc-if value="{{ codeBad }}" hint-placeholder-val="{{ false }}">
+              <p class="pw-err-text" role="alert" style="margin-top:10px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>That code didn’t match. 1 try left before sign-in locks for 30 minutes.</p>
+              <p style="margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Codes change every 30 seconds. Wait for a fresh one, and check your phone sets its time automatically.</p>
+            </sc-if>
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+              <p role="status" style="margin:10px 0 0;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#1D3B30"><span class="pw-spin" style="width:14px;height:14px;border-width:2px"></span>Checking the code…</p>
+            </sc-if>
+
+            <sc-if value="{{ canGo }}" hint-placeholder-val="{{ false }}">
+              <a href="AdminDashboard.dc.html" class="cta" style="margin-top:18px;background:#10261F;color:#FFFFFF">Sign in</a>
+            </sc-if>
+            <sc-if value="{{ showBtn }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="cta" onClick="{{ tryAgain }}" disabled="{{ btnOff }}" style="margin-top:18px;background:{{ btnBg }};color:{{ btnFg }}"><sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span class="pw-spin"></span></sc-if>{{ btnLabel }}</button>
+            </sc-if>
+            <sc-if value="{{ btnHint }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:8px 0 0;font-size:12.5px;color:#4F5E57;text-align:center">{{ btnHint }}</p>
+            </sc-if>
+
+            <div style="margin-top:14px;display:flex;justify-content:center">
+              <button type="button" onClick="{{ switchMode }}" disabled="{{ isLoading }}" class="lk" style="height:32px">{{ switchLabel }}</button>
+            </div>
+
+            <div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:#F4F6F1;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#33443C">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+              <span>There’s no “remember this device”. Your session ends after 12 hours, or after 30 minutes idle, and you’ll enter a code again.</span>
+            </div>
+            <p style="margin:12px 0 0;font-size:12.5px;color:#4F5E57;text-align:center">Lost your phone? A Super admin can reset your 2FA.</p>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+
+    <p class="m" style="margin:0;font-size:11px;color:#74827B;text-align:center">Pawly Admin · Sat 28 Nov 2026 · Dhaka (GMT+6)</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99: empty = the untouched sign-in form; loading = verifying the 2FA code;
+    // error = a wrong code with 1 try left (the next try locks sign-in, 5 in a row).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isEmpty = variant === 'empty';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    const step = st.step || (isEmpty ? 'creds' : 'code');
+    const mode = st.mode || 'app';
+    const email = st.email != null ? st.email : (isEmpty ? '' : 'sharmin.akter@pawly.app');
+    const pw = st.pw || '';
+    const initCode = isLoading ? '417302' : isError ? '417305' : isEmpty ? '' : '4173';
+    const code = String(st.code != null ? st.code : initCode).replace(/\D/g, '').slice(0, 6);
+    const backup = String(st.backup || '').replace(/\s/g, '');
+    const locked = !!st.locked;
+    const codeBad = isError && st.code == null && mode === 'app';
+    const showPw = !!st.showPw;
+    const credsOk = /.+@.+\..+/.test(email.trim()) && pw.length > 0;
+    const parts = (email.split('@')[0] || '').split(/[._-]/).filter(Boolean);
+    const ini = parts.length ? (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase() : 'SA';
+    const ready = mode === 'app' ? code.length === 6 : backup.length >= 8;
+    // Error variant: tries 1–4 are used up, so any next try is the 5th and locks sign-in.
+    const canGo = !isError && !isLoading && ready;
+    const boxes = [];
+    for (let k = 0; k < 6; k++) {
+      if (k === 3) boxes.push({ d: '', h: '2px', bg: '#B6C2BB', ring: 'none', fg: 'transparent', cls: '' });
+      const d = code[k] || '';
+      const cur = !isLoading && k === code.length;
+      boxes.push({
+        d,
+        h: '56px',
+        cls: cur ? 'bx-cur' : '',
+        bg: isLoading ? '#EEF1EA' : d ? '#FFFFFF' : '#F7F9F5',
+        fg: isLoading ? '#74827B' : '#10261F',
+        ring: codeBad ? 'inset 0 0 0 1.5px #C2441F' : d ? 'inset 0 0 0 1.5px #B6C2BB' : 'inset 0 0 0 1.5px #DCE3D7'
+      });
+    }
+    let btnLabel = 'Sign in';
+    let btnHint = '';
+    if (isLoading) btnLabel = 'Verifying…';
+    else if (!ready) btnHint = mode === 'app' ? 'Enter all 6 digits to sign in' : 'Enter a backup code to sign in';
+    const btnOff = isLoading || !ready;
+    return {
+      isLoading,
+      locked,
+      showCreds: !locked && step === 'creds',
+      showCode: !locked && step === 'code',
+      email,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onPw: (e) => this.setState({ pw: e.target.value }),
+      showPw,
+      pwType: showPw ? 'text' : 'password',
+      pwEyeLabel: showPw ? 'Hide password' : 'Show password',
+      togglePw: () => this.setState({ showPw: !showPw }),
+      forgotOpen: !!st.forgot,
+      toggleForgot: () => this.setState({ forgot: !st.forgot }),
+      credsOff: !credsOk,
+      credsBg: credsOk ? '#10261F' : '#E3E8DF',
+      credsFg: credsOk ? '#FFFFFF' : '#74827B',
+      submitCreds: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (credsOk) this.setState({ step: 'code', code: '', backup: '', mode: 'app' });
+      },
+      ini,
+      notYou: () => this.setState({ step: 'creds', email: '', pw: '', code: '' }),
+      appMode: mode === 'app',
+      backupMode: mode === 'backup',
+      boxes,
+      code,
+      onCode: (e) => this.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 6) }),
+      onBackup: (e) => this.setState({ backup: e.target.value }),
+      codeBad,
+      canGo,
+      showBtn: !canGo,
+      btnOff,
+      btnBg: btnOff && !isLoading ? '#E3E8DF' : '#10261F',
+      btnFg: btnOff && !isLoading ? '#74827B' : '#FFFFFF',
+      btnLabel,
+      btnHint,
+      tryAgain: () => { if (isError && ready) this.setState({ locked: true }); },
+      switchMode: () => this.setState({ mode: mode === 'app' ? 'backup' : 'app' }),
+      switchLabel: mode === 'app' ? 'Use a backup code' : 'Use the authenticator app instead',
+      restart: () => this.setState({ locked: false, step: 'creds', email: '', pw: '', code: '', backup: '', mode: 'app' })
+    };
+  }
+}
+</script>
+</body>
+</html>

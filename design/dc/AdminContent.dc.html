@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Admin — Content</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.nv{height:36px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#C9D6CF}
+.nv:hover{background:#1D3B30;color:#FFFFFF}
+.nv.on{background:#F3B33D;color:#10261F;font-weight:600}
+.nh{margin:16px 10px 6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7F968B}
+.tr{display:grid;grid-template-columns:minmax(240px,2fr) 128px minmax(170px,1.3fr) 118px 150px 140px 132px 48px;border-bottom:1px solid #EEF1EA}
+.tr>span{min-height:52px;padding:0 12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th>span{min-height:40px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#4F5E57;background:#F7F9F5}
+.tr.rw:hover>span{background:#FAFBF8}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.pg{min-width:32px;height:32px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.lb{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.cnt{font-family:'DM Mono',monospace;font-size:11px;font-weight:400;color:#4F5E57}
+.in{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:40px;padding:0 12px;border:0;outline:0;border-radius:10px;background:#F4F6F1;font-size:13.5px}
+.ta{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:0;outline:0;border-radius:10px;background:#F4F6F1;font-size:13.5px;line-height:1.45;resize:none}
+.sh{margin:0;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.pb{height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Sidebar: role-based navigation (Sharmin Akter · Operations) -->
+  <nav aria-label="Admin" data-scroll style="flex:none;width:232px;height:100%;box-sizing:border-box;overflow-y:auto;background:#10261F;padding:18px 12px 14px;display:flex;flex-direction:column">
+    <a href="AdminDashboard.dc.html" style="display:flex;align-items:center;gap:10px;padding:2px 8px 10px;color:#FFFFFF">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:30px;height:30px;border-radius:9px;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em">Pawly</span>
+      <span style="padding:2px 8px;border-radius:8px;background:#F3B33D;color:#10261F;font-size:11px;font-weight:700">Admin</span>
+    </a>
+    <p class="nh">Overview</p>
+    <a class="nv" href="AdminDashboard.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>Dashboard</a>
+    <p class="nh">People</p>
+    <a class="nv" href="AdminUsers.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 7.8M18 14.7c2 .6 3.2 2.3 3.6 5.3"></path></svg>Pet parents</a>
+    <a class="nv" href="AdminVetQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-1"></path><circle cx="20" cy="12" r="2"></circle></svg><span style="flex:1">Vets</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">4</span></a>
+    <a class="nv" href="AdminClinics.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg>Clinics</a>
+    <a class="nv" href="AdminSellerQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5z"></path><path d="M8 9V7a4 4 0 0 1 8 0v2"></path></svg><span style="flex:1">Sellers</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">2</span></a>
+    <p class="nh">Commerce</p>
+    <a class="nv" href="AdminCatalogue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>Catalogue</a>
+    <a class="nv" href="AdminOrders.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg>Orders</a>
+    <a class="nv" href="AdminBookings.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Bookings &amp; consults</a>
+    <p class="nh">Money</p>
+    <a class="nv" href="AdminPayments.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg>Payments</a>
+    <a class="nv" href="AdminPayouts.dc.html" title="Finance role: you can view, not approve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19z"></path><path d="M4 7.5 15.5 4v3.5M16.5 14h.01"></path></svg><span style="flex:1">Payouts</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="View only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <a class="nv" href="AdminPlans.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"></path><path d="M14 8.5v10" stroke-dasharray="2 2.5"></path></svg>Plans &amp; promos</a>
+    <p class="nh">Engage</p>
+    <a class="nv on" href="AdminContent.dc.html" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Content</a>
+    <a class="nv" href="AdminCampaigns.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg>Campaigns</a>
+    <p class="nh">Operate</p>
+    <a class="nv" href="AdminSupport.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg><span style="flex:1">Support</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#3B5A4E;color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">7</span></a>
+    <a class="nv" href="AdminReports.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</a>
+    <a class="nv" href="AdminAudit.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Audit log</a>
+    <a class="nv" href="AdminSettings.dc.html" title="Super admin only"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex:1">Settings</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Super admin only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid #2E4A3F;display:flex;align-items:center;gap:10px">
+      <span class="d" style="width:34px;height:34px;flex:none;border-radius:50%;background:#C3B4F4;color:#2B2550;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">SA</span>
+      <span style="min-width:0;flex:1"><span style="display:block;font-size:13px;font-weight:600;color:#FFFFFF">Sharmin Akter</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Operations · 2FA on</span></span>
+      <a href="AdminSignIn.dc.html" aria-label="Sign out" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+    <header style="flex:none;height:60px;box-sizing:border-box;padding:0 28px;background:#FFFFFF;border-bottom:1px solid #E3E8DF;display:flex;align-items:center;gap:16px">
+      <p class="m" style="margin:0;font-size:12px;color:#4F5E57;white-space:nowrap">Engage <span style="color:#A3B0A9">/</span> <span style="color:{{ crumbFg }}">Content</span><sc-if value="{{ inEditor }}" hint-placeholder-val="{{ false }}"> <span style="color:#A3B0A9">/</span> <span style="color:#10261F">{{ crumbTail }}</span></sc-if></p>
+      <label style="flex:1;max-width:460px;margin-left:auto;height:38px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" aria-label="Search everything" placeholder="Search people, orders, bookings or IDs" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+        <span class="m" style="font-size:11px;color:#4F5E57;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #DCE3D7">Ctrl K</span>
+      </label>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#1D3B30;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Live</span>
+      <a href="AdminSupport.dc.html" aria-label="Notifications, 3 new" style="position:relative;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F4F6F1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px #F4F6F1"></span></a>
+    </header>
+
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:24px 28px 36px">
+
+      <!-- ============ CONTENT LIST ============ -->
+      <sc-if value="{{ inList }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:flex-end;gap:10px 16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Content</h1>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#4F5E57">{{ subtitle }}</p>
+          </div>
+          <button class="fb" onClick="{{ toggleExport }}" aria-expanded="{{ exportOpen }}" disabled="{{ isLoading }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Export</button>
+          <a href="AdminAudit.dc.html" class="fb">Audit trail</a>
+          <button onClick="{{ newBanner }}" disabled="{{ isLoading }}" class="pb" style="background:{{ newBg }};color:{{ newFg }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New banner</button>
+        </div>
+
+        <sc-if value="{{ exportOpen }}" hint-placeholder-val="{{ false }}">
+          <div role="dialog" aria-label="Export content list" style="margin-top:10px;margin-left:auto;width:340px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF">
+            <p style="margin:0;font-size:14px;font-weight:600">Export {{ exportCount }}</p>
+            <p style="margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Title, type, status, audience, go-live and last editor, with the current filters and sort applied. Page text isn’t included. The export is logged.</p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button onClick="{{ doExport }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600">Download CSV</button>
+              <button onClick="{{ doExport }}" class="fb">Excel (.xlsx)</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Content types as saved views -->
+        <div role="tablist" aria-label="Content types" style="margin-top:18px;display:flex;gap:4px;border-bottom:1px solid #E3E8DF;overflow-x:auto" data-scroll>
+          <sc-for list="{{ views }}" as="vw" hint-placeholder-count="5">
+            <button role="tab" aria-selected="{{ vw.on }}" onClick="{{ vw.pick }}" style="height:38px;padding:0 12px;font-size:13.5px;font-weight:{{ vw.weight }};color:{{ vw.fg }};box-shadow:{{ vw.line }};white-space:nowrap">{{ vw.label }} <span class="m" style="font-size:11.5px;color:#4F5E57">{{ vw.count }}</span></button>
+          </sc-for>
+        </div>
+
+        <!-- Filter bar -->
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <label class="fb" style="flex:1;min-width:240px;max-width:360px;cursor:text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+            <input type="search" aria-label="Search content" placeholder="Title, page address or ID" value="{{ query }}" onInput="{{ onQuery }}" disabled="{{ isLoading }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px">
+          </label>
+          <sc-for list="{{ filters }}" as="ft" hint-placeholder-count="3">
+            <button class="fb" onClick="{{ ft.cycle }}" aria-label="{{ ft.aria }}" disabled="{{ ft.disabled }}"><span style="color:#4F5E57">{{ ft.label }}:</span> {{ ft.value }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          </sc-for>
+          <sc-if value="{{ filtered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAll }}" style="height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Clear filters</button></sc-if>
+        </div>
+
+        <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+          <div class="pw-banner" role="alert" style="margin-top:12px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+            <span><b>Couldn’t refresh the content list.</b> The content service didn’t answer in time (request CMS-4A1D). You’re seeing the list from 17:40; drafts you open are safe to edit.</span>
+            <button onClick="{{ retry }}">{{ retryLabel }}</button>
+          </div>
+        </sc-if>
+
+        <!-- Data table -->
+        <div style="margin-top:12px;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;overflow:hidden">
+          <div data-scroll style="overflow-x:auto">
+            <div role="table" aria-label="Content" aria-busy="{{ isLoading }}" aria-rowcount="{{ ariaRows }}" style="min-width:1080px;font-size:13.5px">
+              <div role="row" class="tr th">
+                <span role="columnheader" aria-sort="{{ sortTitle }}"><button onClick="{{ sortByTitle }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Title<span class="m" aria-hidden="true" style="font-size:11px;color:{{ titleArrowColor }}">{{ titleArrow }}</span></button></span>
+                <span role="columnheader">Type</span>
+                <span role="columnheader">Where · audience</span>
+                <span role="columnheader">Status</span>
+                <span role="columnheader">Goes live</span>
+                <span role="columnheader" aria-sort="{{ sortUpdated }}"><button onClick="{{ sortByUpdated }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Updated<span class="m" aria-hidden="true" style="font-size:11px;color:{{ updatedArrowColor }}">{{ updatedArrow }}</span></button></span>
+                <span role="columnheader">By</span>
+                <span role="columnheader" aria-label="Actions"></span>
+              </div>
+              <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="6">
+                  <div role="row" class="tr">
+                    <span role="cell" style="gap:10px"><span class="sk-w" style="width:30px;height:30px;border-radius:8px;flex:none"></span><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:84px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:130px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:70px;height:20px;border-radius:10px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:96px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:84px;height:11px"></span></span>
+                    <span role="cell"><span class="sk-w" style="width:90px;height:11px"></span></span>
+                    <span role="cell"></span>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+                <div role="row" class="tr rw">
+                  <span role="cell" style="gap:10px">
+                    <span style="width:30px;height:30px;flex:none;border-radius:8px;background:{{ r.icBg }};color:#10261F;display:flex;align-items:center;justify-content:center" aria-hidden="true"><span class="m" style="font-size:9.5px;font-weight:500;letter-spacing:.04em">{{ r.code }}</span></span>
+                    <span style="min-width:0">
+                      <sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ true }}"><button onClick="{{ open }}" style="display:block;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#C9D2C5;text-underline-offset:3px">{{ r.title }}</button></sc-if>
+                      <sc-if value="{{ r.noOpen }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-weight:600">{{ r.title }}</span></sc-if>
+                      <span class="m" style="display:block;font-size:11px;color:#4F5E57">{{ r.id }}</span>
+                    </span>
+                  </span>
+                  <span role="cell" style="font-size:13px">{{ r.type }}</span>
+                  <span role="cell" style="font-size:13px;color:#33443C">{{ r.where }}</span>
+                  <span role="cell"><span style="height:22px;padding:0 9px;border-radius:11px;background:{{ r.stBg }};color:{{ r.stFg }};font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:{{ r.stDot }}"></span>{{ r.status }}</span></span>
+                  <span role="cell" class="m" style="font-size:12.5px">{{ r.golive }}</span>
+                  <span role="cell" class="m" style="font-size:12.5px">{{ r.updated }}</span>
+                  <span role="cell" style="font-size:13px;color:#4F5E57">{{ r.by }}</span>
+                  <span role="cell"><sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ true }}"><button onClick="{{ open }}" aria-label="Edit {{ r.title }}" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></sc-if></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+            <div class="st" style="padding:40px 24px 36px">
+              <span class="st-ic care"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M9.5 7.5h5M9.5 10.5h5M11 18.5h2"></path></svg></span>
+              <h2 class="st-t" style="font-size:20px">{{ emptyTitle }}</h2>
+              <p class="st-b" style="max-width:380px">{{ emptyLine }}</p>
+              <button class="st-btn" onClick="{{ emptyAction }}">{{ emptyCta }}</button>
+            </div>
+          </sc-if>
+
+          <!-- Pagination -->
+          <div style="min-height:52px;box-sizing:border-box;padding:8px 14px;border-top:1px solid #EEF1EA;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:#4F5E57">
+            <span>{{ rangeLabel }}</span>
+            <label style="display:inline-flex;align-items:center;gap:6px">Rows per page
+              <button class="fb" style="height:30px;padding:0 10px" onClick="{{ cycleSize }}" aria-label="Rows per page, {{ pageSize }}">{{ pageSize }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            </label>
+            <span style="flex:1"></span>
+            <nav aria-label="Pages" style="display:flex;align-items:center;gap:4px">
+              <button class="pg" onClick="{{ prevPage }}" disabled="{{ atFirst }}" aria-label="Previous page" style="opacity:{{ prevOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+              <sc-for list="{{ pages }}" as="pgi" hint-placeholder-count="5">
+                <button class="pg m" onClick="{{ pgi.go }}" aria-current="{{ pgi.current }}" disabled="{{ pgi.gap }}" style="background:{{ pgi.bg }};color:{{ pgi.fg }}">{{ pgi.label }}</button>
+              </sc-for>
+              <button class="pg" onClick="{{ nextPage }}" disabled="{{ atLast }}" aria-label="Next page" style="opacity:{{ nextOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+            </nav>
+          </div>
+        </div>
+        <p style="margin:12px 2px 0;font-size:12px;color:#4F5E57">Website pages publish to pawly.app; banners and help articles reach the app within 5 minutes. Legal changes are announced to users 14 days ahead.</p>
+      </sc-if>
+
+      <!-- ============ BANNER EDITOR ============ -->
+      <sc-if value="{{ inEditor }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:flex-end;gap:10px 12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <button onClick="{{ backToList }}" style="height:28px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#2F5A47"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>All content</button>
+            <h1 class="d" style="margin:4px 0 0;font-size:28px;line-height:1.05;font-weight:750;letter-spacing:-.03em">{{ edTitle }}</h1>
+            <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#4F5E57">
+              <span style="height:22px;padding:0 9px;border-radius:11px;background:#EEF1EA;color:#10261F;font-size:12px;font-weight:600;display:inline-flex;align-items:center">App home banner</span>
+              <span style="height:22px;padding:0 9px;border-radius:11px;background:{{ edStBg }};color:{{ edStFg }};font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:{{ edStDot }}"></span>{{ edStatus }}</span>
+              <span class="m" style="font-size:11.5px">{{ savedLine }}</span>
+            </p>
+          </div>
+          <button class="fb" onClick="{{ openHistory }}" disabled="{{ blank }}" style="height:40px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4v4h4M12 7.5V12l3 2"></path></svg>Version history</button>
+          <button class="fb" onClick="{{ saveDraft }}" disabled="{{ noSave }}" style="height:40px;opacity:{{ saveOpacity }}">Save draft</button>
+          <button class="fb" onClick="{{ openPreview }}" style="height:40px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>Preview</button>
+          <button onClick="{{ askPublish }}" disabled="{{ noPublish }}" class="pb" style="background:{{ pubBg }};color:{{ pubFg }}">{{ pubLabel }}</button>
+        </div>
+        <sc-if value="{{ noPublish }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:8px 0 0;text-align:right;font-size:12.5px;color:#4F5E57">{{ publishHint }}</p>
+        </sc-if>
+
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px">
+          <!-- Fields -->
+          <div key="{{ formKey }}" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
+            <section aria-label="Banner text" style="background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px">
+              <h2 class="sh">Banner</h2>
+              <label style="display:block"><span class="lb">Small label above the title<span class="cnt">{{ kickerCount }}</span></span>
+                <input class="in" value="{{ fKicker }}" onInput="{{ onKicker }}" placeholder="e.g. Seasonal care">
+              </label>
+              <label style="display:block"><span class="lb">Title<span class="cnt" style="color:{{ titleCountFg }}">{{ titleCount }}</span></span>
+                <input class="{{ titleCls }}" value="{{ fTitle }}" onInput="{{ onTitle }}" placeholder="What pet parents read first" aria-invalid="{{ titleOver }}">
+              </label>
+              <sc-if value="{{ titleOver }}" hint-placeholder-val="{{ false }}"><p class="pw-err-text" style="margin-top:-8px">Keep the title to 32 characters so it fits on one line on a small phone.</p></sc-if>
+              <label style="display:block"><span class="lb">Text<span class="cnt" style="color:{{ bodyCountFg }}">{{ bodyCount }}</span></span>
+                <textarea class="{{ bodyCls }}" rows="3" value="{{ fBody }}" onInput="{{ onBody }}" placeholder="One or two short sentences" aria-invalid="{{ bodyOver }}"></textarea>
+              </label>
+              <sc-if value="{{ bodyOver }}" hint-placeholder-val="{{ false }}"><p class="pw-err-text" style="margin-top:-8px">90 characters at most: longer text is cut off on an iPhone SE.</p></sc-if>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+                <label style="display:block"><span class="lb">Button<span class="cnt" style="color:{{ ctaCountFg }}">{{ ctaCount }}</span></span>
+                  <input class="in" value="{{ fCta }}" onInput="{{ onCta }}" placeholder="e.g. Read the guide">
+                </label>
+                <div><span class="lb">Opens</span>
+                  <button onClick="{{ cycleLink }}" aria-label="Button opens {{ linkLabel }}. Click to change." style="margin-top:6px;width:100%;height:40px;padding:0 12px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;font-size:13.5px;text-align:left"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ linkLabel }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                </div>
+              </div>
+            </section>
+
+            <section aria-label="Photo and colour" style="background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px">
+              <h2 class="sh">Photo and colour</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
+                <div class="{{ imgSlotCls }}" style="flex:0 0 224px;height:126px;border-radius:12px;overflow:hidden;background:#F4F6F1;box-shadow:{{ imgRing }};display:flex;align-items:center;justify-content:center;position:relative">
+                  <sc-if value="{{ hasImg }}" hint-placeholder-val="{{ true }}">
+                    <img src="/_blob/f9ec2c5de84725645e8ea22d492e9659" alt="{{ fAlt }}" style="width:100%;height:100%;object-fit:cover;object-position:52% 42%;display:block">
+                    <span style="position:absolute;inset:12px 20px;border:1.5px dashed rgba(255,255,255,.85);border-radius:6px" aria-hidden="true"></span>
+                  </sc-if>
+                  <sc-if value="{{ noImg }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:#4F5E57"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m21 16-5-5-8 8"></path></svg>Drop a photo or browse</span>
+                  </sc-if>
+                </div>
+                <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="fb" onClick="{{ replaceImg }}">{{ imgBtn }}</button>
+                    <sc-if value="{{ hasImg }}" hint-placeholder-val="{{ true }}"><button class="fb" onClick="{{ removeImg }}">Remove</button></sc-if>
+                  </div>
+                  <p style="margin:0;font-size:12px;line-height:1.45;color:#4F5E57">JPG or PNG, at least 1200 × 675, under 5 MB. Keep faces inside the dashed safe area: phones crop the edges.</p>
+                  <label style="display:block"><span class="lb">Alt text</span>
+                    <input class="in" value="{{ fAlt }}" onInput="{{ onAlt }}" placeholder="Describe the photo for screen readers" style="height:36px">
+                  </label>
+                </div>
+              </div>
+              <sc-if value="{{ imgErr }}" hint-placeholder-val="{{ false }}">
+                <p class="pw-err-text" role="alert" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5M12 16h.01"></path></svg>winter-cat-v2.heic couldn’t be used: HEIC photos aren’t supported and it’s 14.2 MB. Export a JPG under 5 MB. The current photo is kept.</p>
+              </sc-if>
+              <div role="radiogroup" aria-label="Banner colour" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                <span style="font-size:13px;font-weight:600;margin-right:4px">Colour</span>
+                <sc-for list="{{ bgOpts }}" as="bo" hint-placeholder-count="3">
+                  <button role="radio" aria-checked="{{ bo.on }}" onClick="{{ bo.pick }}" style="height:34px;padding:0 12px 0 6px;border-radius:17px;box-shadow:inset 0 0 0 {{ bo.ringW }} {{ bo.ring }};display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500"><span style="width:22px;height:22px;border-radius:50%;background:{{ bo.sw }};box-shadow:inset 0 0 0 1px #DCE3D7"></span>{{ bo.label }}</button>
+                </sc-for>
+              </div>
+            </section>
+
+            <section aria-label="Audience and schedule" style="background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px">
+              <h2 class="sh">Audience and schedule</h2>
+              <div role="radiogroup" aria-label="Who sees it" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+                <sc-for list="{{ audOpts }}" as="ao" hint-placeholder-count="4">
+                  <button role="radio" aria-checked="{{ ao.on }}" onClick="{{ ao.pick }}" style="min-height:56px;padding:9px 12px;border-radius:12px;text-align:left;background:{{ ao.bg }};box-shadow:inset 0 0 0 {{ ao.ringW }} {{ ao.ring }}"><span style="display:block;font-size:13.5px;font-weight:600">{{ ao.label }}</span><span class="m" style="display:block;margin-top:2px;font-size:11.5px;color:#4F5E57">{{ ao.count }}</span></button>
+                </sc-for>
+              </div>
+              <p style="margin:0;font-size:12.5px;color:#4F5E57">{{ audHint }}</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+                <div><span class="lb">Starts</span>
+                  <button onClick="{{ cycleStart }}" aria-label="Starts {{ startLabel }}. Click to change." style="margin-top:6px;width:100%;height:40px;padding:0 12px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;font-size:13.5px;text-align:left"><span class="m" style="flex:1;font-size:12.5px">{{ startLabel }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                </div>
+                <div><span class="lb">Ends</span>
+                  <button onClick="{{ cycleEnd }}" aria-label="Ends {{ endLabel }}. Click to change." style="margin-top:6px;width:100%;height:40px;padding:0 12px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;font-size:13.5px;text-align:left"><span class="m" style="flex:1;font-size:12.5px">{{ endLabel }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                </div>
+                <div><span class="lb">Place</span>
+                  <span style="margin-top:6px;height:40px;padding:0 12px;border-radius:10px;box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;font-size:13.5px">Home · slot 1 of 3</span>
+                </div>
+              </div>
+              <p style="margin:0;font-size:12px;color:#4F5E57">Times are Dhaka time. Banners don’t send a notification; to tell people, start a campaign in <a href="AdminCampaigns.dc.html" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">Campaigns</a>.</p>
+            </section>
+          </div>
+
+          <!-- Live preview -->
+          <aside aria-label="Live preview" style="flex:0 0 300px;max-width:100%;position:sticky;top:0;align-self:flex-start;display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <h2 class="sh">Live preview</h2>
+              <div role="radiogroup" aria-label="Preview size" style="display:flex;gap:2px;padding:2px;border-radius:9px;background:#E3E8DF">
+                <sc-for list="{{ devOpts }}" as="dv" hint-placeholder-count="2">
+                  <button role="radio" aria-checked="{{ dv.on }}" onClick="{{ dv.pick }}" style="height:28px;padding:0 9px;border-radius:7px;background:{{ dv.bg }};font-size:12px;font-weight:600;color:{{ dv.fg }}">{{ dv.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="width:{{ phoneW }};box-sizing:border-box;padding:9px;border-radius:38px;background:#10261F;box-shadow:0 18px 40px rgba(16,38,31,.18)">
+              <div style="position:relative;height:{{ phoneH }};border-radius:30px;overflow:hidden;background:#E8ECE4;padding:0 12px;box-sizing:border-box">
+                <div class="m" style="height:30px;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:500;padding:0 8px" aria-hidden="true"><span>17:45</span><span style="display:flex;gap:3px;align-items:flex-end"><span style="width:3px;height:5px;border-radius:1px;background:#10261F"></span><span style="width:3px;height:7px;border-radius:1px;background:#10261F"></span><span style="width:3px;height:9px;border-radius:1px;background:#10261F"></span><span style="width:16px;height:8px;margin-left:3px;border-radius:2px;box-shadow:inset 0 0 0 1px #10261F"></span></span></div>
+                <p class="m" style="margin:6px 0 0;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Sat 28 Nov · 3 of 6 done</p>
+                <p class="d" style="margin:2px 0 0;font-size:21px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti’s day</p>
+                <sc-if value="{{ showCard }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:10px;border-radius:18px;overflow:hidden;background:{{ cardBg }};color:{{ cardFg }}">
+                    <sc-if value="{{ hasImg }}" hint-placeholder-val="{{ true }}"><img src="/_blob/f9ec2c5de84725645e8ea22d492e9659" alt="" style="width:100%;height:{{ imgH }};object-fit:cover;object-position:52% 40%;display:block"></sc-if>
+                    <div style="padding:10px 12px 12px">
+                      <p class="m" style="margin:0;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:{{ cardSub }}">{{ pKicker }}</p>
+                      <p class="d" style="margin:3px 0 0;font-size:16px;line-height:1.1;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ pTitle }}</p>
+                      <p style="margin:4px 0 0;font-size:11px;line-height:1.35;color:{{ cardSub }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ pBody }}</p>
+                      <span style="margin-top:9px;height:28px;padding:0 12px;border-radius:14px;background:{{ ctaBg }};color:{{ ctaFg }};font-size:11px;font-weight:600;display:inline-flex;align-items:center">{{ pCta }}</span>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ noCard }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:10px;height:150px;border-radius:18px;border:1.5px dashed #A3B0A9;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;font-size:11.5px;color:#4F5E57">Your banner shows here, above Mishti’s routine</div>
+                </sc-if>
+                <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px" aria-hidden="true">
+                  <div style="height:38px;border-radius:13px;background:#FFFFFF;display:flex;align-items:center;gap:8px;padding:0 10px"><span class="m" style="font-size:9.5px;color:#4F5E57">18:30</span><span style="font-size:11px;font-weight:600">Dinner · 40 g dry</span></div>
+                  <div style="height:38px;border-radius:13px;background:#FFFFFF;display:flex;align-items:center;gap:8px;padding:0 10px"><span class="m" style="font-size:9.5px;color:#4F5E57">21:00</span><span style="font-size:11px;font-weight:600">Dental gel</span></div>
+                  <div style="height:38px;border-radius:13px;background:#FFFFFF;display:flex;align-items:center;gap:8px;padding:0 10px"><span class="m" style="font-size:9.5px;color:#4F5E57">22:30</span><span style="font-size:11px;font-weight:600">Litter</span></div>
+                </div>
+                <div style="position:absolute;left:14px;right:14px;bottom:12px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:space-around" aria-hidden="true"><span style="width:20px;height:20px;border-radius:50%;background:#F3B33D"></span><span style="width:18px;height:18px;border-radius:6px;background:#E3E8DF"></span><span style="width:18px;height:18px;border-radius:6px;background:#E3E8DF"></span><span style="width:18px;height:18px;border-radius:6px;background:#E3E8DF"></span></div>
+              </div>
+            </div>
+            <p style="margin:0;text-align:center;font-size:12px;line-height:1.45;color:#4F5E57">{{ previewNote }}</p>
+          </aside>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- Version history drawer -->
+  <sc-if value="{{ historyOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.28)" onClick="{{ closeHistory }}"></div>
+    <aside role="dialog" aria-label="Version history" data-scroll style="position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;box-sizing:border-box;overflow-y:auto;background:#FFFFFF;box-shadow:-18px 0 40px rgba(16,38,31,.16);padding:22px 24px 28px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="flex:1;min-width:0"><span class="d" style="display:block;font-size:20px;font-weight:700;letter-spacing:-.02em">Version history</span><span style="display:block;font-size:12.5px;color:#4F5E57">Winter care for cats · every save is kept</span></span>
+        <button onClick="{{ closeHistory }}" aria-label="Close" style="width:36px;height:36px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <ol style="list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column">
+        <sc-for list="{{ versions }}" as="ver" hint-placeholder-count="4">
+          <li style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid #EEF1EA;align-items:start">
+            <span class="m" style="height:26px;border-radius:8px;background:{{ ver.tagBg }};color:{{ ver.tagFg }};font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center">{{ ver.v }}</span>
+            <span style="min-width:0">
+              <span style="display:block;font-size:13.5px;font-weight:600">{{ ver.what }}</span>
+              <span style="display:block;margin-top:2px;font-size:12.5px;color:#4F5E57">{{ ver.who }}</span>
+              <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:#33443C">“{{ ver.title }}” · {{ ver.aud }}</span>
+            </span>
+            <sc-if value="{{ ver.canRestore }}" hint-placeholder-val="{{ true }}"><button class="fb" onClick="{{ ver.restore }}" style="height:32px;padding:0 10px">Restore…</button></sc-if>
+            <sc-if value="{{ ver.isCurrent }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;color:#2F5A47;padding-top:6px">Editing</span></sc-if>
+          </li>
+        </sc-for>
+      </ol>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.45;color:#4F5E57">Restoring copies an old version into the editor as a new draft. Nothing changes in the app until you publish. Every restore is in the <a href="AdminAudit.dc.html" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">audit log</a>.</p>
+    </aside>
+  </sc-if>
+
+  <!-- Preview on two phones -->
+  <sc-if value="{{ previewOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="dialog" aria-modal="true" aria-label="Preview on phones" data-scroll style="max-width:100%;max-height:100%;box-sizing:border-box;overflow:auto;background:#FFFFFF;border-radius:20px;padding:20px 22px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="flex:1;min-width:0"><span class="d" style="display:block;font-size:20px;font-weight:700;letter-spacing:-.02em">Preview</span><span style="display:block;font-size:12.5px;color:#4F5E57">Small and large phones, as {{ audName }} will see it</span></span>
+          <button onClick="{{ closePreview }}" aria-label="Close preview" style="width:36px;height:36px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:center">
+          <sc-for list="{{ previewDevices }}" as="pd" hint-placeholder-count="2">
+            <figure style="margin:0;display:flex;flex-direction:column;align-items:center;gap:8px">
+              <div style="width:{{ pd.w }};box-sizing:border-box;padding:8px;border-radius:34px;background:#10261F">
+                <div style="height:{{ pd.h }};border-radius:27px;overflow:hidden;background:#E8ECE4;padding:30px 11px 0;box-sizing:border-box">
+                  <p class="d" style="margin:0;font-size:19px;line-height:1;font-weight:750;letter-spacing:-.04em">Mishti’s day</p>
+                  <sc-if value="{{ showCard }}" hint-placeholder-val="{{ true }}">
+                    <div style="margin-top:10px;border-radius:16px;overflow:hidden;background:{{ cardBg }};color:{{ cardFg }}">
+                      <sc-if value="{{ hasImg }}" hint-placeholder-val="{{ true }}"><img src="/_blob/f9ec2c5de84725645e8ea22d492e9659" alt="" style="width:100%;height:{{ pd.img }};object-fit:cover;object-position:52% 40%;display:block"></sc-if>
+                      <div style="padding:9px 11px 11px">
+                        <p class="m" style="margin:0;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:{{ cardSub }}">{{ pKicker }}</p>
+                        <p class="d" style="margin:3px 0 0;font-size:15px;line-height:1.1;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ pTitle }}</p>
+                        <p style="margin:4px 0 0;font-size:10.5px;line-height:1.35;color:{{ cardSub }};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ pBody }}</p>
+                        <span style="margin-top:8px;height:26px;padding:0 11px;border-radius:13px;background:{{ ctaBg }};color:{{ ctaFg }};font-size:10.5px;font-weight:600;display:inline-flex;align-items:center">{{ pCta }}</span>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ noCard }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:10px;height:130px;border-radius:16px;border:1.5px dashed #A3B0A9;display:flex;align-items:center;justify-content:center;font-size:11px;color:#4F5E57">No banner yet</div>
+                  </sc-if>
+                  <div style="margin-top:8px;height:34px;border-radius:12px;background:#FFFFFF" aria-hidden="true"></div>
+                  <div style="margin-top:6px;height:34px;border-radius:12px;background:#FFFFFF" aria-hidden="true"></div>
+                </div>
+              </div>
+              <figcaption class="m" style="font-size:11px;color:#4F5E57">{{ pd.label }}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end">
+          <span style="flex:1;min-width:200px;font-size:12.5px;color:#4F5E57">Send it to your own phone to check it in the real app. Only your test account sees it.</span>
+          <button class="fb" onClick="{{ sendTest }}" style="height:40px">Send to my phone</button>
+          <button onClick="{{ closePreview }}" class="pb" style="background:#10261F;color:#FFFFFF">Done</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Confirm: publish to an audience, or restore a version -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="alertdialog" aria-modal="true" aria-label="{{ confirmTitle }}" style="width:470px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <span style="width:44px;height:44px;border-radius:50%;background:{{ cIcBg }};color:{{ cIcFg }};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg></span>
+        <h2 class="d" style="margin:12px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ confirmTitle }}</h2>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#33443C">
+          <sc-for list="{{ confirmLines }}" as="cl" hint-placeholder-count="3"><li>{{ cl }}</li></sc-for>
+        </ul>
+        <p style="margin:14px 0 6px;font-size:13px;font-weight:600">Reason <span style="color:#B23D1B">· required</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ reasons }}" as="rs" hint-placeholder-count="4">
+            <button onClick="{{ rs.pick }}" aria-pressed="{{ rs.on }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ rs.bg }};color:{{ rs.fg }};box-shadow:inset 0 0 0 1px {{ rs.ring }};font-size:12.5px;font-weight:500">{{ rs.label }}</button>
+          </sc-for>
+        </div>
+        <label style="display:block;margin-top:12px;font-size:13px;font-weight:600">Note for the audit log
+          <textarea rows="2" placeholder="{{ notePh }}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:0;border-radius:10px;background:#F4F6F1;font:inherit;font-size:13px;resize:none"></textarea>
+        </label>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
+          <button onClick="{{ cancelConfirm }}" class="fb" style="height:40px;padding:0 16px">Cancel</button>
+          <button onClick="{{ doConfirm }}" disabled="{{ noReason }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ confirmBg }};color:{{ confirmFg }};font-size:13.5px;font-weight:600">{{ confirmCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 48px);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#10261F;color:#F1F4EE;font-size:13.5px;box-shadow:0 12px 30px rgba(16,38,31,.28);white-space:nowrap">{{ toast }}<sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ undo }}" style="font-weight:600;color:#F3B33D">Undo</button></sc-if></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99: every screen designs empty, loading and error states (prop set by the prototype or the canvas Tweaks).
+    // empty = no app banners at all (the App banners view is empty, New banner opens a blank editor);
+    // loading = skeleton rows under the real header and filters; error = the list didn't refresh (cached rows kept),
+    // and in the editor a photo upload was refused.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    const isEmpty = variant === 'empty';
+    const fmt = (n) => n.toLocaleString('en-US');
+
+    // ---------- Banner versions (the editor) ----------
+    const V = {
+      1: { kicker: 'Winter', title: 'Keep cats warm this winter', body: 'Cold nights are here. A few small changes help cats stay warm and drink enough.', cta: 'Learn more', img: false, aud: 'all', bg: 'white', alt: '' },
+      2: { kicker: 'Seasonal care', title: 'Keep cats warm this winter', body: 'Cold nights are here. A few small changes help cats stay warm and drink enough.', cta: 'Read the guide', img: true, aud: 'cats', bg: 'marigold', alt: 'A woman in a yellow jacket holding a tabby kitten close' },
+      3: { kicker: 'Seasonal care', title: 'Winter care for cats', body: 'Cold floors and dry air: five small habits that keep cats comfortable this winter.', cta: 'Read the guide', img: true, aud: 'cats', bg: 'marigold', alt: 'A woman in a yellow jacket holding a tabby kitten close' },
+      4: { kicker: 'Seasonal care', title: 'Winter care for cats', body: 'Dry air, cold floors and less water. Five small habits keep cats cosy this winter.', cta: 'Read the guide', img: true, aud: 'cats', bg: 'marigold', alt: 'A woman in a yellow jacket holding a tabby kitten close' }
+    };
+    const BLANK = { kicker: '', title: '', body: '', cta: '', img: false, aud: '', bg: 'marigold', alt: '' };
+    const blank = !!st.blank;
+    const f = st.f || (blank ? BLANK : V[4]);
+    const draftV = st.draftV || 4;
+    const restoredFrom = st.restoredFrom || 0;
+    // The winter banner's publish state, and a separate one for a banner started with New banner.
+    const winterPub = st.published || null;
+    const published = blank ? st.publishedNew || null : winterPub;
+
+    // ---------- Content list ----------
+    const ALL = [
+      { id: 'CNT-0146 · home-winter-cats', title: 'Winter care for cats', type: 'App banner', tk: 'app', where: 'Home slot 1 · Cat owners', status: 'Draft', golive: 'Tue 1 Dec 08:00', updated: 'Today 17:20', u: 11281720, by: 'Sharmin Akter', banner: true },
+      { id: 'CNT-0139 · home-plus-trial', title: 'Pet Plus: 15 days free', type: 'App banner', tk: 'app', where: 'Home slot 1 · Free plan', status: 'Live', golive: 'Since Sun 1 Nov', updated: 'Sun 1 Nov 09:00', u: 11010900, by: 'Mehedi Hasan' },
+      { id: 'CNT-0144 · home-rabies-dec', title: 'Rabies boosters this month', type: 'App banner', tk: 'app', where: 'Home slot 2 · Vaccine due', status: 'Scheduled', golive: 'Mon 7 Dec 08:00', updated: 'Thu 26 Nov 12:05', u: 11261205, by: 'Sharmin Akter' },
+      { id: 'CNT-0102 · pawly.app', title: 'Home page', type: 'Website page', tk: 'web', where: 'pawly.app · public', status: 'Live', golive: 'Since Sat 21 Nov', updated: 'Sat 21 Nov 18:30', u: 11211830, by: 'Mehedi Hasan' },
+      { id: 'CNT-0118 · /business', title: 'For vets and clinics', type: 'Website page', tk: 'web', where: 'pawly.app/business · public', status: 'Live', golive: 'Since Wed 18 Nov', updated: 'Wed 18 Nov 11:10', u: 11181110, by: 'Mehedi Hasan' },
+      { id: 'CNT-0141 · /pricing', title: 'Pricing', type: 'Website page', tk: 'web', where: 'pawly.app/pricing · public', status: 'Draft', golive: '—', updated: 'Fri 27 Nov 16:40', u: 11271640, by: 'Sharmin Akter' },
+      { id: 'CNT-0145 · help/winter-cats', title: 'Winter care for cats', type: 'Help article', tk: 'help', where: 'Help › Pet care · everyone', status: 'Scheduled', golive: 'Tue 1 Dec 08:00', updated: 'Today 16:55', u: 11281655, by: 'Sharmin Akter' },
+      { id: 'CNT-0121 · help/chat-consults', title: 'How chat consults work', type: 'Help article', tk: 'help', where: 'Help › Consults · everyone', status: 'Live', golive: 'Since Mon 2 Nov', updated: 'Tue 24 Nov 10:15', u: 11241015, by: 'Mehedi Hasan' },
+      { id: 'CNT-0124 · help/pet-plus', title: 'Cancel or change Pet Plus', type: 'Help article', tk: 'help', where: 'Help › Membership · everyone', status: 'Live', golive: 'Since Mon 2 Nov', updated: 'Sun 22 Nov 14:00', u: 11221400, by: 'Sharmin Akter' },
+      { id: 'CNT-0127 · help/refunds', title: 'Refunds and returns', type: 'Help article', tk: 'help', where: 'Help › Orders · everyone', status: 'Live', golive: 'Since Mon 2 Nov', updated: 'Thu 19 Nov 09:45', u: 11190945, by: 'Mehedi Hasan' },
+      { id: 'CNT-0143 · /privacy v2.1', title: 'Privacy policy', type: 'Legal page', tk: 'legal', where: 'pawly.app/privacy · app', status: 'Scheduled', golive: 'Tue 15 Dec 00:00', updated: 'Wed 25 Nov 17:30', u: 11251730, by: 'Mehedi Hasan' },
+      { id: 'CNT-0104 · /terms v3.2', title: 'Terms of use', type: 'Legal page', tk: 'legal', where: 'pawly.app/terms · app', status: 'Live', golive: 'Since Sun 1 Nov', updated: 'Sun 1 Nov 00:00', u: 11010000, by: 'Mehedi Hasan' },
+      { id: 'CNT-0106 · /refunds v1.4', title: 'Refund policy', type: 'Legal page', tk: 'legal', where: 'pawly.app/refunds · app', status: 'Live', golive: 'Since Sun 1 Nov', updated: 'Sun 1 Nov 00:00', u: 11010001, by: 'Mehedi Hasan' }
+    ];
+    const audDefs = [
+      { k: 'all', label: 'Everyone', n: 18204 },
+      { k: 'cats', label: 'Cat owners', n: 9860 },
+      { k: 'plus', label: 'Pet Plus', n: 3488 },
+      { k: 'free', label: 'Free plan', n: 14716 }
+    ];
+    const aud = audDefs.find((a) => a.k === f.aud) || null;
+    const startOpts = ['Tue 1 Dec · 08:00', 'Now, when published'];
+    const endOpts = ['Thu 31 Dec · 23:59', 'No end date'];
+    const startI = st.startI || 0;
+    const endI = st.endI || 0;
+    const goNow = startI === 1;
+
+    const winterF = blank ? (st.winterF || V[4]) : f;
+    const winterAud = audDefs.find((a) => a.k === winterF.aud);
+    let list = ALL.map((r) => {
+      if (!r.banner) return r;
+      const where = 'Home slot 1 · ' + (winterAud ? winterAud.label : 'no audience');
+      if (winterPub) return { ...r, where, status: winterPub.status, golive: winterPub.golive, updated: 'Today 17:45', u: 11281745 };
+      return { ...r, where };
+    });
+    if (isEmpty) list = list.filter((r) => r.tk !== 'app');
+    const viewDefs = [
+      { key: 'all', label: 'All', count: isEmpty ? 40 : 46 },
+      { key: 'web', label: 'Website pages', count: 9 },
+      { key: 'app', label: 'App banners', count: isEmpty ? 0 : 6 },
+      { key: 'help', label: 'Help articles', count: 24 },
+      { key: 'legal', label: 'Legal pages', count: 7 }
+    ];
+    const tab = st.tab || (isEmpty ? 'app' : 'all');
+    const statuses = ['All', 'Draft', 'Scheduled', 'Live'];
+    const owners = ['Anyone', 'Sharmin Akter', 'Mehedi Hasan'];
+    const status = st.status || 'All';
+    const owner = st.owner || 'Anyone';
+    const q = (st.query || '').trim().toLowerCase();
+    const sortKey = st.sortKey || 'updated';
+    const sortDir = st.sortDir || 'desc';
+    let rows = list.slice();
+    if (tab !== 'all') rows = rows.filter((r) => r.tk === tab);
+    if (status !== 'All') rows = rows.filter((r) => r.status === status);
+    if (owner !== 'Anyone') rows = rows.filter((r) => r.by === owner);
+    if (q) rows = rows.filter((r) => (r.title + ' ' + r.id + ' ' + r.where).toLowerCase().indexOf(q) >= 0);
+    rows.sort((a, b) => {
+      const v = sortKey === 'title' ? a.title.localeCompare(b.title) : a.u - b.u;
+      return sortDir === 'asc' ? v : -v;
+    });
+    const filtered = status !== 'All' || owner !== 'Anyone' || !!q;
+    const viewCount = (viewDefs.find((v) => v.key === tab) || viewDefs[0]).count;
+    const total = isLoading ? 0 : filtered ? rows.length : Math.max(viewCount, rows.length);
+    const sizes = [10, 25, 50];
+    const pageSize = st.pageSize || 10;
+    const pagesTotal = Math.max(1, Math.ceil(total / pageSize));
+    const page = Math.min(st.page || 1, pagesTotal);
+    // Only some rows are drawn; real slicing when every matching row is here.
+    const shown = isLoading ? [] : total === rows.length ? rows.slice((page - 1) * pageSize, page * pageSize) : rows.slice(0, pageSize);
+    const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
+    const to = Math.min(total, page * pageSize);
+    const pageList = pagesTotal <= 5 ? Array.from({ length: pagesTotal }, (_, i) => i + 1) : [1, 2, 3, '…', pagesTotal];
+    const cycle = (key, opts, cur) => () => this.setState({ [key]: opts[(opts.indexOf(cur) + 1) % opts.length], page: 1 });
+    const stTone = (s) => s === 'Live' ? ['#DBE8DF', '#1D3B30', '#2F5A47'] : s === 'Scheduled' ? ['#FBE7BC', '#5C4204', '#B7801A'] : ['#EEF1EA', '#4F5E57', '#8C9A93'];
+    const codes = { app: ['APP', '#FBE7BC'], web: ['WEB', '#DBE8DF'], help: ['HELP', '#ECE7FC'], legal: ['LAW', '#EEF1EA'] };
+    const openEditor = () => {
+      if (blank) this.setState({ view: 'editor', blank: false, f: st.winterF || V[4], draftV: st.winterDraftV || 4, restoredFrom: 0, formKey: 'w' + Date.now(), dirty: false, savedAt: null, exportOpen: false, toast: '' });
+      else this.setState({ view: 'editor', exportOpen: false, toast: '' });
+    };
+    const startNew = () => this.setState({
+      view: 'editor', blank: true, f: BLANK, formKey: 'new' + Date.now(), dirty: false, savedAt: null, publishedNew: null, restoredFrom: 0, draftV: 1, exportOpen: false, toast: '',
+      winterF: blank ? st.winterF || null : f, winterDraftV: blank ? st.winterDraftV || 4 : draftV
+    });
+    const emptyBanners = isEmpty && tab === 'app' && !filtered;
+
+    // ---------- Editor ----------
+    const inEditor = st.view === 'editor' && !isLoading;
+    const setF = (k) => (e) => this.setState({ f: { ...f, [k]: e.target.value }, dirty: true, savedAt: null });
+    const lenT = f.title.length;
+    const lenB = f.body.length;
+    const lenC = f.cta.length;
+    const titleOver = lenT > 32;
+    const bodyOver = lenB > 90;
+    const ctaOver = lenC > 18;
+    const bgDefs = [
+      { k: 'marigold', label: 'Marigold', sw: '#FBE7BC', bg: '#FBE7BC', fg: '#10261F', sub: '#4F5E57', ctaBg: '#10261F', ctaFg: '#FFFFFF' },
+      { k: 'white', label: 'White', sw: '#FFFFFF', bg: '#FFFFFF', fg: '#10261F', sub: '#4F5E57', ctaBg: '#10261F', ctaFg: '#FFFFFF' },
+      { k: 'pine', label: 'Pine Ink', sw: '#10261F', bg: '#10261F', fg: '#F1F4EE', sub: '#A9BDB3', ctaBg: '#F3B33D', ctaFg: '#10261F' }
+    ];
+    const bg = bgDefs.find((b) => b.k === f.bg) || bgDefs[0];
+    const links = ['Help article · Winter care for cats', 'Shop · Beds and blankets', 'Membership · Pet Plus'];
+    const linkI = st.linkI || 0;
+    const imgErr = isError && !st.imgErrGone && f.img;
+    const missing = [];
+    if (!f.title.trim()) missing.push('a title');
+    if (!f.body.trim()) missing.push('text');
+    if (!f.cta.trim()) missing.push('a button');
+    if (!f.img) missing.push('a photo');
+    if (!aud) missing.push('an audience');
+    const tooLong = titleOver || bodyOver || ctaOver;
+    const canPublish = missing.length === 0 && !tooLong;
+    const isLiveOrSched = !!published && !st.dirty;
+    const unsavedNew = blank && !st.savedAt && !published;
+    const edStatus = published ? (published.status === 'Live' ? 'Live' : 'Scheduled · ' + published.golive) : unsavedNew ? 'New · not saved' : 'Draft · v' + draftV;
+    const tone = stTone(published ? published.status : 'Draft');
+    const devices = { se: { w: '266px', h: '472px', img: '92px' }, lg: { w: '292px', h: '600px', img: '108px' } };
+    const dev = st.dev || 'se';
+    const versions = [];
+    const titleOf = (n) => V[n].title;
+    if (restoredFrom) versions.push({ n: draftV, what: 'Restored from v' + restoredFrom, who: 'Sharmin Akter · today 17:45', title: f.title, aud: (aud ? aud.label : 'no audience'), cur: true });
+    versions.push({ n: 4, what: restoredFrom ? 'Draft before the restore' : 'Current draft · new text', who: 'Sharmin Akter · today 17:20', title: titleOf(4), aud: 'Cat owners', cur: !restoredFrom });
+    versions.push({ n: 3, what: 'Copy approved', who: 'Mehedi Hasan · Fri 27 Nov 15:02', title: titleOf(3), aud: 'Cat owners' });
+    versions.push({ n: 2, what: 'Photo and button added', who: 'Sharmin Akter · Thu 26 Nov 11:40', title: titleOf(2), aud: 'Cat owners' });
+    versions.push({ n: 1, what: 'Created', who: 'Sharmin Akter · Wed 25 Nov 16:15', title: titleOf(1), aud: 'Everyone' });
+
+    // ---------- Confirmations ----------
+    const confirmFor = st.confirmFor || null;
+    const reason = st.reason || '';
+    const restoreV = st.restoreV || 3;
+    const pubReasons = ['Seasonal campaign', 'Copy approved', 'Fixing a mistake', 'Legal or policy update'];
+    const restoreReasons = ['Back to approved copy', 'New text has a mistake', 'Asked by a reviewer', 'Testing a version'];
+    const everyone = aud && aud.k === 'all';
+    const whenLabel = goNow ? 'within 5 minutes' : 'on ' + startOpts[0].replace(' · ', ' at ');
+    let confirmTitle = '';
+    let confirmLines = [];
+    let confirmCta = '';
+    if (confirmFor === 'publish' && aud) {
+      confirmTitle = everyone ? 'Publish to everyone?' : 'Publish to ' + aud.label.toLowerCase() + '?';
+      confirmLines = [
+        (everyone ? 'All ' + fmt(aud.n) + ' pet parents' : fmt(aud.n) + ' people in ' + aud.label) + ' see “' + f.title + '” on the app home screen ' + whenLabel + '.',
+        'It takes slot 1 on Home' + (endI === 0 ? ' until Thu 31 Dec 23:59' : ' with no end date') + '; “Pet Plus: 15 days free” moves to slot 2 for people in both audiences.',
+        'You can unpublish at any time; it leaves phones within 5 minutes. Published as v' + draftV + ' and added to the audit log.'
+      ];
+      confirmCta = reason ? (everyone ? 'Publish to all ' + fmt(aud.n) : 'Publish to ' + fmt(aud.n) + ' people') : 'Pick a reason to continue';
+    }
+    if (confirmFor === 'restore') {
+      confirmTitle = 'Restore version ' + restoreV + '?';
+      confirmLines = [
+        'The editor gets v' + restoreV + '’s title, text, photo and audience (“' + titleOf(restoreV) + '”).',
+        'Your current draft stays in the history as v' + draftV + ': nothing is lost.',
+        'The app doesn’t change until you publish. The restore is added to the audit log.'
+      ];
+      confirmCta = reason ? 'Restore v' + restoreV + ' as a new draft' : 'Pick a reason to continue';
+    }
+    const reasonList = confirmFor === 'restore' ? restoreReasons : pubReasons;
+
+    return {
+      isLoading, isError,
+      inList: !inEditor,
+      inEditor,
+      crumbFg: inEditor ? '#4F5E57' : '#10261F',
+      crumbTail: blank ? 'New banner' : 'Winter care for cats',
+      // list
+      subtitle: isEmpty ? '40 items · no app banners yet' : isLoading ? 'Loading content…' : '46 items · 3 scheduled · 2 drafts · last published Sat 21 Nov',
+      exportOpen: !!st.exportOpen && !isLoading,
+      toggleExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      exportCount: filtered ? rows.length + (rows.length === 1 ? ' item' : ' items') : viewCount + ' items',
+      doExport: () => this.setState({ exportOpen: false, toast: 'Export started · it’s in Reports when ready', toastUndo: false }),
+      newBanner: startNew,
+      newBg: isLoading ? '#E3E8DF' : '#10261F',
+      newFg: isLoading ? '#74827B' : '#FFFFFF',
+      views: viewDefs.map((v) => ({
+        label: v.label, count: fmt(v.count), on: v.key === tab,
+        weight: v.key === tab ? 600 : 500,
+        fg: v.key === tab ? '#10261F' : '#4F5E57',
+        line: v.key === tab ? 'inset 0 -2px 0 #10261F' : 'none',
+        pick: () => this.setState({ tab: v.key, page: 1 })
+      })),
+      query: st.query || '',
+      onQuery: (e) => this.setState({ query: e.target.value, page: 1 }),
+      filters: [
+        { label: 'Status', value: status, aria: 'Status filter: ' + status + '. Click to change.', cycle: cycle('status', statuses, status), disabled: isLoading },
+        { label: 'Updated by', value: owner, aria: 'Updated by filter: ' + owner + '. Click to change.', cycle: cycle('owner', owners, owner), disabled: isLoading },
+        { label: 'Language', value: 'English', aria: 'Language: English only', cycle: () => {}, disabled: true }
+      ],
+      filtered,
+      clearAll: () => this.setState({ status: 'All', owner: 'Anyone', query: '', page: 1 }),
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      ariaRows: String(shown.length + 1),
+      sortTitle: sortKey === 'title' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      sortUpdated: sortKey === 'updated' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      titleArrow: sortKey === 'title' ? (sortDir === 'asc' ? '↑' : '↓') : '↕',
+      updatedArrow: sortKey === 'updated' ? (sortDir === 'asc' ? '↑' : '↓') : '↕',
+      titleArrowColor: sortKey === 'title' ? '#10261F' : '#A3B0A9',
+      updatedArrowColor: sortKey === 'updated' ? '#10261F' : '#A3B0A9',
+      sortByTitle: () => this.setState({ sortKey: 'title', sortDir: sortKey === 'title' && sortDir === 'asc' ? 'desc' : 'asc' }),
+      sortByUpdated: () => this.setState({ sortKey: 'updated', sortDir: sortKey === 'updated' && sortDir === 'desc' ? 'asc' : 'desc' }),
+      skRows: ['58%', '44%', '66%', '50%', '62%', '40%', '54%', '48%'],
+      rows: shown.map((r) => {
+        const t = stTone(r.status);
+        return {
+          ...r,
+          canOpen: !!r.banner, noOpen: !r.banner,
+          code: codes[r.tk][0], icBg: codes[r.tk][1],
+          stBg: t[0], stFg: t[1], stDot: t[2]
+        };
+      }),
+      open: openEditor,
+      showEmpty: !isLoading && shown.length === 0,
+      emptyTitle: emptyBanners ? 'No app banners yet' : 'Nothing matches these filters',
+      emptyLine: emptyBanners ? 'The app home shows routines only until you add a banner. Banners can target a segment and run on a schedule.' : 'Try another status or person, or search by page address or ID.',
+      emptyCta: emptyBanners ? 'New banner' : 'Clear filters',
+      emptyAction: emptyBanners ? startNew : () => this.setState({ status: 'All', owner: 'Anyone', query: '', page: 1 }),
+      rangeLabel: isLoading ? 'Loading…' : total === 0 ? 'No results' : 'Showing ' + fmt(from) + '–' + fmt(to) + ' of ' + fmt(total),
+      pageSize,
+      cycleSize: () => this.setState({ pageSize: sizes[(sizes.indexOf(pageSize) + 1) % sizes.length], page: 1 }),
+      atFirst: page <= 1,
+      atLast: page >= pagesTotal,
+      prevOpacity: page <= 1 ? 0.4 : 1,
+      nextOpacity: page >= pagesTotal ? 0.4 : 1,
+      prevPage: () => this.setState({ page: Math.max(1, page - 1) }),
+      nextPage: () => this.setState({ page: Math.min(pagesTotal, page + 1) }),
+      pages: pageList.map((p) => ({
+        label: typeof p === 'number' ? fmt(p) : p,
+        gap: typeof p !== 'number',
+        current: p === page ? 'page' : 'false',
+        bg: p === page ? '#10261F' : 'transparent',
+        fg: p === page ? '#FFFFFF' : '#33443C',
+        go: () => { if (typeof p === 'number') this.setState({ page: p }); }
+      })),
+      // editor
+      backToList: () => this.setState({ view: 'list', historyOpen: false }),
+      blank,
+      edTitle: f.title.trim() || 'New app banner',
+      edStatus,
+      edStBg: tone[0], edStFg: tone[1], edStDot: tone[2],
+      savedLine: st.savedAt ? 'Saved today ' + st.savedAt + ' by you' : st.dirty ? 'Unsaved changes' : blank ? 'Not saved yet' : restoredFrom ? 'Restored · not saved' : 'Saved today 17:20 by you',
+      openHistory: () => this.setState({ historyOpen: true }),
+      noSave: !f.title.trim() || (!st.dirty && !unsavedNew && !restoredFrom) || tooLong,
+      saveOpacity: !f.title.trim() || (!st.dirty && !unsavedNew && !restoredFrom) || tooLong ? 0.5 : 1,
+      saveDraft: () => this.setState({ dirty: false, savedAt: '17:45', restoredFrom: 0, toast: 'Draft saved as v' + draftV + ' · only admins can see it', toastUndo: false }),
+      openPreview: () => this.setState({ previewOpen: true }),
+      noPublish: !canPublish || isLiveOrSched,
+      pubBg: canPublish && !isLiveOrSched ? '#10261F' : '#E3E8DF',
+      pubFg: canPublish && !isLiveOrSched ? '#FFFFFF' : '#74827B',
+      pubLabel: isLiveOrSched ? (published.status === 'Live' ? 'Published' : 'Scheduled') : goNow ? 'Publish…' : 'Schedule…',
+      publishHint: isLiveOrSched ? 'Edit any field to make a new draft of the live banner.' : tooLong ? 'Shorten the fields marked in red to publish.' : 'To publish, add ' + (missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0]) + '.',
+      askPublish: () => { if (canPublish) this.setState({ confirmFor: 'publish', reason: '' }); },
+      formKey: st.formKey || 'v4',
+      fKicker: f.kicker, fTitle: f.title, fBody: f.body, fCta: f.cta, fAlt: f.alt,
+      onKicker: setF('kicker'), onTitle: setF('title'), onBody: setF('body'), onCta: setF('cta'), onAlt: setF('alt'),
+      kickerCount: f.kicker.length + ' / 20',
+      titleCount: lenT + ' / 32', titleOver, titleCountFg: titleOver ? '#B23D1B' : '#4F5E57', titleCls: titleOver ? 'in pw-field-err' : 'in',
+      bodyCount: lenB + ' / 90', bodyOver, bodyCountFg: bodyOver ? '#B23D1B' : '#4F5E57', bodyCls: bodyOver ? 'ta pw-field-err' : 'ta',
+      ctaCount: lenC + ' / 18', ctaCountFg: ctaOver ? '#B23D1B' : '#4F5E57',
+      linkLabel: links[linkI],
+      cycleLink: () => this.setState({ linkI: (linkI + 1) % links.length, dirty: true, savedAt: null }),
+      hasImg: !!f.img, noImg: !f.img,
+      imgSlotCls: imgErr ? 'pw-field-err' : '',
+      imgRing: f.img ? 'none' : 'inset 0 0 0 1.5px #C9D2C5',
+      imgBtn: f.img ? 'Replace photo' : 'Upload photo',
+      replaceImg: () => this.setState({ f: { ...f, img: true, alt: f.alt || 'A woman in a yellow jacket holding a tabby kitten close' }, dirty: true, savedAt: null, imgErrGone: true }),
+      removeImg: () => this.setState({ f: { ...f, img: false }, dirty: true, savedAt: null }),
+      imgErr,
+      bgOpts: bgDefs.map((b) => ({ label: b.label, sw: b.sw, on: b.k === bg.k, ringW: b.k === bg.k ? '2px' : '1px', ring: b.k === bg.k ? '#10261F' : '#DCE3D7', pick: () => this.setState({ f: { ...f, bg: b.k }, dirty: true, savedAt: null }) })),
+      audOpts: audDefs.map((a) => ({
+        label: a.label, count: fmt(a.n) + ' people', on: !!aud && a.k === aud.k,
+        bg: aud && a.k === aud.k ? '#FBF3E2' : '#FFFFFF',
+        ringW: aud && a.k === aud.k ? '2px' : '1px',
+        ring: aud && a.k === aud.k ? '#10261F' : '#DCE3D7',
+        pick: () => this.setState({ f: { ...f, aud: a.k }, dirty: true, savedAt: null })
+      })),
+      audHint: !aud ? 'Pick who sees it. Publishing to everyone asks for a confirmation.' : aud.k === 'all' ? 'Everyone includes dog, bird and fish households. Publishing asks for a confirmation.' : aud.k === 'cats' ? 'Households with at least one cat. People join and leave the audience as they add pets.' : 'People join and leave this audience as their plan changes.',
+      startLabel: startOpts[startI],
+      cycleStart: () => this.setState({ startI: (startI + 1) % startOpts.length, dirty: true, savedAt: null }),
+      endLabel: endOpts[endI],
+      cycleEnd: () => this.setState({ endI: (endI + 1) % endOpts.length, dirty: true, savedAt: null }),
+      devOpts: [{ k: 'se', label: 'Small' }, { k: 'lg', label: 'Large' }].map((d) => ({ label: d.label, on: d.k === dev, bg: d.k === dev ? '#FFFFFF' : 'transparent', fg: d.k === dev ? '#10261F' : '#4F5E57', pick: () => this.setState({ dev: d.k }) })),
+      phoneW: devices[dev].w, phoneH: devices[dev].h, imgH: devices[dev].img,
+      showCard: !!f.title.trim(), noCard: !f.title.trim(),
+      cardBg: bg.bg, cardFg: bg.fg, cardSub: bg.sub, ctaBg: bg.ctaBg, ctaFg: bg.ctaFg,
+      pKicker: f.kicker || ' ', pTitle: f.title, pBody: f.body, pCta: f.cta || 'Button',
+      previewNote: aud ? 'Shown to ' + aud.label.toLowerCase() + ' · ' + fmt(aud.n) + ' people · ' + (goNow ? 'from publishing' : 'from Tue 1 Dec 08:00') : 'Pick an audience to see who gets it',
+      audName: aud ? aud.label.toLowerCase() : 'pet parents',
+      previewDevices: [
+        { label: 'iPhone SE · 375 × 667', w: '232px', h: '412px', img: '80px' },
+        { label: 'Large Android · 412 × 915', w: '256px', h: '560px', img: '92px' }
+      ],
+      closePreview: () => this.setState({ previewOpen: false }),
+      sendTest: () => this.setState({ previewOpen: false, toast: 'Preview sent to your test account · open Pawly on your phone', toastUndo: false }),
+      previewOpen: !!st.previewOpen && inEditor,
+      historyOpen: !!st.historyOpen && inEditor,
+      closeHistory: () => this.setState({ historyOpen: false }),
+      versions: versions.map((x) => ({
+        v: 'v' + x.n, what: x.what, who: x.who, title: x.title, aud: x.aud,
+        isCurrent: !!x.cur, canRestore: !x.cur,
+        tagBg: x.cur ? '#10261F' : '#EEF1EA', tagFg: x.cur ? '#FFFFFF' : '#10261F',
+        restore: () => this.setState({ confirmFor: 'restore', restoreV: x.n, reason: '' })
+      })),
+      // confirm
+      confirmOpen: !!confirmFor && inEditor,
+      confirmTitle, confirmLines, confirmCta,
+      cIcBg: confirmFor === 'restore' ? '#FBE7BC' : '#F8E1D8',
+      cIcFg: confirmFor === 'restore' ? '#5C4204' : '#B23D1B',
+      notePh: confirmFor === 'restore' ? 'Why this version' : 'Who approved it, ticket or brief',
+      reasons: reasonList.map((r) => ({
+        label: r, on: r === reason,
+        bg: r === reason ? '#10261F' : '#FFFFFF',
+        fg: r === reason ? '#FFFFFF' : '#10261F',
+        ring: r === reason ? '#10261F' : '#DCE3D7',
+        pick: () => this.setState({ reason: r })
+      })),
+      noReason: !reason,
+      confirmBg: reason ? (confirmFor === 'restore' ? '#10261F' : '#C2441F') : '#E3E8DF',
+      confirmFg: reason ? '#FFFFFF' : '#74827B',
+      cancelConfirm: () => this.setState({ confirmFor: null }),
+      doConfirm: () => {
+        if (!reason) return;
+        if (confirmFor === 'publish') {
+          const pub = goNow ? { status: 'Live', golive: 'Since today 17:45' } : { status: 'Scheduled', golive: 'Tue 1 Dec 08:00' };
+          this.setState({ confirmFor: null, [blank ? 'publishedNew' : 'published']: pub, dirty: false, savedAt: '17:45', prev: { pubKey: blank ? 'publishedNew' : 'published' }, toastUndo: true,
+            toast: (goNow ? 'Live for ' : 'Scheduled for ') + fmt(aud.n) + ' ' + (everyone ? 'pet parents' : aud.label.toLowerCase()) + ' · logged as ' + reason.toLowerCase() });
+        } else {
+          const nextV = draftV + 1;
+          this.setState({ confirmFor: null, historyOpen: false, f: { ...V[restoreV] }, formKey: 'r' + restoreV + '-' + nextV, draftV: nextV, restoredFrom: restoreV, dirty: false, savedAt: null,
+            prev: { f, draftV, restoredFrom, formKey: st.formKey || 'v4' }, toastUndo: true,
+            toast: 'v' + restoreV + ' restored as draft v' + nextV + ' · v' + draftV + ' kept in history' });
+        }
+      },
+      toast: st.toast || '',
+      toastUndo: !!st.toastUndo,
+      undo: () => {
+        const p = st.prev || {};
+        if (p.pubKey) this.setState({ [p.pubKey]: null, toast: '', toastUndo: false });
+        else if (p.f) this.setState({ f: p.f, draftV: p.draftV, restoredFrom: p.restoredFrom, formKey: p.formKey + '-u', toast: '', toastUndo: false });
+        else this.setState({ toast: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

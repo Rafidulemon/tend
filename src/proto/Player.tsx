@@ -5,8 +5,8 @@ import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { Logo } from '@/components/Logo';
 import { PhoneFrame } from '@/components/PhoneFrame';
-import { DEFAULT_DEVICE, DEVICES, DEVICE_ORDER, VARIANTS, VARIANT_LABEL, deviceVars, frameSize, type DeviceId, type Variant } from './devices';
-import { APPS, FLOWS, ORDER, SCREENS, TOUR, bySlug, flowOf, toSlug } from './registry';
+import { DEVICES, VARIANTS, VARIANT_LABEL, defaultFor, deviceVars, devicesFor, frameSize, type DeviceId, type DeviceKind, type Variant } from './devices';
+import { APPS, FLOWS, ORDER, SCREENS, TOUR, addressOf, bySlug, flowOf, isDesktopScreen, toSlug } from './registry';
 import { STATE_NOTES } from './states';
 import { ScreenView } from './ScreenView';
 import { InspectPanel, useInspector } from './Inspector';
@@ -21,25 +21,25 @@ const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
   </svg>
 );
 
-const DEVICE_KEY = 'pawly.prototype.device';
-const isDevice = (v: string | null): v is DeviceId => !!v && v in DEVICES;
+const DEVICE_KEY: Record<DeviceKind, string> = { phone: 'pawly.prototype.device', desktop: 'pawly.prototype.desktop' };
+const isDevice = (v: string | null, kind: DeviceKind): v is DeviceId => !!v && v in DEVICES && DEVICES[v as DeviceId].kind === kind;
 const isVariant = (v: string | null): v is Variant => !!v && (VARIANTS as string[]).includes(v);
 
-function readDevice(q: URLSearchParams): DeviceId {
+function readDevice(q: URLSearchParams, kind: DeviceKind): DeviceId {
   const fromUrl = q.get('device');
-  if (isDevice(fromUrl)) return fromUrl;
+  if (isDevice(fromUrl, kind)) return fromUrl;
   try {
-    const saved = window.localStorage.getItem(DEVICE_KEY);
-    if (isDevice(saved)) return saved;
+    const saved = window.localStorage.getItem(DEVICE_KEY[kind]);
+    if (isDevice(saved, kind)) return saved;
   } catch {
     /* storage blocked: use the default */
   }
-  return DEFAULT_DEVICE;
+  return defaultFor(kind);
 }
 
 function saveDevice(id: DeviceId) {
   try {
-    window.localStorage.setItem(DEVICE_KEY, id);
+    window.localStorage.setItem(DEVICE_KEY[DEVICES[id].kind], id);
   } catch {
     /* storage blocked: the choice lasts for this page only */
   }
@@ -63,25 +63,35 @@ export function Player() {
   // Safe to read on the first client render: until the viewport is measured the
   // player renders the same empty stage on the server and the client.
   const [startFlags] = useState(() => {
-    if (typeof window === 'undefined') return { tour: false, present: false, device: DEFAULT_DEVICE, variant: 'default' as Variant };
+    if (typeof window === 'undefined')
+      return { tour: false, present: false, phone: defaultFor('phone'), desktop: defaultFor('desktop'), variant: 'default' as Variant };
     const q = new URLSearchParams(window.location.search);
     const v = q.get('state');
-    return { tour: q.has('tour'), present: q.has('present'), device: readDevice(q), variant: isVariant(v) ? v : ('default' as Variant) };
+    return {
+      tour: q.has('tour'),
+      present: q.has('present'),
+      phone: readDevice(q, 'phone'),
+      desktop: readDevice(q, 'desktop'),
+      variant: isVariant(v) ? v : ('default' as Variant),
+    };
   });
-  const [device, setDevice] = useState<DeviceId>(startFlags.device);
+  // Phone apps and desktop web panels each remember their own device size.
+  const [devices, setDevices] = useState<Record<DeviceKind, DeviceId>>({ phone: startFlags.phone, desktop: startFlags.desktop });
+  const kind: DeviceKind = isDesktopScreen(name) ? 'desktop' : 'phone';
+  const device = devices[kind];
+  const deviceOrder = devicesFor(kind);
   const [variant, setVariant] = useState<Variant>(startFlags.variant);
   const dev = DEVICES[device];
   const frame = frameSize(dev);
   const notes = STATE_NOTES[name] ?? {};
   const pickDevice = useCallback((id: DeviceId) => {
-    setDevice(id);
+    setDevices((d) => ({ ...d, [DEVICES[id].kind]: id }));
     saveDevice(id);
   }, []);
   const cycleDevice = useCallback(() => {
-    const nextId = DEVICE_ORDER[(DEVICE_ORDER.indexOf(device) + 1) % DEVICE_ORDER.length];
-    setDevice(nextId);
-    saveDevice(nextId);
-  }, [device]);
+    const nextId = deviceOrder[(deviceOrder.indexOf(device) + 1) % deviceOrder.length];
+    pickDevice(nextId);
+  }, [device, deviceOrder, pickDevice]);
   const cycleVariant = useCallback(() => setVariant((cur) => VARIANTS[(VARIANTS.indexOf(cur) + 1) % VARIANTS.length]), []);
   const [presenting, setPresenting] = useState(startFlags.present);
   const [hotspots, setHotspots] = useState(false);
@@ -425,7 +435,7 @@ export function Player() {
 
         <div className={s.device} style={{ width: frame.w * view.scale, height: frame.h * view.scale, visibility: view.ready ? 'visible' : 'hidden' }}>
           <div style={{ width: frame.w, height: frame.h, transform: `scale(${view.scale})`, transformOrigin: '0 0' }}>
-            <PhoneFrame bar={meta.bar} device={device}>
+            <PhoneFrame bar={meta.bar} device={device} url={addressOf(name)}>
               {screen}
             </PhoneFrame>
           </div>
@@ -452,7 +462,7 @@ export function Player() {
         {!presenting && (
           <div className={s.viewBar}>
             <div className={s.seg} role="group" aria-label="Device size">
-              {DEVICE_ORDER.map((id) => (
+              {deviceOrder.map((id) => (
                 <button
                   key={id}
                   type="button"

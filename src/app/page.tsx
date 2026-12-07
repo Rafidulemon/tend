@@ -3,7 +3,7 @@ import { Logo } from '@/components/Logo';
 import { FramedScreen, ScreenThumb } from '@/components/ScreenThumb';
 import { ScaleToFit } from '@/components/ScaleToFit';
 import { ScreenView } from '@/proto/ScreenView';
-import { APPS, FLOWS, ORDER, SCREENS, TOUR, toSlug } from '@/proto/registry';
+import { APPS, FLOWS, ORDER, SCREENS, TOUR, isDesktopScreen, toSlug } from '@/proto/registry';
 import s from './page.module.css';
 
 const FEATURES = [
@@ -93,9 +93,23 @@ const LIVE: { title: string; ticket: string; body: string; href: string; label: 
     label: 'Open the seller prototype',
   },
   {
+    title: 'Pawly Admin Panel',
+    ticket: 'KAN-99',
+    body: 'The desktop web panel for Pawly’s team: dashboard, approval queues, orders, payouts, content and support. Every table searches, filters, sorts, pages and exports.',
+    href: '/prototype/admin-dashboard',
+    label: 'Open the admin panel',
+  },
+  {
+    title: 'Pawly Vet web panel',
+    ticket: 'KAN-99',
+    body: 'The consulting-room desk for vets and clinics on a laptop: today’s overview, weekly hours, patients, live consults and the public profile.',
+    href: '/prototype/vet-web-overview',
+    label: 'Open the vet web panel',
+  },
+  {
     title: 'Screen states',
-    ticket: 'KAN-96 · KAN-97 · KAN-98',
-    body: 'Every screen of all three apps in all four states side by side, on iPhone SE, iPhone 15 and a large Android phone.',
+    ticket: 'KAN-96 – KAN-99',
+    body: 'Every screen of the three apps and two web panels in all four states side by side, on phones and on laptop and tablet browsers.',
     href: '/screens',
     label: 'See all states',
   },
@@ -274,7 +288,7 @@ export default function Home() {
         <div className={s.sectionHead}>
           <p className={s.eyebrowDark}>All screens</p>
           <h2 className={s.sectionTitle}>
-            Three apps, {FLOWS.length} flows, {ORDER.length} screens
+            Three apps, two web panels, {FLOWS.length} flows, {ORDER.length} screens
           </h2>
         </div>
         {FLOWS.map((f, i) => (
@@ -296,7 +310,7 @@ export default function Home() {
             <div className={s.thumbRow}>
               {f.screens.map((n) => (
                 <div key={n} className={s.thumbCard}>
-                  <ScreenThumb name={n} zoom={0.36} />
+                  {isDesktopScreen(n) ? <ScreenThumb name={n} zoom={0.21} desktop /> : <ScreenThumb name={n} zoom={0.36} />}
                   <p className={s.thumbLabel}>
                     <span>{String(ORDER.indexOf(n) + 1).padStart(2, '0')}</span> {SCREENS[n].title}
                   </p>

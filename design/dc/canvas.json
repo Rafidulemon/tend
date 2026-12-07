@@ -755,6 +755,266 @@
       "title": "82 Seller · account",
       "is_interactive": true,
       "radius": 44
+    },
+    "AdminSignIn.dc.html": {
+      "x": 0,
+      "y": 21448,
+      "w": 1440,
+      "h": 900,
+      "title": "83 Admin · sign in",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminDashboard.dc.html": {
+      "x": 1520,
+      "y": 21448,
+      "w": 1440,
+      "h": 900,
+      "title": "84 Admin · dashboard",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminAudit.dc.html": {
+      "x": 3040,
+      "y": 21448,
+      "w": 1440,
+      "h": 900,
+      "title": "85 Admin · audit log",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminSettings.dc.html": {
+      "x": 4560,
+      "y": 21448,
+      "w": 1440,
+      "h": 900,
+      "title": "86 Admin · roles and settings",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminUsers.dc.html": {
+      "x": 0,
+      "y": 22768,
+      "w": 1440,
+      "h": 900,
+      "title": "87 Admin · pet parents",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminClinics.dc.html": {
+      "x": 1520,
+      "y": 22768,
+      "w": 1440,
+      "h": 900,
+      "title": "88 Admin · clinics",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminVetQueue.dc.html": {
+      "x": 3040,
+      "y": 22768,
+      "w": 1440,
+      "h": 900,
+      "title": "89 Admin · vet verification",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminVetReview.dc.html": {
+      "x": 4560,
+      "y": 22768,
+      "w": 1440,
+      "h": 900,
+      "title": "90 Admin · vet application",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminSellerQueue.dc.html": {
+      "x": 6080,
+      "y": 22768,
+      "w": 1440,
+      "h": 900,
+      "title": "91 Admin · seller approval",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminSellerReview.dc.html": {
+      "x": 7600,
+      "y": 22768,
+      "w": 1440,
+      "h": 900,
+      "title": "92 Admin · seller application",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminCatalogue.dc.html": {
+      "x": 0,
+      "y": 24088,
+      "w": 1440,
+      "h": 900,
+      "title": "93 Admin · catalogue",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminOrders.dc.html": {
+      "x": 1520,
+      "y": 24088,
+      "w": 1440,
+      "h": 900,
+      "title": "94 Admin · orders",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminOrder.dc.html": {
+      "x": 3040,
+      "y": 24088,
+      "w": 1440,
+      "h": 900,
+      "title": "95 Admin · order and refund",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminBookings.dc.html": {
+      "x": 4560,
+      "y": 24088,
+      "w": 1440,
+      "h": 900,
+      "title": "96 Admin · bookings and consults",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminPayments.dc.html": {
+      "x": 0,
+      "y": 25408,
+      "w": 1440,
+      "h": 900,
+      "title": "97 Admin · payments",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminPayouts.dc.html": {
+      "x": 1520,
+      "y": 25408,
+      "w": 1440,
+      "h": 900,
+      "title": "98 Admin · payouts and commissions",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminPlans.dc.html": {
+      "x": 3040,
+      "y": 25408,
+      "w": 1440,
+      "h": 900,
+      "title": "99 Admin · plans and promo codes",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminContent.dc.html": {
+      "x": 0,
+      "y": 26728,
+      "w": 1440,
+      "h": 900,
+      "title": "100 Admin · content",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminCampaigns.dc.html": {
+      "x": 1520,
+      "y": 26728,
+      "w": 1440,
+      "h": 900,
+      "title": "101 Admin · notifications and campaigns",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminSupport.dc.html": {
+      "x": 3040,
+      "y": 26728,
+      "w": 1440,
+      "h": 900,
+      "title": "102 Admin · support and moderation",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "AdminReports.dc.html": {
+      "x": 4560,
+      "y": 26728,
+      "w": 1440,
+      "h": 900,
+      "title": "103 Admin · reports, audit and settings",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "VetWebOverview.dc.html": {
+      "x": 0,
+      "y": 28048,
+      "w": 1440,
+      "h": 900,
+      "title": "104 Vet web · overview",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "VetWebHours.dc.html": {
+      "x": 1520,
+      "y": 28048,
+      "w": 1440,
+      "h": 900,
+      "title": "105 Vet web · weekly hours",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "VetWebPatients.dc.html": {
+      "x": 3040,
+      "y": 28048,
+      "w": 1440,
+      "h": 900,
+      "title": "106 Vet web · patients",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "VetWebConsult.dc.html": {
+      "x": 4560,
+      "y": 28048,
+      "w": 1440,
+      "h": 900,
+      "title": "107 Vet web · live consult",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
+    },
+    "VetWebProfile.dc.html": {
+      "x": 6080,
+      "y": 28048,
+      "w": 1440,
+      "h": 900,
+      "title": "108 Vet web · profile",
+      "is_interactive": true,
+      "expand": "fill",
+      "radius": 14
     }
   },
   "order": [
@@ -840,7 +1100,33 @@
     "SellerPromotions.dc.html",
     "SellerReviews.dc.html",
     "SellerNotifications.dc.html",
-    "SellerAccount.dc.html"
+    "SellerAccount.dc.html",
+    "AdminSignIn.dc.html",
+    "AdminDashboard.dc.html",
+    "AdminAudit.dc.html",
+    "AdminSettings.dc.html",
+    "AdminUsers.dc.html",
+    "AdminClinics.dc.html",
+    "AdminVetQueue.dc.html",
+    "AdminVetReview.dc.html",
+    "AdminSellerQueue.dc.html",
+    "AdminSellerReview.dc.html",
+    "AdminCatalogue.dc.html",
+    "AdminOrders.dc.html",
+    "AdminOrder.dc.html",
+    "AdminBookings.dc.html",
+    "AdminPayments.dc.html",
+    "AdminPayouts.dc.html",
+    "AdminPlans.dc.html",
+    "AdminContent.dc.html",
+    "AdminCampaigns.dc.html",
+    "AdminSupport.dc.html",
+    "AdminReports.dc.html",
+    "VetWebOverview.dc.html",
+    "VetWebHours.dc.html",
+    "VetWebPatients.dc.html",
+    "VetWebConsult.dc.html",
+    "VetWebProfile.dc.html"
   ],
   "notes": {
     "t1": {
@@ -961,6 +1247,48 @@
       "text": "Seller · growth and account",
       "kind": "title1",
       "maxW": 1800
+    },
+    "d1": {
+      "x": 0,
+      "y": 21148,
+      "text": "Admin · sign-in and dashboard",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "d2": {
+      "x": 0,
+      "y": 22468,
+      "text": "Admin · people and approvals",
+      "kind": "title1",
+      "maxW": 9040
+    },
+    "d3": {
+      "x": 0,
+      "y": 23788,
+      "text": "Admin · catalogue, orders and bookings",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "d4": {
+      "x": 0,
+      "y": 25108,
+      "text": "Admin · payments and plans",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "d5": {
+      "x": 0,
+      "y": 26428,
+      "text": "Admin · content, support and reports",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "d6": {
+      "x": 0,
+      "y": 27748,
+      "text": "Vet web panel",
+      "kind": "title1",
+      "maxW": 7520
     }
   },
   "designSystems": []

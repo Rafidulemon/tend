@@ -12,14 +12,16 @@ export type ScreenMeta = {
 };
 
 /** Which phone app a flow belongs to: the Pawly pet-parent app (KAN-96), Pawly Vet (KAN-97) or Pawly Seller (KAN-98). */
-export type App = 'parent' | 'vet' | 'seller';
+export type App = 'parent' | 'vet' | 'seller' | 'admin' | 'vetweb';
 
 export type Flow = { id: string; title: string; blurb: string; screens: string[]; app?: App };
 
-export const APPS: Record<App, { title: string; blurb: string }> = {
+export const APPS: Record<App, { title: string; blurb: string; desktop?: boolean; host?: string }> = {
   parent: { title: 'Pawly', blurb: 'The pet-parent app for iOS and Android.' },
   vet: { title: 'Pawly Vet', blurb: 'The separate app for BVC-verified vets and clinic staff.' },
   seller: { title: 'Pawly Seller', blurb: 'The app for pet shops and brands that sell through the Pawly shop.' },
+  admin: { title: 'Pawly Admin', blurb: 'The web panel for Pawly’s operations, finance and support teams. Desktop first.', desktop: true, host: 'admin.pawly.app' },
+  vetweb: { title: 'Pawly Vet web', blurb: 'The vet and clinic web panel for the desk: hours, patients, live consults and profile.', desktop: true, host: 'vet.pawly.app' },
 };
 
 export type TourStep = { screen: string; title: string; caption: string };
@@ -125,6 +127,34 @@ export const SCREEN_LIST: ScreenMeta[] = [
   S('SellerReviews', 'Seller · reviews', 'dark', 'Store ★ 4.7 across 186 reviews, ratings per product, and recent reviews to answer publicly or report.', ['Tap a product to filter', '“Reply publicly” on Nusrat’s review', 'The flag reports a review']),
   S('SellerNotifications', 'Seller · notifications', 'dark', 'New orders with the accept timer, returns, stock alerts, payouts, reviews and approvals in one inbox.', ['Open the new order PWL-20517', 'Filter to Stock', '“Mark all read”']),
   S('SellerAccount', 'Seller · account', 'dark', 'The Me tab: store card, staff and roles, payout account, promotions and reviews, order and notification settings, help and sign out.', ['Invite staff: enter a number and pick a role', 'Turn the reminder off and the times grey out', 'Sign out asks first']),
+  // Pawly Admin Panel (KAN-99) — desktop web
+  S('AdminSignIn', 'Admin · sign in', 'dark', 'Work email and password, then the 6-digit authenticator code. No remembered devices; 5 wrong codes lock sign-in.', ['Type the last 2 digits', '“Use a backup code”']),
+  S('AdminDashboard', 'Admin · dashboard', 'dark', 'KPIs for today, 7 days or the month, the queues that need people, system health and recent admin activity.', ['Switch the period', 'Open the vet queue']),
+  S('AdminAudit', 'Admin · audit log', 'dark', 'Every admin action and sign-in, append-only: search, filters, sorting, pagination and export, with before / after in a drawer.', ['Filter by person', 'Search “SEL-00186”', 'Open an entry']),
+  S('AdminSettings', 'Admin · roles and settings', 'dark', 'Team, roles and permissions, sign-in and session rules, maintenance mode, force update and support hours.', ['Change Rakib’s role', 'Remove a member — it asks first', 'Turn on maintenance mode']),
+  S('AdminUsers', 'Admin · pet parents', 'dark', 'Every pet parent in a data table: search, filters, sorting, pagination and export, with a detail drawer and a confirmed suspend.', ['Search “Nusrat”', 'Sort by joined', 'Suspend an account — it asks first']),
+  S('AdminClinics', 'Admin · clinics', 'dark', 'Clinics and independent vets: plan, vets and staff, bookings this month, and a confirmed suspend.', ['Filter by plan', 'Open a clinic', 'Suspend a clinic — it asks first']),
+  S('AdminVetQueue', 'Admin · vet verification', 'dark', 'The vet verification queue and all vets: oldest first, with waiting time, automatic checks and a duplicate BVC flag.', ['Open Dr. Nasrin Sultana’s application', 'Check Dr. Rezaul’s duplicate', 'All vets']),
+  S('AdminVetReview', 'Admin · vet application', 'dark', 'One application with the document viewer, the BVC register check and approve, request changes or reject — each confirmed.', ['View all five documents', 'Compare selfie with NID', 'Record the BVC check', '“Approve”']),
+  S('AdminSellerQueue', 'Admin · seller approval', 'dark', 'The seller approval queue and all sellers, with KYC checks and waiting time.', ['Open Happy Tails Pet Pharmacy', 'All sellers › Paws & Claws']),
+  S('AdminSellerReview', 'Admin · seller application', 'dark', 'One seller application: licence, NID and payout-name checks, commission and approve, request changes or reject.', ['Check the payout name', 'Tick the manual checks', '“Approve”']),
+  S('AdminCatalogue', 'Admin · catalogue', 'dark', 'Listings waiting for review with policy checks, every product in a data table, the category tree and the shared allergen list.', ['Request changes on the first aid kit', 'Open Categories']),
+  S('AdminOrders', 'Admin · orders', 'dark', 'Every order by backend state: search, filters, saved views, sorting, pagination, export and a quick-view drawer with a confirmed cancel.', ['Filter to Returned', 'Open PWL-20437']),
+  S('AdminOrder', 'Admin · order and refund', 'dark', 'PWL-20437: return photos, timeline, payment and ledger, and a full or partial refund confirmed with the amount; manual refunds or ones over ৳5,000 go to a second approver.', ['“Refund…”', 'Pick partial']),
+  S('AdminBookings', 'Admin · bookings and consults', 'dark', 'Clinic visits, chat consults and reviews: no-shows, refunds and flags, logged transcript access and review moderation.', ['Filter to no-shows', 'Hide a flagged review']),
+  S('AdminPayments', 'Admin · payments', 'dark', 'Payments by provider (bKash, Nagad, SSLCommerz, COD), callback health, a searchable payments table and daily reconciliation. No status changes without a verified callback.', ['Query bKash for the missing callback', 'Search a TrxID']),
+  S('AdminPayouts', 'Admin · payouts and commissions', 'dark', 'Payout runs for vets (Sundays) and sellers (Tuesdays) with a second approver, failed and held payouts, and commission rates that are never retroactive.', ['Approve Sunday’s vet run', 'Open commission rates']),
+  S('AdminPlans', 'Admin · plans and promo codes', 'dark', 'Plans and subscribers (Free, Pet Plus, vet and clinic plans), promo codes and the referral programme.', ['Create a promo code', 'Deactivate a code (it asks first)', 'Pause referrals']),
+  S('AdminContent', 'Admin · content', 'dark', 'The content list (pages, app banners, help, legal) and the home banner editor with live phone preview, version history and a confirmed publish.', ['Open “Winter care for cats”', '“Preview”', 'Restore v3 — it asks first']),
+  S('AdminCampaigns', 'Admin · notifications and campaigns', 'dark', 'Push, SMS and email campaigns to segments: table with results, and a builder with character count, quiet hours, SMS cost and test send; sending asks first.', ['“Draft an SMS reminder”', 'Schedule for 394 people — it asks first']),
+  S('AdminSupport', 'Admin · support and moderation', 'dark', 'Tickets with SLA timers, a conversation panel with macros and internal notes, and the moderation queue with a confirmed Remove.', ['Open Nusrat’s refund ticket', 'Use a macro', 'Remove a review — it asks first']),
+  S('AdminReports', 'Admin · reports and exports', 'dark', 'Reports and exports: sales, payouts, consults, signups and refunds with range, filters and chart, scheduled exports, and a logged export history.', ['Switch to Refunds', 'Export a report', 'Delete a schedule — it asks first']),
+  // Pawly Vet web panel (KAN-99, KAN-188) — desktop web
+  S('VetWebOverview', 'Vet web · overview', 'dark', 'Dr. Farhana’s desk on Sat 28 Nov: today’s schedule, the 18:40 chat with Mishti, booking requests with reply timers, patients due, earnings and rating.', ['Open the 18:40 consult', 'Decline a request — it asks why first', 'Accept, then Undo']),
+  S('VetWebHours', 'Vet web · weekly hours', 'dark', 'A week grid of chamber and chat blocks with booked slots, a block editor, leave that asks to move or refund bookings, and the Cal.com link.', ['Set the chat start to 11:30 to see the overlap check', 'Add leave on Mon 30 Nov', 'Look at next week']),
+  S('VetWebPatients', 'Vet web · patients', 'dark', 'Patients in a data table (search, filters, sort, pagination, export) with the record beside it, allergy first.', ['Sort by Next due', 'Open Mishti’s Logs tab', 'Search a microchip number']),
+  S('VetWebConsult', 'Vet web · live consult', 'dark', 'The live chat in the middle, the full record with the allergy pinned on the left, and the prescription builder on the right.', ['Switch the gel to Poultry', 'Send the prescription', 'End the consult — it asks for an outcome']),
+  S('VetWebProfile', 'Vet web · profile', 'dark', 'The profile editor with a live public preview: fees, chamber pin, speciality, about and Cal.com.', ['Type a fee of 12000', 'Drag the chamber pin', 'Edit About and watch the preview']),
 ];
 
 export const SCREENS: Record<string, ScreenMeta> = Object.fromEntries(SCREEN_LIST.map((m) => [m.name, m]));
@@ -148,10 +178,21 @@ export const FLOWS: Flow[] = [
   { id: 'seller-orders', app: 'seller', title: 'Seller · orders', blurb: 'Orders through the backend states, the order detail, delivery pickup and labels, and returns.', screens: ['SellerOrders', 'SellerOrder', 'SellerShip', 'SellerReturn'] },
   { id: 'seller-money', app: 'seller', title: 'Seller · payouts and reports', blurb: 'Balance and payouts, the commission statement and sales reports.', screens: ['SellerPayouts', 'SellerStatement', 'SellerReports'] },
   { id: 'seller-grow', app: 'seller', title: 'Seller · growth and account', blurb: 'Promotions, reviews, notifications, and the account with staff and support.', screens: ['SellerPromotions', 'SellerReviews', 'SellerNotifications', 'SellerAccount'] },
+  { id: 'admin-access', app: 'admin', title: 'Admin · sign-in and dashboard', blurb: 'Sign in with 2FA, the KPI dashboard, the audit log, and roles and settings.', screens: ['AdminSignIn', 'AdminDashboard', 'AdminAudit', 'AdminSettings'] },
+  { id: 'admin-people', app: 'admin', title: 'Admin · people and approvals', blurb: 'Pet parents and clinics, the vet verification and seller approval queues, and their document viewers.', screens: ['AdminUsers', 'AdminClinics', 'AdminVetQueue', 'AdminVetReview', 'AdminSellerQueue', 'AdminSellerReview'] },
+  { id: 'admin-commerce', app: 'admin', title: 'Admin · catalogue, orders and bookings', blurb: 'The product catalogue, orders with refunds, and bookings, consults and reviews.', screens: ['AdminCatalogue', 'AdminOrders', 'AdminOrder', 'AdminBookings'] },
+  { id: 'admin-money', app: 'admin', title: 'Admin · payments and plans', blurb: 'Payments and reconciliation, payout runs and commissions, plans, promo codes and referrals.', screens: ['AdminPayments', 'AdminPayouts', 'AdminPlans'] },
+  { id: 'admin-content', app: 'admin', title: 'Admin · content, support and reports', blurb: 'Website and app content, campaigns, support and moderation, and reports.', screens: ['AdminContent', 'AdminCampaigns', 'AdminSupport', 'AdminReports'] },
+  { id: 'vetweb', app: 'vetweb', title: 'Vet web panel', blurb: 'The vet and clinic web panel: overview, weekly hours, patients, live consults and profile.', screens: ['VetWebOverview', 'VetWebHours', 'VetWebPatients', 'VetWebConsult', 'VetWebProfile'] },
 ];
 
 export const flowOf = (name: string) => FLOWS.find((f) => f.screens.includes(name));
 export const appOf = (name: string): App => flowOf(name)?.app ?? 'parent';
+/** Desktop web panels (KAN-99) render in a browser window instead of a phone. */
+export const isDesktopScreen = (name: string) => !!APPS[appOf(name)].desktop;
+export const hostOf = (name: string) => APPS[appOf(name)].host ?? 'pawly.app';
+/** The address shown in a desktop panel's browser bar, e.g. admin.pawly.app/vet-queue. */
+export const addressOf = (name: string) => `${hostOf(name)}/${toSlug(name).replace(/^(admin|vet-web)-/, '')}`;
 
 export const TOUR: TourStep[] = [
   { screen: 'Welcome', title: 'Meet Nusrat', caption: 'Nusrat lives in Dhanmondi with Mishti the cat, Lalu the beagle and Tia the budgie. Pawly opens with one welcome screen.' },

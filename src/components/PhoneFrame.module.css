@@ -153,3 +153,48 @@
   border-radius: 3px;
   background: #1b221f;
 }
+
+/* Desktop browser window (Admin Panel, vet web panel) */
+.browser {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid #2c3430;
+  background: #0f1412;
+  overflow: hidden;
+  box-shadow:
+    0 40px 80px -24px rgba(0, 0, 0, 0.55),
+    0 18px 36px -18px rgba(0, 0, 0, 0.45);
+}
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #1b221f;
+  border-bottom: 1px solid #2c3430;
+}
+.lights {
+  display: flex;
+  gap: 8px;
+}
+.lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b4743;
+}
+.address {
+  flex: 0 1 520px;
+  height: 26px;
+  margin: 0 auto;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: #0f1412;
+  color: #9fb3a9;
+  font: 500 12.5px var(--font-mono), monospace;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

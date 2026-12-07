@@ -18,6 +18,12 @@ import { sellerApp_productsStates } from './states/sellerapp-products';
 import { sellerApp_ordersStates } from './states/sellerapp-orders';
 import { sellerApp_moneyStates } from './states/sellerapp-money';
 import { sellerApp_growStates } from './states/sellerapp-grow';
+import { admin_accessStates } from './states/admin-access';
+import { admin_peopleStates } from './states/admin-people';
+import { admin_commerceStates } from './states/admin-commerce';
+import { admin_moneyStates } from './states/admin-money';
+import { admin_contentStates } from './states/admin-content';
+import { admin_vetwebStates } from './states/admin-vetweb';
 
 export type StateNotes = Partial<Record<Exclude<Variant, 'default'>, string>>;
 
@@ -37,4 +43,10 @@ export const STATE_NOTES: Record<string, StateNotes> = {
   ...sellerApp_ordersStates,
   ...sellerApp_moneyStates,
   ...sellerApp_growStates,
+  ...admin_accessStates,
+  ...admin_peopleStates,
+  ...admin_commerceStates,
+  ...admin_moneyStates,
+  ...admin_contentStates,
+  ...admin_vetwebStates,
 };

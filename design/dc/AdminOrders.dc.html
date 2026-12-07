@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Admin — Orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,select,textarea{font:inherit;color:inherit}
+.nv{height:36px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#C9D6CF}
+.nv:hover{background:#1D3B30;color:#FFFFFF}
+.nv.on{background:#F3B33D;color:#10261F;font-weight:600}
+.nh{margin:16px 10px 6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7F968B}
+.tr{display:grid;grid-template-columns:44px minmax(150px,1fr) minmax(150px,1fr) minmax(160px,1.1fr) minmax(200px,1.5fr) 104px 132px 170px 48px;border-bottom:1px solid #EEF1EA}
+.tr>span{min-height:58px;padding:0 12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th>span{min-height:40px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#4F5E57;background:#F7F9F5}
+.tr.rw:hover>span{background:#FAFBF8}
+.tr.sel>span{background:#FBF3E2}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.pg{min-width:32px;height:32px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.mi{min-height:34px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;white-space:nowrap}
+.mi:hover{background:#F4F6F1}
+.chip{height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lb{margin:20px 0 8px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Sidebar: role-based navigation (Sharmin Akter · Operations) -->
+  <nav aria-label="Admin" data-scroll style="flex:none;width:232px;height:100%;box-sizing:border-box;overflow-y:auto;background:#10261F;padding:18px 12px 14px;display:flex;flex-direction:column">
+    <a href="AdminDashboard.dc.html" style="display:flex;align-items:center;gap:10px;padding:2px 8px 10px;color:#FFFFFF">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:30px;height:30px;border-radius:9px;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em">Pawly</span>
+      <span style="padding:2px 8px;border-radius:8px;background:#F3B33D;color:#10261F;font-size:11px;font-weight:700">Admin</span>
+    </a>
+    <p class="nh">Overview</p>
+    <a class="nv" href="AdminDashboard.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg>Dashboard</a>
+    <p class="nh">People</p>
+    <a class="nv" href="AdminUsers.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 7.8M18 14.7c2 .6 3.2 2.3 3.6 5.3"></path></svg>Pet parents</a>
+    <a class="nv" href="AdminVetQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-1"></path><circle cx="20" cy="12" r="2"></circle></svg><span style="flex:1">Vets</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">4</span></a>
+    <a class="nv" href="AdminClinics.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg>Clinics</a>
+    <a class="nv" href="AdminSellerQueue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5z"></path><path d="M8 9V7a4 4 0 0 1 8 0v2"></path></svg><span style="flex:1">Sellers</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">2</span></a>
+    <p class="nh">Commerce</p>
+    <a class="nv" href="AdminCatalogue.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>Catalogue</a>
+    <a class="nv on" href="AdminOrders.dc.html" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg>Orders</a>
+    <a class="nv" href="AdminBookings.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Bookings &amp; consults</a>
+    <p class="nh">Money</p>
+    <a class="nv" href="AdminPayments.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h3"></path></svg>Payments</a>
+    <a class="nv" href="AdminPayouts.dc.html" title="Finance role: you can view, not approve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19z"></path><path d="M4 7.5 15.5 4v3.5M16.5 14h.01"></path></svg><span style="flex:1">Payouts</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="View only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <a class="nv" href="AdminPlans.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"></path><path d="M14 8.5v10" stroke-dasharray="2 2.5"></path></svg>Plans &amp; promos</a>
+    <p class="nh">Engage</p>
+    <a class="nv" href="AdminContent.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Content</a>
+    <a class="nv" href="AdminCampaigns.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg>Campaigns</a>
+    <p class="nh">Operate</p>
+    <a class="nv" href="AdminSupport.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg><span style="flex:1">Support</span><span class="m" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#3B5A4E;color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">7</span></a>
+    <a class="nv" href="AdminReports.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</a>
+    <a class="nv" href="AdminAudit.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Audit log</a>
+    <a class="nv" href="AdminSettings.dc.html" title="Super admin only"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex:1">Settings</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7F968B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Super admin only"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></a>
+    <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid #2E4A3F;display:flex;align-items:center;gap:10px">
+      <span class="d" style="width:34px;height:34px;flex:none;border-radius:50%;background:#C3B4F4;color:#2B2550;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">SA</span>
+      <span style="min-width:0;flex:1"><span style="display:block;font-size:13px;font-weight:600;color:#FFFFFF">Sharmin Akter</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Operations · 2FA on</span></span>
+      <a href="AdminSignIn.dc.html" aria-label="Sign out" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+    <header style="flex:none;height:60px;box-sizing:border-box;padding:0 28px;background:#FFFFFF;border-bottom:1px solid #E3E8DF;display:flex;align-items:center;gap:16px">
+      <p class="m" style="margin:0;font-size:12px;color:#4F5E57;white-space:nowrap">Commerce <span style="color:#A3B0A9">/</span> <span style="color:#10261F">Orders</span></p>
+      <label style="flex:1;max-width:460px;margin-left:auto;height:38px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" aria-label="Search everything" placeholder="Search people, orders, bookings or IDs" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+        <span class="m" style="font-size:11px;color:#4F5E57;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #DCE3D7">Ctrl K</span>
+      </label>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#1D3B30;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Live</span>
+      <a href="AdminSupport.dc.html" aria-label="Notifications, 3 new" style="position:relative;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F4F6F1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px #F4F6F1"></span></a>
+    </header>
+
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:24px 28px 36px">
+
+      <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Orders</h1>
+          <p style="margin:6px 0 0;font-size:13.5px;color:#4F5E57">{{ subtitle }}</p>
+        </div>
+        <button class="fb" onClick="{{ toggleExport }}" aria-expanded="{{ exportOpen }}" disabled="{{ busy }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Export</button>
+        <a href="AdminAudit.dc.html" class="fb">Audit trail</a>
+      </div>
+
+      <sc-if value="{{ exportOpen }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Export orders" style="margin-top:10px;margin-left:auto;width:340px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF">
+          <p style="margin:0;font-size:14px;font-weight:600">Export {{ exportCount }}</p>
+          <p style="margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">The current state, filters and sort are applied. Customer phone numbers and addresses are masked unless your role allows them. The export is logged.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onClick="{{ doExport }}" style="height:36px;padding:0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600">Download CSV</button>
+            <button onClick="{{ doExport }}" class="fb">Excel (.xlsx)</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Needs a decision: the return on PWL-20437 -->
+      <sc-if value="{{ showReturnNote }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:16px;padding:12px 12px 12px 14px;border-radius:14px;background:#FBE7BC;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span style="width:34px;height:34px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></span>
+          <span style="flex:1;min-width:260px;font-size:13.5px;line-height:1.45"><b style="font-weight:600">Return requested on <span class="m" style="font-weight:500">PWL-20437</span>.</b> Faisal Ahmed’s Salmon &amp; Pea 800 g arrived with the bag split. Paws &amp; Claws can reply until Mon 30 Nov, 09:40, or you can decide the refund now.</span>
+          <a href="AdminOrder.dc.html" style="height:36px;padding:0 12px 0 14px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap">Open PWL-20437<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+        </div>
+      </sc-if>
+
+      <!-- Saved views -->
+      <div role="tablist" aria-label="Saved views" style="margin-top:18px;display:flex;gap:4px;border-bottom:1px solid #E3E8DF;overflow-x:auto" data-scroll>
+        <sc-for list="{{ views }}" as="vw" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{ vw.on }}" onClick="{{ vw.pick }}" style="height:38px;padding:0 12px;font-size:13.5px;font-weight:{{ vw.weight }};color:{{ vw.fg }};box-shadow:{{ vw.line }};white-space:nowrap">{{ vw.label }} <span class="m" style="font-size:11.5px;color:#4F5E57">{{ vw.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <!-- Backend order states: the main filter -->
+      <div role="group" aria-label="Filter by order state" style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+        <sc-for list="{{ states }}" as="sx" hint-placeholder-count="8">
+          <button aria-pressed="{{ sx.on }}" onClick="{{ sx.pick }}" disabled="{{ busy }}" style="height:34px;padding:0 12px;border-radius:17px;background:{{ sx.bg }};color:{{ sx.fg }};box-shadow:{{ sx.ring }};font-size:13px;font-weight:{{ sx.fw }};display:inline-flex;align-items:center;gap:7px;white-space:nowrap"><sc-if value="{{ sx.hasDot }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:{{ sx.dot }};box-shadow:{{ sx.dotRing }}"></span></sc-if>{{ sx.label }}<span class="m" style="font-size:11.5px;color:{{ sx.nFg }}">{{ sx.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <!-- Filter bar -->
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <label class="fb" style="flex:1;min-width:240px;max-width:360px;cursor:text">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+          <input type="search" aria-label="Search orders" placeholder="Order ID, customer or seller" value="{{ query }}" onInput="{{ onQuery }}" disabled="{{ busy }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px">
+        </label>
+        <sc-for list="{{ filters }}" as="ft" hint-placeholder-count="3">
+          <span style="position:relative;display:inline-flex">
+            <button class="fb" onClick="{{ ft.toggle }}" aria-haspopup="menu" aria-expanded="{{ ft.open }}" aria-label="{{ ft.aria }}" disabled="{{ busy }}"><span style="color:#4F5E57">{{ ft.label }}:</span> {{ ft.value }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <sc-if value="{{ ft.open }}" hint-placeholder-val="{{ false }}">
+              <span role="menu" aria-label="{{ ft.label }}" style="position:absolute;top:42px;left:0;z-index:20;min-width:210px;padding:6px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;box-shadow:0 12px 32px rgba(16,38,31,.16),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ ft.opts }}" as="op" hint-placeholder-count="4">
+                  <button class="mi" role="menuitemradio" aria-checked="{{ op.on }}" onClick="{{ op.pick }}" style="font-weight:{{ op.fw }}"><span aria-hidden="true" style="width:16px;flex:none;display:flex"><sc-if value="{{ op.on }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></span>{{ op.label }}</button>
+                </sc-for>
+              </span>
+            </sc-if>
+          </span>
+        </sc-for>
+        <sc-if value="{{ filtered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAll }}" style="height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#2F5A47;text-decoration:underline;text-underline-offset:3px">Clear filters</button></sc-if>
+      </div>
+
+      <!-- Bulk actions -->
+      <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:12px;height:44px;box-sizing:border-box;padding:0 8px 0 14px;border-radius:12px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;gap:10px;font-size:13.5px">
+          <span style="font-weight:600">{{ selLabel }}</span>
+          <span style="flex:1"></span>
+          <button onClick="{{ doExport }}" style="height:32px;padding:0 12px;border-radius:8px;background:#1D3B30;color:#FFFFFF;font-size:13px">Export selected</button>
+          <button onClick="{{ clearSel }}" aria-label="Clear selection" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+        <div class="pw-banner" role="alert" style="margin-top:12px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>Couldn’t refresh orders.</b> The orders service didn’t answer in time (request ADM-9C41). Showing what loaded at 17:38; your filters are kept.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <!-- Data table: an ARIA grid of divs (template loops can't sit inside <table> sections) -->
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF;overflow:hidden">
+        <div data-scroll style="overflow-x:auto">
+          <div role="table" aria-label="Orders" aria-busy="{{ isLoading }}" aria-rowcount="{{ ariaRows }}" style="min-width:1120px;font-size:13.5px;opacity:{{ tableOpacity }}">
+            <div role="row" class="tr th">
+              <span role="columnheader"><button role="checkbox" aria-checked="{{ allChecked }}" aria-label="Select all on this page" onClick="{{ toggleAll }}" disabled="{{ noRows }}" style="width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px {{ allRing }};background:{{ allBg }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ allChecked }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></button></span>
+              <span role="columnheader" aria-sort="{{ sortPlaced }}"><button onClick="{{ sortByPlaced }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Order · placed<span class="m" aria-hidden="true" style="font-size:11px;color:{{ placedArrowColor }}">{{ placedArrow }}</span></button></span>
+              <span role="columnheader">Customer</span>
+              <span role="columnheader">Seller</span>
+              <span role="columnheader">Items</span>
+              <span role="columnheader" aria-sort="{{ sortTotal }}"><button onClick="{{ sortByTotal }}" style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Total<span class="m" aria-hidden="true" style="font-size:11px;color:{{ totalArrowColor }}">{{ totalArrow }}</span></button></span>
+              <span role="columnheader">Payment</span>
+              <span role="columnheader">State</span>
+              <span role="columnheader" aria-label="Actions"></span>
+            </div>
+            <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{ skRows }}" as="sk" hint-placeholder-count="6">
+                <div role="row" class="tr">
+                  <span role="cell"><span class="sk-w" style="width:18px;height:18px;border-radius:5px"></span></span>
+                  <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:7px"><span class="sk-w" style="width:86px;height:12px"></span><span class="sk-w" style="width:70px;height:10px"></span></span>
+                  <span role="cell"><span class="sk-w" style="width:{{ sk }};height:12px"></span></span>
+                  <span role="cell"><span class="sk-w" style="width:130px;height:12px"></span></span>
+                  <span role="cell"><span class="sk-w" style="width:170px;height:11px"></span></span>
+                  <span role="cell"><span class="sk-w" style="width:58px;height:12px"></span></span>
+                  <span role="cell"><span class="sk-w" style="width:62px;height:22px;border-radius:11px"></span></span>
+                  <span role="cell"><span class="sk-w" style="width:84px;height:22px;border-radius:11px"></span></span>
+                  <span role="cell"></span>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+              <div role="row" class="{{ r.cls }}">
+                <span role="cell"><button role="checkbox" aria-checked="{{ r.sel }}" aria-label="Select {{ r.id }}" onClick="{{ r.toggle }}" style="width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px {{ r.ring }};background:{{ r.box }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ r.sel }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if></button></span>
+                <span role="cell">
+                  <sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}"><a href="AdminOrder.dc.html" style="display:block;min-width:0"><span class="m" style="display:block;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px">{{ r.id }}</span><span style="display:block;margin-top:2px;font-size:12px;color:#4F5E57">{{ r.placed }}</span></a></sc-if>
+                  <sc-if value="{{ r.notLink }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.open }}" style="display:block;min-width:0;text-align:left"><span class="m" style="display:block;font-size:13px;font-weight:500">{{ r.id }}</span><span style="display:block;margin-top:2px;font-size:12px;color:#4F5E57">{{ r.placed }}</span></button></sc-if>
+                </span>
+                <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span style="max-width:100%;font-weight:600;overflow:hidden;text-overflow:ellipsis">{{ r.cust }}</span><span class="m" style="font-size:11px;color:#4F5E57">{{ r.cid }}</span></span>
+                <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span style="max-width:100%;overflow:hidden;text-overflow:ellipsis">{{ r.seller }}</span><span class="m" style="font-size:11px;color:#4F5E57">{{ r.sid }}</span></span>
+                <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center"><span style="max-width:100%;overflow:hidden;text-overflow:ellipsis">{{ r.items }}</span><span style="font-size:12px;color:#4F5E57">{{ r.count }}</span></span>
+                <span role="cell" class="m" style="font-size:13px;font-weight:500">{{ r.totalLabel }}</span>
+                <span role="cell"><span class="chip" style="background:#EEF1EA;color:#10261F;font-weight:500">{{ r.pay }}</span></span>
+                <span role="cell" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:4px"><span class="chip" style="background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.status }}<sc-if value="{{ r.hasStep }}" hint-placeholder-val="{{ false }}"><span class="m" style="font-size:10.5px;font-weight:500;color:#2F5A47">{{ r.step }}</span></sc-if></span><span style="max-width:100%;font-size:11.5px;font-weight:{{ r.noteFw }};color:{{ r.noteFg }};overflow:hidden;text-overflow:ellipsis">{{ r.note }}</span></span>
+                <span role="cell">
+                  <sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}"><a href="AdminOrder.dc.html" aria-label="Open {{ r.id }}" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></sc-if>
+                  <sc-if value="{{ r.notLink }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.open }}" aria-label="Quick view {{ r.id }}" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></sc-if>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+          <div class="st" style="padding:40px 24px 36px">
+            <span class="st-ic care"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg></span>
+            <h2 class="st-t" style="font-size:20px">No orders match these filters</h2>
+            <p class="st-b" style="max-width:420px">{{ emptyLine }}</p>
+            <button class="st-btn" onClick="{{ clearAll }}">Clear filters</button>
+          </div>
+        </sc-if>
+
+        <!-- Pagination -->
+        <div style="min-height:52px;box-sizing:border-box;padding:8px 14px;border-top:1px solid #EEF1EA;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:#4F5E57">
+          <span>{{ rangeLabel }}</span>
+          <label style="display:inline-flex;align-items:center;gap:6px">Rows per page
+            <button class="fb" style="height:30px;padding:0 10px" onClick="{{ cycleSize }}" aria-label="Rows per page, {{ pageSize }}" disabled="{{ busy }}">{{ pageSize }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          </label>
+          <span style="flex:1"></span>
+          <nav aria-label="Pages" style="display:flex;align-items:center;gap:4px">
+            <button class="pg" onClick="{{ prevPage }}" disabled="{{ atFirst }}" aria-label="Previous page" style="opacity:{{ prevOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+            <sc-for list="{{ pages }}" as="pgi" hint-placeholder-count="5">
+              <button class="pg m" onClick="{{ pgi.go }}" aria-current="{{ pgi.current }}" disabled="{{ pgi.gap }}" style="background:{{ pgi.bg }};color:{{ pgi.fg }}">{{ pgi.label }}</button>
+            </sc-for>
+            <button class="pg" onClick="{{ nextPage }}" disabled="{{ atLast }}" aria-label="Next page" style="opacity:{{ nextOpacity }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+          </nav>
+        </div>
+      </div>
+      <p style="margin:10px 2px 0;font-size:12px;color:#4F5E57">States are the backend ones: New → Accepted → Packed → Shipped → Delivered, or Cancelled before it ships and Returned after delivery. A return request keeps the order Delivered until the item is back.</p>
+    </div>
+  </div>
+
+  <!-- Quick view drawer (every order except PWL-20437, which has its own page) -->
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.28)" onClick="{{ closeDrawer }}"></div>
+    <aside role="dialog" aria-label="{{ dTitle }}" data-scroll style="position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;box-sizing:border-box;overflow-y:auto;background:#FFFFFF;box-shadow:-18px 0 40px rgba(16,38,31,.16);padding:22px 24px 28px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <span style="flex:1;min-width:0"><span class="m" style="display:block;font-size:20px;font-weight:500;letter-spacing:-.01em">{{ d.id }}</span><span style="display:block;margin-top:2px;font-size:12.5px;color:#4F5E57">Placed {{ d.placed }} · {{ d.pay }}</span></span>
+        <button onClick="{{ closeDrawer }}" aria-label="Close" style="width:36px;height:36px;flex:none;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <span class="chip" style="height:24px;background:{{ d.stBg }};color:{{ d.stFg }}">{{ d.status }}<sc-if value="{{ d.hasStep }}" hint-placeholder-val="{{ false }}"><span class="m" style="font-size:10.5px;font-weight:500;color:#2F5A47">{{ d.step }}</span></sc-if></span>
+        <span style="font-size:12.5px;color:{{ d.noteFg }}">{{ d.note }}</span>
+      </div>
+      <dl style="margin:18px 0 0;display:grid;grid-template-columns:96px minmax(0,1fr);row-gap:10px;font-size:13.5px">
+        <dt style="color:#4F5E57">Customer</dt><dd style="margin:0">{{ d.cust }} <span class="m" style="font-size:11.5px;color:#4F5E57">{{ d.cid }}</span></dd>
+        <dt style="color:#4F5E57">Seller</dt><dd style="margin:0">{{ d.seller }} <span class="m" style="font-size:11.5px;color:#4F5E57">{{ d.sid }}</span></dd>
+        <dt style="color:#4F5E57">Items</dt><dd style="margin:0">{{ d.items }}</dd>
+        <dt style="color:#4F5E57">Total</dt><dd class="m" style="margin:0;font-weight:500">{{ d.totalLabel }}</dd>
+        <dt style="color:#4F5E57">Courier</dt><dd style="margin:0">{{ d.courier }}</dd>
+      </dl>
+      <p class="lb">State</p>
+      <ol style="list-style:none;margin:0;padding:0">
+        <sc-for list="{{ dSteps }}" as="ds" hint-placeholder-count="5">
+          <li style="display:flex;align-items:center;gap:10px;min-height:32px;font-size:13.5px">
+            <span aria-hidden="true" style="width:14px;height:14px;flex:none;border-radius:50%;background:{{ ds.dot }};box-shadow:{{ ds.ring }}"></span>
+            <span style="flex:1;min-width:0;font-weight:{{ ds.fw }};color:{{ ds.fg }}">{{ ds.label }}</span>
+            <span class="m" style="font-size:11.5px;color:#4F5E57">{{ ds.sub }}</span>
+          </li>
+        </sc-for>
+      </ol>
+      <p class="lb">Actions</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="AdminSupport.dc.html" class="fb" style="justify-content:flex-start;height:40px">Open a support ticket for this order</a>
+        <sc-if value="{{ d.canCancel }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ askCancel }}" style="height:40px;padding:0 12px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #C2441F;color:#B23D1B;font-size:13px;font-weight:600;text-align:left">Cancel order…</button>
+        </sc-if>
+        <sc-if value="{{ d.cantCancel }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:10px 12px;border-radius:10px;background:#F4F6F1;font-size:12.5px;line-height:1.45;color:#4F5E57">{{ d.cancelNote }}</p>
+        </sc-if>
+      </div>
+      <p style="margin:14px 0 0;font-size:12px;color:#4F5E57">Viewing this order was added to the audit log.</p>
+    </aside>
+  </sc-if>
+
+  <!-- Confirm: cancel an order -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="alertdialog" aria-modal="true" aria-label="{{ confirmTitle }}" style="width:460px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <span style="width:44px;height:44px;border-radius:50%;background:#F8E1D8;color:#B23D1B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg></span>
+        <h2 class="d" style="margin:12px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ confirmTitle }}</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#4F5E57">{{ confirmSub }}</p>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#33443C">
+          <sc-for list="{{ confirmBullets }}" as="cb" hint-placeholder-count="4">
+            <li>{{ cb }}</li>
+          </sc-for>
+        </ul>
+        <p style="margin:14px 0 6px;font-size:13px;font-weight:600">Reason <span style="color:#B23D1B">· required</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ reasons }}" as="rs" hint-placeholder-count="5">
+            <button onClick="{{ rs.pick }}" aria-pressed="{{ rs.on }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ rs.bg }};color:{{ rs.fg }};box-shadow:inset 0 0 0 1px {{ rs.ring }};font-size:12.5px;font-weight:500">{{ rs.label }}</button>
+          </sc-for>
+        </div>
+        <label style="display:block;margin-top:12px;font-size:13px;font-weight:600">Note for the audit log
+          <textarea rows="2" placeholder="What happened, ticket number" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:0;border-radius:10px;background:#F4F6F1;font:inherit;font-size:13px;resize:none"></textarea>
+        </label>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ cancelConfirm }}" class="fb" style="height:40px;padding:0 16px">Keep the order</button>
+          <button onClick="{{ doCancel }}" disabled="{{ noReason }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ confirmBg }};color:{{ confirmFg }};font-size:13.5px;font-weight:600">{{ confirmCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#10261F;color:#F1F4EE;font-size:13.5px;box-shadow:0 12px 30px rgba(16,38,31,.28);white-space:nowrap">{{ toast }}<button onClick="{{ dismissToast }}" aria-label="Dismiss" style="font-weight:600;color:#F3B33D">OK</button></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99 · KAN-180: every order across sellers, Sat 28 Nov 2026, 17:45 (Dhaka). Backend states New → Accepted →
+    // Packed → Shipped → Delivered, plus Cancelled and Returned. empty = the filters match nothing (Clear filters
+    // shows the list again); loading = skeleton rows under the real header and filters; error = the refresh failed,
+    // the list from 17:38 stays with the filters.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isError = variant === 'error';
+    const emptyMode = variant === 'empty' && !st.cleared;
+    const PC = 'Paws & Claws Pet Shop';
+    const ALL = [
+      { id: 'PWL-20517', t: 11281729, placed: 'Today 17:29', cust: 'Tahmina Akter', cid: 'USR-111918', seller: PC, sid: 'SEL-00186', items: 'Whiskas Adult Ocean Fish 1.2 kg × 2 · Bone Treats 500 g', count: '3 items', total: 2950, pay: 'Cash on delivery', status: 'New', note: 'Seller accepts by 17:59', tone: 'warn', courier: 'Pawly Express · not booked yet' },
+      { id: 'PWL-20516', t: 11281721, placed: 'Today 17:21', cust: 'Mehnaz Chowdhury', cid: 'USR-116203', seller: 'Purrfect Pets', sid: 'SEL-00142', items: 'Kitten Starter Dry 2 kg · Clumping Litter 10 L', count: '2 items', total: 3270, pay: 'Nagad', status: 'New', note: 'Seller accepts by 17:51', tone: 'warn', courier: 'Pawly Express · not booked yet' },
+      { id: 'PWL-20512', t: 11281648, placed: 'Today 16:48', cust: 'Faisal Ahmed', cid: 'USR-110664', seller: PC, sid: 'SEL-00186', items: 'Whiskas Adult Ocean Fish 1.2 kg · Enzymatic Dental Gel 70 g', count: '2 items', total: 2100, pay: 'bKash', status: 'Accepted', note: 'Pack next', tone: '', courier: 'Pawly Express · pickup 18:00–19:00' },
+      { id: 'PWL-20509', t: 11281544, placed: 'Today 15:44', cust: 'Sabbir Hossain', cid: 'USR-115327', seller: 'Bark & Bowl', sid: 'SEL-00211', items: 'Large Dog Crate · Rope Tug Toy', count: '2 items', total: 6800, pay: 'Card', status: 'Accepted', note: 'Pack next', tone: '', courier: 'Seller’s own courier' },
+      { id: 'PWL-20503', t: 11281305, placed: 'Today 13:05', cust: 'Sabrina Hossain', cid: 'USR-114880', seller: PC, sid: 'SEL-00186', items: 'Salmon & Pea Adult Dry 4 kg · Bone Treats 500 g', count: '2 items · Pet Plus prices', total: 4590, pay: 'Card', status: 'Packed', note: 'Pickup 18:00–19:00', tone: '', courier: 'Pawly Express · pickup 18:00–19:00' },
+      { id: 'PWL-20499', t: 11281230, placed: 'Today 12:30', cust: 'Rafiq Hossain', cid: 'USR-113902', seller: 'Purrfect Pets', sid: 'SEL-00142', items: 'Tuna in Gravy Pouches 12 × 85 g', count: '1 item', total: 1380, pay: 'Cash on delivery', status: 'Cancelled', note: 'Not accepted in 30 min · nothing was paid', tone: 'mute', courier: 'None' },
+      { id: 'PWL-20496', t: 11281142, placed: 'Today 11:42', cust: 'Mahmud Rahman', cid: 'USR-114502', seller: PC, sid: 'SEL-00186', items: 'Donut Bed medium · Bone Treats 500 g', count: '2 items', total: 2550, pay: 'Nagad', status: 'Shipped', note: 'With Pawly Express', tone: '', courier: 'Pawly Express · PEX-7792140' },
+      { id: 'PWL-20481', t: 11271751, placed: 'Fri 27 Nov 17:51', cust: 'Nusrat Jahan', cid: 'USR-118204', seller: PC, sid: 'SEL-00186', items: 'Salmon & Pea Adult Dry 2 kg · Enzymatic Dental Gel 70 g', count: '2 items · Pet Plus prices', total: 2970, pay: 'bKash', status: 'Shipped', note: '৳1,950 auto-refunded · post out of stock', tone: '', refund: true, courier: 'Pawly Express · out for delivery since 11:20' },
+      { id: 'PWL-20452', t: 11251924, placed: 'Wed 25 Nov 19:24', cust: 'Laila Rahman', cid: 'USR-112737', seller: 'Bark & Bowl', sid: 'SEL-00211', items: 'Ceramic Bowl Set, 2 bowls', count: '1 item', total: 1850, pay: 'bKash', status: 'Returned', note: 'Arrived cracked · ৳1,850 refunded today 13:12 by Rakib Ahmed · seller pays (packing fault)', tone: 'mute', refund: true, courier: 'Seller’s own courier · delivered Thu 26 Nov' },
+      { id: 'PWL-20437', t: 11242006, placed: 'Tue 24 Nov 20:06', cust: 'Faisal Ahmed', cid: 'USR-110664', seller: PC, sid: 'SEL-00186', items: 'Salmon & Pea Adult Dry 800 g', count: '1 item', total: 1150, pay: 'bKash', status: 'Delivered', note: 'Return requested · damaged bag', tone: 'danger', ret: true, link: true, courier: 'Pawly Express · delivered Wed 25 Nov' },
+      { id: 'PWL-20312', t: 11121130, placed: 'Thu 12 Nov 11:30', cust: 'Nadia Chowdhury', cid: 'USR-109215', seller: PC, sid: 'SEL-00186', items: 'Whiskas Adult Ocean Fish 1.2 kg', count: '1 item', total: 1250, pay: 'bKash', status: 'Returned', note: 'Torn in transit · refunded Tue 17 Nov', tone: 'mute', refund: true, courier: 'Pawly Express · return paid by Pawly Express' }
+    ];
+    const LOOK = {
+      New: { bg: '#FBE7BC', fg: '#10261F', step: '' },
+      Accepted: { bg: '#DBE8DF', fg: '#1D3B30', step: '2/5' },
+      Packed: { bg: '#DBE8DF', fg: '#1D3B30', step: '3/5' },
+      Shipped: { bg: '#DBE8DF', fg: '#1D3B30', step: '4/5' },
+      Delivered: { bg: '#2F5A47', fg: '#FFFFFF', step: '' },
+      Cancelled: { bg: '#E3E8DF', fg: '#4F5E57', step: '' },
+      Returned: { bg: '#F8E1D8', fg: '#B23D1B', step: '' }
+    };
+    const TONE = { warn: '#8A5A00', danger: '#B23D1B', mute: '#4F5E57', '': '#4F5E57' };
+    const STATES = [
+      { k: 'All', count: '5,826' }, { k: 'New', count: '38' }, { k: 'Accepted', count: '22' }, { k: 'Packed', count: '17' },
+      { k: 'Shipped', count: '96' }, { k: 'Delivered', count: '5,577' }, { k: 'Cancelled', count: '35' }, { k: 'Returned', count: '41' }
+    ];
+    const fmt = (n) => n.toLocaleString('en-US');
+    const tk = (n) => '৳' + fmt(n);
+    const cancelled = st.cancelled || {};
+    const base = ALL.map((r) => (cancelled[r.id]
+      ? Object.assign({}, r, { status: 'Cancelled', note: 'Cancelled by Pawly · ' + cancelled[r.id].toLowerCase(), tone: 'mute', courier: 'None' })
+      : r));
+
+    const status = emptyMode ? 'Returned' : (st.status || 'All');
+    const pay = st.pay || 'Any';
+    const seller = emptyMode ? 'Purrfect Pets' : (st.seller || 'Any');
+    const dateF = emptyMode ? 'Today' : (st.dateF || 'This month');
+    const view = st.view || 'all';
+    const q = (st.query || '').trim().toLowerCase();
+    const sortKey = st.sortKey || 'placed';
+    const sortDir = st.sortDir || 'desc';
+    const sel = st.sel || {};
+    const openF = st.openF || '';
+
+    let rows = base.slice();
+    if (view === 'today') rows = rows.filter((r) => r.t >= 11280000);
+    if (view === 'returns') rows = rows.filter((r) => r.ret);
+    if (view === 'refund') rows = rows.filter((r) => r.refund);
+    if (status !== 'All') rows = rows.filter((r) => r.status === status);
+    if (pay !== 'Any') rows = rows.filter((r) => r.pay === pay);
+    if (seller !== 'Any') rows = rows.filter((r) => r.seller === seller);
+    if (dateF === 'Today') rows = rows.filter((r) => r.t >= 11280000);
+    if (dateF === 'Last 7 days') rows = rows.filter((r) => r.t >= 11220000);
+    if (dateF === 'This month') rows = rows.filter((r) => r.t >= 11010000);
+    if (q) rows = rows.filter((r) => (r.id + ' ' + r.cust + ' ' + r.cid + ' ' + r.seller).toLowerCase().indexOf(q) >= 0);
+    rows.sort((a, b) => {
+      const v = sortKey === 'total' ? a.total - b.total : a.t - b.t;
+      return sortDir === 'asc' ? v : -v;
+    });
+    const shown = isLoading ? [] : rows;
+    const filtered = status !== 'All' || pay !== 'Any' || seller !== 'Any' || dateF !== 'This month' || !!q;
+    const selectedIds = Object.keys(sel).filter((k) => sel[k]);
+    const allChecked = shown.length > 0 && shown.every((r) => sel[r.id]);
+
+    const page = st.page || 1;
+    const sizes = [10, 25, 50];
+    const pageSize = st.pageSize || 10;
+    const total = filtered || view !== 'all' ? shown.length : 5826;
+    const pagesTotal = Math.max(1, Math.ceil(total / pageSize));
+    const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
+    const to = Math.min(total, page * pageSize);
+    const pageList = pagesTotal <= 5 ? Array.from({ length: pagesTotal }, (_, i) => i + 1) : [1, 2, 3, '…', pagesTotal];
+
+    const FILTERS = [
+      { key: 'pay', label: 'Payment', cur: pay, opts: ['Any', 'bKash', 'Nagad', 'Card', 'Cash on delivery'] },
+      { key: 'seller', label: 'Seller', cur: seller, opts: ['Any', PC, 'Purrfect Pets', 'Bark & Bowl'] },
+      { key: 'dateF', label: 'Placed', cur: dateF, opts: ['This month', 'Today', 'Last 7 days', 'Any time'] }
+    ];
+    const viewDefs = [
+      { key: 'all', label: 'All orders', count: '5,826' },
+      { key: 'today', label: 'Today', count: '214' },
+      { key: 'returns', label: 'Return requested', count: '2' },
+      { key: 'refund', label: 'Has a refund', count: '74' }
+    ];
+
+    // Quick view drawer and the cancel confirmation
+    const d0 = st.drawer ? base.filter((r) => r.id === st.drawer)[0] : null;
+    const FLOW = ['New', 'Accepted', 'Packed', 'Shipped', 'Delivered'];
+    const canCancel = !!d0 && ['New', 'Accepted', 'Packed'].indexOf(d0.status) >= 0;
+    const dLook = d0 ? LOOK[d0.status] : LOOK.New;
+    let dSteps = [];
+    if (d0) {
+      if (d0.status === 'Cancelled') {
+        dSteps = [
+          { label: 'New', sub: 'Placed', dot: '#2F5A47', ring: 'none', fw: 500, fg: '#10261F' },
+          { label: 'Cancelled', sub: 'Before it shipped', dot: '#E3E8DF', ring: 'inset 0 0 0 2px #74827B', fw: 600, fg: '#10261F' }
+        ];
+      } else {
+        const idx = d0.status === 'Returned' ? FLOW.length : FLOW.indexOf(d0.status);
+        dSteps = FLOW.map((s, i) => ({
+          label: s,
+          sub: i === idx ? 'Now' : (i < idx ? 'Done' : ''),
+          dot: i <= idx ? '#2F5A47' : '#FFFFFF',
+          ring: i <= idx ? 'none' : 'inset 0 0 0 2px #C9D2C5',
+          fw: i === idx ? 600 : 500,
+          fg: i <= idx ? '#10261F' : '#74827B'
+        }));
+        if (d0.status === 'Returned') dSteps.push({ label: 'Returned', sub: 'Now', dot: '#C2441F', ring: 'none', fw: 600, fg: '#10261F' });
+      }
+    }
+    const cf = st.confirmFor ? base.filter((r) => r.id === st.confirmFor)[0] : null;
+    const reasonList = ['Customer asked', 'Seller can’t fulfil', 'Suspected fraud', 'Duplicate order', 'Can’t reach the address'];
+    const reason = st.reason || '';
+    const first = cf ? cf.cust.split(' ')[0] : '';
+    const confirmBullets = cf ? [
+      cf.pay === 'Cash on delivery'
+        ? 'Nothing was paid yet (cash on delivery), so there’s nothing to refund.'
+        : first + ' gets ' + tk(cf.total) + ' back to ' + cf.pay + ' in full. bKash and Nagad refunds arrive in minutes; cards take 7–10 working days.',
+      cf.seller + ' is told, the order leaves their queue and the stock goes back.',
+      cf.status === 'Packed' ? 'The Pawly Express pickup booked for 18:00–19:00 is cancelled.' : 'No courier pickup was booked yet.',
+      'It can’t be undone: ' + first + ' would have to order again.'
+    ] : [];
+
+    return {
+      isLoading, isError,
+      busy: isLoading,
+      tableOpacity: isError ? 0.72 : 1,
+      ariaRows: String(shown.length + 1),
+      subtitle: emptyMode ? '5,826 placed in November · no matches for these filters' : '5,826 placed in November · 214 today across 61 sellers · 38 waiting for sellers to accept · 2 return requests open',
+      exportOpen: !!st.exportOpen,
+      toggleExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      exportCount: selectedIds.length ? selectedIds.length + ' selected orders' : (filtered || view !== 'all' ? fmt(total) + ' filtered orders' : '5,826 orders'),
+      doExport: () => this.setState({ exportOpen: false, toast: 'Export started · it’s in Reports when ready · logged' }),
+      showReturnNote: !isLoading && !emptyMode,
+      views: viewDefs.map((v) => ({
+        label: v.label, count: v.count, on: v.key === view,
+        weight: v.key === view ? 600 : 500,
+        fg: v.key === view ? '#10261F' : '#4F5E57',
+        line: v.key === view ? 'inset 0 -2px 0 #10261F' : 'none',
+        pick: () => this.setState({ view: v.key, page: 1, cleared: true })
+      })),
+      states: STATES.map((s) => {
+        const on = s.k === status;
+        const look = LOOK[s.k];
+        return {
+          label: s.k === 'All' ? 'All states' : s.k,
+          count: isLoading ? '' : s.count,
+          on,
+          hasDot: !!look,
+          dot: look ? look.bg : 'transparent',
+          dotRing: look && look.bg !== '#2F5A47' ? 'inset 0 0 0 1px rgba(16,38,31,.18)' : 'none',
+          bg: on ? '#10261F' : '#FFFFFF',
+          fg: on ? '#FFFFFF' : '#10261F',
+          nFg: on ? '#F3B33D' : '#4F5E57',
+          fw: on ? 600 : 500,
+          ring: on ? 'none' : 'inset 0 0 0 1px #DCE3D7',
+          pick: () => this.setState({ status: s.k, page: 1, cleared: true })
+        };
+      }),
+      query: st.query || '',
+      onQuery: (e) => this.setState({ query: e.target.value, page: 1, cleared: true }),
+      filters: FILTERS.map((f) => ({
+        label: f.label,
+        value: f.cur,
+        open: openF === f.key,
+        aria: f.label + ' filter: ' + f.cur + '. Opens a menu.',
+        toggle: () => this.setState({ openF: openF === f.key ? '' : f.key }),
+        opts: f.opts.map((o) => ({
+          label: o, on: o === f.cur, fw: o === f.cur ? 600 : 500,
+          pick: () => this.setState({ [f.key]: o, openF: '', page: 1, cleared: true })
+        }))
+      })),
+      filtered,
+      clearAll: () => this.setState({ status: 'All', pay: 'Any', seller: 'Any', dateF: 'This month', query: '', view: 'all', page: 1, openF: '', cleared: true }),
+      hasSel: selectedIds.length > 0 && !isLoading,
+      selLabel: selectedIds.length + ' selected',
+      clearSel: () => this.setState({ sel: {} }),
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      allChecked,
+      allRing: allChecked ? '#10261F' : '#B6C2BB',
+      allBg: allChecked ? '#10261F' : '#FFFFFF',
+      noRows: shown.length === 0,
+      toggleAll: () => {
+        const next = Object.assign({}, sel);
+        shown.forEach((r) => { next[r.id] = !allChecked; });
+        this.setState({ sel: next });
+      },
+      sortPlaced: sortKey === 'placed' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      sortTotal: sortKey === 'total' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none',
+      placedArrow: sortKey === 'placed' ? (sortDir === 'asc' ? '↑' : '↓') : '↕',
+      totalArrow: sortKey === 'total' ? (sortDir === 'asc' ? '↑' : '↓') : '↕',
+      placedArrowColor: sortKey === 'placed' ? '#10261F' : '#A3B0A9',
+      totalArrowColor: sortKey === 'total' ? '#10261F' : '#A3B0A9',
+      sortByPlaced: () => this.setState({ sortKey: 'placed', sortDir: sortKey === 'placed' && sortDir === 'desc' ? 'asc' : 'desc' }),
+      sortByTotal: () => this.setState({ sortKey: 'total', sortDir: sortKey === 'total' && sortDir === 'desc' ? 'asc' : 'desc' }),
+      skRows: ['62%', '48%', '70%', '55%', '66%', '44%', '58%', '50%'],
+      rows: shown.map((r) => {
+        const s = !!sel[r.id];
+        const look = LOOK[r.status];
+        return {
+          id: r.id, placed: r.placed, cust: r.cust, cid: r.cid, seller: r.seller, sid: r.sid, items: r.items, count: r.count,
+          totalLabel: tk(r.total), pay: r.pay, status: r.status, note: r.note,
+          noteFg: TONE[r.tone || ''], noteFw: r.tone === 'danger' ? 600 : 400,
+          stBg: look.bg, stFg: look.fg, step: look.step, hasStep: !!look.step,
+          isLink: !!r.link, notLink: !r.link,
+          sel: s,
+          cls: s ? 'tr rw sel' : 'tr rw',
+          ring: s ? '#10261F' : '#B6C2BB',
+          box: s ? '#10261F' : '#FFFFFF',
+          toggle: () => this.setState({ sel: Object.assign({}, sel, { [r.id]: !s }) }),
+          open: () => this.setState({ drawer: r.id, openF: '' })
+        };
+      }),
+      showEmpty: !isLoading && shown.length === 0,
+      emptyLine: emptyMode
+        ? 'No orders from Purrfect Pets were returned today. An order turns Returned once the item is back with the seller and the refund has gone out.'
+        : 'Try fewer filters, or search by the full order ID (PWL-20437) or the customer’s name.',
+      rangeLabel: isLoading ? 'Loading…' : total === 0 ? 'No results' : 'Showing ' + fmt(from) + '–' + fmt(to) + ' of ' + fmt(total),
+      pageSize,
+      cycleSize: () => this.setState({ pageSize: sizes[(sizes.indexOf(pageSize) + 1) % sizes.length], page: 1 }),
+      atFirst: page <= 1,
+      atLast: page >= pagesTotal,
+      prevOpacity: page <= 1 ? 0.4 : 1,
+      nextOpacity: page >= pagesTotal ? 0.4 : 1,
+      prevPage: () => this.setState({ page: Math.max(1, page - 1) }),
+      nextPage: () => this.setState({ page: Math.min(pagesTotal, page + 1) }),
+      pages: pageList.map((p) => ({
+        label: typeof p === 'number' ? fmt(p) : p,
+        gap: typeof p !== 'number',
+        current: p === page ? 'page' : 'false',
+        bg: p === page ? '#10261F' : 'transparent',
+        fg: p === page ? '#FFFFFF' : '#33443C',
+        go: () => { if (typeof p === 'number') this.setState({ page: p }); }
+      })),
+      drawerOpen: !!d0 && !isLoading,
+      closeDrawer: () => this.setState({ drawer: null }),
+      dTitle: d0 ? 'Order ' + d0.id : 'Order',
+      d: d0 ? {
+        id: d0.id, placed: d0.placed, pay: d0.pay, cust: d0.cust, cid: d0.cid, seller: d0.seller, sid: d0.sid,
+        items: d0.items, totalLabel: tk(d0.total), courier: d0.courier, status: d0.status, note: d0.note,
+        noteFg: TONE[d0.tone || ''], stBg: dLook.bg, stFg: dLook.fg, step: dLook.step, hasStep: !!dLook.step,
+        canCancel, cantCancel: !canCancel,
+        cancelNote: d0.status === 'Cancelled'
+          ? 'This order is already cancelled. Any money paid went back to the original payment method.'
+          : 'Cancel works only before the courier picks the order up. After that, refund or return it from the order page.'
+      } : {},
+      dSteps,
+      askCancel: () => this.setState({ confirmFor: d0 ? d0.id : null, reason: '' }),
+      confirmOpen: !!cf,
+      confirmTitle: cf ? 'Cancel ' + cf.id + '?' : '',
+      confirmSub: cf ? cf.cust + ' · ' + cf.seller + ' · ' + tk(cf.total) + ' · ' + cf.pay : '',
+      confirmBullets,
+      reasons: reasonList.map((x) => ({
+        label: x, on: x === reason,
+        bg: x === reason ? '#10261F' : '#FFFFFF',
+        fg: x === reason ? '#FFFFFF' : '#10261F',
+        ring: x === reason ? '#10261F' : '#DCE3D7',
+        pick: () => this.setState({ reason: x })
+      })),
+      noReason: !reason,
+      confirmBg: reason ? '#C2441F' : '#E3E8DF',
+      confirmFg: reason ? '#FFFFFF' : '#74827B',
+      confirmCta: reason && cf ? 'Cancel order ' + cf.id : 'Pick a reason to continue',
+      cancelConfirm: () => this.setState({ confirmFor: null }),
+      doCancel: () => {
+        if (!reason || !cf) return;
+        this.setState({
+          cancelled: Object.assign({}, cancelled, { [cf.id]: reason }),
+          confirmFor: null,
+          toast: cf.id + ' cancelled · ' + first + ' and ' + cf.seller.split(' Pet Shop')[0] + ' are told · logged as order.cancel'
+        });
+      },
+      toast: st.toast || '',
+      dismissToast: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

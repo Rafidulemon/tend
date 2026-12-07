@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Vet web — Weekly hours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,select,textarea{font:inherit;color:inherit}
+.nv{height:36px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:#C9D6CF}
+.nv:hover{background:#1D3B30;color:#FFFFFF}
+.nv.on{background:#F3B33D;color:#10261F;font-weight:600}
+.nh{margin:16px 10px 6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7F968B}
+.fb{height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCE3D7;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;white-space:nowrap}
+.cd{box-sizing:border-box;background:#FFFFFF;border-radius:16px;box-shadow:inset 0 0 0 1px #E3E8DF}
+.lb{margin:0;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.ch{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.fl{margin:16px 0 7px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wk{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr))}
+.bk{position:absolute;left:6px;right:6px;height:15px;box-sizing:border-box;border-radius:4px;padding:0 4px;font-family:'DM Mono',monospace;font-size:10px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:1}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;background:#F4F6F1">
+
+  <!-- Sidebar: the vet panel (Dr. Farhana Rahman · clinic owner) -->
+  <nav aria-label="Vet panel" data-scroll style="flex:none;width:232px;height:100%;box-sizing:border-box;overflow-y:auto;background:#10261F;padding:18px 12px 14px;display:flex;flex-direction:column">
+    <a href="VetWebOverview.dc.html" style="display:flex;align-items:center;gap:10px;padding:2px 8px 10px;color:#FFFFFF">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:30px;height:30px;border-radius:9px;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em">Pawly</span>
+      <span style="padding:2px 8px;border-radius:8px;background:#2F5A47;color:#FFFFFF;font-size:11px;font-weight:700">Vet</span>
+    </a>
+    <div style="margin:2px 2px 0;padding:9px 10px;border-radius:12px;background:#1D3B30;display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;flex:none;border-radius:8px;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg></span>
+      <span style="min-width:0"><span style="display:block;font-size:12.5px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pawly Partner Clinic</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Road 27, Dhanmondi</span></span>
+    </div>
+    <p class="nh">Desk</p>
+    <a class="nv" href="VetWebOverview.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect></svg><span style="flex:1">Overview</span><sc-if value="{{ navReq }}"><span class="m" aria-label="2 booking requests waiting" style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">2</span></sc-if></a>
+    <a class="nv on" href="VetWebHours.dc.html" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>Weekly hours</a>
+    <a class="nv" href="VetWebPatients.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="7" cy="10.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="10.5" cy="6.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="14.5" cy="6.5" rx="1.8" ry="2.3"></ellipse><ellipse cx="18" cy="10.5" rx="1.8" ry="2.3"></ellipse><path d="M12.5 12c2.6 0 4.6 2.6 4.6 5a2.4 2.4 0 0 1-3.3 2.2c-.5-.2-.9-.3-1.3-.3s-.8.1-1.3.3A2.4 2.4 0 0 1 7.9 17c0-2.4 2-5 4.6-5z"></path></svg>Patients</a>
+    <a class="nv" href="VetWebConsult.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"></path><path d="M8.5 10h7M8.5 13h4.5"></path></svg><span style="flex:1">Consults</span><sc-if value="{{ navLive }}"><span class="m" style="height:20px;padding:0 7px;border-radius:10px;background:#3B5A4E;color:#FFFFFF;font-size:10.5px;display:inline-flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#F3B33D"></span>18:40</span></sc-if></a>
+    <p class="nh">Practice</p>
+    <a class="nv" href="VetWebProfile.dc.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="9" cy="11" r="2.3"></circle><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"></path></svg>Profile</a>
+    <span class="nv" aria-disabled="true" title="Clinic team and calendar: in the Pawly Vet app for now" style="cursor:default"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6M12 8v4M10 10h4"></path></svg><span style="flex:1">Clinic</span><span class="m" style="height:18px;padding:0 6px;border-radius:9px;box-shadow:inset 0 0 0 1px #3B5A4E;color:#A9BDB3;font-size:10px;display:inline-flex;align-items:center">Soon</span></span>
+    <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid #2E4A3F;display:flex;align-items:center;gap:10px">
+      <span style="position:relative;width:34px;height:34px;flex:none"><img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;right:-3px;bottom:-3px"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47" stroke="#10261F" stroke-width="2"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <span style="min-width:0;flex:1"><span style="display:block;font-size:13px;font-weight:600;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dr. Farhana Rahman</span><span style="display:block;font-size:11.5px;color:#A9BDB3">Clinic owner · BVC-04217</span></span>
+      <button aria-label="Sign out" style="width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></button>
+    </div>
+  </nav>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+    <header style="flex:none;height:60px;box-sizing:border-box;padding:0 28px;background:#FFFFFF;border-bottom:1px solid #E3E8DF;display:flex;align-items:center;gap:16px">
+      <p class="m" style="margin:0;font-size:12px;color:#4F5E57;white-space:nowrap">Desk <span style="color:#A3B0A9">/</span> <span style="color:#10261F">Weekly hours</span></p>
+      <label style="flex:1;max-width:460px;margin-left:auto;height:38px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" aria-label="Search the vet panel" placeholder="Search patients, owners, microchips or bookings" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+        <span class="m" style="font-size:11px;color:#4F5E57;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #DCE3D7">Ctrl K</span>
+      </label>
+      <span style="height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#1D3B30;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Live</span>
+      <a href="VetWebOverview.dc.html" aria-label="{{ bellAria }}" style="position:relative;width:38px;height:38px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F4F6F1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{ navReq }}"><span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#C2441F;box-shadow:0 0 0 2px #F4F6F1"></span></sc-if></a>
+    </header>
+
+    <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:24px 28px 36px">
+
+      <div style="display:flex;align-items:flex-end;gap:12px 16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h1 class="d" style="margin:0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.03em">Weekly hours</h1>
+          <sc-if value="{{ isLoading }}"><span class="sk" style="width:340px;max-width:100%;height:12px;margin-top:10px"></span></sc-if>
+          <sc-if value="{{ notLoading }}"><p style="margin:6px 0 0;font-size:13.5px;color:#4F5E57">{{ subtitle }}</p></sc-if>
+        </div>
+        <a href="VetWebProfile.dc.html" class="fb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Slots on your profile</a>
+        <button class="fb" onClick="{{ openLeave }}" disabled="{{ isLoading }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M10 13.5l4 4M14 13.5l-4 4"></path></svg>Add leave</button>
+        <button onClick="{{ openNew }}" disabled="{{ isLoading }}" style="height:36px;padding:0 14px;border-radius:10px;background:{{ addBg }};color:{{ addFg }};display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add block</button>
+      </div>
+
+      <sc-if value="{{ isError }}">
+        <div class="pw-banner" role="alert" style="margin-top:16px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>Couldn’t refresh your hours.</b> Showing the week saved at 18:20. Bookings made since then may be missing, so check before you add leave.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+
+        <!-- The week grid -->
+        <section aria-labelledby="wk-h" class="cd" style="flex:999 1 560px;min-width:0;padding:14px 16px 16px">
+          <div style="display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap">
+            <button onClick="{{ prevWeek }}" disabled="{{ atThisWeek }}" aria-label="Previous week" style="width:34px;height:34px;border-radius:10px;background:{{ prevBg }};color:{{ prevFg }};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+            <div style="min-width:0">
+              <h2 id="wk-h" class="ch">{{ weekLabel }}</h2>
+              <p class="m" style="margin:1px 0 0;font-size:11.5px;color:#4F5E57">{{ weekRange }} · Asia/Dhaka</p>
+            </div>
+            <button onClick="{{ nextWeek }}" disabled="{{ atNextWeek }}" aria-label="Next week" style="width:34px;height:34px;border-radius:10px;background:{{ nextBg }};color:{{ nextFg }};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+            <div aria-hidden="true" style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#4F5E57">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#DBE8DF"></span>Chamber</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#FBE7BC"></span>Chat</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#10261F"></span>Booked</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;box-sizing:border-box;border-radius:3px;border:1.5px dashed #B07A12"></span>Request</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:repeating-linear-gradient(135deg,#C9D2C5 0 2px,#FFFFFF 2px 4px)"></span>Off or leave</span>
+            </div>
+          </div>
+
+          <div data-scroll style="margin-top:12px;overflow-x:auto">
+            <div style="min-width:520px">
+              <div class="wk" style="border-bottom:1px solid #E3E8DF;padding-bottom:8px">
+                <span></span>
+                <sc-for list="{{ heads }}" as="h">
+                  <span style="min-width:0;padding:0 6px;display:flex;flex-direction:column;align-items:flex-start;line-height:1">
+                    <span class="m" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:{{ h.wc }}">{{ h.w }}</span>
+                    <span class="d" style="margin-top:3px;font-size:19px;font-weight:700;letter-spacing:-.02em;color:{{ h.dc }}">{{ h.d }}</span>
+                    <span class="m" style="margin-top:4px;font-size:10.5px;color:#4F5E57;white-space:nowrap">{{ h.n }}</span>
+                  </span>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ isLoading }}">
+                <div class="wk" aria-busy="true" aria-label="Loading your week" style="height:624px">
+                  <span></span>
+                  <sc-for list="{{ skCols }}" as="k">
+                    <span style="position:relative;border-left:1px solid #EEF1EA">
+                      <span class="sk-w" style="position:absolute;left:4px;right:4px;top:48px;height:144px;border-radius:8px"></span>
+                      <span class="sk-w" style="position:absolute;left:4px;right:4px;top:432px;height:{{ k }};border-radius:8px"></span>
+                    </span>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ notLoading }}">
+                <div style="position:relative">
+                  <div class="wk" style="height:624px">
+                    <div aria-hidden="true" style="position:relative">
+                      <sc-for list="{{ hours }}" as="hr">
+                        <span class="m" style="position:absolute;right:8px;top:{{ hr.top }};font-size:10.5px;color:#74827B">{{ hr.label }}</span>
+                      </sc-for>
+                    </div>
+                    <sc-for list="{{ cols }}" as="c">
+                      <div role="group" aria-label="{{ c.aria }}" style="position:relative;border-left:1px solid #EEF1EA;background-image:{{ c.bgImg }}">
+                        <sc-for list="{{ c.blocks }}" as="b">
+                          <button onClick="{{ b.pick }}" aria-label="{{ b.aria }}" aria-pressed="{{ b.sel }}" style="position:absolute;left:3px;right:3px;top:{{ b.top }};height:{{ b.h }};box-sizing:border-box;border-radius:8px;background:{{ b.bg }};border:{{ b.border }};box-shadow:{{ b.ring }}"></button>
+                        </sc-for>
+                        <sc-for list="{{ c.chips }}" as="s">
+                          <span class="bk" title="{{ s.tip }}" style="top:{{ s.top }};background:{{ s.bg }};color:{{ s.fg }};border:{{ s.border }}">{{ s.label }}</span>
+                        </sc-for>
+                        <sc-if value="{{ c.off }}">
+                          <span class="m" style="position:absolute;left:0;right:0;top:56px;text-align:center;font-size:10.5px;color:#4F5E57">Closed<br>Fridays</span>
+                        </sc-if>
+                        <sc-if value="{{ c.leave }}">
+                          <span style="position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(135deg,rgba(201,210,197,.55) 0 5px,rgba(255,255,255,.75) 5px 10px);display:flex;align-items:flex-start;justify-content:center;padding-top:14px"><span style="padding:3px 7px;border-radius:8px;background:#10261F;color:#FFFFFF;font-size:11px;font-weight:600;text-align:center">{{ c.leaveLabel }}</span></span>
+                        </sc-if>
+                        <sc-if value="{{ c.now }}">
+                          <span aria-label="Now, 18:38" style="position:absolute;left:-4px;right:0;top:462px;z-index:3;height:2px;background:#C2441F"><span style="position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:#C2441F"></span></span>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ showEmptyGrid }}">
+                    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.72)">
+                      <div class="st" style="padding:20px">
+                        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M12 13v4M10 15h4"></path></svg></span>
+                        <h3 class="st-t" style="font-size:21px">Add your first hours</h3>
+                        <p class="st-b" style="max-width:360px">Pet parents can only book inside your hours. Until you add some, your profile shows “No open slots yet”.</p>
+                        <button class="st-btn" onClick="{{ focusNew }}">Start with chat 18:00–21:00</button>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </section>
+
+        <!-- Side panel: block editor or leave editor -->
+        <aside aria-label="{{ panelAria }}" class="cd" style="flex:1 1 300px;min-width:0;padding:16px 16px 18px">
+          <sc-if value="{{ isLoading }}">
+            <div aria-busy="true" aria-label="Loading the block editor">
+              <span class="sk-w" style="width:80px;height:9px"></span>
+              <span class="sk-w" style="width:160px;height:16px;margin-top:8px"></span>
+              <span style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px"><span class="sk-w" style="height:58px;border-radius:12px"></span><span class="sk-w" style="height:58px;border-radius:12px"></span></span>
+              <span class="sk-w" style="height:36px;border-radius:10px;margin-top:18px"></span>
+              <span style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px"><span class="sk-w" style="height:64px;border-radius:12px"></span><span class="sk-w" style="height:64px;border-radius:12px"></span></span>
+              <span class="sk-w" style="height:80px;border-radius:14px;margin-top:18px"></span>
+              <span aria-disabled="true" style="margin-top:16px;height:40px;border-radius:10px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:600"><span class="pw-spin" style="width:14px;height:14px"></span>Save block</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isBlockPanel }}">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+              <div style="min-width:0">
+                <p class="lb">{{ pKicker }}</p>
+                <h2 class="ch" style="margin-top:4px;font-size:18px">{{ pTitle }}</h2>
+              </div>
+              <sc-if value="{{ dirty }}"><span style="flex:none;height:22px;padding:0 8px;border-radius:11px;background:#FBE7BC;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center">Unsaved</span></sc-if>
+            </div>
+
+            <sc-if value="{{ hasClash }}">
+              <div class="pw-banner" role="alert" style="margin-top:12px;font-size:13px">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+                <span><b>{{ clashTitle }}</b> Pet parents could double-book you.</span>
+              </div>
+            </sc-if>
+
+            <div class="fl"><p class="lb">Type</p><span style="font-size:12px;color:#4F5E57">Fees come from your profile</span></div>
+            <div role="radiogroup" aria-label="Block type" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ types }}" as="ty">
+                <button role="radio" aria-checked="{{ ty.on }}" onClick="{{ ty.pick }}" style="min-width:0;min-height:56px;box-sizing:border-box;border-radius:12px;background:{{ ty.bg }};color:{{ ty.fg }};box-shadow:{{ ty.ring }};padding:9px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px">
+                  <span style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ty.label }}</span>
+                  <span class="m" style="font-size:11px;color:{{ ty.sub }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ty.fee }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ isChamber }}"><p style="margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">At <b style="color:#10261F;font-weight:600">Pawly Partner Clinic</b>, Road 27, Dhanmondi · closed Fridays</p></sc-if>
+            <sc-if value="{{ isChat }}"><p style="margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">No location: you consult from here or from the Pawly Vet app.</p></sc-if>
+
+            <div class="fl"><p class="lb">Days</p><span class="m" style="font-size:11px;color:{{ daysHintColor }}">{{ daysHint }}</span></div>
+            <div role="group" aria-label="Days" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+              <sc-for list="{{ days }}" as="dd">
+                <button aria-pressed="{{ dd.on }}" aria-label="{{ dd.aria }}" onClick="{{ dd.pick }}" style="min-width:0;height:36px;border-radius:9px;background:{{ dd.bg }};color:{{ dd.fg }};box-shadow:{{ dd.ring }};font-size:12px;font-weight:600">{{ dd.w }}</button>
+              </sc-for>
+            </div>
+
+            <div class="fl"><p class="lb">Hours</p><span class="m" style="font-size:11px;color:#4F5E57">24 h</span></div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ times }}" as="tm">
+                <div style="min-width:0">
+                  <div class="{{ tm.cls }}" style="border-radius:12px;background:#F4F6F1;padding:6px 4px 4px">
+                    <p class="lb" style="text-align:center;font-size:10px">{{ tm.label }}</p>
+                    <div style="display:flex;align-items:center;justify-content:space-between">
+                      <button aria-label="{{ tm.decAria }}" onClick="{{ tm.dec }}" style="width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+                      <span class="m" aria-live="polite" style="font-size:17px;font-weight:500;color:{{ tm.vc }};white-space:nowrap">{{ tm.v }}</span>
+                      <button aria-label="{{ tm.incAria }}" onClick="{{ tm.inc }}" style="width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                    </div>
+                  </div>
+                  <sc-if value="{{ tm.hasErr }}"><p class="pw-err-text" style="font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>{{ tm.err }}</p></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ hasFix }}">
+              <button onClick="{{ applyFix }}" style="margin-top:8px;width:100%;min-height:48px;box-sizing:border-box;border-radius:12px;background:#FBE7BC;padding:8px 12px;display:flex;align-items:center;gap:10px;text-align:left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                <span style="min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">{{ fixLabel }}</span><span style="display:block;font-size:12px;color:#4F5E57">{{ fixSub }}</span></span>
+              </button>
+            </sc-if>
+
+            <div class="fl"><p class="lb">Slot length</p><span style="font-size:12px;color:#4F5E57">One booking each</span></div>
+            <div role="radiogroup" aria-label="Slot length" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">
+              <sc-for list="{{ slots }}" as="sl">
+                <button role="radio" aria-checked="{{ sl.on }}" onClick="{{ sl.pick }}" class="m" style="min-width:0;height:32px;border-radius:16px;background:{{ sl.bg }};color:{{ sl.fg }};box-shadow:{{ sl.ring }};font-size:11.5px;font-weight:500;white-space:nowrap">{{ sl.t }}</button>
+              </sc-for>
+            </div>
+
+            <button role="switch" aria-checked="{{ weekly }}" onClick="{{ toggleWeekly }}" style="margin-top:14px;width:100%;min-height:52px;box-sizing:border-box;border-radius:12px;background:#F4F6F1;padding:8px 10px 8px 12px;display:flex;align-items:center;gap:10px;text-align:left">
+              <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">Repeat weekly</span><span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57">{{ weeklySub }}</span></span>
+              <span aria-hidden="true" style="flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:{{ swBg }}"><span style="position:absolute;top:3px;left:{{ swX }};width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25)"></span></span>
+            </button>
+
+            <section aria-live="polite" style="margin-top:12px;border-radius:14px;background:#10261F;color:#F1F4EE;padding:12px 14px">
+              <p class="m" style="margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3">Pet parents can book</p>
+              <p class="d" style="margin:4px 0 0;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.02em">{{ sumBig }}</p>
+              <p style="margin:4px 0 0;font-size:12px;line-height:1.4;color:#A9BDB3">{{ sumSmall }}</p>
+            </section>
+
+            <sc-if value="{{ hasHint }}"><p role="status" style="margin:12px 0 0;font-size:12.5px;font-weight:500;color:{{ hintColor }}">{{ hint }}</p></sc-if>
+            <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button onClick="{{ save }}" disabled="{{ cantSave }}" style="flex:1;min-width:120px;height:40px;border-radius:10px;background:{{ saveBg }};color:{{ saveFg }};font-size:13.5px;font-weight:600">Save block</button>
+              <sc-if value="{{ canDelete }}"><button onClick="{{ askDelete }}" style="height:40px;padding:0 12px;border-radius:10px;color:#B23D1B;font-size:13px;font-weight:600">Delete…</button></sc-if>
+              <sc-if value="{{ canCancelNew }}"><button onClick="{{ cancelNew }}" class="fb" style="height:40px">Cancel</button></sc-if>
+            </div>
+            <sc-if value="{{ canDelete }}"><p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">Changes start {{ startsShort }}. Slots already booked never move.</p></sc-if>
+          </sc-if>
+
+          <sc-if value="{{ isLeavePanel }}">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+              <div style="min-width:0">
+                <p class="lb">Add leave</p>
+                <h2 class="ch" style="margin-top:4px;font-size:18px">Time away</h2>
+              </div>
+              <button onClick="{{ closeLeave }}" aria-label="Close the leave editor" style="width:32px;height:32px;flex:none;border-radius:8px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </div>
+            <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ lDates }}" as="ld">
+                <div style="min-width:0;border-radius:12px;background:#F4F6F1;padding:6px 4px 4px">
+                  <p class="lb" style="text-align:center;font-size:10px">{{ ld.label }}</p>
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <button aria-label="{{ ld.decAria }}" onClick="{{ ld.dec }}" style="width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+                    <span aria-live="polite" style="min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ld.v }}</span>
+                    <button aria-label="{{ ld.incAria }}" onClick="{{ ld.inc }}" style="width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div class="fl"><p class="lb">Covers</p></div>
+            <div role="radiogroup" aria-label="Leave covers" style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ scopes }}" as="sc">
+                <button role="radio" aria-checked="{{ sc.on }}" onClick="{{ sc.pick }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ sc.bg }};color:{{ sc.fg }};box-shadow:{{ sc.ring }};font-size:12.5px;font-weight:600">{{ sc.label }}</button>
+              </sc-for>
+            </div>
+            <div class="fl"><p class="lb">Bookings in this time</p><span class="m" style="font-size:11px;color:{{ affColor }}">{{ affCount }}</span></div>
+            <sc-if value="{{ hasAff }}">
+              <div style="border-radius:12px;box-shadow:inset 0 0 0 1px #F0C9BA;background:#FDF5F1;padding:2px 12px">
+                <sc-for list="{{ aff }}" as="af">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:40px;border-top:{{ af.line }}">
+                    <span style="min-width:0"><span style="display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ af.title }}</span><span class="m" style="display:block;font-size:11px;color:#4F5E57">{{ af.when }}</span></span>
+                    <span class="m" style="font-size:12px">{{ af.fee }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">Next you choose: offer these pet parents new times, or cancel and refund them.</p>
+            </sc-if>
+            <sc-if value="{{ noAff }}">
+              <p style="margin:0;padding:10px 12px;border-radius:12px;background:#DBE8DF;color:#1D3B30;font-size:12.5px;font-weight:600">No bookings in this time. Nobody needs to move.</p>
+            </sc-if>
+            <p style="margin:12px 0 0;padding:9px 12px;border-radius:12px;background:#F4F6F1;font-size:12.5px;line-height:1.4;color:#4F5E57">Your profile will show “{{ awayLine }}” and new bookings for that time stop at once.</p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button onClick="{{ askLeave }}" style="flex:1;height:40px;border-radius:10px;background:#10261F;color:#FFFFFF;font-size:13.5px;font-weight:600">{{ leaveCta }}</button>
+              <button onClick="{{ closeLeave }}" class="fb" style="height:40px">Cancel</button>
+            </div>
+          </sc-if>
+        </aside>
+
+        <!-- Leave and the outside booking link -->
+        <div style="flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;gap:16px">
+          <section aria-labelledby="lv-h" class="cd" style="flex:1 1 320px;min-width:0;padding:16px 18px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <h2 id="lv-h" class="ch">Leave</h2>
+              <button class="fb" onClick="{{ openLeave }}" disabled="{{ isLoading }}" style="height:32px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add leave</button>
+            </div>
+            <sc-if value="{{ isLoading }}">
+              <div aria-busy="true" aria-label="Loading leave" style="margin-top:12px;display:flex;gap:12px;align-items:center"><span class="sk-w" style="width:40px;height:40px;border-radius:12px;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:50%;height:12px"></span><span class="sk-w" style="width:70%;height:10px;margin-top:8px"></span></span></div>
+            </sc-if>
+            <sc-for list="{{ leaves }}" as="lv">
+              <div style="margin-top:12px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center">
+                <span style="width:40px;height:40px;border-radius:12px;background:repeating-linear-gradient(135deg,#E8ECE4 0 4px,#FFFFFF 4px 8px);box-shadow:inset 0 0 0 1px #E3E8DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M10 13.5l4 4M14 13.5l-4 4"></path></svg></span>
+                <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">{{ lv.title }}</span><span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57">{{ lv.sub }}</span></span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ hasLeaveNote }}"><p style="margin:12px 0 0;padding:9px 12px;border-radius:12px;background:#F4F6F1;font-size:12.5px;line-height:1.4;color:#4F5E57">Your profile shows “Away 24–26 Dec · back Sun 27 Dec”.</p></sc-if>
+            <sc-if value="{{ noLeave }}"><p style="margin:12px 0 0;font-size:13px;color:#4F5E57">No leave planned. Add days off here and bookings stop for that time.</p></sc-if>
+          </section>
+
+          <section aria-labelledby="cal-h" class="cd" style="flex:1 1 320px;min-width:0;padding:16px 18px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <h2 id="cal-h" class="ch">Booking link</h2>
+              <span style="height:20px;padding:0 8px;border-radius:10px;background:#F4F6F1;font-size:11px;font-weight:600;color:#4F5E57;display:inline-flex;align-items:center">Optional</span>
+            </div>
+            <sc-if value="{{ isLoading }}">
+              <div aria-busy="true" aria-label="Loading your booking link" style="margin-top:12px"><span class="sk-w" style="height:40px;border-radius:10px"></span><span class="sk-w" style="width:80%;height:10px;margin-top:10px"></span></div>
+            </sc-if>
+            <sc-if value="{{ hasCal }}">
+              <div style="margin-top:12px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center">
+                <span style="width:36px;height:36px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg></span>
+                <span style="min-width:0"><span class="m" style="display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">cal.com/dr-farhana</span><span style="display:flex;align-items:center;gap:5px;margin-top:2px;font-size:12px;font-weight:600;color:#2F5A47"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A47"></span>Cal.com · link works</span></span>
+                <button onClick="{{ copy }}" class="fb" style="height:32px">{{ copyLabel }}</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isEmpty }}">
+              <label style="margin-top:12px;height:40px;border-radius:10px;background:#F4F6F1;display:flex;align-items:center;gap:8px;padding:0 12px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg>
+                <input type="url" aria-label="Cal.com or Calendly link" placeholder="cal.com/your-name" class="m" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13.5px">
+              </label>
+            </sc-if>
+            <sc-if value="{{ notLoading }}"><p style="margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">For meetings outside Pawly. Pet parents see “Book on Cal.com” on your profile; Pawly doesn’t take payment, send reminders or open a consult room for those.</p></sc-if>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm: leave over bookings, or deleting a block -->
+  <sc-if value="{{ confirmOpen }}">
+    <div style="position:absolute;inset:0;background:rgba(16,38,31,.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="cf-title" data-scroll style="width:500px;max-width:100%;max-height:100%;overflow-y:auto;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(16,38,31,.3)">
+        <span style="width:44px;height:44px;border-radius:50%;background:#F8E1D8;color:#B23D1B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3v4M15.5 3v4M10 13.5l4 4M14 13.5l-4 4"></path></svg></span>
+        <h2 id="cf-title" class="d" style="margin:12px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em">{{ cfTitle }}</h2>
+        <p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#4F5E57">{{ cfLead }}</p>
+
+        <sc-if value="{{ cfLeave }}">
+          <div style="margin-top:12px;border-radius:12px;background:#F4F6F1;padding:2px 12px">
+            <sc-for list="{{ aff }}" as="af">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:38px;border-top:{{ af.line }}">
+                <span style="min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-weight:600">{{ af.title }}</b> <span class="m" style="font-size:11.5px;color:#4F5E57">· {{ af.when }}</span></span>
+                <span class="m" style="font-size:12px">{{ af.fee }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin:14px 0 6px;font-size:13px;font-weight:600">What happens to these bookings</p>
+          <div role="radiogroup" aria-label="What happens to these bookings" style="display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{ modes }}" as="md">
+              <button role="radio" aria-checked="{{ md.on }}" onClick="{{ md.pick }}" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;text-align:left;box-shadow:inset 0 0 0 {{ md.ringW }} {{ md.ring }};background:{{ md.bg }}">
+                <span style="width:18px;height:18px;flex:none;margin-top:1px;border-radius:50%;box-sizing:border-box;border:{{ md.dot }}"></span>
+                <span style="min-width:0"><span style="display:block;font-size:13.5px;font-weight:600">{{ md.label }}</span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#4F5E57">{{ md.sub }}</span></span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ cfDelete }}">
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#33443C">
+            <li>{{ delSlots }}</li>
+            <li>Consults already booked stay booked, and you still see them here.</li>
+            <li>Your profile hours update as soon as you confirm.</li>
+          </ul>
+        </sc-if>
+
+        <p style="margin:14px 0 6px;font-size:13px;font-weight:600">Reason <span style="color:#B23D1B">· required</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ reasons }}" as="rs">
+            <button onClick="{{ rs.pick }}" aria-pressed="{{ rs.on }}" style="height:32px;padding:0 12px;border-radius:16px;background:{{ rs.bg }};color:{{ rs.fg }};box-shadow:inset 0 0 0 1px {{ rs.ring }};font-size:12.5px;font-weight:500">{{ rs.label }}</button>
+          </sc-for>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:#4F5E57">{{ cfReasonNote }}</p>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ cancelConfirm }}" class="fb" style="height:40px;padding:0 16px">{{ cfCancel }}</button>
+          <button onClick="{{ doConfirm }}" disabled="{{ noReason }}" style="height:40px;padding:0 16px;border-radius:10px;background:{{ confirmBg }};color:{{ confirmFg }};font-size:13.5px;font-weight:600">{{ confirmCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}">
+    <div role="status" style="position:absolute;left:calc(50% + 116px);bottom:24px;transform:translateX(-50%);max-width:calc(100% - 300px);box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#10261F;color:#F1F4EE;font-size:13.5px;box-shadow:0 12px 30px rgba(16,38,31,.28)"><span>{{ toast }}</span><sc-if value="{{ canUndo }}"><button onClick="{{ undo }}" style="flex:none;font-weight:600;color:#F3B33D">Undo</button></sc-if></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-99 / KAN-188: weekly hours on the vet web panel, Sat 28 Nov (now line 18:38).
+    // Same hours as the phone's VetSchedule: chamber Sat–Thu 10:00–13:00, chat Sat–Thu 18:00–21:00 (20-min slots),
+    // Friday off, leave Thu 24 – Sat 26 Dec, 21 booked this week. The side panel edits the selected block
+    // (the chat block by default) with the phone's live overlap check; Add leave over bookings asks to move or refund them.
+    // empty = no hours yet (Add block form); loading = skeleton grid and editor; error = refresh failed, week saved at 18:20.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const hasData = variant === 'default' || isError;
+
+    const NAMES = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const fmt = (m) => (m === null || m === undefined ? '––:––' : pad(Math.floor(m / 60)) + ':' + pad(m % 60));
+    const toMin = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
+    const tk = (n) => '৳' + n.toLocaleString('en-US');
+    const dayLabel = (arr) => {
+      const idx = arr.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
+      if (!idx.length) return '';
+      if (idx.length >= 3 && idx[idx.length - 1] - idx[0] === idx.length - 1) return NAMES[idx[0]] + '–' + NAMES[idx[idx.length - 1]];
+      return idx.map((i) => NAMES[i]).join(', ');
+    };
+
+    // Blocks: the two weekly blocks from the brief, plus one she adds here.
+    const SAT_THU = [1, 1, 1, 1, 1, 1, 0];
+    const INIT = {
+      chamber: { tp: 'chamber', days: SAT_THU, from: 600, to: 780, slot: 20, weekly: true, starts: 'Sat 5 Dec' },
+      chat: { tp: 'chat', days: SAT_THU, from: 1080, to: 1260, slot: 20, weekly: true, starts: 'Sat 5 Dec' },
+      fresh: { tp: '', days: [0, 0, 0, 0, 0, 0, 0], from: null, to: null, slot: 20, weekly: true, starts: '' }
+    };
+    const v = st.v || {};
+    const saved = st.saved || {};
+    const deleted = st.deleted || {};
+    const baseOf = (k) => (k === 'added' ? st.added : saved[k] || INIT[k]);
+    const formOf = (k) => Object.assign({}, baseOf(k) || INIT.fresh, v[k] || {});
+    const exists = (k) => (k === 'added' ? !!st.added && !deleted.added : hasData && !deleted[k]);
+    const keys = ['chamber', 'chat', 'added'].filter(exists);
+    const panel = isLoading ? 'loading' : (st.panel || (isEmpty ? 'fresh' : 'chat'));
+    const key = ['chamber', 'chat', 'added', 'fresh'].indexOf(panel) >= 0 && (panel === 'fresh' || exists(panel)) ? panel : null;
+    const f = key ? formOf(key) : INIT.fresh;
+    const isNew = key === 'fresh';
+    const set = (patch) => this.setState({ v: Object.assign({}, v, { [key]: Object.assign({}, v[key] || {}, patch) }) });
+    const blockName = (k, ff) => (ff.tp === 'chamber' ? 'chamber block' : ff.tp === 'chat' ? 'chat block' : 'new block') + (k === 'added' ? ' (added)' : '');
+
+    // Overlap check (same rule as the phone's VetHours): against every other existing block.
+    const others = keys.filter((k) => k !== key).map((k) => { const o = formOf(k); return { name: blockName(k, o), short: o.tp === 'chamber' ? 'chamber' : 'chat', days: o.days, from: o.from, to: o.to }; });
+    const nDays = f.days.filter(Boolean).length;
+    const hasTimes = f.from !== null && f.from !== undefined && f.to !== null && f.to !== undefined;
+    const badOrder = hasTimes && f.to <= f.from;
+    let clash = null;
+    let both = null;
+    if (hasTimes && !badOrder && nDays) {
+      for (let k = 0; k < others.length && !clash; k++) {
+        const o = others[k];
+        const inter = f.days.map((x, i) => (x && o.days[i] ? 1 : 0));
+        if (inter.some(Boolean) && f.from < o.to && f.to > o.from) { clash = o; both = inter; }
+      }
+    }
+    let fromErr = '';
+    let toErr = badOrder ? 'End must be after start' : '';
+    let fix = null;
+    if (clash) {
+      const t = 'Overlaps ' + clash.short + ' ' + fmt(clash.from) + '–' + fmt(clash.to);
+      const fromInside = f.from >= clash.from && f.from < clash.to;
+      if (fromInside) fromErr = t; else toErr = t;
+      if (fromInside && clash.to < f.to) fix = { label: 'Start at ' + fmt(clash.to) + ' instead', patch: { from: clash.to }, a: clash.to, b: f.to };
+      else if (!fromInside && f.to <= clash.to && clash.from > f.from) fix = { label: 'End at ' + fmt(clash.from) + ' instead', patch: { to: clash.from }, a: f.from, b: clash.from };
+    }
+    const perDay = hasTimes && !badOrder ? Math.floor((f.to - f.from) / f.slot) : 0;
+    const perWeek = perDay * nDays;
+    const ready = !!f.tp && nDays > 0 && hasTimes && !badOrder && !clash;
+    const startsShort = f.starts || 'Sun 29 Nov';
+    const dirty = !!key && !isNew && JSON.stringify(f) !== JSON.stringify(baseOf(key));
+    const miss = [];
+    if (!f.tp) miss.push('a type');
+    if (!nDays) miss.push('days');
+    if (!hasTimes) miss.push('hours');
+    let hint = '';
+    if (clash) hint = 'Fix the overlap to save.';
+    else if (badOrder) hint = 'End must be after start.';
+    else if (miss.length) hint = 'Pick ' + (miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + ' to save.';
+    let sumBig = 'No slots yet';
+    if (perDay && nDays) sumBig = f.weekly ? perWeek + ' slots a week' : perDay + ' slots on ' + startsShort;
+    let sumSmall = 'Pick a type, days and hours to see what pet parents can book.';
+    if (f.tp && perDay && nDays) sumSmall = perDay + ' a day · ' + dayLabel(f.days) + ' ' + fmt(f.from) + '–' + fmt(f.to) + ' · ' + (f.tp === 'chat' ? 'chat ৳800' : 'clinic ৳1,200') + ' each, from your profile.';
+    if (clash) { sumBig = 'Overlap to fix first'; sumSmall = 'Nothing is saved until the overlap is fixed, so pet parents still see your current hours.'; }
+    const step = (k, d) => () => {
+      let cur = f[k];
+      if (cur === null || cur === undefined) cur = k === 'from' ? 1050 : (f.from !== null && f.from !== undefined ? f.from + 150 : 1230);
+      set({ [k]: Math.max(480, Math.min(1320, cur + d)) });
+    };
+
+    // The week grid: 09:00–22:00, 48 px an hour. Bookings are the phone's (21 this week); names where the story has them.
+    const PX = 0.8;
+    const y = (m) => ((m - 540) * PX).toFixed(1) + 'px';
+    const WEEKS = [
+      { label: 'This week', range: 'Sat 28 Nov – Fri 4 Dec', days: [
+        { k: 'sat28', w: 'Sat', d: '28', full: 'Sat 28 Nov', today: true, b: [['10:00', 'c', 'Lalu', 'Nusrat Jahan'], ['11:20', 'c', 'Bella', 'Tahmina Akter'], ['18:40', 't', 'Mishti', 'Nusrat Jahan'], ['19:20', 't', 'Simba', 'Rumana Islam']] },
+        { k: 'sun29', w: 'Sun', d: '29', full: 'Sun 29 Nov', b: [['10:00', 'c'], ['10:40', 'c'], ['12:00', 'c'], ['18:20', 't'], ['19:40', 't']] },
+        { k: 'mon30', w: 'Mon', d: '30', full: 'Mon 30 Nov', b: [['10:30', 'c', 'Rocky', 'Faisal Ahmed'], ['11:40', 'c', 'Coco', 'Lamia Haque'], ['20:00', 't', 'Bruno', 'Imtiaz Karim']] },
+        { k: 'tue1', w: 'Tue', d: '1', full: 'Tue 1 Dec', b: [['11:00', 'c'], ['18:00', 't'], ['18:20', 't'], ['20:40', 't']] },
+        { k: 'wed2', w: 'Wed', d: '2', full: 'Wed 2 Dec', b: [['10:00', 'c'], ['12:20', 'c']] },
+        { k: 'thu3', w: 'Thu', d: '3', full: 'Thu 3 Dec', b: [['10:40', 'c', 'Bella', 'Tahmina Akter'], ['19:00', 't'], ['20:20', 't']] },
+        { k: 'fri4', w: 'Fri', d: '4', full: 'Fri 4 Dec', off: true, b: [] }
+      ] },
+      { label: 'Next week', range: 'Sat 5 – Fri 11 Dec', days: [
+        { k: 'sat5', w: 'Sat', d: '5', full: 'Sat 5 Dec', b: [['10:30', 'c', 'Mishti', 'Nusrat Jahan', 'req']] },
+        { k: 'sun6', w: 'Sun', d: '6', full: 'Sun 6 Dec', b: [] },
+        { k: 'mon7', w: 'Mon', d: '7', full: 'Mon 7 Dec', b: [] },
+        { k: 'tue8', w: 'Tue', d: '8', full: 'Tue 8 Dec', b: [] },
+        { k: 'wed9', w: 'Wed', d: '9', full: 'Wed 9 Dec', b: [] },
+        { k: 'thu10', w: 'Thu', d: '10', full: 'Thu 10 Dec', b: [] },
+        { k: 'fri11', w: 'Fri', d: '11', full: 'Fri 11 Dec', off: true, b: [] }
+      ] }
+    ];
+    const wkIdx = st.week || 0;
+    const WK = WEEKS[wkIdx];
+    const bookingsOf = (day) => (hasData ? day.b : []);
+    const leaves = st.leaves || [];
+    const LD = WEEKS[0].days.slice(1).concat(WEEKS[1].days);
+    const leaveOn = (dk) => leaves.filter((l) => { const i = LD.map((x) => x.k).indexOf(dk); return i >= l.lf && i <= l.lt; })[0];
+    const LOOK = {
+      chamber: { bg: '#DBE8DF' },
+      chat: { bg: '#FBE7BC' },
+      fresh: { bg: 'rgba(251,231,188,.55)' }
+    };
+    const blockOn = (k, ff, i) => ff.days[i] && ff.from !== null && ff.from !== undefined && ff.to !== null && ff.to !== undefined && ff.to > ff.from;
+    const cols = WK.days.map((day, i) => {
+      const bs = [];
+      keys.forEach((k) => {
+        const ff = formOf(k);
+        if (!blockOn(k, ff, i)) return;
+        const sel = key === k;
+        const isDirty = sel && dirty;
+        bs.push({
+          top: y(Math.max(540, ff.from)), h: ((Math.min(1320, ff.to) - Math.max(540, ff.from)) * PX).toFixed(1) + 'px',
+          bg: (LOOK[ff.tp] || LOOK.fresh).bg,
+          border: isDirty ? '1.5px dashed #10261F' : '0',
+          ring: sel ? '0 0 0 2px #10261F' : 'none',
+          sel: sel,
+          aria: (ff.tp === 'chamber' ? 'Chamber' : 'Chat') + ' block, ' + day.full + ' ' + fmt(ff.from) + '–' + fmt(ff.to) + '. Edit',
+          pick: () => this.setState({ panel: k })
+        });
+      });
+      if (isNew && blockOn('fresh', f, i)) {
+        bs.push({ top: y(Math.max(540, f.from)), h: ((Math.min(1320, f.to) - Math.max(540, f.from)) * PX).toFixed(1) + 'px', bg: clash ? 'rgba(248,225,216,.8)' : LOOK.fresh.bg, border: clash ? '1.5px dashed #C2441F' : '1.5px dashed #10261F', ring: 'none', sel: true, aria: 'New block preview, ' + day.full, pick: () => {} });
+      }
+      const books = bookingsOf(day);
+      const chips = books.map((b) => {
+        const req = b[4] === 'req';
+        return {
+          top: (toMin(b[0]) - 540) * PX + 'px',
+          label: b[0] + (b[2] ? ' ' + b[2] : ''),
+          tip: b[0] + ' · ' + (b[1] === 'c' ? 'clinic visit' : 'chat consult') + (b[2] ? ' · ' + b[2] + ', ' + b[3] : '') + (req ? ' · request, reply needed' : ''),
+          bg: req ? '#FFFFFF' : '#10261F', fg: req ? '#10261F' : '#FFFFFF', border: req ? '1.5px dashed #B07A12' : '0'
+        };
+      });
+      const lv = leaveOn(day.k);
+      const ch = books.filter((b) => b[1] === 'c').length;
+      const tt = books.length - ch;
+      return {
+        bgImg: day.off ? 'repeating-linear-gradient(135deg,#F4F6F1 0 6px,#FFFFFF 6px 12px)' : 'repeating-linear-gradient(to bottom,#EEF1EA 0,#EEF1EA 1px,transparent 1px,transparent 48px)',
+        blocks: day.off ? [] : bs,
+        chips: chips,
+        off: !!day.off,
+        now: !!day.today,
+        leave: !!lv,
+        leaveLabel: lv ? (lv.scope === 'all' ? 'Leave' : lv.scope === 'c' ? 'Leave · chamber' : 'Leave · chat') : '',
+        aria: day.full + (day.today ? ', today' : '') + (day.off ? ': closed Fridays' : ': ' + ch + ' clinic and ' + tt + ' chat booked') + (lv ? ', on leave' : '')
+      };
+    });
+    const heads = WK.days.map((day) => {
+      const n = bookingsOf(day).length;
+      return {
+        w: day.today ? 'Today' : day.w, d: day.d,
+        wc: day.today ? '#B07A12' : '#4F5E57',
+        dc: day.off ? '#8C9A93' : '#10261F',
+        n: day.off ? 'Closed' : (n ? n + ' booked' : (hasData && wkIdx === 0 ? 'Open' : '—'))
+      };
+    });
+    const hours = [];
+    for (let h = 10; h <= 21; h++) hours.push({ label: pad(h) + ':00', top: ((h * 60 - 540) * PX - 6) + 'px' });
+
+    // Leave editor: from / to over the next two weeks, what it covers, and the bookings it would hit.
+    const lf = st.lf !== undefined ? st.lf : 1;
+    const lt = st.lt !== undefined ? st.lt : 1;
+    const scope = st.scope || 'all';
+    const aff = [];
+    for (let i = lf; i <= lt; i++) {
+      bookingsOf(LD[i]).filter((b) => scope === 'all' || b[1] === scope).forEach((b) => {
+        aff.push({
+          title: (b[2] ? b[2] + ' · ' : '') + (b[1] === 'c' ? 'clinic visit' : 'chat consult') + (b[3] ? ' · ' + b[3] : '') + (b[4] === 'req' ? ' (request)' : ''),
+          when: LD[i].full + ' · ' + b[0], fee: b[1] === 'c' ? '৳1,200' : '৳800', amt: b[1] === 'c' ? 1200 : 800
+        });
+      });
+    }
+    aff.forEach((a, i) => { a.line = i === 0 ? '0' : '1px solid #EEF1EA'; });
+    const refund = aff.reduce((s, a) => s + a.amt, 0);
+    const range = lf === lt ? LD[lf].full : LD[lf].full + ' – ' + LD[lt].full;
+    const shortRange = lf === lt ? LD[lf].full : LD[lf].w + ' ' + LD[lf].d + ' – ' + LD[lt].full;
+    const lmode = st.lmode || 'move';
+    const reason = st.reason || '';
+    const confirm = isLoading ? null : st.confirm || null;
+    const LEAVE_REASONS = ['Unwell', 'Family matter', 'Training or conference', 'Clinic closed', 'Other'];
+    const DEL_REASONS = ['Moving to new hours', 'Pausing these consults', 'Other'];
+    const delKey = st.delKey || 'chat';
+    const delForm = formOf(delKey);
+    const delPerWeek = delForm.from !== null && delForm.to > delForm.from ? Math.floor((delForm.to - delForm.from) / delForm.slot) * delForm.days.filter(Boolean).length : 0;
+    const delName = delForm.tp === 'chamber' ? 'chamber block' : 'chat block';
+    const leaveList = [{ title: 'Thu 24 – Sat 26 Dec', sub: '3 days · chat and chamber · no bookings' }].filter(() => hasData).concat(leaves.map((l) => ({
+      title: l.range,
+      sub: (l.scope === 'all' ? 'Chat and chamber' : l.scope === 'c' ? 'Chamber only' : 'Chat only') + ' · ' + (l.n ? l.n + (l.n === 1 ? ' booking ' : ' bookings ') + (l.mode === 'move' ? 'offered new times' : 'refunded') : 'no bookings')
+    })));
+    const lastToast = st.undoKind;
+    const closeOrKeep = () => (exists('chat') ? 'chat' : exists('chamber') ? 'chamber' : 'fresh');
+
+    return {
+      isLoading: isLoading,
+      notLoading: !isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      navReq: hasData,
+      navLive: hasData,
+      bellAria: hasData ? 'Notifications, 2 new' : 'Notifications, nothing new',
+      subtitle: isEmpty ? 'No hours yet · your profile shows “No open slots yet”' : 'Chamber Sat–Thu 10:00–13:00 · chat Sat–Thu 18:00–21:00 · closed Fridays · 21 booked this week',
+      addBg: '#10261F',
+      addFg: '#FFFFFF',
+      openNew: () => this.setState({ panel: 'fresh', v: Object.assign({}, v, { fresh: {} }) }),
+      focusNew: () => this.setState({ panel: 'fresh', v: Object.assign({}, v, { fresh: { tp: 'chat', days: SAT_THU, from: 1080, to: 1260 } }) }),
+      openLeave: () => this.setState({ panel: 'leave' }),
+      closeLeave: () => this.setState({ panel: closeOrKeep() }),
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      weekLabel: WK.label,
+      weekRange: WK.range,
+      atThisWeek: wkIdx === 0,
+      atNextWeek: wkIdx === 1,
+      prevBg: wkIdx === 0 ? 'transparent' : '#F4F6F1',
+      prevFg: wkIdx === 0 ? '#C9D2C5' : '#10261F',
+      nextBg: wkIdx === 1 ? 'transparent' : '#F4F6F1',
+      nextFg: wkIdx === 1 ? '#C9D2C5' : '#10261F',
+      prevWeek: () => this.setState({ week: 0 }),
+      nextWeek: () => this.setState({ week: 1 }),
+      heads: heads,
+      hours: hours,
+      cols: cols,
+      skCols: ['144px', '120px', '144px', '96px', '144px', '120px', '0px'],
+      showEmptyGrid: !keys.length && !(isNew && hasTimes && nDays),
+      panelAria: panel === 'leave' ? 'Leave editor' : 'Block editor',
+      isBlockPanel: !!key,
+      isLeavePanel: panel === 'leave',
+      pKicker: isNew ? 'New block' : 'Edit block',
+      pTitle: f.tp === 'chat' ? 'Chat consults' + (f.weekly ? ' · weekly' : '') : f.tp === 'chamber' ? 'Chamber visits' + (f.weekly ? ' · weekly' : '') : 'Pick a type',
+      dirty: dirty,
+      hasClash: !!clash,
+      clashTitle: clash ? dayLabel(both) + ' ' + fmt(f.from) + '–' + fmt(f.to) + ' overlaps your ' + clash.name + ' ' + fmt(clash.from) + '–' + fmt(clash.to) + '.' : '',
+      types: [['chat', 'Chat consult', '৳800 · online'], ['chamber', 'Chamber visit', '৳1,200 · at clinic']].map((x) => {
+        const on = f.tp === x[0];
+        return { label: x[1], fee: x[2], on: on, bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', sub: on ? '#A9BDB3' : '#4F5E57', ring: on ? 'none' : 'inset 0 0 0 1px #DCE3D7', pick: () => set({ tp: x[0] }) };
+      }),
+      isChamber: f.tp === 'chamber',
+      isChat: f.tp === 'chat',
+      days: NAMES.map((w, i) => {
+        const on = !!f.days[i];
+        const hit = !!(both && both[i]);
+        return {
+          w: w, on: on,
+          aria: w + (on ? ', on' : ', off') + (hit ? ', overlaps your ' + clash.name : '') + (i === 6 ? ', the clinic is closed Fridays' : ''),
+          bg: on ? (hit ? '#C2441F' : '#10261F') : '#FFFFFF',
+          fg: on ? '#FFFFFF' : '#10261F',
+          ring: on ? 'none' : 'inset 0 0 0 1px #DCE3D7',
+          pick: () => { const nd = f.days.slice(); nd[i] = nd[i] ? 0 : 1; set({ days: nd }); }
+        };
+      }),
+      daysHint: clash ? 'Overlap on ' + dayLabel(both) : (nDays ? dayLabel(f.days) : 'None yet'),
+      daysHintColor: clash ? '#B23D1B' : '#4F5E57',
+      times: [['from', 'Start', fromErr], ['to', 'End', toErr]].map((x) => ({
+        label: x[1], v: fmt(f[x[0]]),
+        vc: f[x[0]] === null || f[x[0]] === undefined ? '#8C9A93' : '#10261F',
+        cls: x[2] ? 'pw-field-err' : '', hasErr: !!x[2], err: x[2],
+        dec: step(x[0], -30), inc: step(x[0], 30),
+        decAria: x[1] + ' time, 30 minutes earlier', incAria: x[1] + ' time, 30 minutes later'
+      })),
+      hasFix: !!fix,
+      fixLabel: fix ? fix.label : '',
+      fixSub: fix ? dayLabel(f.days) + ' would run ' + fmt(fix.a) + '–' + fmt(fix.b) + ' · ' + Math.floor((fix.b - fix.a) / f.slot) + ' slots a day' : '',
+      applyFix: () => { if (fix) set(fix.patch); },
+      slots: [15, 20, 30, 45, 60].map((n) => {
+        const on = f.slot === n;
+        return { t: n + ' min', on: on, bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', ring: on ? 'none' : 'inset 0 0 0 1px #DCE3D7', pick: () => set({ slot: n }) };
+      }),
+      weekly: !!f.weekly,
+      weeklySub: f.weekly ? 'Every week from ' + startsShort + ', until you change it' : 'Just once, on ' + startsShort,
+      toggleWeekly: () => set({ weekly: !f.weekly }),
+      swBg: f.weekly ? '#2F5A47' : '#C9D2C5',
+      swX: f.weekly ? '21px' : '3px',
+      sumBig: sumBig,
+      sumSmall: sumSmall,
+      hasHint: !!hint,
+      hint: hint,
+      hintColor: clash || badOrder ? '#B23D1B' : '#4F5E57',
+      cantSave: !ready,
+      saveBg: ready ? '#10261F' : '#E3E8DF',
+      saveFg: ready ? '#FFFFFF' : '#74827B',
+      startsShort: startsShort,
+      save: () => {
+        if (!ready) return;
+        const what = (f.tp === 'chat' ? 'Chat' : 'Chamber') + ' block saved · ' + dayLabel(f.days) + ' ' + fmt(f.from) + '–' + fmt(f.to);
+        if (isNew) {
+          this.setState({ added: Object.assign({}, f, { starts: 'Sun 29 Nov' }), v: Object.assign({}, v, { fresh: {}, added: {} }), panel: 'added', toast: what + ' · on your profile now', undoKind: null });
+        } else {
+          this.setState({ saved: Object.assign({}, saved, { [key]: f }), v: Object.assign({}, v, { [key]: {} }), toast: what + ' · from ' + startsShort, undoKind: null });
+        }
+      },
+      canDelete: !!key && !isNew,
+      canCancelNew: isNew && keys.length > 0,
+      cancelNew: () => this.setState({ panel: closeOrKeep(), v: Object.assign({}, v, { fresh: {} }) }),
+      askDelete: () => this.setState({ confirm: 'delete', delKey: key, reason: '' }),
+      lDates: [['From', lf, 'lf'], ['To', lt, 'lt']].map((x) => ({
+        label: x[0], v: LD[x[1]].full,
+        decAria: x[0] + ': one day earlier', incAria: x[0] + ': one day later',
+        dec: () => {
+          const n = Math.max(0, x[1] - 1);
+          this.setState(x[2] === 'lf' ? { lf: n } : { lt: Math.max(lf, n) });
+        },
+        inc: () => {
+          const n = Math.min(LD.length - 1, x[1] + 1);
+          this.setState(x[2] === 'lf' ? { lf: n, lt: Math.max(lt, n) } : { lt: n });
+        }
+      })),
+      scopes: [['all', 'Whole day'], ['c', 'Chamber only'], ['t', 'Chat only']].map((x) => {
+        const on = scope === x[0];
+        return { label: x[1], on: on, bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', ring: on ? 'none' : 'inset 0 0 0 1px #DCE3D7', pick: () => this.setState({ scope: x[0] }) };
+      }),
+      aff: aff,
+      hasAff: aff.length > 0,
+      noAff: aff.length === 0,
+      affCount: aff.length ? aff.length + (aff.length === 1 ? ' booking' : ' bookings') : 'None',
+      affColor: aff.length ? '#B23D1B' : '#2F5A47',
+      awayLine: 'Away ' + shortRange,
+      leaveCta: aff.length ? 'Add leave…' : 'Add leave',
+      askLeave: () => {
+        if (aff.length) { this.setState({ confirm: 'leave', reason: '', lmode: 'move' }); return; }
+        this.setState({ leaves: leaves.concat([{ lf: lf, lt: lt, scope: scope, n: 0, mode: 'move', range: range }]), panel: closeOrKeep(), toast: 'Leave added · ' + range + ' · no bookings to move', undoKind: 'leave' });
+      },
+      leaves: leaveList,
+      hasLeaveNote: hasData,
+      noLeave: !isLoading && leaveList.length === 0,
+      hasCal: hasData,
+      copyLabel: st.copied ? 'Copied' : 'Copy',
+      copy: () => this.setState({ copied: true }),
+      confirmOpen: !!confirm,
+      cfLeave: confirm === 'leave',
+      cfDelete: confirm === 'delete',
+      cfTitle: confirm === 'delete' ? 'Delete the ' + delName + '?' : 'Add leave on ' + range + '?',
+      cfLead: confirm === 'delete' ? dayLabel(delForm.days) + ' ' + fmt(delForm.from) + '–' + fmt(delForm.to) + ' comes off your weekly hours.' : aff.length + (aff.length === 1 ? ' booking falls' : ' bookings fall') + ' in this time. Pet parents are told straight away.',
+      delSlots: delPerWeek + ' open slots a week leave your profile from ' + (delForm.starts || 'Sun 29 Nov') + '.',
+      modes: [
+        ['move', 'Offer new times', 'Each pet parent picks another open slot within 24 h. Anyone who doesn’t gets a full refund automatically.'],
+        ['refund', 'Cancel and refund in full', tk(refund) + ' goes back to ' + aff.length + (aff.length === 1 ? ' pet parent' : ' pet parents') + ' the way they paid, within 1 working day.']
+      ].map((x) => {
+        const on = lmode === x[0];
+        return { label: x[1], sub: x[2], on: on, bg: on ? '#FBF3E2' : '#FFFFFF', ring: on ? '#10261F' : '#DCE3D7', ringW: on ? '1.5px' : '1px', dot: on ? '5px solid #10261F' : '1.5px solid #B6C2BB', pick: () => this.setState({ lmode: x[0] }) };
+      }),
+      reasons: (confirm === 'delete' ? DEL_REASONS : LEAVE_REASONS).map((r) => ({
+        label: r, on: r === reason,
+        bg: r === reason ? '#10261F' : '#FFFFFF',
+        fg: r === reason ? '#FFFFFF' : '#10261F',
+        ring: r === reason ? '#10261F' : '#DCE3D7',
+        pick: () => this.setState({ reason: r })
+      })),
+      cfReasonNote: confirm === 'delete' ? 'Kept with your account history.' : 'Pet parents don’t see the reason; it’s kept with your account history.',
+      cfCancel: confirm === 'delete' ? 'Keep the block' : 'Keep my hours',
+      noReason: !reason,
+      confirmBg: reason ? '#C2441F' : '#E3E8DF',
+      confirmFg: reason ? '#FFFFFF' : '#74827B',
+      confirmCta: !reason ? 'Pick a reason to continue' : confirm === 'delete' ? 'Delete ' + delName : lmode === 'move' ? 'Add leave · offer new times' : 'Add leave · refund ' + tk(refund),
+      cancelConfirm: () => this.setState({ confirm: null }),
+      doConfirm: () => {
+        if (!reason) return;
+        if (confirm === 'delete') {
+          const nd = Object.assign({}, deleted, { [delKey]: true });
+          const left = ['chat', 'chamber', 'added'].filter((k) => k !== delKey && (k === 'added' ? !!st.added && !nd.added : hasData && !nd[k]));
+          this.setState({ deleted: nd, confirm: null, panel: left[0] || 'fresh', toast: (delName.charAt(0).toUpperCase() + delName.slice(1)) + ' deleted · booked consults stay', undoKind: 'delete' });
+          return;
+        }
+        this.setState({
+          leaves: leaves.concat([{ lf: lf, lt: lt, scope: scope, n: aff.length, mode: lmode, range: range }]),
+          confirm: null, panel: closeOrKeep(),
+          toast: 'Leave added · ' + range + ' · ' + aff.length + (lmode === 'move' ? ' pet parents asked to pick a new time' : ' refunds started, ' + tk(refund)),
+          undoKind: 'leave'
+        });
+      },
+      toast: st.toast || '',
+      canUndo: lastToast === 'leave' || lastToast === 'delete',
+      undo: () => {
+        if (lastToast === 'leave') this.setState({ leaves: leaves.slice(0, -1), toast: '', undoKind: null });
+        if (lastToast === 'delete') this.setState({ deleted: Object.assign({}, deleted, { [delKey]: false }), panel: delKey, toast: '', undoKind: null });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

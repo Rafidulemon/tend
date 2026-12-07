@@ -3,11 +3,13 @@ import { ScreenView } from '@/proto/ScreenView';
 import { SCREENS } from '@/proto/registry';
 import s from './ScreenThumb.module.css';
 
-/** A static, non-interactive preview of a screen, scaled by `zoom`. */
-export function ScreenThumb({ name, zoom }: { name: string; zoom: number }) {
+/** A static, non-interactive preview of a screen, scaled by `zoom`. Desktop web panels preview at 1440 × 900. */
+export function ScreenThumb({ name, zoom, desktop = false }: { name: string; zoom: number; desktop?: boolean }) {
+  const w = desktop ? 1440 : 390;
+  const h = desktop ? 900 : 844;
   return (
-    <div className={s.thumb} style={{ width: 390 * zoom, height: 844 * zoom, borderRadius: 44 * zoom }} inert>
-      <div style={{ width: 390, height: 844, transform: `scale(${zoom})`, transformOrigin: '0 0' }}>
+    <div className={s.thumb} style={{ width: w * zoom, height: h * zoom, borderRadius: (desktop ? 18 : 44) * zoom }} inert>
+      <div style={{ width: w, height: h, transform: `scale(${zoom})`, transformOrigin: '0 0' }}>
         <ScreenView name={name} mode="static" />
       </div>
     </div>
