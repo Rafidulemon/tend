@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Application status</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+.ic{width:32px;height:32px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 20px 0">
+    <span style="display:flex;align-items:center;gap:8px;min-width:0">
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;display:block">
+      <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Pawly</span>
+      <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#F3B33D;color:#10261F;font-size:12px;font-weight:650;letter-spacing:.01em;display:inline-flex;align-items:center">Seller</span>
+    </span>
+    <button aria-label="Help and Pawly support" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"></path><path d="M12 17.2h.01"></path></svg></button>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:12px 20px 16px">
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Checking your application status">
+        <span class="sk" style="width:190px;height:10px;margin-top:10px"></span>
+        <span class="sk" style="width:80%;height:28px;margin-top:12px;border-radius:10px"></span>
+        <span class="sk" style="width:94%;height:12px;margin-top:12px"></span>
+        <span class="sk" style="width:62%;height:12px;margin-top:8px"></span>
+        <div style="margin-top:18px;background:#FFFFFF;border-radius:24px;padding:16px">
+          <span style="display:flex;justify-content:space-between;align-items:center"><span class="sk-w" style="width:96px;height:28px;border-radius:14px"></span><span class="sk-w" style="width:120px;height:10px"></span></span>
+          <sc-for list="{{ skSteps }}" as="r">
+            <span style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin-top:18px">
+              <span class="sk-w" style="width:28px;height:28px;border-radius:50%"></span>
+              <span style="display:block;padding-top:3px"><span class="sk-w" style="height:13px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span>
+            </span>
+          </sc-for>
+        </div>
+        <div style="margin-top:10px;background:#FFFFFF;border-radius:24px;padding:16px">
+          <span class="sk-w" style="width:170px;height:16px"></span>
+          <span class="sk-w" style="width:86%;height:10px;margin-top:12px"></span>
+          <sc-for list="{{ skRows }}" as="w">
+            <span style="display:flex;align-items:center;gap:12px;margin-top:16px"><span class="sk-w" style="width:32px;height:32px;border-radius:10px;flex:none"></span><span style="flex:1;min-width:0;display:block"><span class="sk-w" style="height:12px;width:{{ w }}"></span><span class="sk-w" style="height:9px;width:48%;margin-top:7px"></span></span></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+      <div class="st" style="padding-top:24px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"></path><path d="M14.5 3.5V8H19"></path><path d="M9 13l2 2 4-4"></path></svg></span>
+        <h1 class="st-t">Your application isn’t sent yet</h1>
+        <p class="st-b">You stopped at step 2 of 3. Everything is saved, so you can pick up right where you left off.</p>
+      </div>
+      <ol aria-label="Your progress" style="list-style:none;margin:0;padding:6px 16px;background:#FFFFFF;border-radius:24px">
+        <li style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #E3E8DF">
+          <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Your shop</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">Paws &amp; Claws Pet Shop · phone verified</span></span>
+        </li>
+        <li style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #E3E8DF">
+          <span style="width:24px;height:24px;flex:none;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px #F3B33D;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:#F3B33D"></span></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Documents and payout</span><span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57;margin-top:1px">Shop front photo and a payout account still to add</span></span><span class="m" style="flex:none;font-size:11px">3 of 4</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:12px;min-height:56px">
+          <span style="width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9D2C5"></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;color:#4F5E57">Review</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">Most shops hear back the same day</span></span>
+        </li>
+      </ol>
+      <p style="margin:12px 4px 0;font-size:12.5px;line-height:1.4;color:#4F5E57;text-align:center">Pet parents can’t see Paws &amp; Claws until Pawly approves it.</p>
+    </sc-if>
+
+    <sc-if value="{{ showStatus }}">
+      <p class="m" style="margin:10px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ kickerCol }}">{{ kicker }}</p>
+      <h1 class="d" style="margin:6px 0 0;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.035em">{{ title }}</h1>
+      <sc-if value="{{ approved }}">
+        <p style="margin:10px 0 0;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 8px;border-radius:15px;background:#DBE8DF;font-size:13px;font-weight:600;color:#1D3B30">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified shop<span class="m" style="font-size:11px;font-weight:500">· SEL-00186</span>
+        </p>
+      </sc-if>
+      <p style="margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#4F5E57">{{ sub }}</p>
+
+      <sc-if value="{{ isError }}">
+        <section aria-label="Document that needs a new photo" style="margin-top:16px;background:#FFFFFF;border-radius:24px;padding:14px 16px 16px;box-shadow:{{ fix.ring }}">
+          <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:{{ fix.kickCol }}">Reviewed Sun 4 Oct · 13:52 · Pawly seller team</p>
+          <div style="margin-top:10px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center">
+            <span style="width:44px;height:44px;border-radius:14px;background:{{ fix.icBg }};color:{{ fix.icFg }};display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17H5.5a1.5 1.5 0 0 1-1.5-1.5V5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 5v6"></path><path d="M8 8h8M8 11.5h4.5"></path><circle cx="17.5" cy="15.5" r="2.6"></circle><path d="M16.2 17.8l-.7 3.2 2-1.1 2 1.1-.7-3.2"></path></svg></span>
+            <span style="min-width:0"><span style="display:block;font-size:15px;font-weight:600;line-height:1.25">Trade licence</span><span class="m" style="display:block;margin-top:2px;font-size:11px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fix.file }}</span></span>
+            <span style="height:26px;padding:0 9px;border-radius:13px;background:{{ fix.chipBg }};color:{{ fix.chipFg }};font-size:11.5px;font-weight:600;display:flex;align-items:center;white-space:nowrap">{{ fix.chip }}</span>
+          </div>
+          <sc-if value="{{ fix.needs }}">
+            <p style="margin:12px 0 0;font-size:14.5px;line-height:1.45"><b style="font-weight:600">Glare covers the expiry date</b>, so we couldn’t confirm the licence is current.</p>
+            <p style="margin:6px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Lay it flat in daylight, no flash, all four corners in the frame. The licence number already checked out.</p>
+            <div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <button onClick="{{ retake }}" style="min-width:0;height:48px;border-radius:24px;background:#10261F;color:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z"></path><circle cx="12" cy="13.3" r="3.2"></circle></svg>Take photo</button>
+              <button onClick="{{ retake }}" style="min-width:0;height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20.5 15.5l-5-5-9 9"></path></svg>Gallery</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ fix.ok }}">
+            <p role="status" style="margin:12px 0 0;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#2F5A47"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:#DBE8DF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Expiry read: 30 Jun 2027 · ready to resubmit</p>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <section aria-label="Application checklist" style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:14px 16px 6px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span style="height:28px;padding:0 12px;border-radius:14px;background:{{ pill.bg }};color:{{ pill.fg }};font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ pill.dot }}"></span>{{ pill.label }}</span>
+          <span class="m" style="min-width:0;font-size:11px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pill.meta }}</span>
+        </div>
+        <ol style="list-style:none;margin:14px 0 0;padding:0">
+          <sc-for list="{{ steps }}" as="s">
+            <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px">
+              <span style="display:flex;flex-direction:column;align-items:center">
+                <span style="width:28px;height:28px;flex:none;border-radius:50%;background:{{ s.bg }};box-shadow:{{ s.ring }};color:{{ s.fg }};display:flex;align-items:center;justify-content:center">
+                  <sc-if value="{{ s.isDone }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                  <sc-if value="{{ s.isNow }}"><span style="width:9px;height:9px;border-radius:50%;background:#10261F"></span></sc-if>
+                  <sc-if value="{{ s.isBad }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 6v7M12 18h.01"></path></svg></sc-if>
+                </span>
+                <span style="flex:1;width:2px;min-height:10px;background:{{ s.line }};margin:3px 0"></span>
+              </span>
+              <span style="min-width:0;padding:4px 0 14px">
+                <span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><span style="font-size:15px;font-weight:600;color:{{ s.titleCol }}">{{ s.title }}</span><span class="m" style="flex:none;font-size:11px;color:{{ s.whenCol }}">{{ s.when }}</span></span>
+                <span style="display:block;margin-top:2px;font-size:13px;line-height:1.4;color:#4F5E57">{{ s.sub }}</span>
+              </span>
+            </li>
+          </sc-for>
+        </ol>
+        <sc-if value="{{ inReview }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #E3E8DF;margin:0 -4px;padding:2px 4px">
+            <span class="m" style="font-size:11px;color:#4F5E57">Last checked 13:45</span>
+            <button onClick="{{ refresh }}" style="height:44px;padding:0 4px 0 8px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"></path><path d="M20 4v4.5h-4.5"></path></svg>Refresh status</button>
+          </div>
+        </sc-if>
+      </section>
+
+      <sc-if value="{{ inReview }}">
+        <div style="margin-top:10px;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;background:#DBE8DF;font-size:13.5px;line-height:1.4">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>
+          <span>We’ll send a push and an SMS the moment there’s news.</span>
+        </div>
+
+        <section aria-label="Get ready while we check" style="margin-top:10px;background:#FFFFFF;border-radius:24px;padding:16px">
+          <h2 class="d" style="margin:0;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Get ready while we check</h2>
+          <p style="margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#4F5E57">Set these up now. They go live the moment you’re approved.</p>
+          <ul style="list-style:none;margin:10px 0 0;padding:0">
+            <li style="border-bottom:1px solid #E3E8DF">
+              <a href="SellerStore.dc.html" style="display:flex;align-items:center;gap:12px;min-height:56px">
+                <span class="ic" style="background:#FBE7BC"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l1.5-5h13L20 9.5"></path><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5.5 12.5v8h13v-8"></path></svg></span>
+                <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Store profile</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Logo, hours and pickup point</span></span>
+                <span style="flex:none;display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600">Set up<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
+              </a>
+            </li>
+            <li style="border-bottom:1px solid #E3E8DF">
+              <a href="SellerAddProduct.dc.html" style="display:flex;align-items:center;gap:12px;min-height:56px">
+                <span class="ic" style="background:#FBE7BC"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg></span>
+                <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Draft products</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">About 2 minutes each</span></span>
+                <span style="flex:none;display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600">Add<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
+              </a>
+            </li>
+            <li style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #E3E8DF">
+              <span class="ic" style="background:#E8ECE4;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg></span>
+              <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;color:#4F5E57">Publish products</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">Unlocks when you’re approved</span></span>
+            </li>
+            <li style="display:flex;align-items:center;gap:12px;min-height:52px">
+              <span class="ic" style="background:#E8ECE4;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg></span>
+              <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;color:#4F5E57">Take orders</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:1px">Unlocks when you’re approved</span></span>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-label="What you sent" style="margin-top:10px;background:#FFFFFF;border-radius:24px;padding:14px 16px">
+          <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">What you sent · locked during review</p>
+          <dl style="margin:8px 0 0">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Shop</dt><dd style="margin:0;min-width:0;text-align:right">Paws &amp; Claws Pet Shop · Pet shop</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Pickup</dt><dd style="margin:0;min-width:0;text-align:right">House 12, Road 8, Dhanmondi</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Trade licence</dt><dd class="m" style="margin:0;min-width:0;text-align:right;font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">TRAD/DNCC/045812/2026</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Documents</dt><dd style="margin:0;min-width:0;text-align:right">4 of 4 · no TIN / BIN</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Payout</dt><dd style="margin:0;min-width:0;text-align:right">bKash merchant <span class="m">··7741</span></dd></div>
+          </dl>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ approved }}">
+        <section aria-label="Next steps" style="margin-top:10px;background:#FFFFFF;border-radius:24px;padding:16px">
+          <h2 class="d" style="margin:0;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Start selling</h2>
+          <p style="margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#4F5E57">Three steps to your first order.</p>
+          <ol style="list-style:none;margin:10px 0 0;padding:0">
+            <li style="border-bottom:1px solid #E3E8DF"><a href="SellerStore.dc.html" style="display:flex;align-items:center;gap:12px;min-height:56px"><span class="m" style="width:28px;height:28px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;font-size:12px;display:flex;align-items:center;justify-content:center">1</span><span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Set up your store</span><span style="display:block;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Logo, hours, delivery and pickup point</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></a></li>
+            <li style="border-bottom:1px solid #E3E8DF"><a href="SellerAddProduct.dc.html" style="display:flex;align-items:center;gap:12px;min-height:56px"><span class="m" style="width:28px;height:28px;flex:none;border-radius:50%;background:#E8ECE4;font-size:12px;display:flex;align-items:center;justify-content:center">2</span><span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Add your first product</span><span style="display:block;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">About 2 minutes · photos first</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></a></li>
+            <li style="display:flex;align-items:center;gap:12px;min-height:56px"><span class="m" style="width:28px;height:28px;flex:none;border-radius:50%;background:#E8ECE4;font-size:12px;display:flex;align-items:center;justify-content:center">3</span><span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">Take your first order</span><span style="display:block;font-size:12.5px;line-height:1.35;color:#4F5E57">We ping you; accept within 30 minutes</span></span></li>
+          </ol>
+        </section>
+        <section aria-label="Your terms" style="margin-top:10px;background:#FFFFFF;border-radius:24px;padding:14px 16px">
+          <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Your terms · from Sun 4 Oct</p>
+          <dl style="margin:8px 0 0">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Commission</dt><dd style="margin:0;min-width:0;text-align:right">10%, toys &amp; accessories 12%</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Payouts</dt><dd style="margin:0;min-width:0;text-align:right">Tuesdays to bKash <span class="m">··7741</span></dd></div>
+          </dl>
+          <p style="margin:4px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">Commission is on the item price paid, never on delivery. Rates are placeholders until finance confirms them.</p>
+        </section>
+      </sc-if>
+    </sc-if>
+  </div>
+
+  <div style="flex:none;padding:12px 20px max(14px, calc(var(--safe-bottom, 34px) - 10px));display:flex;flex-direction:column;gap:6px">
+    <sc-if value="{{ ctaHint }}">
+      <p role="status" style="margin:0 0 4px;text-align:center;font-size:12.5px;color:#4F5E57">{{ ctaHint }}</p>
+    </sc-if>
+    <sc-if value="{{ inReview }}">
+      <a href="SellerStore.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Set up your store<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ approved }}">
+      <a href="SellerStore.dc.html" style="height:56px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px;box-shadow:0 10px 22px rgba(176,120,20,.28)">Set up your store<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="SellerAddProduct.dc.html" style="height:40px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;color:#4F5E57;text-decoration:underline;text-underline-offset:3px">Add your first product</a>
+    </sc-if>
+    <sc-if value="{{ isEmpty }}">
+      <a href="SellerKyc.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Continue application<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ canResubmit }}">
+      <button onClick="{{ resubmit }}" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Resubmit for review</button>
+    </sc-if>
+    <sc-if value="{{ ctaOff }}">
+      <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;cursor:not-allowed"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ ctaOffLabel }}</button>
+    </sc-if>
+    <sc-if value="{{ showSupport }}">
+      <button style="height:40px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;color:#4F5E57;text-decoration:underline;text-underline-offset:3px">Questions? Chat with Pawly support</button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showToast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(var(--safe-bottom, 34px) + 104px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Sent. You’re back at the front of the review queue.</span></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: default = in review on Sun 4 Oct (tap "Refresh status" for the approval at 13:58, same day as the flows);
+    // empty = application not sent yet; loading = checking the status; error = needs changes (trade licence photo has glare).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const approved = variant === 'default' && !!st.approved;
+    const inReview = variant === 'default' && !st.approved;
+
+    const DONE = { bg: '#2F5A47', ring: 'none', fg: '#FFFFFF', isDone: true, isNow: false, isBad: false, titleCol: '#10261F', whenCol: '#4F5E57' };
+    const NOW = { bg: '#FBE7BC', ring: 'inset 0 0 0 2px #F3B33D', fg: '#10261F', isDone: false, isNow: true, isBad: false, titleCol: '#10261F', whenCol: '#10261F' };
+    const BAD = { bg: '#C2441F', ring: 'none', fg: '#FFFFFF', isDone: false, isNow: false, isBad: true, titleCol: '#B23D1B', whenCol: '#B23D1B' };
+    const LATER = { bg: '#FFFFFF', ring: 'inset 0 0 0 1.5px #C9D2C5', fg: '#10261F', isDone: false, isNow: false, isBad: false, titleCol: '#4F5E57', whenCol: '#74827B' };
+    const step = (look, title, when, sub, line) => Object.assign({}, look, { title: title, when: when, sub: sub, line: line || '#E3E8DF' });
+    const submitted = step(DONE, 'Submitted', 'Sun 4 Oct · 11:42', '4 documents and bKash merchant ··7741', '#2F5A47');
+
+    let steps;
+    if (approved) {
+      steps = [
+        submitted,
+        step(DONE, 'Automatic check', '11:43', 'All 4 readable · licence valid to 30 Jun 2027', '#2F5A47'),
+        step(DONE, 'Pawly review', '13:52', 'Licence, NID, shop photo and payout name all match', '#2F5A47'),
+        step(DONE, 'Approved', '13:58', 'Publishing and orders are unlocked', 'transparent')
+      ];
+    } else if (isError) {
+      steps = [
+        submitted,
+        step(DONE, 'Automatic check', '11:43', 'Licence number read · no duplicate shop', '#2F5A47'),
+        step(BAD, 'Pawly review', '13:52', '1 of 4 documents needs a new photo — the rest are fine'),
+        step(LATER, 'Approved', 'Next', 'As soon as the new photo passes', 'transparent')
+      ];
+    } else {
+      steps = [
+        submitted,
+        step(DONE, 'Automatic check', '11:43', 'All 4 readable · licence valid to 30 Jun 2027', '#2F5A47'),
+        step(NOW, 'Pawly review', 'Now', 'Pawly’s seller team is checking the licence, NID, shop photo and payout name'),
+        step(LATER, 'Approved', '', 'Publishing and orders unlock', 'transparent')
+      ];
+    }
+
+    let kicker = 'Application · Paws & Claws Pet Shop';
+    let title = 'Thanks, Kamrul — we’re on it';
+    let sub = 'Pawly’s seller team is checking your documents. Most shops hear back the same day, always within 1 working day.';
+    let pill = { label: 'In review', bg: '#FBE7BC', fg: '#10261F', dot: '#F3B33D', meta: 'Usually the same day' };
+    if (approved) {
+      kicker = 'Sun 4 Oct · 13:58';
+      title = 'You’re approved, Kamrul';
+      sub = 'Paws & Claws can sell on Pawly now. Your store shows in the shop as soon as your first product is live.';
+      pill = { label: 'Approved', bg: '#DBE8DF', fg: '#1D3B30', dot: '#2F5A47', meta: 'Took 2 h 16 min' };
+    }
+    if (isError) {
+      title = 'One document needs a new photo';
+      sub = 'Everything else looks good and stays as it is. Fix this one and you go straight back to the front of the queue.';
+      pill = { label: 'Needs a fix', bg: '#F8E1D8', fg: '#B23D1B', dot: '#C2441F', meta: 'Reviewed Sun 4 Oct · 13:52' };
+    }
+    const retaken = isError && !!st.retaken;
+    const resent = retaken && !!st.resent;
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      approved: approved,
+      inReview: inReview,
+      showStatus: variant === 'default' || isError,
+      kicker: kicker,
+      kickerCol: isError ? '#B23D1B' : (approved ? '#2F5A47' : '#4F5E57'),
+      title: title,
+      sub: sub,
+      pill: pill,
+      steps: steps,
+      skSteps: [{ a: '40%', b: '66%' }, { a: '52%', b: '44%' }, { a: '46%', b: '84%' }, { a: '34%', b: '56%' }],
+      skRows: ['46%', '52%', '58%', '40%'],
+      refresh: () => this.setState({ approved: true }),
+      fix: retaken
+        ? { file: 'trade-licence-2.jpg · 2.0 MB', chip: 'New photo', chipBg: '#DBE8DF', chipFg: '#2F5A47', icBg: '#DBE8DF', icFg: '#2F5A47', needs: false, ok: true, ring: 'none', kickCol: '#4F5E57' }
+        : { file: 'trade-licence.jpg · 1.8 MB', chip: 'Unreadable', chipBg: '#F8E1D8', chipFg: '#B23D1B', icBg: '#F8E1D8', icFg: '#B23D1B', needs: true, ok: false, ring: 'inset 0 0 0 1.5px #C2441F', kickCol: '#B23D1B' },
+      retake: () => this.setState({ retaken: true }),
+      canResubmit: retaken && !resent,
+      resubmit: () => this.setState({ resent: true }),
+      showToast: resent,
+      ctaOff: isLoading || (isError && !retaken) || resent,
+      ctaOffLabel: isLoading ? 'Checking status…' : (resent ? 'Sent for review' : 'Resubmit for review'),
+      ctaHint: isError && !retaken ? 'Retake the trade licence photo to resubmit' : '',
+      showSupport: inReview || isError
+    };
+  }
+}
+</script>
+</body>
+</html>

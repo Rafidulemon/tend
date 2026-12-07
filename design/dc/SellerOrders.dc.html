@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — Orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;padding:2px 16px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px">
+      <a href="SellerHome.dc.html" aria-label="Pawly Seller, home" style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;display:block">
+        <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Pawly</span>
+        <span style="flex:none;height:20px;padding:0 8px;border-radius:10px;background:#F3B33D;color:#10261F;font-size:11px;font-weight:650;letter-spacing:.02em;display:flex;align-items:center">Seller</span>
+      </a>
+      <span style="flex:none;height:32px;padding:0 11px 0 9px;border-radius:16px;background:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#2F5A47"></span>Open · till 21:00</span>
+    </div>
+
+    <div style="margin-top:8px;display:flex;align-items:center;gap:8px">
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Orders</h1>
+      <span class="m" style="flex:none;font-size:12px;color:#4F5E57;white-space:nowrap">Sat 28 Nov · 17:45</span>
+      <button aria-label="Search orders" disabled="{{ chipsOff }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg></button>
+    </div>
+
+    <div role="tablist" aria-label="Order status" data-scroll style="margin:12px -16px 0;padding:0 16px;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden">
+      <sc-for list="{{ filters }}" as="f">
+        <button role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}" disabled="{{ chipsOff }}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;background:{{ f.bg }};color:{{ f.fg }};font-size:13px;font-weight:{{ f.fw }};display:flex;align-items:center;gap:6px;white-space:nowrap">{{ f.label }}<sc-if value="{{ f.hasN }}"><span class="m" style="font-size:11px;color:{{ f.nCol }}">{{ f.n }}</span></sc-if></button>
+      </sc-for>
+      <span aria-hidden="true" style="flex:none;width:10px"></span>
+    </div>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+    <section aria-label="How an order moves" style="margin-top:12px;padding:10px 12px;border-radius:16px;box-shadow:inset 0 0 0 1px #C9D2C5">
+      <ol style="list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;font-size:11.5px;font-weight:600">
+        <li style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#FBE7BC;box-shadow:inset 0 0 0 1px #E2C27C"></span>New</li>
+        <li aria-hidden="true" style="color:#8C9A93">→</li>
+        <li style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#DBE8DF;box-shadow:inset 0 0 0 1px #A9C4B2"></span>Accepted</li>
+        <li aria-hidden="true" style="color:#8C9A93">→</li>
+        <li style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#DBE8DF;box-shadow:inset 0 0 0 1px #A9C4B2"></span>Packed</li>
+        <li aria-hidden="true" style="color:#8C9A93">→</li>
+        <li style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#DBE8DF;box-shadow:inset 0 0 0 1px #A9C4B2"></span>Shipped</li>
+        <li aria-hidden="true" style="color:#8C9A93">→</li>
+        <li style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#2F5A47"></span>Delivered</li>
+      </ol>
+      <p style="margin:6px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#4F5E57">
+        <span style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#E3E8DF;box-shadow:inset 0 0 0 1px #C9D2C5"></span><b style="font-weight:600;color:#10261F">Cancelled</b> before it ships</span>
+        <span style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:3px;background:#F8E1D8;box-shadow:inset 0 0 0 1px #E8B8A6"></span><b style="font-weight:600;color:#10261F">Returned</b> after delivery</span>
+      </p>
+    </section>
+
+    <sc-if value="{{ hasHint }}">
+      <p style="margin:12px 4px 0;font-size:13px;line-height:1.4;color:#4F5E57">{{ hint }}</p>
+    </sc-if>
+
+    <sc-if value="{{ isError }}">
+      <div class="pw-banner" role="alert" style="margin-top:12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>Couldn’t refresh your orders.</b> Showing what we saved at 17:38. New orders still reach you by SMS.</span>
+        <button onClick="{{ retry }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading your orders">
+        <span class="sk" style="width:96px;height:10px;margin:18px 4px 10px"></span>
+        <sc-for list="{{ skRows }}" as="r">
+          <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF;margin-bottom:6px">
+            <span class="sk-w" style="width:44px;height:44px;border-radius:14px"></span>
+            <span style="display:block;min-width:0">
+              <span style="display:flex;justify-content:space-between;gap:8px"><span class="sk-w" style="width:110px;height:10px"></span><span class="sk-w" style="width:72px;height:22px;border-radius:11px"></span></span>
+              <span class="sk-w" style="width:{{ r.a }};height:13px;margin-top:6px"></span>
+              <span class="sk-w" style="width:{{ r.b }};height:10px;margin-top:8px"></span>
+              <span style="display:flex;gap:6px;margin-top:12px"><span class="sk-w" style="width:58px;height:14px"></span><span class="sk-w" style="width:44px;height:14px;border-radius:7px"></span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+      <div class="st" style="padding:36px 12px 20px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg></span>
+        <h2 class="st-t">No open orders</h2>
+        <p class="st-b">New orders ring loudly, and we send an SMS if the app stays closed for 5 minutes. You’ll have 30 minutes to accept each one.</p>
+        <a href="SellerInventory.dc.html" class="st-btn">Check low stock</a>
+        <a href="SellerProducts.dc.html" class="st-btn2">See your products</a>
+      </div>
+      <p class="m" style="margin:4px 4px 7px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Last delivered</p>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+        <img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block">
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bone Treats for dogs 500 g</span><span class="m" style="display:block;margin-top:2px;font-size:11.5px;color:#4F5E57">PWL-20436 · Fri 27 Nov · ৳450</span></span>
+        <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#2F5A47;color:#FFFFFF;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Delivered</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showList }}">
+
+      <sc-if value="{{ isAll }}"><p class="m" style="margin:16px 4px 7px;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57"><span>Needs you</span><span style="letter-spacing:.06em">3</span></p></sc-if>
+      <ul style="list-style:none;margin:{{ listGap }} 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
+        <sc-if value="{{ show.n }}">
+        <li>
+          <a href="SellerOrder.dc.html" aria-label="{{ newAria }}" style="display:block;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px {{ newRing }}">
+            <span style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px">
+              <span style="position:relative;width:44px;height:44px;display:block">
+                <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:50% 80%;display:block">
+                <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+              </span>
+              <span style="min-width:0">
+                <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20517 · 17:29</span>
+                  <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#FBE7BC;color:#10261F;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">New</span>
+                </span>
+                <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Tahmina A.</span>
+                <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Whiskas Adult Ocean Fish 1.2 kg × 2 · Bone Treats 500 g</span>
+                <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+                  <span class="m" style="font-size:14px;font-weight:500">৳2,950</span>
+                  <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">COD</span>
+                </span>
+              </span>
+            </span>
+            <span aria-hidden="true" style="display:block;margin-top:12px;height:5px;border-radius:3px;background:#E8ECE4;overflow:hidden"><span style="display:block;width:53%;height:100%;border-radius:3px;background:{{ timerBar }}"></span></span>
+            <span style="display:flex;align-items:center;gap:8px;margin-top:8px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:{{ timerCol }}"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9.5 2.5h5"></path></svg>
+              <span style="flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#4F5E57">{{ timerText }}</span>
+              <span style="flex:none;height:32px;padding:0 12px;border-radius:16px;background:#10261F;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px">Review<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+            </span>
+          </a>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.a1 }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <span style="position:relative;width:44px;height:44px;display:block">
+            <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:50% 80%;display:block;">
+            <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+          </span>
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20512 · 16:48</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Accepted<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">2/5</span></span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Faisal A.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Whiskas Adult Ocean Fish 1.2 kg · Enzymatic Dental Gel 70 g</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳2,100</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">bKash</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pack next</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.a2 }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;">
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20508 · 15:20</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Accepted<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">2/5</span></span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Lamia H.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bone Treats 500 g × 3</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳1,350</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">COD</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pack next</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+      </ul>
+
+      <sc-if value="{{ isAll }}"><p class="m" style="margin:16px 4px 7px;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57"><span>In progress</span><span style="letter-spacing:.06em">5</span></p></sc-if>
+      <ul style="list-style:none;margin:{{ listGap }} 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
+        <sc-if value="{{ show.p }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <span style="position:relative;width:44px;height:44px;display:block">
+            <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;">
+            <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+          </span>
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20503 · 13:05</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Packed<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">3/5</span></span>
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="font-size:15px;font-weight:600">Sabrina H.</span><span class="m" style="font-size:9.5px;letter-spacing:.1em;padding:2px 6px;border-radius:7px;background:#10261F;color:#F3B33D">PET PLUS</span></span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Salmon &amp; Pea Adult Dry 4 kg · Bone Treats 500 g</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳4,590</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">Card</span>
+              <span class="m" style="margin-left:auto;min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pickup 18:00–19:00</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.s1 }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <span style="position:relative;width:44px;height:44px;display:block">
+            <img src="/_blob/2ee7b9e244a08934444783905ad1517d" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;">
+            <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+          </span>
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20496 · 11:42</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Shipped<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">4/5</span></span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Mahmud R.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Donut Bed medium · Bone Treats 500 g</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳2,550</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">Nagad</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">With Pawly Express</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.s2 }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <span style="position:relative;width:44px;height:44px;display:block">
+            <img src="/_blob/87999754119adae0ce868335f0477896" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:50% 55%;display:block;">
+            <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+          </span>
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20491 · 10:26</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Shipped<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">4/5</span></span>
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="font-size:15px;font-weight:600">Rumana I.</span><span class="m" style="font-size:9.5px;letter-spacing:.1em;padding:2px 6px;border-radius:7px;background:#10261F;color:#F3B33D">PET PLUS</span></span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Salmon &amp; Pea Adult Dry 800 g · Enzymatic Dental Gel 70 g</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳1,800</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">bKash</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">With Pawly Express</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.s3 }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <span style="position:relative;width:44px;height:44px;display:block">
+            <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;">
+            <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+          </span>
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20488 · 10:04</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Shipped<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">4/5</span></span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Imtiaz K.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Salmon &amp; Pea Adult Dry 2 kg · Enzymatic Dental Gel 70 g</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳3,300</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">COD</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">With Pawly Express</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.s4 }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <span style="position:relative;width:44px;height:44px;display:block">
+            <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block">
+            <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#10261F;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF">+1</span>
+          </span>
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20481 · Fri 17:51</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#DBE8DF;color:#1D3B30;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Shipped<span class="m" style="font-size:10px;font-weight:500;color:#2F5A47">4/5</span></span>
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="font-size:15px;font-weight:600">Nusrat J.</span><span class="m" style="font-size:9.5px;letter-spacing:.1em;padding:2px 6px;border-radius:7px;background:#10261F;color:#F3B33D">PET PLUS</span></span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Salmon &amp; Pea Adult Dry 2 kg · Enzymatic Dental Gel 70 g</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap">
+              <span class="m" style="font-size:14px;font-weight:500">৳2,970</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">bKash</span>
+              <span style="font-size:12px;color:#4F5E57">· ৳1,950 refunded</span>
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #E3E8DF;font-size:12.5px;color:#4F5E57">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg>
+              <span style="flex:1;min-width:0">Pawly Express · out for delivery since <span class="m" style="color:#10261F">11:20</span></span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+      </ul>
+
+      <sc-if value="{{ isAll }}"><p class="m" style="margin:16px 4px 7px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Earlier</p></sc-if>
+      <ul style="list-style:none;margin:{{ listGap }} 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
+        <sc-if value="{{ show.r }}">
+        <li>
+          <a href="SellerReturn.dc.html" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+            <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:30% 50%;display:block">
+            <span style="min-width:0">
+              <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20437 · Tue 24 Nov</span>
+                <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#2F5A47;color:#FFFFFF;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Delivered</span>
+              </span>
+              <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Faisal A.</span>
+              <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Salmon &amp; Pea Adult Dry 800 g</span>
+              <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+                <span class="m" style="font-size:14px;font-weight:500">৳1,150</span>
+                <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">bKash</span>
+              </span>
+              <span style="display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #E3E8DF;font-size:12.5px;color:#B23D1B;font-weight:600">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 14l-5-5 5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>
+                <span style="flex:1;min-width:0">Return requested · reply by Mon 30 Nov</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg>
+              </span>
+            </span>
+          </a>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.d }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;">
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20436 · Thu 26 Nov</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#2F5A47;color:#FFFFFF;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Delivered</span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Nusrat J.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bone Treats 500 g · for Lalu</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳450</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">COD</span>
+              <span class="m" style="margin-left:auto;min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Fri 27 Nov</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.c }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;filter:saturate(.4);">
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20478 · Fri 27 Nov</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#E3E8DF;color:#4F5E57;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Cancelled</span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Sabbir R.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cactus Scratching Post 72 cm</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500;color:#74827B;text-decoration:line-through">৳1,950</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">bKash</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Out of stock · refunded</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+        <sc-if value="{{ show.x }}">
+        <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+          <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:50% 80%;display:block;">
+          <span style="min-width:0">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20312 · Thu 12 Nov</span>
+              <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#F8E1D8;color:#B23D1B;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Returned</span>
+            </span>
+            <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Nadia C.</span>
+            <span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Whiskas Adult Ocean Fish 1.2 kg</span>
+            <span style="display:flex;align-items:center;gap:6px;margin-top:8px">
+              <span class="m" style="font-size:14px;font-weight:500">৳1,250</span>
+              <span style="height:20px;padding:0 7px;border-radius:10px;background:#E8ECE4;font-size:11px;font-weight:600;display:inline-flex;align-items:center">bKash</span>
+              <span style="margin-left:auto;min-width:0;font-size:12px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Torn in transit · Tue 17 Nov</span>
+            </span>
+          </span>
+        </li>
+        </sc-if>
+      </ul>
+
+      <sc-if value="{{ isHistory }}">
+        <p style="margin:14px 4px 0;text-align:center;font-size:12.5px;color:#4F5E57">Showing the last 30 days</p>
+      </sc-if>
+    </sc-if>
+  </div>
+
+  <div style="flex:none;padding:8px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))">
+    <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+      <a href="SellerHome.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"></path></svg></a>
+      <a href="SellerOrders.dc.html" aria-current="page" aria-label="{{ ordersAria }}" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px">
+        <span style="position:relative;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg><sc-if value="{{ hasBadge }}"><span class="m" style="position:absolute;top:-7px;right:-8px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#C2441F;color:#FFFFFF;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #F3B33D">3</span></sc-if></span>Orders</a>
+      <a href="SellerProducts.dc.html" aria-label="Products" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg></a>
+      <a href="SellerPayouts.dc.html" aria-label="Payouts" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg></a>
+      <a href="SellerAccount.dc.html" aria-label="Me" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"></path></svg></a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: Sat 28 Nov, 17:45. Orders by the backend states: new → accepted → packed → shipped → delivered,
+    // plus cancelled and returned. empty = nothing open; loading = skeleton rows under the real header,
+    // filters and dock; error = refresh failed, cached list from 17:38.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const showList = variant === 'default' || isError;
+    const f = showList ? (st.f || 'all') : 'all';
+
+    const FILTERS = [
+      { k: 'all', label: 'All', n: '' },
+      { k: 'new', label: 'New', n: '1' },
+      { k: 'accepted', label: 'Accepted', n: '2' },
+      { k: 'packed', label: 'Packed', n: '1' },
+      { k: 'shipped', label: 'Shipped', n: '4' },
+      { k: 'delivered', label: 'Delivered', n: '' },
+      { k: 'cancelled', label: 'Cancelled', n: '' },
+      { k: 'returned', label: 'Returned', n: '' }
+    ];
+    const HINTS = {
+      new: 'Accept within 30 minutes, or the order is cancelled and the customer refunded.',
+      accepted: 'Accepted and waiting to be packed. The customer’s phone and address are unlocked.',
+      packed: 'Packed and waiting for the courier: a booked Pawly Express pickup or your own courier.',
+      shipped: 'With the courier. It turns Delivered when the customer gives the rider their code.',
+      delivered: 'Money stays pending for 7 days after delivery, while returns are open.',
+      cancelled: 'Declined, out of stock, or not accepted in 30 minutes. Customers get a full refund.',
+      returned: 'Sent back within 7 days of delivery and refunded once the item reached you.'
+    };
+    const on = (keys) => f === 'all' || keys.indexOf(f) >= 0;
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showList: showList,
+      chipsOff: isLoading,
+      isAll: f === 'all',
+      isHistory: f === 'delivered' || f === 'cancelled' || f === 'returned',
+      listGap: f === 'all' ? '0' : '12px',
+      hasHint: showList && f !== 'all',
+      hint: HINTS[f] || '',
+      filters: FILTERS.map((x) => {
+        const sel = x.k === f;
+        return {
+          label: x.label,
+          n: x.n,
+          hasN: showList && x.n !== '',
+          on: sel,
+          bg: sel ? '#10261F' : '#FFFFFF',
+          fg: sel ? '#FFFFFF' : '#10261F',
+          fw: sel ? 600 : 500,
+          nCol: sel ? '#F3B33D' : '#4F5E57',
+          pick: () => this.setState({ f: x.k })
+        };
+      }),
+      show: {
+        n: on(['new']),
+        a1: on(['accepted']),
+        a2: on(['accepted']),
+        p: on(['packed']),
+        s1: on(['shipped']),
+        s2: on(['shipped']),
+        s3: on(['shipped']),
+        s4: on(['shipped']),
+        r: on(['delivered']),
+        d: on(['delivered']),
+        c: on(['cancelled']),
+        x: on(['returned'])
+      },
+      newRing: isError ? '#C9D2C5' : '#F3B33D',
+      timerBar: isError ? '#A9BDB3' : '#F3B33D',
+      timerCol: isError ? '#74827B' : '#10261F',
+      timerText: isError ? 'Accept by 17:59 · timer as of 17:38' : '14 min left · accept by 17:59',
+      newAria: isError
+        ? 'New order PWL-20517 from Tahmina A., ৳2,950 cash on delivery. Accept by 17:59. Review'
+        : 'New order PWL-20517 from Tahmina A., ৳2,950 cash on delivery. 14 minutes left to accept. Review',
+      hasBadge: !isEmpty,
+      ordersAria: isEmpty ? 'Orders, nothing needs you' : 'Orders, 3 need you: 1 new, 2 accepted',
+      skRows: [{ a: '46%', b: '82%' }, { a: '52%', b: '64%' }, { a: '40%', b: '72%' }, { a: '56%', b: '58%' }],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

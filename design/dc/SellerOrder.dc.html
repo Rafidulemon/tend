@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — Order PWL-20517</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+textarea{font:inherit;color:inherit}
+textarea::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="SellerOrders.dc.html" aria-label="Back to orders" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ title }}</h1>
+    <sc-if value="{{ showDetail }}">
+      <span style="flex:none;height:24px;padding:0 10px;border-radius:12px;background:{{ chip.bg }};color:{{ chip.fg }};font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap">{{ chip.label }}<sc-if value="{{ chip.hasStep }}"><span class="m" style="font-size:10.5px;font-weight:500;color:#2F5A47">{{ chip.step }}</span></sc-if></span>
+    </sc-if>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading the order" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <div style="border-radius:22px;background:#FFFFFF;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:12px"><span class="sk-w" style="width:40px;height:40px;border-radius:50%;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:52%;height:14px"></span><span class="sk-w" style="width:78%;height:10px;margin-top:8px"></span></span></span>
+          <span class="sk-w" style="width:100%;height:6px;border-radius:3px;margin-top:12px"></span>
+        </div>
+        <div style="border-radius:22px;background:#FFFFFF;padding:14px">
+          <span class="sk-w" style="width:96px;height:10px"></span>
+          <span style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px">
+            <sc-for list="{{ skSteps }}" as="s"><span style="display:flex;flex-direction:column;align-items:center;gap:7px"><span class="sk-w" style="width:22px;height:22px;border-radius:50%"></span><span class="sk-w" style="width:{{ s }};height:9px"></span></span></sc-for>
+          </span>
+        </div>
+        <div style="border-radius:22px;background:#FFFFFF;padding:14px">
+          <sc-for list="{{ skItems }}" as="r">
+            <span style="display:flex;align-items:center;gap:12px;padding:6px 0"><span class="sk-w" style="width:48px;height:48px;border-radius:14px;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:{{ r }};height:13px"></span><span class="sk-w" style="width:40%;height:10px;margin-top:8px"></span></span><span class="sk-w" style="width:52px;height:13px"></span></span>
+          </sc-for>
+          <span style="display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #E3E8DF"><span class="sk-w" style="width:44px;height:14px"></span><span class="sk-w" style="width:80px;height:20px"></span></span>
+        </div>
+        <div style="border-radius:22px;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <span style="display:flex;justify-content:space-between"><span class="sk-w" style="width:150px;height:11px"></span><span class="sk-w" style="width:50px;height:11px"></span></span>
+          <span style="display:flex;justify-content:space-between"><span class="sk-w" style="width:70px;height:14px"></span><span class="sk-w" style="width:84px;height:22px"></span></span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+      <div class="st" style="padding-top:64px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg></span>
+        <h2 class="st-t">No orders waiting for you</h2>
+        <p class="st-b">New orders ring loudly and show up here. You have 30 minutes to accept each one — we remind you at 15.</p>
+        <a href="SellerOrders.dc.html" class="st-btn">Back to orders</a>
+        <a href="SellerInventory.dc.html" class="st-btn2">Check low stock</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showDetail }}">
+
+      <sc-if value="{{ isError }}">
+        <div class="pw-banner" role="alert" style="margin-top:12px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.6 4.6 0 0 1 6.4 0"></path><path d="M3 3l18 18"></path></svg>
+          <span><b>Your Accept didn’t reach Pawly.</b> Check your connection and try again. If it isn’t accepted by 17:59, the order is cancelled and Tahmina is told.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isNew }}">
+        <section aria-label="Accept deadline" style="margin-top:12px;border-radius:22px;background:#FBE7BC;padding:12px 14px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9.5 2.5h5"></path></svg></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:650">Accept within <span class="m" style="font-weight:500">{{ timer.left }}</span></span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ timer.sub }}</span></span>
+          </div>
+          <div aria-hidden="true" style="margin-top:12px;height:6px;border-radius:3px;background:rgba(16,38,31,.12);overflow:hidden"><span style="display:block;width:{{ timer.bar }};height:100%;border-radius:3px;background:#10261F"></span></div>
+          <p class="m" style="margin:6px 0 0;display:flex;justify-content:space-between;font-size:10.5px;color:#4F5E57"><span>Placed 17:29</span><span>Accept by 17:59</span></p>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isAccepted }}">
+        <section aria-label="Pack checklist" style="margin-top:12px;border-radius:24px;background:#FFFFFF;padding:14px 16px 8px;box-shadow:inset 0 0 0 1.5px #F3B33D">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;white-space:nowrap">Pack checklist · {{ packCount }}</p>
+            <button style="flex:none;height:32px;padding:0 11px;border-radius:16px;background:#E8ECE4;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M8 8v8M11 8v8M14 8v8M17 8v8"></path></svg>Scan</button>
+          </div>
+          <p style="margin:6px 0 4px;font-size:13px;line-height:1.4;color:#4F5E57">Tick each item as it goes in the box, or scan its barcode.</p>
+          <ul style="list-style:none;margin:0;padding:0">
+            <sc-if value="{{ hasW }}">
+            <li style="border-top:1px solid #E3E8DF">
+              <button role="checkbox" aria-checked="{{ ck.w.on }}" onClick="{{ ck.w.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:48px;text-align:left">
+                <span style="width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:8px;background:{{ ck.w.bg }};box-shadow:{{ ck.w.ring }};color:#FFFFFF;display:flex;align-items:center;justify-content:center"><sc-if value="{{ ck.w.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+                <span style="flex:1;min-width:0;font-size:14px;line-height:1.3">Whiskas Adult Ocean Fish 1.2 kg</span>
+                <span class="m" style="flex:none;font-size:13px">× 2</span>
+              </button>
+            </li>
+            </sc-if>
+            <sc-if value="{{ hasB }}">
+            <li style="border-top:1px solid #E3E8DF">
+              <button role="checkbox" aria-checked="{{ ck.b.on }}" onClick="{{ ck.b.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:48px;text-align:left">
+                <span style="width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:8px;background:{{ ck.b.bg }};box-shadow:{{ ck.b.ring }};color:#FFFFFF;display:flex;align-items:center;justify-content:center"><sc-if value="{{ ck.b.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+                <span style="flex:1;min-width:0;font-size:14px;line-height:1.3">Bone Treats for dogs 500 g</span>
+                <span class="m" style="flex:none;font-size:13px">× 1</span>
+              </button>
+            </li>
+            </sc-if>
+            <li style="border-top:1px solid #E3E8DF">
+              <button role="checkbox" aria-checked="{{ ck.inv.on }}" onClick="{{ ck.inv.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:48px;text-align:left">
+                <span style="width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:8px;background:{{ ck.inv.bg }};box-shadow:{{ ck.inv.ring }};color:#FFFFFF;display:flex;align-items:center;justify-content:center"><sc-if value="{{ ck.inv.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+                <span style="flex:1;min-width:0;font-size:14px;line-height:1.3">Invoice slip inside · <span class="m" style="font-size:13px">COD {{ total }}</span></span>
+              </button>
+            </li>
+            <li style="border-top:1px solid #E3E8DF">
+              <button role="checkbox" aria-checked="{{ ck.seal.on }}" onClick="{{ ck.seal.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:48px;text-align:left">
+                <span style="width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:8px;background:{{ ck.seal.bg }};box-shadow:{{ ck.seal.ring }};color:#FFFFFF;display:flex;align-items:center;justify-content:center"><sc-if value="{{ ck.seal.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+                <span style="flex:1;min-width:0;font-size:14px;line-height:1.3">Sealed, <span class="m" style="font-size:13px">PWL-20517</span> on the parcel</span>
+              </button>
+            </li>
+            <li style="border-top:1px solid #E3E8DF">
+              <button style="width:100%;display:flex;align-items:center;gap:12px;min-height:52px;text-align:left">
+                <span style="width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+                <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Add a parcel photo</span><span style="display:block;font-size:12px;line-height:1.35;color:#4F5E57">Optional · kept 30 days in case something is reported missing</span></span>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <p style="margin:8px 4px 0;display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.4;color:#4F5E57"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg><span>Today’s last Pawly Express pickup is <b class="m" style="font-weight:500;color:#10261F">18:00–19:00</b>. Pack before then so Tahmina gets it tonight.</span></p>
+      </sc-if>
+
+      <sc-if value="{{ isPacked }}">
+        <section aria-label="Packed" style="margin-top:12px;border-radius:22px;background:#DBE8DF;padding:12px 14px;display:flex;align-items:center;gap:12px">
+          <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:650">Packed at <span class="m" style="font-weight:500">17:52</span></span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#1D3B30">Next, arrange delivery. A pickup today 18:00–19:00 reaches Tahmina in her 20:00–22:00 slot.</span></span>
+        </section>
+      </sc-if>
+
+      <section aria-label="Order status" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 12px 12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px">
+          <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Status</p>
+          <span style="font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Next: <b style="color:#10261F;font-weight:600">{{ nextLabel }}</b></span>
+        </div>
+        <ol style="list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+          <sc-for list="{{ steps }}" as="s">
+            <li aria-current="{{ s.cur }}" style="min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center">
+              <span style="position:relative;width:100%;height:24px;display:flex;align-items:center;justify-content:center">
+                <span style="position:absolute;left:0;right:50%;top:11px;height:2px;background:{{ s.lineL }}"></span>
+                <span style="position:absolute;left:50%;right:0;top:11px;height:2px;background:{{ s.lineR }}"></span>
+                <span class="m" style="position:relative;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:{{ s.dot }};box-shadow:{{ s.ring }};color:{{ s.numCol }};font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center"><sc-if value="{{ s.done }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ s.num }}">{{ s.n }}</sc-if></span>
+              </span>
+              <span style="margin-top:6px;max-width:100%;font-size:11.5px;font-weight:{{ s.fw }};color:{{ s.col }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.label }}</span>
+              <span class="m" style="margin-top:1px;font-size:10.5px;color:#4F5E57">{{ s.time }}</span>
+            </li>
+          </sc-for>
+        </ol>
+        <p style="margin:10px 4px 0;padding-top:10px;border-top:1px solid #E3E8DF;font-size:12px;line-height:1.4;color:#4F5E57">Off this path: <b style="font-weight:600;color:#10261F">Cancelled</b> if it’s declined, out of stock or not accepted in time · <b style="font-weight:600;color:#10261F">Returned</b> if it comes back after delivery.</p>
+      </section>
+
+      <section aria-label="Items" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 16px">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Items · {{ itemCount }}</p>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:12px;padding:6px 0;opacity:{{ w.dim }}">
+          <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="Whiskas Adult Ocean Fish" style="width:48px;height:48px;flex:none;border-radius:14px;object-fit:cover;object-position:50% 80%;display:block">
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-size:14.5px;font-weight:600;line-height:1.25">Whiskas Adult Ocean Fish 1.2 kg</span>
+            <sc-if value="{{ w.ok }}"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px"><span class="m" style="font-size:12px;color:#4F5E57">2 × ৳1,250</span><span style="height:20px;padding:0 7px;border-radius:10px;background:#FBE7BC;font-size:11px;font-weight:600;display:inline-flex;align-items:center">Low stock · 3 left</span></span></sc-if>
+            <sc-if value="{{ w.out }}"><span class="pw-err-text" style="margin-top:3px">Out of stock · removed from the order</span></sc-if>
+          </span>
+          <span class="m" style="flex:none;font-size:14px;font-weight:500;text-decoration:{{ w.strike }}">৳2,500</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid #E3E8DF;opacity:{{ b.dim }}">
+          <img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="Bone Treats for dogs" style="width:48px;height:48px;flex:none;border-radius:14px;object-fit:cover;display:block">
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-size:14.5px;font-weight:600;line-height:1.25">Bone Treats for dogs 500 g</span>
+            <sc-if value="{{ b.ok }}"><span class="m" style="display:block;margin-top:3px;font-size:12px;color:#4F5E57">1 × ৳450</span></sc-if>
+            <sc-if value="{{ b.out }}"><span class="pw-err-text" style="margin-top:3px">Out of stock · removed from the order</span></sc-if>
+          </span>
+          <span class="m" style="flex:none;font-size:14px;font-weight:500;text-decoration:{{ b.strike }}">৳450</span>
+        </div>
+        <div style="margin-top:6px;padding-top:8px;border-top:1px solid #E3E8DF">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px;font-size:14px"><span style="color:#4F5E57">Delivery · Pawly Express</span><span>Free</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px"><span style="font-size:15px;font-weight:600">Total</span><span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em">{{ total }}</span></div>
+        </div>
+        <p style="margin:10px 0 0;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#E8ECE4;font-size:13px;line-height:1.35"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="7" width="18" height="10" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6.5 10v4M17.5 10v4"></path></svg><span>Cash on delivery: the rider collects <b class="m" style="font-weight:500">{{ total }}</b></span></p>
+      </section>
+
+      <section aria-label="What you earn" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 16px">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">What you earn</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px;margin-top:4px;font-size:14px"><span style="color:#4F5E57">Items sold</span><span class="m">{{ total }}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px;font-size:14px"><span style="color:#4F5E57;min-width:0">Pawly commission · 10% <span style="font-size:12px">(placeholder)</span></span><span class="m" style="flex:none">−{{ fee }}</span></div>
+        <div style="margin-top:6px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:15px;font-weight:600">You earn</span><span class="d" style="font-size:24px;font-weight:750;letter-spacing:-.02em">{{ earn }}</span></div>
+        <p style="margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Available 7 days after delivery, or once Pawly Express hands over the cash if that’s later. Paid out on Tuesdays. Delivery isn’t part of your money.</p>
+      </section>
+
+      <section aria-label="Customer" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 16px">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Customer</p>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+          <span class="d" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">T</span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Tahmina Akter</span><span style="display:block;margin-top:1px;font-size:13px;color:#4F5E57">Mirpur, Dhaka · delivery today <span class="m" style="font-size:12px">20:00–22:00</span></span></span>
+          <sc-if value="{{ unlocked }}"><button aria-label="Call Tahmina" style="width:44px;height:44px;flex:none;border-radius:50%;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></button></sc-if>
+        </div>
+        <sc-if value="{{ locked }}">
+          <dl style="margin:12px 0 0">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Phone</dt><dd class="m" style="margin:0;color:#8C9A93;letter-spacing:.06em">+880 1••• ••••••</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Address</dt><dd style="margin:0;min-width:0;text-align:right;color:#8C9A93">House ••, Road ••, Mirpur</dd></div>
+          </dl>
+          <p style="margin:4px 0 0;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#E8ECE4;font-size:13px;line-height:1.35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg><span>Phone and full address unlock when you accept.</span></p>
+        </sc-if>
+        <sc-if value="{{ unlocked }}">
+          <dl style="margin:12px 0 0">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Phone</dt><dd class="m" style="margin:0;font-weight:500">+880 1819-447203</dd></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8DF;font-size:13.5px"><dt style="flex:none;color:#4F5E57">Address</dt><dd style="margin:0;min-width:0;text-align:right">House 14, Road 3, Section 6, Mirpur, Dhaka 1216</dd></div>
+          </dl>
+          <p style="margin:4px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">Hidden again 7 days after delivery.</p>
+        </sc-if>
+      </section>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showDock }}">
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ dockNew }}">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px">
+        <button onClick="{{ openDecline }}" style="height:56px;border-radius:28px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>Decline</button>
+        <button onClick="{{ accept }}" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Accept order</button>
+      </div>
+      <button onClick="{{ openCant }}" style="width:100%;height:44px;margin-top:4px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Can’t fulfil all of it?</button>
+    </sc-if>
+    <sc-if value="{{ dockPack }}">
+      <sc-if value="{{ packReady }}">
+        <button onClick="{{ markPacked }}" style="width:100%;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>Mark as packed</button>
+      </sc-if>
+      <sc-if value="{{ packWait }}">
+        <p style="margin:0 0 8px;text-align:center;font-size:13px;color:#4F5E57">{{ packHint }}</p>
+        <button disabled aria-disabled="true" style="width:100%;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600">Mark as packed</button>
+      </sc-if>
+      <button onClick="{{ openCant }}" style="width:100%;height:44px;margin-top:4px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Can’t fulfil</button>
+    </sc-if>
+    <sc-if value="{{ dockShip }}">
+      <a href="SellerShip.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg>Arrange delivery<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="SellerOrders.dc.html" style="height:44px;margin-top:4px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Back to orders</a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px">
+        <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600">Decline</button>
+        <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><span class="pw-spin" style="width:16px;height:16px"></span>Accept order</button>
+      </div>
+      <button disabled aria-disabled="true" style="width:100%;height:44px;margin-top:4px;font-size:14px;font-weight:600;color:#74827B">Can’t fulfil all of it?</button>
+    </sc-if>
+    <sc-if value="{{ isError }}">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px">
+        <button onClick="{{ openDecline }}" style="height:56px;border-radius:28px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:16px;font-weight:600">Decline</button>
+        <button onClick="{{ retry }}" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><sc-if value="{{ retrying }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if><sc-if value="{{ notRetrying }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"></path><path d="M4 4v4.5h4.5"></path></svg></sc-if>{{ retryLabel }}</button>
+      </div>
+      <p style="margin:8px 0 2px;text-align:center;font-size:12.5px;color:#4F5E57">Customer details stay locked until the Accept goes through.</p>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, var(--safe-bottom, 34px)) + 146px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ toast }}</div>
+  </sc-if>
+
+  <sc-if value="{{ sheetDecline }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(16,38,31,.45)">
+      <button aria-label="Close" onClick="{{ closeSheet }}" style="flex:1 0 40px;cursor:default"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="so-dec-t" data-scroll style="flex:none;max-height:calc(100% - 40px);overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:10px 20px max(16px, var(--safe-bottom, 34px))">
+        <span style="display:block;width:38px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></span>
+        <h2 id="so-dec-t" class="d" style="margin:14px 0 0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Decline this order?</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:#4F5E57">Tell Tahmina why. She’ll see this.</p>
+        <div role="radiogroup" aria-label="Reason" style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ decReasons }}" as="rs">
+            <button role="radio" aria-checked="{{ rs.on }}" onClick="{{ rs.pick }}" style="min-height:48px;padding:10px 14px;border-radius:16px;background:{{ rs.bg }};box-shadow:{{ rs.ring }};display:flex;align-items:center;gap:12px;text-align:left;font-size:14.5px;font-weight:500">
+              <span style="width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 {{ rs.dotW }} #10261F;background:#FFFFFF"></span>{{ rs.label }}
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ canCant }}"><button onClick="{{ openCant }}" style="margin-top:8px;width:100%;min-height:44px;display:flex;align-items:center;gap:8px;text-align:left;font-size:13.5px;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5M12 16h.01"></path></svg><span style="flex:1;min-width:0">An item is out of stock? <b style="color:#10261F;font-weight:600;text-decoration:underline;text-underline-offset:2px">Ship the rest instead</b></span></button></sc-if>
+        <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#DBE8DF;font-size:13px;line-height:1.35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Nothing to refund: Tahmina chose cash on delivery. The order moves to <b style="font-weight:600">Cancelled</b>.</span></p>
+        <p style="margin:8px 2px 0;font-size:12px;line-height:1.4;color:#4F5E57">Declines count towards your shop’s cancellation rate (rule to be agreed).</p>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button onClick="{{ closeSheet }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Keep it</button>
+          <a href="SellerOrders.dc.html" style="height:52px;border-radius:26px;background:#C2441F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Decline order</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetCant }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(16,38,31,.45)">
+      <button aria-label="Close" onClick="{{ closeSheet }}" style="flex:1 0 40px;cursor:default"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="so-cant-t" data-scroll style="flex:none;max-height:calc(100% - 40px);overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:10px 20px max(16px, var(--safe-bottom, 34px))">
+        <span style="display:block;width:38px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></span>
+        <h2 id="so-cant-t" class="d" style="margin:14px 0 0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Can’t fulfil all of it?</h2>
+        <p style="margin:4px 0 0;font-size:14px;color:#4F5E57">Tell us why. Every reason is logged.</p>
+        <div role="radiogroup" aria-label="Reason" style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ cantReasons }}" as="rs">
+            <button role="radio" aria-checked="{{ rs.on }}" onClick="{{ rs.pick }}" style="min-height:48px;padding:10px 14px;border-radius:16px;background:{{ rs.bg }};box-shadow:{{ rs.ring }};display:flex;align-items:center;gap:12px;text-align:left;font-size:14.5px;font-weight:500">
+              <span style="width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 {{ rs.dotW }} #10261F;background:#FFFFFF"></span>{{ rs.label }}
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ isOos }}">
+          <p class="m" style="margin:16px 0 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Which item is missing?</p>
+          <div role="radiogroup" aria-label="Missing item" style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+            <sc-for list="{{ missOpts }}" as="mo">
+              <button role="radio" aria-checked="{{ mo.on }}" onClick="{{ mo.pick }}" style="min-width:0;min-height:64px;padding:10px 12px;border-radius:16px;background:{{ mo.bg }};color:{{ mo.fg }};display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left">
+                <span style="font-size:13.5px;font-weight:600;line-height:1.25">{{ mo.name }}</span><span class="m" style="margin-top:3px;font-size:12px;color:{{ mo.sub }}">{{ mo.price }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <p style="margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#DBE8DF;font-size:13px;line-height:1.4"><b style="font-weight:600">Ship the rest: {{ rest.name }}.</b> Tahmina pays <b class="m" style="font-weight:500">{{ rest.total }}</b> on delivery instead of ৳2,950, so there’s nothing to refund. Prepaid orders get the missing item refunded automatically.</p>
+          <p style="margin:8px 2px 0;font-size:12px;line-height:1.4;color:#4F5E57">We’ll set {{ rest.missingShort }} stock to 0 until you restock, and tell Tahmina. She can cancel the rest until pickup.</p>
+          <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <a href="SellerOrders.dc.html" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C2441F;color:#B23D1B;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:0 10px">Cancel whole order</a>
+            <button onClick="{{ shipRest }}" style="height:52px;border-radius:26px;background:#10261F;color:#FFFFFF;font-size:15px;font-weight:600">Ship the rest</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notOos }}">
+          <p style="margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#E8ECE4;font-size:13px;line-height:1.4">The whole order moves to <b style="font-weight:600">Cancelled</b>. Tahmina is told and shown the same items from other shops. Nothing to refund: it’s cash on delivery.</p>
+          <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <button onClick="{{ closeSheet }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Keep it</button>
+            <a href="SellerOrders.dc.html" style="height:52px;border-radius:26px;background:#C2441F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Cancel order</a>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: Sat 28 Nov, 17:45. Tahmina Akter's new order PWL-20517, placed 17:29, accept by 17:59 (14 min left).
+    // Default walks the backend states: New → Accepted (pack checklist) → Packed → Arrange delivery (SellerShip).
+    // empty = no order waiting; loading = skeletons, answers disabled; error = the Accept didn't go through.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const isLive = variant === 'default';
+    const step = isLive ? (st.step || 'new') : 'new';
+    const miss = isLive ? (st.miss || null) : null;
+    const sheet = (isLive || isError) ? st.sheet : null;
+    const ck = st.ck || {};
+    const fmt = (n) => '৳' + n.toLocaleString('en-US');
+
+    const items = (miss === 'w' ? 0 : 2500) + (miss === 'b' ? 0 : 450);
+    const fee = Math.round(items * 0.1);
+    const need = ['inv', 'seal'].concat(miss === 'w' ? [] : ['w']).concat(miss === 'b' ? [] : ['b']);
+    const ticked = need.filter((k) => ck[k]).length;
+    const box = (k) => ({
+      on: !!ck[k],
+      bg: ck[k] ? '#2F5A47' : '#FFFFFF',
+      ring: ck[k] ? 'none' : 'inset 0 0 0 1.5px #8C9A93',
+      toggle: () => this.setState({ ck: Object.assign({}, ck, { [k]: !ck[k] }) })
+    });
+    const say = (text) => {
+      this.setState({ toast: text });
+      setTimeout(() => this.setState({ toast: null }), 2800);
+    };
+
+    const idx = { new: 0, accepted: 1, packed: 2 }[step];
+    const TIMES = ['17:29', idx >= 1 ? '17:46' : '', idx >= 2 ? '17:52' : '', '', ''];
+    const LABELS = ['New', 'Accepted', 'Packed', 'Shipped', 'Delivered'];
+    const steps = LABELS.map((label, i) => {
+      const done = i < idx;
+      const cur = i === idx;
+      return {
+        label: label,
+        n: String(i + 1),
+        done: done,
+        num: !done,
+        cur: cur ? 'step' : undefined,
+        dot: done ? '#2F5A47' : (cur ? '#F3B33D' : '#FFFFFF'),
+        ring: cur ? '0 0 0 4px rgba(243,179,61,.3)' : (done ? 'none' : 'inset 0 0 0 1.5px #C9D2C5'),
+        numCol: cur ? '#10261F' : '#74827B',
+        fw: cur ? 700 : 600,
+        col: i <= idx ? '#10261F' : '#74827B',
+        lineL: i === 0 ? 'transparent' : (i <= idx ? '#2F5A47' : '#C9D2C5'),
+        lineR: i === 4 ? 'transparent' : (i < idx ? '#2F5A47' : '#C9D2C5'),
+        time: TIMES[i] || '—'
+      };
+    });
+    const CHIPS = {
+      new: { label: 'New', bg: '#FBE7BC', fg: '#10261F', step: '', hasStep: false },
+      accepted: { label: 'Accepted', bg: '#DBE8DF', fg: '#1D3B30', step: '2/5', hasStep: true },
+      packed: { label: 'Packed', bg: '#DBE8DF', fg: '#1D3B30', step: '3/5', hasStep: true }
+    };
+
+    const radio = (labels, cur, key) => labels.map((label, k) => ({
+      label: label,
+      on: k === cur,
+      bg: k === cur ? '#FFFFFF' : '#E8ECE4',
+      ring: k === cur ? 'inset 0 0 0 2px #10261F' : 'none',
+      dotW: k === cur ? '6px' : '1.5px',
+      pick: () => this.setState({ [key]: k })
+    }));
+    const cantReason = st.cantReason === undefined ? 0 : st.cantReason;
+    const pickMiss = st.pickMiss || 'w';
+    const MISS = [
+      { k: 'w', name: 'Whiskas Ocean Fish 1.2 kg × 2', price: '৳2,500' },
+      { k: 'b', name: 'Bone Treats 500 g × 1', price: '৳450' }
+    ];
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showDetail: isLive || isError,
+      showDock: !isEmpty,
+      canCant: isLive,
+      title: isEmpty ? 'Order' : 'PWL-20517',
+      chip: CHIPS[step],
+      isNew: step === 'new',
+      isAccepted: step === 'accepted',
+      isPacked: step === 'packed',
+      timer: isError
+        ? { left: '12 min', sub: 'By 17:59. Your Accept hasn’t gone through yet.', bar: '60%' }
+        : { left: '14 min', sub: 'By 17:59, or it’s cancelled and Tahmina is told. Reminder sent 17:44 by push and SMS.', bar: '53%' },
+      nextLabel: { new: 'Accept the order', accepted: 'Pack it', packed: 'Arrange delivery' }[step],
+      steps: steps,
+      itemCount: miss ? '1 shipping, 1 removed' : '3 pieces',
+      hasW: miss !== 'w',
+      hasB: miss !== 'b',
+      w: { ok: miss !== 'w', out: miss === 'w', dim: miss === 'w' ? 0.55 : 1, strike: miss === 'w' ? 'line-through' : 'none' },
+      b: { ok: miss !== 'b', out: miss === 'b', dim: miss === 'b' ? 0.55 : 1, strike: miss === 'b' ? 'line-through' : 'none' },
+      total: fmt(items),
+      fee: fmt(fee),
+      earn: fmt(items - fee),
+      locked: step === 'new',
+      unlocked: step !== 'new',
+      ck: { w: box('w'), b: box('b'), inv: box('inv'), seal: box('seal') },
+      packCount: ticked + ' of ' + need.length,
+      packReady: ticked === need.length,
+      packWait: ticked < need.length,
+      packHint: 'Tick all ' + need.length + ' to mark it packed · ' + ticked + ' done',
+      dockNew: isLive && step === 'new',
+      dockPack: isLive && step === 'accepted',
+      dockShip: isLive && step === 'packed',
+      accept: () => { this.setState({ step: 'accepted', sheet: null }); say('Accepted · phone and address unlocked'); },
+      markPacked: () => { this.setState({ step: 'packed' }); say('Packed · Tahmina sees “Packed”'); },
+      shipRest: () => {
+        const m = st.pickMiss || 'w';
+        this.setState({ step: 'accepted', miss: m, sheet: null, ck: {} });
+        say(m === 'w' ? 'Shipping Bone Treats only · Tahmina is told' : 'Shipping the Whiskas only · Tahmina is told');
+      },
+      toast: isLive ? st.toast : null,
+      openDecline: () => this.setState({ sheet: 'decline' }),
+      openCant: () => this.setState({ sheet: 'cant' }),
+      closeSheet: () => this.setState({ sheet: null }),
+      sheetDecline: sheet === 'decline',
+      sheetCant: sheet === 'cant',
+      decReasons: radio(['Can’t deliver in time today', 'Shop is closing early', 'Price or listing mistake', 'Something else'], st.decReason === undefined ? 0 : st.decReason, 'decReason'),
+      cantReasons: radio(['An item is out of stock', 'Shop is closed today', 'Price or listing mistake', 'Something else'], cantReason, 'cantReason'),
+      isOos: cantReason === 0,
+      notOos: cantReason !== 0,
+      missOpts: MISS.map((o) => ({
+        name: o.name,
+        price: o.price,
+        on: o.k === pickMiss,
+        bg: o.k === pickMiss ? '#10261F' : '#E8ECE4',
+        fg: o.k === pickMiss ? '#FFFFFF' : '#10261F',
+        sub: o.k === pickMiss ? '#A9BDB3' : '#4F5E57',
+        pick: () => this.setState({ pickMiss: o.k })
+      })),
+      rest: pickMiss === 'w'
+        ? { name: 'the Bone Treats', total: '৳450', missingShort: 'Whiskas' }
+        : { name: 'the 2 Whiskas', total: '৳2,500', missingShort: 'Bone Treats' },
+      skSteps: ['70%', '86%', '74%', '80%', '88%'],
+      skItems: ['70%', '58%'],
+      retrying: !!st.retrying,
+      notRetrying: !st.retrying,
+      retryLabel: st.retrying ? 'Sending…' : 'Try Accept again',
+      retry: () => this.setState({ retrying: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

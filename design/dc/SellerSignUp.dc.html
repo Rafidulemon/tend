@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sell on Pawly</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+input:disabled{color:#4F5E57;-webkit-text-fill-color:#4F5E57;opacity:1}
+.lbl{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
+.hint{margin:6px 4px 0;font-size:12.5px;line-height:1.35;color:#4F5E57}
+.opt{height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center;vertical-align:1px}
+</style>
+</helmet>
+<div data-su-root style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 20px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px">
+      <span style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;display:block">
+        <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Pawly</span>
+        <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#F3B33D;color:#10261F;font-size:12px;font-weight:650;letter-spacing:.01em;display:inline-flex;align-items:center">Seller</span>
+      </span>
+      <span class="m" style="flex:none;font-size:12px;letter-spacing:.08em">01 <span style="color:#4F5E57">/ 03</span></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px">
+      <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">Your shop</p></div>
+      <div><div style="height:4px;border-radius:2px;background:#C9D2C5"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Documents</p></div>
+      <div><div style="height:4px;border-radius:2px;background:#C9D2C5"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Review</p></div>
+    </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 20px 16px">
+    <h1 class="d" style="margin:20px 0 0;font-size:32px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Sell on Pawly</h1>
+    <p style="margin:6px 0 0;font-size:14.5px;line-height:1.4;color:#4F5E57">Reach pet parents across Dhaka. Setup takes about 10 minutes.</p>
+
+    <section style="margin-top:14px;background:#FFFFFF;border-radius:20px;overflow:hidden">
+      <button aria-expanded="{{ readyOpen }}" onClick="{{ toggleReady }}" style="width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 14px;box-sizing:border-box;text-align:left">
+        <span style="width:34px;height:34px;flex:none;border-radius:11px;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"></rect><path d="M9 4.5V3.5h6v1"></path><path d="M8.5 11l1.6 1.6 2.9-3M8.5 16.5h7"></path></svg></span>
+        <span style="flex:1;min-width:0">
+          <span style="display:block;font-size:14.5px;font-weight:600">Have these ready</span>
+          <span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ readySub }}</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;transform:rotate({{ readyRot }});transition:transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <sc-if value="{{ readyOpen }}">
+        <ul aria-label="Documents for the next step" style="list-style:none;margin:0;padding:0 14px 12px 60px">
+          <sc-for list="{{ readyItems }}" as="r">
+            <li style="display:flex;align-items:flex-start;gap:9px;padding:4px 0;font-size:13.5px;line-height:1.4">
+              <span aria-hidden="true" style="width:6px;height:6px;flex:none;border-radius:50%;background:#F3B33D;margin-top:7px"></span>
+              <span style="min-width:0">{{ r.t }}<sc-if value="{{ r.opt }}"> <span class="m opt">Optional</span></sc-if></span>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+    </section>
+
+    <fieldset disabled="{{ busy }}" style="border:0;margin:0;padding:0;min-width:0;opacity:{{ formOp }};transition:opacity .2s">
+
+    <label for="ss-phone" class="m lbl" style="margin-top:18px">Owner’s mobile number</label>
+    <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;overflow:hidden;padding-right:8px;box-sizing:border-box">
+      <span class="m" style="height:56px;flex:none;padding:0 12px 0 14px;display:flex;align-items:center;font-size:15px;font-weight:500;border-right:1px solid #E3E8DF">+880</span>
+      <input id="ss-phone" type="tel" inputmode="numeric" autocomplete="tel-national" value="{{ phoneVal }}" disabled="{{ phoneLocked }}" placeholder="1XXX-XXXXXX" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 8px 0 12px;font-size:16px;letter-spacing:.04em">
+      <button onClick="{{ sendCode }}" disabled="{{ codeOff }}" aria-live="polite" style="height:40px;flex:none;padding:0 14px;border-radius:20px;background:{{ codeBg }};color:{{ codeFg }};font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s">
+        <sc-if value="{{ verified }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ sending }}"><span class="pw-spin" style="width:13px;height:13px;border-width:2px"></span></sc-if>{{ codeLabel }}
+      </button>
+    </div>
+
+    <sc-if value="{{ notSent }}">
+      <p class="hint">We’ll text a 6-digit code. You log in with this number — no password to remember.</p>
+    </sc-if>
+
+    <sc-if value="{{ showDigits }}">
+      <div role="group" aria-label="6-digit code from the SMS" style="margin-top:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+        <sc-for list="{{ digits }}" as="dg">
+          <input aria-label="{{ dg.label }}" inputmode="numeric" autocomplete="{{ dg.ac }}" maxlength="1" value="{{ dg.v }}" aria-invalid="{{ codeWrong }}" class="m {{ dg.cls }}" style="width:100%;height:52px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:{{ dg.ring }};text-align:center;font-size:22px;font-weight:500;padding:0">
+        </sc-for>
+      </div>
+      <sc-if value="{{ verified }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <p role="status" style="margin:8px 4px 0;min-width:0;display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.35;color:#2F5A47;font-weight:600"><span style="width:18px;height:18px;flex:none;border-radius:50%;background:#DBE8DF;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Number verified · code read from the SMS</p>
+          <sc-if value="{{ canChange }}"><button onClick="{{ changeNumber }}" style="flex:none;min-height:44px;margin-top:2px;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Change</button></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ codeWrong }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <p class="pw-err-text" role="alert" style="margin-top:8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>That code didn’t match — 4 tries left.</p>
+          <button onClick="{{ resend }}" disabled="{{ resending }}" style="flex:none;min-height:44px;margin-top:2px;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px">{{ resendLabel }}</button>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <div style="margin-top:26px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <h2 class="d" style="margin:0;font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.025em">Your shop</h2>
+      <span class="m" style="font-size:12px;color:{{ shopCountCol }}">{{ shopCount }}</span>
+    </div>
+    <p style="margin:6px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Pet parents see the shop name. The address is where Pawly Express picks up your orders.</p>
+
+    <p class="m lbl" style="margin:16px 0 0">Business type</p>
+    <div role="radiogroup" aria-label="Business type" style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <sc-for list="{{ types }}" as="ty">
+        <button role="radio" aria-checked="{{ ty.on }}" onClick="{{ ty.pick }}" style="min-width:0;min-height:84px;border-radius:18px;background:{{ ty.bg }};color:{{ ty.fg }};box-shadow:{{ ty.ring }};padding:12px 6px 10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;transition:background .2s,color .2s">
+          <sc-if value="{{ ty.isShop }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l1.5-5h13L20 9.5"></path><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5.5 12.5v8h13v-8"></path><path d="M10 20.5v-4.5h4v4.5"></path></svg></sc-if>
+          <sc-if value="{{ ty.isRx }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M12 8v8M8 12h8"></path></svg></sc-if>
+          <sc-if value="{{ ty.isBrand }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.5"></circle></svg></sc-if>
+          <span style="font-size:13.5px;font-weight:600;white-space:nowrap">{{ ty.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <p class="hint">{{ typeNote }}</p>
+
+    <label for="ss-shop" class="m lbl" style="margin-top:16px">Shop name</label>
+    <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center">
+      <input id="ss-shop" type="text" autocomplete="organization" value="{{ shopVal }}" placeholder="As on your trade licence" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 16px;font-size:16px">
+    </div>
+    <p class="hint">Shown on your store page and every order.</p>
+
+    <label for="ss-owner" class="m lbl" style="margin-top:16px">Owner’s name · as on the NID</label>
+    <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center">
+      <input id="ss-owner" type="text" autocomplete="name" value="{{ ownerVal }}" placeholder="First Last" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 16px;font-size:16px">
+    </div>
+    <p class="hint">We match it with the NID and your payout account.</p>
+
+    <label for="ss-addr" class="m lbl" style="margin-top:16px">Shop address</label>
+    <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center">
+      <input id="ss-addr" type="text" autocomplete="street-address" value="{{ addrVal }}" placeholder="House, road, area" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 16px;font-size:15.5px">
+    </div>
+
+    <p class="m lbl" style="margin:12px 0 0">Pickup area</p>
+    <button aria-haspopup="listbox" aria-label="{{ area.aria }}" style="margin-top:6px;width:100%;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px;box-sizing:border-box;text-align:left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
+      <span style="flex:1;min-width:0;font-size:16px;color:{{ area.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ area.v }}</span>
+      <sc-if value="{{ area.set }}"><span class="m" style="flex:none;font-size:11px;color:#4F5E57">Pickups 12:00–20:00</span></sc-if>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <p class="hint">Decides your Pawly Express pickup slots. Pin the exact door later in Store.</p>
+
+    <label for="ss-email" class="m lbl" style="margin-top:16px">Email for statements</label>
+    <div style="margin-top:6px;height:56px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center">
+      <input id="ss-email" type="email" autocomplete="email" value="{{ emailVal }}" placeholder="you@yourshop.com" style="flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;padding:0 16px;font-size:15.5px">
+    </div>
+    <p class="hint">Payout statements and review updates. We’ll send a link to confirm it.</p>
+
+    <button role="checkbox" aria-checked="{{ agreeOn }}" onClick="{{ toggleAgree }}" style="margin-top:16px;width:100%;min-height:44px;display:flex;align-items:flex-start;gap:12px;text-align:left">
+      <span style="width:24px;height:24px;flex:none;border-radius:8px;background:{{ aBg }};box-shadow:{{ aRing }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-top:1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:{{ aCk }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span style="min-width:0;font-size:13.5px;line-height:1.45;color:#4F5E57;padding-top:3px">I agree to the Pawly <span style="color:#10261F;font-weight:600;text-decoration:underline;text-underline-offset:2px">Seller Agreement</span> — commission, payouts and returns.</span>
+    </button>
+
+    </fieldset>
+
+    <p style="margin:14px 4px 0;display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:#4F5E57">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 4h11.5L20 7.5V20H5z"></path><path d="M8.5 4v5h7V4"></path><rect x="8.5" y="13" width="7" height="7"></rect></svg>
+      <span>Progress saves after every step. Close the app and you’ll pick up right here.</span>
+    </p>
+  </div>
+
+  <div style="flex:none;padding:12px 20px max(14px, calc(var(--safe-bottom, 34px) - 10px));display:flex;flex-direction:column;gap:6px">
+    <sc-if value="{{ ctaHint }}">
+      <p role="status" style="margin:0 0 4px;text-align:center;font-size:12.5px;color:#4F5E57">{{ ctaHint }}</p>
+    </sc-if>
+    <sc-if value="{{ canGo }}">
+      <a href="SellerKyc.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Continue<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ cantGo }}">
+      <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;cursor:not-allowed"><sc-if value="{{ busy }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ ctaLabel }}</button>
+    </sc-if>
+    <a href="SellerHome.dc.html" style="height:34px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px;color:#4F5E57">Already selling on Pawly?<span style="color:#10261F;font-weight:600;text-decoration:underline;text-underline-offset:3px">Log in</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: empty = the untouched form; loading = saving the shop on Continue; error = wrong SMS code.
+    // Default: the number is verified (code read from the SMS) and the shop details are filled in.
+    // Sign-in follows the flow's proposal (KAN-151): phone + one-time code for the owner, email for statements.
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    const loading = variant === 'loading';
+    const bad = variant === 'error';
+    const def = variant === 'default';
+
+    // Phone and code. "Change" reopens the number; "Send code" reads the new code from the SMS.
+    const changing = def && !!st.changed;
+    const sending = def && !!st.sending;
+    const fixed = bad && !!st.fixed;
+    const verified = (def && !changing) || loading || fixed;
+    const codeWrong = bad && !fixed;
+    const code = codeWrong ? ['4', '8', '2', '9', '1', '5'] : ['4', '8', '2', '9', '1', '6'];
+    const digits = code.map((d, k) => ({
+      label: 'Digit ' + (k + 1),
+      ac: k === 0 ? 'one-time-code' : 'off',
+      v: d,
+      cls: codeWrong ? 'pw-field-err' : '',
+      ring: verified ? 'inset 0 0 0 1.5px #2F5A47' : 'none'
+    }));
+    const sendCode = () => {
+      if (!changing || sending) return;
+      this.setState({ sending: true });
+      clearTimeout(this._send);
+      this._send = setTimeout(() => this.setState({ sending: false, changed: false }), 1100);
+    };
+    const resend = () => {
+      if (!bad || st.resent) return;
+      this.setState({ resent: true });
+      clearTimeout(this._resend);
+      this._resend = setTimeout(() => this.setState({ fixed: true }), 1300);
+    };
+    let codeLabel = 'Send code';
+    let codeBg = '#10261F';
+    let codeFg = '#FFFFFF';
+    if (empty) { codeBg = '#E3E8DF'; codeFg = '#74827B'; }
+    if (verified) { codeLabel = 'Verified'; codeBg = '#DBE8DF'; codeFg = '#2F5A47'; }
+    if (codeWrong) { codeLabel = 'Sent'; codeBg = '#E8ECE4'; codeFg = '#10261F'; }
+    if (sending) { codeLabel = 'Sending…'; codeBg = '#E8ECE4'; codeFg = '#10261F'; }
+
+    // Business type: pet shop / pharmacy / brand; it decides the documents on the next step.
+    const TYPES = [
+      { k: 'shop', label: 'Pet shop', note: 'Next: trade licence, owner NID and a photo of your shop front.' },
+      { k: 'rx', label: 'Pharmacy', note: 'Pharmacies also add a DGDA drug licence on the next step.' },
+      { k: 'brand', label: 'Brand', note: 'Brands can also add a trademark or distributor letter (optional).' }
+    ];
+    const type = st.type !== undefined ? st.type : (empty ? null : 'shop');
+    const types = TYPES.map((t) => {
+      const on = type === t.k;
+      return {
+        label: t.label,
+        on: on,
+        isShop: t.k === 'shop',
+        isRx: t.k === 'rx',
+        isBrand: t.k === 'brand',
+        bg: on ? '#10261F' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#10261F',
+        ring: on ? 'none' : 'inset 0 0 0 1px #E3E8DF',
+        pick: () => this.setState({ type: t.k })
+      };
+    });
+    const typeNote = type ? TYPES.filter((t) => t.k === type)[0].note : 'This decides which documents we ask for next.';
+
+    const filled = !empty;
+    const shopDone = (type ? 1 : 0) + (filled ? 5 : 0);
+    const agreeOn = loading ? true : (empty ? !!st.agree : !st.agreeOff);
+    const ready = verified && !!type && filled && agreeOn;
+
+    let ctaHint = '';
+    if (empty) ctaHint = 'Verify your mobile number, then add your shop details';
+    else if (changing) ctaHint = sending ? 'Reading the code from the SMS…' : 'Verify the new number to continue';
+    else if (codeWrong) ctaHint = 'Enter the right code to continue';
+    else if (!agreeOn) ctaHint = 'Agree to the Seller Agreement to continue';
+    if (loading) ctaHint = 'Saving your shop — your progress is kept';
+
+    const readyOpen = st.readyOpen !== undefined ? st.readyOpen : empty;
+
+    return {
+      busy: loading,
+      formOp: loading ? 0.6 : 1,
+      readyOpen: readyOpen,
+      toggleReady: () => this.setState({ readyOpen: !readyOpen }),
+      readyRot: readyOpen ? '180deg' : '0deg',
+      readySub: readyOpen ? 'For the next step · about 5 minutes' : 'Trade licence, NID, shop photo, payout account',
+      readyItems: [
+        { t: 'Trade licence (current year)', opt: false },
+        { t: 'Owner’s NID, front and back', opt: false },
+        { t: 'A photo of your shop front, signboard visible', opt: false },
+        { t: 'TIN or BIN certificate', opt: true },
+        { t: 'bKash or Nagad merchant number, or a bank account', opt: false }
+      ],
+      phoneVal: empty ? '' : '1712-650318',
+      phoneLocked: !(empty || (changing && !sending)),
+      verified: verified,
+      sending: sending,
+      notSent: empty || changing,
+      showDigits: verified || codeWrong,
+      digits: digits,
+      codeWrong: codeWrong,
+      canChange: def && verified,
+      changeNumber: () => this.setState({ changed: true }),
+      sendCode: sendCode,
+      codeOff: !(changing && !sending),
+      codeLabel: codeLabel,
+      codeBg: codeBg,
+      codeFg: codeFg,
+      resend: resend,
+      resending: bad && !!st.resent,
+      resendLabel: st.resent ? 'Sending a new code…' : 'Resend code',
+      types: types,
+      typeNote: typeNote,
+      shopCount: shopDone + ' of 6',
+      shopCountCol: shopDone === 6 ? '#2F5A47' : '#4F5E57',
+      shopVal: filled ? 'Paws & Claws Pet Shop' : '',
+      ownerVal: filled ? 'Kamrul Hasan' : '',
+      addrVal: filled ? 'House 12, Road 8, Dhanmondi, Dhaka' : '',
+      emailVal: filled ? 'kamrul@pawsandclaws.example' : '',
+      area: filled
+        ? { v: 'Dhanmondi', fg: '#10261F', aria: 'Pickup area: Dhanmondi. Change', set: true }
+        : { v: 'Choose your area', fg: '#5E6D66', aria: 'Pickup area, not chosen', set: false },
+      agreeOn: agreeOn,
+      toggleAgree: () => (empty ? this.setState({ agree: !st.agree }) : this.setState({ agreeOff: !st.agreeOff })),
+      aBg: agreeOn ? '#10261F' : '#FFFFFF',
+      aRing: agreeOn ? 'none' : 'inset 0 0 0 1.5px #8C9A93',
+      aCk: agreeOn ? 1 : 0,
+      ctaHint: ctaHint,
+      canGo: ready && !loading,
+      cantGo: !(ready && !loading),
+      ctaLabel: loading ? 'Saving your shop…' : 'Continue'
+    };
+  }
+}
+</script>
+</body>
+</html>

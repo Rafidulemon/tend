@@ -31,6 +31,25 @@ import Product from './Product';
 import Profile from './Profile';
 import QuickLog from './QuickLog';
 import Routine from './Routine';
+import SellerAccount from './SellerAccount';
+import SellerAddProduct from './SellerAddProduct';
+import SellerHome from './SellerHome';
+import SellerInventory from './SellerInventory';
+import SellerKyc from './SellerKyc';
+import SellerNotifications from './SellerNotifications';
+import SellerOrder from './SellerOrder';
+import SellerOrders from './SellerOrders';
+import SellerPayouts from './SellerPayouts';
+import SellerProducts from './SellerProducts';
+import SellerPromotions from './SellerPromotions';
+import SellerReports from './SellerReports';
+import SellerReturn from './SellerReturn';
+import SellerReviews from './SellerReviews';
+import SellerShip from './SellerShip';
+import SellerSignUp from './SellerSignUp';
+import SellerStatement from './SellerStatement';
+import SellerStatus from './SellerStatus';
+import SellerStore from './SellerStore';
 import Sense from './Sense';
 import SenseChat from './SenseChat';
 import Shop from './Shop';
@@ -97,6 +116,25 @@ export const screenComponents = {
   Profile,
   QuickLog,
   Routine,
+  SellerAccount,
+  SellerAddProduct,
+  SellerHome,
+  SellerInventory,
+  SellerKyc,
+  SellerNotifications,
+  SellerOrder,
+  SellerOrders,
+  SellerPayouts,
+  SellerProducts,
+  SellerPromotions,
+  SellerReports,
+  SellerReturn,
+  SellerReviews,
+  SellerShip,
+  SellerSignUp,
+  SellerStatement,
+  SellerStatus,
+  SellerStore,
   Sense,
   SenseChat,
   Shop,

@@ -13,6 +13,11 @@ import { vetApp_patientsStates } from './states/vetapp-patients';
 import { vetApp_consultvetStates } from './states/vetapp-consultvet';
 import { vetApp_moneyStates } from './states/vetapp-money';
 import { vetApp_profileStates } from './states/vetapp-profile';
+import { sellerApp_joinStates } from './states/sellerapp-join';
+import { sellerApp_productsStates } from './states/sellerapp-products';
+import { sellerApp_ordersStates } from './states/sellerapp-orders';
+import { sellerApp_moneyStates } from './states/sellerapp-money';
+import { sellerApp_growStates } from './states/sellerapp-grow';
 
 export type StateNotes = Partial<Record<Exclude<Variant, 'default'>, string>>;
 
@@ -27,4 +32,9 @@ export const STATE_NOTES: Record<string, StateNotes> = {
   ...vetApp_consultvetStates,
   ...vetApp_moneyStates,
   ...vetApp_profileStates,
+  ...sellerApp_joinStates,
+  ...sellerApp_productsStates,
+  ...sellerApp_ordersStates,
+  ...sellerApp_moneyStates,
+  ...sellerApp_growStates,
 };

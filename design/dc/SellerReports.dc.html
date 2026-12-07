@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — sales reports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;padding:2px 16px 0">
+    <div style="display:flex;align-items:center;gap:12px;height:46px">
+      <a href="SellerPayouts.dc.html" aria-label="Back to Payouts" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Reports</h1>
+      <span class="m" style="flex:none;margin-top:8px;font-size:12px;color:#4F5E57">Sales</span>
+    </div>
+    <div role="tablist" aria-label="Period" style="margin-top:12px;height:52px;border-radius:26px;background:#FFFFFF;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;box-sizing:border-box">
+      <sc-for list="{{ periods }}" as="p">
+        <button role="tab" aria-selected="{{ p.on }}" onClick="{{ p.pick }}" disabled="{{ p.off }}" style="min-width:0;height:44px;border-radius:22px;background:{{ p.bg }};color:{{ p.fg }};font-size:14px;font-weight:600;white-space:nowrap">{{ p.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px calc(var(--safe-bottom, 34px) + 16px)">
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t refresh your reports.</b> Showing the figures saved at 17:35, which include all 7 orders today.</span>
+      <button onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <p class="m" style="margin:14px 4px 0;display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cur.range }}</span><span style="flex:none;letter-spacing:.04em">{{ stamp }}</span></p>
+
+  <!-- LOADING -->
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading sales reports">
+      <div style="margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+        <sc-for list="{{ skTiles }}" as="t">
+          <span style="display:block;background:#FFFFFF;border-radius:20px;padding:12px 14px"><span class="sk-w" style="height:9px;width:56px"></span><span class="sk-w" style="height:24px;width:{{ t }};margin-top:9px;border-radius:8px"></span><span class="sk-w" style="height:9px;width:80%;margin-top:9px"></span></span>
+        </sc-for>
+      </div>
+      <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px">
+        <span style="display:flex;justify-content:space-between"><span class="sk-w" style="height:16px;width:120px"></span><span class="sk-w" style="height:11px;width:70px"></span></span>
+        <span style="margin-top:16px;height:124px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end">
+          <sc-for list="{{ skBars }}" as="b">
+            <span class="sk-w" style="height:{{ b }};border-radius:8px 8px 3px 3px"></span>
+          </sc-for>
+        </span>
+        <span class="sk-w" style="height:10px;width:76%;margin-top:14px"></span>
+      </div>
+      <span class="sk" style="height:10px;width:104px;margin:18px 4px 8px"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:4px 14px">
+        <sc-for list="{{ skRows }}" as="r">
+          <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 60px;gap:12px;align-items:center;padding:10px 0;box-shadow:{{ r.line }}">
+            <span class="sk-w" style="width:44px;height:44px;border-radius:12px"></span>
+            <span style="display:block"><span class="sk-w" style="height:12px;width:{{ r.a }}"></span><span class="sk-w" style="height:6px;width:{{ r.b }};margin-top:10px;border-radius:3px"></span></span>
+            <span class="sk-w" style="height:13px;width:60px"></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- EMPTY: no sales yet -->
+  <sc-if value="{{ isEmpty }}">
+    <div style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:14px 16px" aria-hidden="true">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <span class="d" style="font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Sales by day</span>
+        <span class="m" style="font-size:11px;color:#4F5E57">৳0</span>
+      </div>
+      <div style="margin-top:14px;height:96px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;border-bottom:1.5px dashed #C9D2C5">
+        <sc-for list="{{ ghostBars }}" as="b">
+          <span style="height:{{ b }};border-radius:8px 8px 3px 3px;box-shadow:inset 0 0 0 1.5px #E3E8DF"></span>
+        </sc-for>
+      </div>
+      <div style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px">
+        <sc-for list="{{ days7 }}" as="d">
+          <span class="m" style="min-width:0;text-align:center;font-size:10px;color:#8C9A93">{{ d }}</span>
+        </sc-for>
+      </div>
+    </div>
+    <div class="st" style="padding-top:22px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16"></path><path d="M6.5 16v-4M11 16V8M15.5 16v-6M20 16V5"></path></svg></span>
+      <h2 class="st-t">No sales to report yet</h2>
+      <p class="st-b">Reports start with your first order: sales by day, your best sellers and how many customers come back.</p>
+      <a href="SellerProducts.dc.html" class="st-btn">See your products</a>
+      <a href="SellerPromotions.dc.html" class="st-btn2">Start a promotion</a>
+    </div>
+  </sc-if>
+
+  <!-- DEFAULT (and ERROR, over the saved figures) -->
+  <sc-if value="{{ showData }}">
+
+  <div style="margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+    <div style="min-width:0;background:#10261F;color:#F1F4EE;border-radius:20px;padding:12px 14px">
+      <span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#F3B33D">Sales</span>
+      <span class="d" style="display:block;margin-top:4px;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ cur.sales }}</span>
+      <span style="display:block;margin-top:5px;font-size:11.5px;line-height:1.3;color:#A9BDB3">{{ cur.salesSub }}</span>
+    </div>
+    <div style="min-width:0;background:#FFFFFF;border-radius:20px;padding:12px 14px">
+      <span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Orders</span>
+      <span class="d" style="display:block;margin-top:4px;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ cur.orders }}</span>
+      <span style="display:block;margin-top:5px;font-size:11.5px;line-height:1.3;color:#4F5E57">{{ cur.ordersSub }}</span>
+    </div>
+    <div style="min-width:0;background:#FFFFFF;border-radius:20px;padding:12px 14px">
+      <span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Average order</span>
+      <span class="d" style="display:block;margin-top:4px;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ cur.aov }}</span>
+      <span style="display:block;margin-top:5px;font-size:11.5px;line-height:1.3;color:#4F5E57">{{ cur.aovSub }}</span>
+    </div>
+    <div style="min-width:0;background:#FFFFFF;border-radius:20px;padding:12px 14px">
+      <span class="m" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57">Net to you</span>
+      <span class="d" style="display:block;margin-top:4px;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ cur.net }}</span>
+      <span style="display:block;margin-top:5px;font-size:11.5px;line-height:1.3;color:#4F5E57">{{ cur.netSub }}</span>
+    </div>
+  </div>
+
+  <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px 12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <h2 class="d" style="margin:0;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Sales by day</h2>
+      <span class="m" style="flex:none;font-size:11px;color:#4F5E57">{{ cur.peak }}</span>
+    </div>
+    <div role="img" aria-label="{{ cur.aria }}" style="margin-top:14px;height:132px;display:grid;grid-template-columns:{{ cur.cols }};gap:{{ cur.gap }};align-items:end">
+      <sc-for list="{{ cur.bars }}" as="b">
+        <span style="min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+          <sc-if value="{{ b.top }}"><span class="m" style="margin-bottom:5px;font-size:10.5px;color:#10261F;white-space:nowrap">{{ b.amt }}</span></sc-if>
+          <span style="width:100%;max-width:44px;height:{{ b.h }};border-radius:{{ b.r }};background:{{ b.bg }}"></span>
+        </span>
+      </sc-for>
+    </div>
+    <sc-if value="{{ cur.perBar }}">
+      <div style="margin-top:6px;display:grid;grid-template-columns:{{ cur.cols }};gap:{{ cur.gap }}">
+        <sc-for list="{{ cur.bars }}" as="b">
+          <span class="m" style="min-width:0;text-align:center;font-size:10px;line-height:1.3;color:{{ b.labelColor }}">{{ b.day }}<br>{{ b.date }}</span>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ cur.axis }}">
+      <div style="margin-top:6px;display:flex;justify-content:space-between;gap:6px">
+        <sc-for list="{{ cur.ticks }}" as="t">
+          <span class="m" style="font-size:10px;color:#4F5E57;white-space:nowrap">{{ t }}</span>
+        </sc-for>
+      </div>
+    </sc-if>
+    <p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #E3E8DF;font-size:13px;line-height:1.45;color:#4F5E57">Best day: <b style="color:#10261F;font-weight:600">today, Sat 28 Nov</b> · <span class="m" style="color:#10261F">৳18,640</span> from 7 orders. {{ cur.quiet }}</p>
+  </section>
+
+  <div style="margin:18px 4px 7px;display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+    <h2 class="m" style="margin:0;font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Top products</h2>
+    <span class="m" style="font-size:10.5px;color:#4F5E57">Sales · share</span>
+  </div>
+  <ol style="list-style:none;margin:0;padding:0 14px;background:#FFFFFF;border-radius:22px">
+    <sc-for list="{{ cur.products }}" as="p">
+      <li style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;box-shadow:{{ p.line }}">
+        <span style="width:44px;height:44px;display:block">
+          <sc-if value="{{ p.isSP }}"><img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+          <sc-if value="{{ p.isDG }}"><img src="/_blob/87999754119adae0ce868335f0477896" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;object-position:50% 55%;display:block"></sc-if>
+          <sc-if value="{{ p.isWH }}"><img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+          <sc-if value="{{ p.isBT }}"><img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+          <sc-if value="{{ p.isDB }}"><img src="/_blob/2ee7b9e244a08934444783905ad1517d" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+          <sc-if value="{{ p.isCP }}"><img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+        </span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+          <span style="display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;color:#4F5E57;white-space:nowrap"><span>{{ p.sold }}</span><sc-if value="{{ p.tag }}"><span style="height:18px;padding:0 7px;border-radius:9px;background:{{ p.tagBg }};color:#10261F;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center">{{ p.tag }}</span></sc-if></span>
+          <span aria-hidden="true" style="display:block;margin-top:6px;height:6px;border-radius:3px;background:#E8ECE4;overflow:hidden"><span style="display:block;width:{{ p.share }};height:100%;border-radius:3px;background:{{ p.barBg }}"></span></span>
+        </span>
+        <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;align-self:start;padding-top:1px"><span class="m" style="font-size:14.5px;font-weight:500">{{ p.amt }}</span><span class="m" style="font-size:10.5px;color:#4F5E57">{{ p.share }}</span></span>
+      </li>
+    </sc-for>
+  </ol>
+  <a href="SellerInventory.dc.html" style="margin-top:4px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600">Restock Whiskas · 3 left<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+  <p class="m" style="margin:14px 4px 7px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Customers</p>
+  <ul style="list-style:none;margin:0;padding:0 14px;background:#FFFFFF;border-radius:22px">
+    <li style="display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 0;box-sizing:border-box;box-shadow:0 1px 0 #E3E8DF">
+      <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"></path></svg></span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Repeat customers</span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ cur.repeatSub }}</span></span>
+      <span class="d" style="flex:none;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ cur.repeat }}</span>
+    </li>
+    <li style="display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 0;box-sizing:border-box;box-shadow:0 1px 0 #E3E8DF">
+      <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:#F8E1D8;color:#B23D1B;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Returns rate</span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ cur.returnsSub }}</span></span>
+      <span class="d" style="flex:none;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ cur.returns }}</span>
+    </li>
+    <li style="display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 0;box-sizing:border-box">
+      <span aria-hidden="true" class="m" style="width:40px;height:40px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:9.5px;letter-spacing:.06em">PLUS</span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Pet Plus share</span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ cur.plusSub }}</span></span>
+      <span class="d" style="flex:none;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ cur.plus }}</span>
+    </li>
+  </ul>
+
+  <a href="SellerStatement.dc.html" style="margin-top:10px;min-height:62px;background:#FFFFFF;border-radius:20px;display:flex;align-items:center;gap:12px;padding:10px 14px;box-sizing:border-box">
+    <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7.5l4 4v12.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"></path><path d="M14 3.5V8h4"></path><path d="M9 13h6M9 16.5h4"></path></svg></span>
+    <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Commission statement</span><span style="display:block;font-size:12.5px;color:#4F5E57">Every order with its commission and net</span></span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+  </a>
+  <p style="margin:8px 4px 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Sales are what customers paid for items, after refunds. Cancelled orders and delivery fees aren’t counted. Net to you is after Pawly’s commission (placeholder rates).</p>
+
+  </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98 · KAN-201: sales reports, same ledger as SellerPayouts and SellerStatement (today Sat 28 Nov, ~17:45).
+    // Sales = item price paid after refunds. 7 days ৳38,880 · 19 orders; 30 days ৳99,255 · 58; November 1–28 ৳94,005 · 55.
+    // Net to you matches the statement (November ৳84,436). Today: ৳18,640 from 7 orders, the best day of the month.
+    // empty = no sales yet (ghost chart + next steps); loading = skeletons, period switch waits;
+    // error = refresh failed, the figures saved at 17:35 stay on screen with Retry.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const showData = variant === 'default' || isError;
+    const period = st.period || '7d';
+
+    const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
+    const NAME = {
+      SP: 'Salmon & Pea Adult Dry · all sizes', DG: 'Enzymatic Dental Gel 70 g', WH: 'Whiskas Adult Ocean Fish 1.2 kg',
+      BT: 'Bone Treats for dogs 500 g', DB: 'Donut Bed medium', CP: 'Cactus Scratching Post 72 cm'
+    };
+    const TAG = { WH: { tag: 'Low · 3 left', tagBg: '#F8E1D8' }, CP: { tag: 'Out of stock', tagBg: '#E3E8DF' } };
+    // Photos are literal <img> tags per product (the converter maps /_blob/ ids only in literal src values).
+    const products = (list, total) => list.map((p, i) => Object.assign({
+      isSP: p[0] === 'SP', isDG: p[0] === 'DG', isWH: p[0] === 'WH', isBT: p[0] === 'BT', isDB: p[0] === 'DB', isCP: p[0] === 'CP',
+      name: NAME[p[0]], sold: p[2] + ' sold', amt: fmt(p[1]),
+      share: (Math.round((p[1] / total) * 1000) / 10) + '%',
+      barBg: i === 0 ? '#F3B33D' : '#2F5A47', tag: '', tagBg: 'transparent',
+      line: i === list.length - 1 ? 'none' : '0 1px 0 #E3E8DF'
+    }, TAG[p[0]] || {}));
+
+    // Sales by day, Fri 30 Oct – Sat 28 Nov (orders placed that day, after refunds).
+    const D30 = [3300, 1950, 2150, 2970, 2100, 2450, 1665, 1700, 2000, 765, 1700, 2205, 3400, 1300, 2450, 2700, 1250, 3300, 2465, 1485, 7900, 4565, 4605, 2100, 3870, 2100, 3750, 1700, 6720, 18640];
+    const barsOf = (vals, wide) => {
+      const max = Math.max.apply(null, vals);
+      return vals.map((v, i) => {
+        const today = i === vals.length - 1;
+        return {
+          h: Math.max(3, Math.round((v / max) * (wide ? 100 : 112))) + 'px',
+          bg: today ? '#F3B33D' : '#2F5A47',
+          r: wide ? '8px 8px 3px 3px' : '3px 3px 1px 1px',
+          top: wide && today, amt: fmt(v),
+          day: today ? 'Today' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i % 7],
+          date: String(22 + i), labelColor: today ? '#10261F' : '#4F5E57'
+        };
+      });
+    };
+    const P = {
+      '7d': {
+        range: 'Sun 22 – Sat 28 Nov', sales: '৳38,880', salesSub: '+52% on 15–21 Nov (৳25,570)',
+        orders: '19', ordersSub: '14 the week before', aov: '৳2,046', aovSub: 'Per order, items only',
+        net: '৳34,950', netSub: 'After ৳3,930 commission',
+        bars: barsOf(D30.slice(-7), true), cols: 'repeat(7,minmax(0,1fr))', gap: '8px', perBar: true, axis: false, ticks: [],
+        peak: 'Peak today', quiet: 'Quietest: Thu 26 Nov, ৳1,700.',
+        aria: 'Sales by day, Sun 22 to Sat 28 Nov: ৳2,100, ৳3,870, ৳2,100, ৳3,750, ৳1,700, ৳6,720, and today ৳18,640.',
+        products: products([['SP', 16935, 7], ['WH', 7500, 6], ['DG', 7395, 9], ['BT', 4950, 11], ['DB', 2100, 1]], 38880),
+        repeat: '83%', repeatSub: '15 of 18 customers had ordered from you before',
+        returns: '0%', returnsSub: '0 of 13 delivered orders came back',
+        plus: '32.9%', plusSub: 'Of sales came from Pet Plus members · 5 orders'
+      },
+      '30d': {
+        range: 'Fri 30 Oct – Sat 28 Nov', sales: '৳99,255', salesSub: '+79% on the 30 days before',
+        orders: '58', ordersSub: '34 in the 30 days before', aov: '৳1,711', aovSub: 'Per order, items only',
+        net: '৳89,122', netSub: 'After ৳10,133 commission',
+        bars: barsOf(D30, false), cols: 'repeat(30,minmax(0,1fr))', gap: '2px', perBar: false, axis: true,
+        ticks: ['30 Oct', '6 Nov', '13 Nov', '20 Nov', '28 Nov'],
+        peak: 'Peak today', quiet: 'Quietest: Sun 8 Nov, ৳765.',
+        aria: 'Sales by day for the last 30 days: most days between ৳1,300 and ৳4,600, Thu 19 Nov ৳7,900, Fri 27 Nov ৳6,720 and today ৳18,640.',
+        products: products([['SP', 43620, 19], ['DG', 17935, 22], ['WH', 16250, 13], ['BT', 11250, 25], ['DB', 6300, 3], ['CP', 3900, 2]], 99255),
+        repeat: '46%', repeatSub: '19 of 41 customers came back for more',
+        returns: '2.0%', returnsSub: '1 of 51 delivered orders came back',
+        plus: '27.2%', plusSub: 'Of sales came from Pet Plus members · 14 orders'
+      },
+      month: {
+        range: 'November · 1–28 Nov so far', sales: '৳94,005', salesSub: '+75% on 1–28 Oct (৳53,600)',
+        orders: '55', ordersSub: '33 in 1–28 Oct', aov: '৳1,709', aovSub: 'Per order, items only',
+        net: '৳84,436', netSub: 'After ৳9,569 commission · as on the statement',
+        bars: barsOf(D30.slice(2), false), cols: 'repeat(28,minmax(0,1fr))', gap: '2px', perBar: false, axis: true,
+        ticks: ['1 Nov', '8 Nov', '15 Nov', '22 Nov', '28 Nov'],
+        peak: 'Peak today', quiet: 'Quietest: Sun 8 Nov, ৳765.',
+        aria: 'Sales by day in November so far: most days between ৳1,300 and ৳4,600, Thu 19 Nov ৳7,900, Fri 27 Nov ৳6,720 and today ৳18,640.',
+        products: products([['SP', 41170, 18], ['DG', 17085, 21], ['WH', 16250, 13], ['BT', 11250, 25], ['DB', 6300, 3], ['CP', 1950, 1]], 94005),
+        repeat: '49%', repeatSub: '19 of 39 customers came back for more',
+        returns: '2.1%', returnsSub: '1 of 48 delivered orders came back · Whiskas, torn bag',
+        plus: '28.7%', plusSub: 'Of sales came from Pet Plus members · 14 orders'
+      }
+    };
+    const cur = P[period];
+    const off = isLoading || isEmpty;
+    const periods = [['7d', '7 days'], ['30d', '30 days'], ['month', 'Month']].map((p) => {
+      const on = p[0] === period && !isEmpty;
+      return {
+        label: p[1], on: on, off: off,
+        bg: on ? '#10261F' : 'transparent', fg: on ? '#FFFFFF' : (off ? '#8C9A93' : '#10261F'),
+        pick: () => this.setState({ period: p[0] })
+      };
+    });
+    let stamp = 'Updated 17:45';
+    if (isError) stamp = 'Saved 17:35';
+    if (isLoading) stamp = 'Updating…';
+    if (isEmpty) stamp = 'No orders yet';
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showData: showData,
+      cur: cur,
+      periods: periods,
+      stamp: stamp,
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      skTiles: ['70%', '40%', '62%', '66%'],
+      skBars: ['34px', '52px', '30px', '50px', '26px', '70px', '116px'],
+      skRows: [
+        { a: '62%', b: '80%', line: '0 1px 0 #E3E8DF' }, { a: '54%', b: '46%', line: '0 1px 0 #E3E8DF' },
+        { a: '58%', b: '40%', line: '0 1px 0 #E3E8DF' }, { a: '48%', b: '28%', line: 'none' }
+      ],
+      ghostBars: ['30px', '44px', '26px', '52px', '36px', '60px', '40px'],
+      days7: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    };
+  }
+}
+</script>
+</body>
+</html>

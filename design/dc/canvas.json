@@ -584,6 +584,177 @@
       "title": "59 Vet · account",
       "is_interactive": true,
       "radius": 44
+    },
+    "SellerSignUp.dc.html": {
+      "x": 0,
+      "y": 14928,
+      "w": 390,
+      "h": 844,
+      "title": "64 Seller · join",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerKyc.dc.html": {
+      "x": 470,
+      "y": 14928,
+      "w": 390,
+      "h": 844,
+      "title": "65 Seller · KYC",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerStatus.dc.html": {
+      "x": 940,
+      "y": 14928,
+      "w": 390,
+      "h": 844,
+      "title": "66 Seller · application",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerStore.dc.html": {
+      "x": 1410,
+      "y": 14928,
+      "w": 390,
+      "h": 844,
+      "title": "67 Seller · store profile",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerHome.dc.html": {
+      "x": 0,
+      "y": 16172,
+      "w": 390,
+      "h": 844,
+      "title": "68 Seller · today",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerProducts.dc.html": {
+      "x": 470,
+      "y": 16172,
+      "w": 390,
+      "h": 844,
+      "title": "69 Seller · products",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerAddProduct.dc.html": {
+      "x": 940,
+      "y": 16172,
+      "w": 390,
+      "h": 844,
+      "title": "70 Seller · add product",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerInventory.dc.html": {
+      "x": 1410,
+      "y": 16172,
+      "w": 390,
+      "h": 844,
+      "title": "71 Seller · inventory",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerOrders.dc.html": {
+      "x": 0,
+      "y": 17416,
+      "w": 390,
+      "h": 844,
+      "title": "72 Seller · orders",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerOrder.dc.html": {
+      "x": 470,
+      "y": 17416,
+      "w": 390,
+      "h": 844,
+      "title": "73 Seller · order detail",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerShip.dc.html": {
+      "x": 940,
+      "y": 17416,
+      "w": 390,
+      "h": 844,
+      "title": "74 Seller · arrange delivery",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerReturn.dc.html": {
+      "x": 1410,
+      "y": 17416,
+      "w": 390,
+      "h": 844,
+      "title": "75 Seller · return request",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerPayouts.dc.html": {
+      "x": 0,
+      "y": 18660,
+      "w": 390,
+      "h": 844,
+      "title": "76 Seller · payouts",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerStatement.dc.html": {
+      "x": 470,
+      "y": 18660,
+      "w": 390,
+      "h": 844,
+      "title": "77 Seller · commission statement",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerReports.dc.html": {
+      "x": 940,
+      "y": 18660,
+      "w": 390,
+      "h": 844,
+      "title": "78 Seller · sales reports",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerPromotions.dc.html": {
+      "x": 0,
+      "y": 19904,
+      "w": 390,
+      "h": 844,
+      "title": "79 Seller · promotions",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerReviews.dc.html": {
+      "x": 470,
+      "y": 19904,
+      "w": 390,
+      "h": 844,
+      "title": "80 Seller · reviews",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerNotifications.dc.html": {
+      "x": 940,
+      "y": 19904,
+      "w": 390,
+      "h": 844,
+      "title": "81 Seller · notifications",
+      "is_interactive": true,
+      "radius": 44
+    },
+    "SellerAccount.dc.html": {
+      "x": 1410,
+      "y": 19904,
+      "w": 390,
+      "h": 844,
+      "title": "82 Seller · account",
+      "is_interactive": true,
+      "radius": 44
     }
   },
   "order": [
@@ -650,7 +821,26 @@
     "VetPublicProfile.dc.html",
     "VetClinic.dc.html",
     "VetClinicCalendar.dc.html",
-    "VetAccount.dc.html"
+    "VetAccount.dc.html",
+    "SellerSignUp.dc.html",
+    "SellerKyc.dc.html",
+    "SellerStatus.dc.html",
+    "SellerStore.dc.html",
+    "SellerHome.dc.html",
+    "SellerProducts.dc.html",
+    "SellerAddProduct.dc.html",
+    "SellerInventory.dc.html",
+    "SellerOrders.dc.html",
+    "SellerOrder.dc.html",
+    "SellerShip.dc.html",
+    "SellerReturn.dc.html",
+    "SellerPayouts.dc.html",
+    "SellerStatement.dc.html",
+    "SellerReports.dc.html",
+    "SellerPromotions.dc.html",
+    "SellerReviews.dc.html",
+    "SellerNotifications.dc.html",
+    "SellerAccount.dc.html"
   ],
   "notes": {
     "t1": {
@@ -736,6 +926,41 @@
       "text": "Vet · earnings, profile and clinic",
       "kind": "title1",
       "maxW": 3210
+    },
+    "t13": {
+      "x": 0,
+      "y": 14628,
+      "text": "Seller · join and store",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t14": {
+      "x": 0,
+      "y": 15872,
+      "text": "Seller · today and products",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t15": {
+      "x": 0,
+      "y": 17116,
+      "text": "Seller · orders",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t16": {
+      "x": 0,
+      "y": 18360,
+      "text": "Seller · payouts and reports",
+      "kind": "title1",
+      "maxW": 1330
+    },
+    "t17": {
+      "x": 0,
+      "y": 19604,
+      "text": "Seller · growth and account",
+      "kind": "title1",
+      "maxW": 1800
     }
   },
   "designSystems": []

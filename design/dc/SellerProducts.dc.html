@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — products</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+.ph{width:60px;height:60px;border-radius:16px;object-fit:cover;display:block}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 20px 0">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px">
+      <a href="SellerHome.dc.html" aria-label="Pawly Seller, home" style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;display:block">
+        <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Pawly</span>
+        <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#F3B33D;color:#10261F;font-size:12px;font-weight:650;letter-spacing:.01em;display:inline-flex;align-items:center">Seller</span>
+      </a>
+      <button aria-label="Scan a barcode to find a product" disabled="{{ noSearch }}" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:{{ scanCol }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"></path></svg></button>
+    </header>
+
+    <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Products</h1>
+      <a href="SellerAddProduct.dc.html" style="flex:none;height:44px;padding:0 16px 0 12px;border-radius:22px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add product</a>
+    </div>
+
+    <label style="margin-top:12px;height:50px;border-radius:25px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+      <input type="search" aria-label="Search products" placeholder="{{ searchPh }}" onChange="{{ onSearch }}" disabled="{{ noSearch }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;text-overflow:ellipsis">
+    </label>
+
+    <div data-scroll role="group" aria-label="Filter products" style="margin:4px -20px 0;padding:0 20px;display:flex;gap:6px;overflow-x:auto">
+      <sc-for list="{{ filters }}" as="f">
+        <button aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" disabled="{{ noSearch }}" style="flex:none;height:44px;display:flex;align-items:center">
+          <span style="height:36px;padding:0 13px;border-radius:18px;background:{{ f.bg }};color:{{ f.fg }};font-size:13.5px;font-weight:{{ f.weight }};display:flex;align-items:center;gap:6px;white-space:nowrap">{{ f.label }}<sc-if value="{{ f.hasCount }}"><span class="m" style="font-size:11px;color:{{ f.cfg }}">{{ f.count }}</span></sc-if></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:6px 20px 16px">
+
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-bottom:10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t refresh your products.</b> Showing the list saved at 17:32, so stock may have changed since.</span>
+      <button onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your products">
+      <span class="sk" style="width:118px;height:10px;margin:6px 4px 10px"></span>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ skRows }}" as="r">
+          <div style="background:#FFFFFF;border-radius:20px;padding:10px 12px 10px 10px;display:flex;gap:12px;align-items:center">
+            <span class="sk-w" style="width:60px;height:60px;flex:none;border-radius:16px"></span>
+            <span style="flex:1;min-width:0;display:block">
+              <span class="sk-w" style="height:13px;width:{{ r.a }}"></span>
+              <span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span>
+              <span style="display:flex;gap:6px;margin-top:9px"><span class="sk-w" style="height:22px;width:{{ r.c }};border-radius:11px"></span><span class="sk-w" style="height:10px;width:74px;align-self:center"></span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:36px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle><path d="M12 11v5M9.5 13.5h5"></path></svg></span>
+      <h2 class="st-t">Add your first product</h2>
+      <p class="st-b">About 2 minutes on your phone: photos, name, price and stock. Pawly checks it, usually in under 2 hours.</p>
+      <a href="SellerAddProduct.dc.html" class="st-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add product</a>
+    </div>
+    <a href="SellerAddProduct.dc.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#FFFFFF">
+      <span style="width:44px;height:44px;flex:none;border-radius:14px;background:#FBE7BC;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"></path></svg></span>
+      <span style="flex:1;min-width:0"><span class="m" style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Faster</span><span style="display:block;margin-top:2px;font-size:14.5px;font-weight:600">Scan the barcode on the pack</span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">It fills in the name, brand and sizes for you.</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{ hasData }}">
+    <sc-if value="{{ showAlert }}">
+      <a href="SellerInventory.dc.html" style="margin-bottom:10px;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px 8px 14px;border-radius:18px;background:#FBE7BC">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"></path></svg>
+        <span style="flex:1;min-width:0;font-size:13.5px;line-height:1.35"><b style="font-weight:600">Whiskas is running low</b> and the scratching post is out of stock.</span>
+        <span style="flex:none;font-size:13px;font-weight:600;display:flex;align-items:center;gap:2px">Restock<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+      </a>
+    </sc-if>
+
+    <p class="m" style="margin:2px 4px 8px;display:flex;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ listLabel }}</span><span style="flex:none;letter-spacing:.06em">Needs you first</span></p>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ rows }}" as="p">
+        <div style="position:relative;background:#FFFFFF;border-radius:20px;padding:10px 12px 10px 10px;display:grid;grid-template-columns:60px minmax(0,1fr) 16px;gap:12px;align-items:center;box-shadow:{{ p.ring }}">
+          <sc-if value="{{ p.kib }}"><img class="ph" src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt=""></sc-if>
+          <sc-if value="{{ p.wsk }}"><span style="width:60px;height:60px;border-radius:16px;overflow:hidden;display:block"><img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:60px;height:60px;object-fit:cover;object-position:70% 30%;display:block;transform:scale(1.25)"></span></sc-if>
+          <sc-if value="{{ p.scr }}"><img class="ph" src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="filter:grayscale(.6)"></sc-if>
+          <sc-if value="{{ p.den }}"><img class="ph" src="/_blob/87999754119adae0ce868335f0477896" alt="" style="object-position:50% 55%"></sc-if>
+          <sc-if value="{{ p.trt }}"><img class="ph" src="/_blob/54d330782cba31d9f770c0b52123029c" alt=""></sc-if>
+          <sc-if value="{{ p.bed }}"><img class="ph" src="/_blob/2ee7b9e244a08934444783905ad1517d" alt=""></sc-if>
+          <sc-if value="{{ p.eat }}"><img class="ph" src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt=""></sc-if>
+          <sc-if value="{{ p.sup }}"><img class="ph" src="/_blob/44cbe18df39ec93bd27148ea2756c131" alt=""></sc-if>
+          <sc-if value="{{ p.aid }}"><img class="ph" src="/_blob/0c9a572f0d6d82749fa44e5af7681052" alt=""></sc-if>
+          <sc-if value="{{ p.none }}"><span aria-hidden="true" style="width:60px;height:60px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #C9D2C5;background:#F1F4EE;color:#74827B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"></path><circle cx="12" cy="13" r="3.2"></circle></svg></span></sc-if>
+          <span style="min-width:0;display:block">
+            <span style="display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+            <span style="display:block;margin-top:2px;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="m" style="font-size:13px;font-weight:500;color:{{ p.priceCol }}">{{ p.price }}</span> · {{ p.sub }}</span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px;min-width:0">
+              <span style="flex:none;height:22px;padding:0 8px;border-radius:11px;background:{{ p.pillBg }};color:{{ p.pillFg }};font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><sc-if value="{{ p.isReview }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>{{ p.status }}</span>
+              <span class="m" style="min-width:0;font-size:11.5px;font-weight:{{ p.stockWeight }};color:{{ p.stockCol }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.stock }}</span>
+            </span>
+          </span>
+          <span style="display:flex;align-items:center;justify-content:center;color:#74827B">
+            <sc-if value="{{ p.hasLink }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
+          </span>
+          <sc-if value="{{ p.toAdd }}"><a href="SellerAddProduct.dc.html" aria-label="{{ p.aria }}" style="position:absolute;inset:0;border-radius:20px"></a></sc-if>
+          <sc-if value="{{ p.toInv }}"><a href="SellerInventory.dc.html" aria-label="{{ p.aria }}" style="position:absolute;inset:0;border-radius:20px"></a></sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ noMatch }}">
+      <div style="background:#FFFFFF;border-radius:20px;padding:18px 16px;text-align:center">
+        <p style="margin:0;font-size:15px;font-weight:600">No product matches “{{ qShown }}”</p>
+        <p style="margin:4px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Try part of the name, the brand or the SKU — or add it as a new product.</p>
+        <a href="SellerAddProduct.dc.html" style="margin-top:12px;height:44px;padding:0 18px;border-radius:22px;background:#10261F;color:#FFFFFF;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600">Add product</a>
+      </div>
+    </sc-if>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;padding:8px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))">
+    <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+      <a href="SellerHome.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"></path></svg></a>
+      <a href="SellerOrders.dc.html" aria-label="Orders, 3 need action" style="position:relative;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"></path></svg><span class="m" aria-hidden="true" style="position:absolute;top:6px;right:5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#C2441F;color:#FFFFFF;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #10261F">3</span></a>
+      <a href="SellerProducts.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>Products</a>
+      <a href="SellerPayouts.dc.html" aria-label="Payouts" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg></a>
+      <a href="SellerAccount.dc.html" aria-label="Me" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"></path></svg></a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: Paws & Claws' catalogue on Sat 28 Nov, 17:45. Names and prices match the pet-parent shop.
+    // empty = a newly approved store with no products; loading = skeleton rows under the real header,
+    // search and dock; error = refresh failed, the list saved at 17:32 is shown.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const hasData = variant === 'default' || isError;
+    const filter = st.filter || '';
+    const q = (st.q || '').trim();
+    const ql = q.toLowerCase();
+
+    const LOOK = {
+      out: { label: 'Out of stock', bg: '#F8E1D8', fg: '#10261F' },
+      live: { label: 'Live', bg: '#DBE8DF', fg: '#10261F' },
+      review: { label: 'In review', bg: '#FBE7BC', fg: '#10261F' },
+      draft: { label: 'Draft', bg: '#E3E8DF', fg: '#10261F' }
+    };
+    // Sorted "needs you first": out of stock, running low, draft, in review, then live.
+    const P = [
+      { name: 'Cactus Scratching Post 72 cm', ph: 'scr', price: '৳1,950', sub: 'Cat · 1 size', status: 'out', stock: '0 · hidden from the shop', alert: true, link: 'inv', find: 'cactus scratching post sisal cat toy' },
+      { name: 'Whiskas Adult Ocean Fish 1.2 kg', ph: 'wsk', price: '৳1,250', sub: 'Cat · 1 size', status: 'live', stock: '3 left · alert at 5', alert: true, link: 'inv', find: 'whiskas adult ocean fish dry cat food' },
+      { name: 'Feather Wand Cat Toy', ph: 'none', price: 'No price', sub: 'add a photo and price', status: 'draft', stock: 'Saved Thu 26 Nov', link: '', find: 'feather wand cat toy' },
+      { name: 'Pet First Aid Kit', ph: 'aid', price: '৳1,350', sub: 'Cat & dog · 1 size', status: 'review', stock: 'Sent 16:10 · under 2 h', link: '', find: 'pet first aid kit health' },
+      { name: 'Salmon & Pea Adult Dry', ph: 'kib', price: '৳1,150–৳4,600', sub: 'Cat · 3 sizes', status: 'live', stock: '8 / 14 / 6 in stock', link: 'add', find: 'northfield salmon pea adult dry cat food 800 g 2 kg 4 kg' },
+      { name: 'Enzymatic Dental Gel 70 g', ph: 'den', price: '৳850', sub: 'Cat & dog · 1 size', status: 'live', stock: '9 in stock', link: '', find: 'enzymatic dental gel teeth' },
+      { name: 'Tuna in Gravy Pouches', ph: 'eat', price: '৳1,380', sub: 'Cat · 12 × 85 g', status: 'live', stock: '18 in stock', link: '', find: 'tuna gravy pouches wet cat food' },
+      { name: 'Omega-3 Skin & Coat', ph: 'sup', price: '৳1,200', sub: 'Cat & dog · 60 capsules', status: 'live', stock: '12 in stock', link: '', find: 'omega 3 skin coat supplement capsules' },
+      { name: 'Bone Treats for dogs 500 g', ph: 'trt', price: '৳450', sub: 'Dog · 1 size', status: 'live', stock: '22 in stock', link: '', find: 'bone treats dog' },
+      { name: 'Donut Bed medium', ph: 'bed', price: '৳2,100', sub: 'Cat & dog · 1 size', status: 'live', stock: '5 in stock', link: '', find: 'donut bed medium' }
+    ];
+
+    const F = [
+      { key: '', label: 'All', test: () => true },
+      { key: 'live', label: 'Live', test: (p) => p.status === 'live' },
+      { key: 'review', label: 'In review', test: (p) => p.status === 'review' },
+      { key: 'draft', label: 'Draft', test: (p) => p.status === 'draft' },
+      { key: 'out', label: 'Out of stock', test: (p) => p.status === 'out' }
+    ];
+    const active = F.filter((f) => f.key === filter)[0] || F[0];
+    const filters = F.map((f) => {
+      const on = f.key === filter;
+      return {
+        label: f.label,
+        on: on,
+        hasCount: hasData,
+        count: P.filter(f.test).length,
+        bg: on ? '#10261F' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#10261F',
+        cfg: on ? '#F3B33D' : '#4F5E57',
+        weight: on ? 600 : 500,
+        pick: () => this.setState({ filter: f.key })
+      };
+    });
+
+    const shown = P.filter((p) => active.test(p) && (!ql || p.find.indexOf(ql) >= 0 || p.name.toLowerCase().indexOf(ql) >= 0));
+    const rows = shown.map((p) => {
+      const look = LOOK[p.status];
+      const warn = p.alert;
+      return {
+        name: p.name,
+        price: p.price,
+        priceCol: p.status === 'draft' ? '#B23D1B' : '#10261F',
+        sub: p.sub,
+        status: look.label,
+        pillBg: look.bg,
+        pillFg: look.fg,
+        isReview: p.status === 'review',
+        stock: p.stock,
+        stockCol: warn ? '#B23D1B' : '#4F5E57',
+        stockWeight: warn ? 500 : 400,
+        ring: p.status === 'out' ? 'inset 0 0 0 1.5px #F8E1D8' : 'none',
+        kib: p.ph === 'kib', wsk: p.ph === 'wsk', scr: p.ph === 'scr', den: p.ph === 'den', trt: p.ph === 'trt',
+        bed: p.ph === 'bed', eat: p.ph === 'eat', sup: p.ph === 'sup', aid: p.ph === 'aid', none: p.ph === 'none',
+        hasLink: !!p.link,
+        toAdd: p.link === 'add',
+        toInv: p.link === 'inv',
+        aria: p.link === 'add' ? 'Edit ' + p.name + ', ' + look.label + ', ' + p.price + ', ' + p.stock : 'Restock ' + p.name + ', ' + p.stock
+      };
+    });
+
+    let listLabel = (active.key ? active.label : 'All products') + ' · ' + shown.length;
+    if (ql) listLabel = 'Results · ' + shown.length;
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      hasData: hasData,
+      noSearch: !hasData,
+      scanCol: hasData ? '#10261F' : '#74827B',
+      searchPh: hasData ? 'Search 10 products or SKU' : 'Search products or SKU',
+      showAlert: hasData && !ql && (filter === '' || filter === 'live' || filter === 'out'),
+      filters: filters,
+      rows: rows,
+      listLabel: listLabel,
+      noMatch: hasData && shown.length === 0,
+      qShown: q || active.label,
+      onSearch: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+      skRows: [
+        { a: '64%', b: '48%', c: '56px' }, { a: '72%', b: '40%', c: '44px' }, { a: '52%', b: '56%', c: '64px' },
+        { a: '60%', b: '44%', c: '44px' }, { a: '68%', b: '52%', c: '56px' }, { a: '48%', b: '38%', c: '44px' }
+      ],
+      retryLabel: st.retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

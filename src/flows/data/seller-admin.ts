@@ -62,7 +62,7 @@ export const sellerAdminFlows: Flow[] = [
         blocks: [
           { t: 'image', label: 'Pawly Seller logo', h: 56 },
           { t: 'heading', text: 'Sell on Pawly', sub: 'Reach pet parents across Dhaka. Setup takes about 10 minutes.' },
-          { t: 'input', label: 'Mobile number', value: '+880 1819-552047', hint: 'We’ll text you a 6-digit code' },
+          { t: 'input', label: 'Mobile number', value: '+880 1712-650318', hint: 'We’ll text you a 6-digit code' },
           { t: 'text', text: 'Have these ready:' },
           {
             t: 'list',
@@ -91,7 +91,7 @@ export const sellerAdminFlows: Flow[] = [
         ],
         blocks: [
           { t: 'appbar', title: 'Verify your number', backTo: 'phone' },
-          { t: 'heading', text: 'Enter the 6-digit code', sub: 'Sent by SMS to +880 1819-552047' },
+          { t: 'heading', text: 'Enter the 6-digit code', sub: 'Sent by SMS to +880 1712-650318' },
           { t: 'otp', length: 6, filled: 6 },
           { t: 'link', label: 'Resend code in 0:42', align: 'center' },
           { t: 'button', label: 'Verify', to: 'otp-check' },
@@ -115,7 +115,7 @@ export const sellerAdminFlows: Flow[] = [
           { t: 'input', label: 'Shop name', value: 'Paws & Claws Pet Shop' },
           { t: 'chips', label: 'Business type', items: ['Pet shop', 'Brand', 'Pharmacy'], selected: [0] },
           { t: 'input', label: 'Owner name (as on NID)', value: 'Kamrul Hasan' },
-          { t: 'input', label: 'Shop address', value: 'House 14, Road 9/A, Dhanmondi, Dhaka 1209' },
+          { t: 'input', label: 'Shop address', value: 'House 12, Road 8, Dhanmondi, Dhaka 1205' },
           { t: 'select', label: 'Area', value: 'Dhanmondi' },
           {
             t: 'chips',
@@ -157,7 +157,7 @@ export const sellerAdminFlows: Flow[] = [
         notes: [
           'The account name must match the trade licence or the owner’s NID — a mismatch is the most common reason payouts fail.',
           'Bank option asks for bank, branch, account name, account number and routing number (BEFTN).',
-          'Saved numbers are masked everywhere (··2047). Changing the account later needs a new OTP and a Pawly re-check.',
+          'Saved numbers are masked everywhere (··7741). Changing the account later needs a new OTP and a Pawly re-check.',
         ],
         blocks: [
           { t: 'appbar', title: 'Set up your shop', backTo: 'kyc' },
@@ -166,7 +166,7 @@ export const sellerAdminFlows: Flow[] = [
           { t: 'check', label: 'bKash merchant', radio: true, checked: true },
           { t: 'check', label: 'Nagad merchant', radio: true },
           { t: 'check', label: 'Bank account', radio: true },
-          { t: 'input', label: 'bKash merchant number', value: '+880 1819-552047' },
+          { t: 'input', label: 'bKash merchant number', value: '+880 1715-207741' },
           { t: 'input', label: 'Account name', value: 'Paws & Claws Pet Shop', hint: 'Exactly as registered with bKash' },
           { t: 'banner', text: 'The name must match your trade licence or your NID, or payouts can’t be sent.', tone: 'info' },
           { t: 'button', label: 'Continue', to: 'review' },
@@ -191,7 +191,7 @@ export const sellerAdminFlows: Flow[] = [
             items: [
               { k: 'Shop', v: 'Paws & Claws Pet Shop' },
               { k: 'Type', v: 'Pet shop' },
-              { k: 'Address', v: 'House 14, Road 9/A, Dhanmondi' },
+              { k: 'Address', v: 'House 12, Road 8, Dhanmondi' },
               { k: 'Sells', v: 'Food, treats, litter, health & dental, toys & accessories' },
             ],
           },
@@ -210,7 +210,7 @@ export const sellerAdminFlows: Flow[] = [
             t: 'kv',
             title: 'Payout',
             items: [
-              { k: 'bKash merchant', v: '··2047' },
+              { k: 'bKash merchant', v: '··7741' },
               { k: 'Account name', v: 'Paws & Claws Pet Shop' },
             ],
           },
@@ -1256,7 +1256,7 @@ export const sellerAdminFlows: Flow[] = [
             items: [
               { k: 'Next payout', v: 'Tue 8 Dec · automatic' },
               { k: 'Schedule', v: 'Weekly, every Tuesday' },
-              { k: 'Pays to', v: 'bKash merchant ··2047' },
+              { k: 'Pays to', v: 'bKash merchant ··7741' },
             ],
           },
           { t: 'row', title: 'Commission statement', sub: 'Every order, fee by fee', chevron: true, to: 'statement' },
@@ -1322,7 +1322,7 @@ export const sellerAdminFlows: Flow[] = [
               {
                 t: 'kv',
                 items: [
-                  { k: 'To', v: 'bKash merchant ··2047' },
+                  { k: 'To', v: 'bKash merchant ··7741' },
                   { k: 'Account name', v: 'Paws & Claws Pet Shop' },
                   { k: 'Fee', v: 'Free (1 early payout a week)' },
                   { k: 'Arrives', v: 'Within 1 working day' },
@@ -1364,12 +1364,12 @@ export const sellerAdminFlows: Flow[] = [
         ],
         blocks: [
           { t: 'appbar', title: 'Payout history', backTo: 'balance' },
-          { t: 'row', title: '৳18,420 · Mon 7 Dec', sub: 'bKash ··2047 · TrxID BK7Q2M9X4C', badge: 'Paid', chevron: true },
-          { t: 'row', title: '৳12,760 · Tue 1 Dec', sub: 'bKash ··2047 · TrxID BK3H8D1L6P', badge: 'Paid', chevron: true },
-          { t: 'row', title: '৳9,880 · Tue 24 Nov', sub: 'bKash ··2047 · TrxID BK9F4T7R2N', badge: 'Paid', chevron: true },
+          { t: 'row', title: '৳18,420 · Mon 7 Dec', sub: 'bKash ··7741 · TrxID BK7Q2M9X4C', badge: 'Paid', chevron: true },
+          { t: 'row', title: '৳12,760 · Tue 1 Dec', sub: 'bKash ··7741 · TrxID BK3H8D1L6P', badge: 'Paid', chevron: true },
+          { t: 'row', title: '৳9,880 · Tue 24 Nov', sub: 'bKash ··7741 · TrxID BK9F4T7R2N', badge: 'Paid', chevron: true },
           { t: 'row', title: '৳11,240 · Wed 18 Nov', sub: 'Failed on Tue 17 Nov, resent next day', badge: 'Paid', chevron: true },
           { t: 'link', label: 'Monthly statements', to: 'monthly' },
-          { t: 'toast', text: '৳18,420 sent to bKash ··2047' },
+          { t: 'toast', text: '৳18,420 sent to bKash ··7741' },
         ],
       },
       {
@@ -1447,9 +1447,9 @@ export const sellerAdminFlows: Flow[] = [
           { t: 'check', label: 'bKash merchant', radio: true, checked: true },
           { t: 'check', label: 'Nagad merchant', radio: true },
           { t: 'check', label: 'Bank account', radio: true },
-          { t: 'input', label: 'bKash merchant number', value: '+880 1819-552047' },
+          { t: 'input', label: 'bKash merchant number', value: '+880 1715-207741' },
           { t: 'input', label: 'Account name', value: 'Kamrul Hasan', hint: 'Exactly as registered with bKash — matches your NID' },
-          { t: 'otp', length: 6, filled: 6, hint: 'Code sent to +880 1819-552047' },
+          { t: 'otp', length: 6, filled: 6, hint: 'Code sent to +880 1712-650318' },
           { t: 'button', label: 'Save and retry payout', to: 'recheck' },
         ],
       },
@@ -2059,9 +2059,9 @@ export const sellerAdminFlows: Flow[] = [
                   items: [
                     { k: 'Type', v: 'Pet shop' },
                     { k: 'Owner', v: 'Kamrul Hasan' },
-                    { k: 'Address', v: 'House 14, Road 9/A, Dhanmondi, Dhaka 1209' },
+                    { k: 'Address', v: 'House 12, Road 8, Dhanmondi, Dhaka 1205' },
                     { k: 'Sells', v: 'Food, treats, litter, health & dental, toys & accessories' },
-                    { k: 'Phone', v: '+880 1819-552047 (verified)' },
+                    { k: 'Phone', v: '+880 1712-650318 (verified)' },
                   ],
                 },
                 {
@@ -2069,7 +2069,7 @@ export const sellerAdminFlows: Flow[] = [
                   title: 'Payout account',
                   items: [
                     { k: 'Method', v: 'bKash merchant' },
-                    { k: 'Number', v: '+880 1819-552047' },
+                    { k: 'Number', v: '+880 1712-650318' },
                     { k: 'Account name', v: 'Paws & Claws Pet Shop' },
                   ],
                 },
@@ -2124,7 +2124,7 @@ export const sellerAdminFlows: Flow[] = [
               ],
             ],
           },
-          { t: 'textarea', label: 'Internal note', optional: true, value: 'Shop found on Google Maps at Road 9/A, signboard matches.' },
+          { t: 'textarea', label: 'Internal note', optional: true, value: 'Shop found on Google Maps at Road 8, signboard matches.' },
           {
             t: 'buttons',
             items: [
@@ -2201,7 +2201,7 @@ export const sellerAdminFlows: Flow[] = [
                 t: 'kv',
                 items: [
                   { k: 'Commission', v: 'Category defaults (10–12%)' },
-                  { k: 'Payouts', v: 'Weekly to bKash merchant ··2047' },
+                  { k: 'Payouts', v: 'Weekly to bKash merchant ··7741' },
                   { k: 'Seller can', v: 'Publish products and take orders right away' },
                   { k: 'Notify', v: 'Push and SMS to Kamrul Hasan' },
                 ],
@@ -2337,7 +2337,7 @@ export const sellerAdminFlows: Flow[] = [
                     { k: 'Owner', v: 'Kamrul Hasan' },
                     { k: 'Area', v: 'Dhanmondi' },
                     { k: 'Commission', v: 'Category defaults' },
-                    { k: 'Payout', v: 'bKash merchant ··2047, weekly' },
+                    { k: 'Payout', v: 'bKash merchant ··7741, weekly' },
                     { k: 'Licence expires', v: '30 Jun 2027' },
                   ],
                 },

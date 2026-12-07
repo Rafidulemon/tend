@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seller · notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+.sec{margin:16px 4px 7px;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:20px}
+.ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.t{display:block;font-size:15px;line-height:1.3}
+.s{display:block;font-size:13px;line-height:1.35;color:#4F5E57;margin-top:1px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;align-self:start;padding-top:2px}
+.dot{width:9px;height:9px;border-radius:50%}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 16px 0">
+  <header style="display:flex;align-items:center;gap:12px;height:46px">
+    <a href="SellerHome.dc.html" aria-label="Back to Home" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Inbox</h1>
+    <sc-if value="{{ hasUnread }}"><button onClick="{{ markAll }}" style="flex:none;height:44px;font-size:13.5px;font-weight:600;color:#4F5E57;padding:0 2px 0 8px">Mark all read</button></sc-if>
+    <sc-if value="{{ showSettings }}"><a href="SellerAccount.dc.html" aria-label="Notification settings" style="width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></a></sc-if>
+  </header>
+
+  <div data-scroll role="tablist" aria-label="Filter" style="margin:12px -16px 0;padding:0 16px;display:flex;gap:6px;overflow-x:auto">
+    <sc-for list="{{ filters }}" as="f">
+      <button role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}" style="flex:none;height:44px;padding:0 15px;border-radius:22px;background:{{ f.bg }};color:{{ f.fg }};font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px">{{ f.label }}<sc-if value="{{ f.hasCount }}"><span class="m" style="font-size:11px;font-weight:500;color:{{ f.countColor }}">{{ f.count }}</span></sc-if></button>
+    </sc-for>
+  </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px calc(var(--safe-bottom, 34px) + 16px)">
+
+  <sc-if value="{{ showBanner }}">
+    <div class="pw-banner" role="alert" style="margin-top:14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>Couldn’t refresh your inbox.</b> Showing what we saved at 17:20. New orders still reach you by SMS.</span>
+      <button onClick="{{ retry }}">Retry</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your inbox">
+      <span class="sk" style="width:96px;height:10px;margin:18px 4px 9px"></span>
+      <div style="padding:12px;border-radius:20px;background:#FFFFFF">
+        <span style="display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:12px;align-items:center"><span class="sk-w" style="width:40px;height:40px;border-radius:50%"></span><span style="display:block"><span class="sk-w" style="height:12px;width:58%"></span><span class="sk-w" style="height:10px;width:84%;margin-top:8px"></span></span><span class="sk-w" style="height:10px;width:34px;align-self:start;margin-top:3px"></span></span>
+        <span class="sk-w" style="height:30px;width:150px;border-radius:15px;margin:10px 0 0 52px"></span>
+      </div>
+      <span class="sk" style="width:64px;height:10px;margin:18px 4px 9px"></span>
+      <sc-for list="{{ skRows }}" as="r">
+        <div style="display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:12px;align-items:center;padding:12px;border-radius:20px;background:#FFFFFF;margin-bottom:3px">
+          <span class="sk-w" style="width:40px;height:40px;border-radius:50%"></span>
+          <span style="display:block"><span class="sk-w" style="height:12px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span>
+          <span class="sk-w" style="height:10px;width:34px;align-self:start;margin-top:3px"></span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:72px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path><path d="M9.5 10.5l1.8 1.8 3.2-3.4"></path></svg></span>
+      <h2 class="st-t">You’re all caught up</h2>
+      <p class="st-b">New orders, stock alerts, payouts, returns and reviews for Paws &amp; Claws land here. New orders also come by SMS if the app stays closed.</p>
+      <a href="SellerHome.dc.html" class="st-btn">Back to Home</a>
+      <a href="SellerAccount.dc.html" class="st-btn2">Notification settings</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showList }}">
+
+  <!-- Needs action -->
+  <sc-if value="{{ showAction }}">
+  <p class="m sec" style="color:#C2441F"><span>Needs action</span><span style="letter-spacing:.06em">{{ actionCount }}</span></p>
+  <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px">
+    <sc-if value="{{ showOrder }}">
+    <li>
+      <a href="SellerOrder.dc.html" aria-label="New order PWL-20517 from Tahmina A., ৳2,950 cash on delivery. Accept within 14 minutes." class="row" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #F3B33D">
+        <span class="ic" style="background:#F3B33D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"></path></svg></span>
+        <span style="min-width:0">
+          <span class="t" style="font-weight:600">New order <span class="m" style="font-size:14px;font-weight:500">PWL-20517</span></span>
+          <span class="s">Tahmina A. · Whiskas 1.2 kg × 2, Bone Treats · <span class="m" style="color:#10261F">৳2,950</span> cash on delivery</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:28px;padding:0 10px;border-radius:14px;background:#FBE7BC;font-size:12.5px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9.5V13l2.5 1.5M10 3h4"></path></svg>Accept within <span class="m" style="font-weight:500">14 min</span></span>
+        </span>
+        <span class="side"><span class="m" style="font-size:11px;color:#4F5E57">17:29</span><sc-if value="{{ unread.order }}"><span class="dot" aria-label="Unread" style="background:#F3B33D"></span></sc-if></span>
+      </a>
+    </li>
+    </sc-if>
+    <sc-if value="{{ showReturn }}">
+    <li>
+      <a href="SellerReturn.dc.html" class="row" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C2441F">
+        <span class="ic" style="background:#F8E1D8;color:#B23D1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5H15a5 5 0 0 1 0 10H8"></path><path d="M11.5 4L8 7.5l3.5 3.5"></path></svg></span>
+        <span style="min-width:0"><span class="t" style="font-weight:600">Return request from Faisal Ahmed</span><span class="s"><span class="m">PWL-20437</span> · Salmon &amp; Pea 800 g. Reply by Mon 30 Nov, or it’s accepted.</span></span>
+        <span class="side"><span class="m" style="font-size:11px;color:#B23D1B">16:52</span><sc-if value="{{ unread.ret }}"><span class="dot" aria-label="Unread" style="background:#C2441F"></span></sc-if></span>
+      </a>
+    </li>
+    </sc-if>
+  </ul>
+  </sc-if>
+
+  <!-- Today -->
+  <sc-if value="{{ showToday }}">
+  <p class="m sec"><span>Today · Sat 28 Nov</span></p>
+  <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px">
+    <sc-if value="{{ showLow }}">
+    <li>
+      <a href="SellerInventory.dc.html" class="row" style="background:{{ bg.low }}">
+        <span style="position:relative;width:40px;height:40px;display:block">
+          <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:40px;height:40px;border-radius:13px;object-fit:cover;display:block">
+          <span class="m" style="position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#C2441F;box-shadow:0 0 0 2px #FFFFFF;color:#FFFFFF;font-size:10.5px;display:flex;align-items:center;justify-content:center">3</span>
+        </span>
+        <span style="min-width:0"><span class="t" style="font-weight:{{ w.low }}">Only 3 left: Whiskas Adult Ocean Fish 1.2 kg</span><span class="s">2 of them are in Tahmina’s new order. Restock to keep it in the shop.</span></span>
+        <span class="side"><span class="m" style="font-size:11px;color:#4F5E57">17:29</span><sc-if value="{{ unread.low }}"><span class="dot" aria-label="Unread" style="background:#F3B33D"></span></sc-if></span>
+      </a>
+    </li>
+    </sc-if>
+    <sc-if value="{{ showPayout }}">
+    <li>
+      <a href="SellerPayouts.dc.html" class="row" style="background:{{ bg.payout }}">
+        <span class="ic" style="background:#DBE8DF;color:#2F5A47"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg></span>
+        <span style="min-width:0"><span class="t" style="font-weight:{{ w.payout }}">Payout scheduled for Tue 1 Dec · <span class="m" style="font-size:14px">৳13,799</span> so far</span><span class="s">Automatic at 10:00 to bKash merchant <span class="m">••7741</span>, plus what clears by Monday</span></span>
+        <span class="side"><span class="m" style="font-size:11px;color:#4F5E57">12:00</span><sc-if value="{{ unread.payout }}"><span class="dot" aria-label="Unread" style="background:#F3B33D"></span></sc-if></span>
+      </a>
+    </li>
+    </sc-if>
+    <sc-if value="{{ showOut }}">
+    <li>
+      <a href="SellerInventory.dc.html" class="row">
+        <span style="position:relative;width:40px;height:40px;display:block">
+          <img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:40px;height:40px;border-radius:13px;object-fit:cover;display:block;opacity:.7">
+          <span style="position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#10261F;box-shadow:0 0 0 2px #E8ECE4;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></span>
+        </span>
+        <span style="min-width:0"><span class="t" style="font-weight:500">Cactus Scratching Post is out of stock</span><span class="s">Refunded ৳1,950 to Nusrat J. on PWL-20481. Hidden from the shop until you restock.</span></span>
+        <span class="m" style="font-size:11px;color:#4F5E57;align-self:start;padding-top:2px">10:05</span>
+      </a>
+    </li>
+    </sc-if>
+    <sc-if value="{{ showReview }}">
+    <li>
+      <a href="SellerReviews.dc.html" class="row" style="background:{{ bg.review }}">
+        <span style="position:relative;width:40px;height:40px;display:block">
+          <img src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block">
+          <span style="position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#F3B33D;box-shadow:0 0 0 2px #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="#10261F" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></span>
+        </span>
+        <span style="min-width:0"><span class="t" style="font-weight:{{ w.review }}">New 5★ review · Bone Treats</span><span class="s">Nusrat J.: “Lalu goes mad for these. The bag came sealed…”</span></span>
+        <span class="side"><span class="m" style="font-size:11px;color:#4F5E57">09:40</span><sc-if value="{{ unread.review }}"><span class="dot" aria-label="Unread" style="background:#F3B33D"></span></sc-if></span>
+      </a>
+    </li>
+    </sc-if>
+  </ul>
+  </sc-if>
+
+  <!-- Yesterday -->
+  <sc-if value="{{ showYesterday }}">
+  <p class="m sec"><span>Yesterday · Fri 27 Nov</span></p>
+  <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px">
+    <sc-if value="{{ showApproved }}">
+    <li>
+      <a href="SellerProducts.dc.html" class="row">
+        <span style="position:relative;width:40px;height:40px;display:block">
+          <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:40px;height:40px;border-radius:13px;object-fit:cover;display:block">
+          <span style="position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#2F5A47;box-shadow:0 0 0 2px #E8ECE4;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        </span>
+        <span style="min-width:0"><span class="t" style="font-weight:500">Product approved: Salmon &amp; Pea 4 kg is live</span><span class="s">Pawly checked the new size. Buyers can order it at ৳4,600.</span></span>
+        <span class="m" style="font-size:11px;color:#4F5E57;align-self:start;padding-top:2px">16:20</span>
+      </a>
+    </li>
+    </sc-if>
+    <sc-if value="{{ showDelivered }}">
+    <li>
+      <a href="SellerOrders.dc.html" class="row">
+        <span class="ic" style="background:#FFFFFF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg></span>
+        <span style="min-width:0"><span class="t" style="font-weight:500">Order delivered · <span class="m" style="font-size:14px">৳450</span></span><span class="s">Nusrat J. · Bone Treats 500 g · cash on delivery</span></span>
+        <span class="m" style="font-size:11px;color:#4F5E57;align-self:start;padding-top:2px">10:15</span>
+      </a>
+    </li>
+    </sc-if>
+  </ul>
+  </sc-if>
+
+  <sc-if value="{{ noneInFilter }}">
+    <div style="margin-top:18px;background:#FFFFFF;border-radius:22px;padding:22px 18px;text-align:center">
+      <p style="margin:0;font-size:15px;font-weight:600">{{ noneTitle }}</p>
+      <p style="margin:4px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">{{ noneText }}</p>
+    </div>
+  </sc-if>
+
+  <p style="margin:18px 4px 0;font-size:12.5px;line-height:1.45;color:#4F5E57">We keep notifications for 30 days. New orders and returns can’t be muted, so no order expires unseen.</p>
+  </sc-if>
+  </div>
+
+  <sc-if value="{{ showToast }}">
+    <div class="pw-toast" role="status">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span style="flex:1;min-width:0">{{ toast }}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // empty = all caught up; loading = skeleton rows; error = refresh failed, so the list is the copy saved at 17:20
+    // (the 17:29 new order and stock alert are missing until Retry works).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const stale = isError && !st.refreshed;
+    const listOn = variant === 'default' || isError;
+
+    // id, kind (filter), unread at first, arrived after the 17:20 save
+    const ITEMS = [
+      { id: 'order', kind: 'orders', unread: true, late: true },
+      { id: 'ret', kind: 'orders', unread: true },
+      { id: 'low', kind: 'stock', unread: true, late: true },
+      { id: 'payout', kind: 'money', unread: true },
+      { id: 'out', kind: 'stock' },
+      { id: 'review', kind: 'reviews', unread: true },
+      { id: 'approved', kind: 'products' },
+      { id: 'delivered', kind: 'orders' }
+    ];
+    const filter = st.filter || 'all';
+    const allRead = !!st.allRead;
+    const present = ITEMS.filter((x) => listOn && !(stale && x.late));
+    const shown = {};
+    present.forEach((x) => { if (filter === 'all' || filter === x.kind) shown[x.id] = true; });
+    const unread = {};
+    present.forEach((x) => { unread[x.id] = !!x.unread && !allRead; });
+    const unreadCount = present.filter((x) => unread[x.id]).length;
+    const countOf = (k) => present.filter((x) => x.kind === k && unread[x.id]).length;
+
+    const F = [['all', 'All'], ['orders', 'Orders'], ['stock', 'Stock'], ['money', 'Money'], ['reviews', 'Reviews'], ['products', 'Products']];
+    const filters = F.map((f) => {
+      const on = filter === f[0];
+      const n = f[0] === 'all' ? unreadCount : countOf(f[0]);
+      return {
+        label: f[1],
+        count: n,
+        hasCount: listOn && n > 0,
+        on: on,
+        bg: on ? '#10261F' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#10261F',
+        countColor: on ? '#F3B33D' : '#4F5E57',
+        pick: () => this.setState({ filter: f[0] })
+      };
+    });
+
+    const showAction = !!(shown.order || shown.ret);
+    const showToday = !!(shown.low || shown.payout || shown.out || shown.review);
+    const showYesterday = !!(shown.approved || shown.delivered);
+    const NONE = {
+      orders: ['No order updates', 'New orders, returns and deliveries show here.'],
+      stock: ['No stock alerts', 'We tell you when a product runs low or sells out.'],
+      money: ['No payout news', 'Payouts and statements show here.'],
+      reviews: ['No new reviews', 'Buyers can rate a product once it is delivered.'],
+      products: ['No product updates', 'Approvals and changes requested by Pawly show here.']
+    };
+    const none = NONE[filter] || ['Nothing here', ''];
+    const flash = (text) => {
+      this.setState({ toast: text });
+      setTimeout(() => this.setState({ toast: null }), 2600);
+    };
+    const w = (id) => (unread[id] ? 600 : 500);
+    const b = (id) => (unread[id] ? '#FFFFFF' : 'transparent');
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      showList: listOn,
+      showBanner: stale,
+      hasUnread: listOn && unreadCount > 0,
+      showSettings: !isLoading && !(listOn && unreadCount > 0),
+      filters: filters,
+      showAction: showAction,
+      actionCount: (shown.order && shown.ret) ? '2 open' : '1 open',
+      showOrder: !!shown.order,
+      showReturn: !!shown.ret,
+      showToday: showToday,
+      showLow: !!shown.low,
+      showPayout: !!shown.payout,
+      showOut: !!shown.out,
+      showReview: !!shown.review,
+      showYesterday: showYesterday,
+      showApproved: !!shown.approved,
+      showDelivered: !!shown.delivered,
+      noneInFilter: listOn && !showAction && !showToday && !showYesterday,
+      noneTitle: none[0],
+      noneText: none[1],
+      unread: unread,
+      w: { low: w('low'), payout: w('payout'), review: w('review') },
+      bg: { low: b('low'), payout: b('payout'), review: b('review') },
+      markAll: () => { this.setState({ allRead: true }); flash('All marked as read.'); },
+      retry: () => { this.setState({ refreshed: true }); flash('Inbox up to date: a new order and a stock alert came in.'); },
+      showToast: !!st.toast && listOn,
+      toast: st.toast || '',
+      skRows: [
+        { a: '62%', b: '78%' }, { a: '48%', b: '64%' }, { a: '70%', b: '52%' },
+        { a: '56%', b: '74%' }, { a: '44%', b: '60%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

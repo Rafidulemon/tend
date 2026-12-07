@@ -86,9 +86,16 @@ const LIVE: { title: string; ticket: string; body: string; href: string; label: 
     label: 'Open the vet prototype',
   },
   {
+    title: 'Pawly Seller app',
+    ticket: 'KAN-98',
+    body: 'The app for pet shops and brands: KYC, products in under two minutes, orders through every backend state, payouts and reports.',
+    href: '/prototype/seller-home',
+    label: 'Open the seller prototype',
+  },
+  {
     title: 'Screen states',
-    ticket: 'KAN-96 · KAN-97',
-    body: 'Every screen of both apps in all four states side by side, on iPhone SE, iPhone 15 and a large Android phone.',
+    ticket: 'KAN-96 · KAN-97 · KAN-98',
+    body: 'Every screen of all three apps in all four states side by side, on iPhone SE, iPhone 15 and a large Android phone.',
     href: '/screens',
     label: 'See all states',
   },
@@ -267,7 +274,7 @@ export default function Home() {
         <div className={s.sectionHead}>
           <p className={s.eyebrowDark}>All screens</p>
           <h2 className={s.sectionTitle}>
-            Two apps, {FLOWS.length} flows, {ORDER.length} screens
+            Three apps, {FLOWS.length} flows, {ORDER.length} screens
           </h2>
         </div>
         {FLOWS.map((f, i) => (

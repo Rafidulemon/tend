@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — Return request</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+textarea{font:inherit;color:inherit}
+textarea::placeholder{color:#5E6D66}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="SellerOrders.dc.html" aria-label="Back to orders" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Return request</h1>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px {{ scrollPad }}">
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading the return request" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <div style="border-radius:22px;background:#FFFFFF;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:12px"><span class="sk-w" style="width:40px;height:40px;border-radius:50%;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:56%;height:14px"></span><span class="sk-w" style="width:80%;height:10px;margin-top:8px"></span></span></span>
+          <span class="sk-w" style="width:100%;height:6px;border-radius:3px;margin-top:12px"></span>
+        </div>
+        <div style="border-radius:24px;background:#FFFFFF;padding:14px 16px">
+          <span style="display:flex;justify-content:space-between"><span class="sk-w" style="width:130px;height:10px"></span><span class="sk-w" style="width:70px;height:22px;border-radius:11px"></span></span>
+          <span style="display:flex;align-items:center;gap:12px;margin-top:12px"><span class="sk-w" style="width:56px;height:56px;border-radius:16px;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:70%;height:13px"></span><span class="sk-w" style="width:40%;height:10px;margin-top:8px"></span></span></span>
+          <span class="sk-w" style="width:100%;height:58px;border-radius:16px;margin-top:12px"></span>
+          <span style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px"><span class="sk-w" style="height:110px;border-radius:16px"></span><span class="sk-w" style="height:110px;border-radius:16px"></span></span>
+        </div>
+        <div style="border-radius:24px;background:#FFFFFF;padding:16px">
+          <sc-for list="{{ skRows }}" as="r">
+            <span style="display:flex;justify-content:space-between;align-items:center;height:34px"><span class="sk-w" style="width:{{ r }};height:11px"></span><span class="sk-w" style="width:60px;height:12px"></span></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+      <div class="st" style="padding-top:56px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></span>
+        <h2 class="st-t">No return requests</h2>
+        <p class="st-b">Customers can ask within 7 days of delivery. You’ll have 48 hours to reply, and we’ll let you know straight away.</p>
+        <a href="SellerOrders.dc.html" class="st-btn">Back to orders</a>
+      </div>
+      <p class="m" style="margin:4px 4px 7px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Last return</p>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px 12px 12px;border-radius:22px;background:#FFFFFF">
+        <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:50% 80%;display:block">
+        <span style="min-width:0"><span style="display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Whiskas 1.2 kg · torn in transit</span><span class="m" style="display:block;margin-top:2px;font-size:11.5px;color:#4F5E57">PWL-20312 · Tue 17 Nov · ৳1,250</span></span>
+        <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#F8E1D8;color:#B23D1B;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Returned</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showDetail }}">
+
+      <sc-if value="{{ photoErr }}">
+        <div class="pw-banner" role="alert" style="margin-top:12px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>Faisal’s photos didn’t load.</b> Look at them before you decide. Approving still works.</span>
+          <button onClick="{{ retry }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isOpen }}">
+        <section aria-label="Reply deadline" style="margin-top:12px;border-radius:22px;background:#FBE7BC;padding:12px 14px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9.5 2.5h5"></path></svg></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:650">Reply by Mon 30 Nov, <span class="m" style="font-weight:500">09:40</span></span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">1 day 16 h left. If you don’t answer, the return is approved.</span></span>
+          </div>
+          <div aria-hidden="true" style="margin-top:12px;height:6px;border-radius:3px;background:rgba(16,38,31,.12);overflow:hidden"><span style="display:block;width:17%;height:100%;border-radius:3px;background:#10261F"></span></div>
+          <p class="m" style="margin:6px 0 0;display:flex;justify-content:space-between;font-size:10.5px;color:#4F5E57"><span>Asked Sat 09:40</span><span>48 h to reply</span></p>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isApproved }}">
+        <section aria-label="Return approved" style="margin-top:12px;border-radius:22px;background:#DBE8DF;padding:12px 14px;display:flex;align-items:center;gap:12px">
+          <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:650">Return approved · Faisal is told</span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#1D3B30">Pawly Express collects the bag Mon 30 Nov, 11:00–13:00 · <span class="m">PEX-7790318</span></span></span>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isReturned }}">
+        <section aria-label="Returned" style="margin-top:12px;border-radius:22px;background:#F8E1D8;padding:12px 14px;display:flex;align-items:center;gap:12px">
+          <span style="width:40px;height:40px;flex:none;border-radius:50%;background:#B23D1B;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:650">Returned · refund sent</span><span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#10261F">৳1,150 is on its way to Faisal’s bKash. The order is now <b style="font-weight:600">Returned</b>.</span></span>
+        </section>
+      </sc-if>
+
+      <section aria-label="Order and reason" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span class="m" style="min-width:0;font-size:11.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PWL-20437 · delivered Wed 25 Nov</span>
+          <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:{{ chip.bg }};color:{{ chip.fg }};font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">{{ chip.label }}</span>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:12px">
+          <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Salmon and Pea Adult Dry bag" style="width:56px;height:56px;flex:none;border-radius:16px;object-fit:cover;object-position:30% 50%;display:block">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600;line-height:1.25">Salmon &amp; Pea Adult Dry 800 g</span><span style="display:block;margin-top:2px;font-size:13px;color:#4F5E57">Faisal Ahmed · 1 × <span class="m">৳1,150</span> · bKash</span></span>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Reason</span>
+          <span style="height:26px;padding:0 10px;border-radius:13px;background:#F8E1D8;color:#B23D1B;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M9 9l2 3-2 3M15 9l-2 3 2 3"></path></svg>Damaged bag</span>
+          <span class="m" style="margin-left:auto;font-size:11px;color:#4F5E57">Day 3 of 7</span>
+        </div>
+        <blockquote style="margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#E8ECE4;font-size:14px;line-height:1.45">“The bag was split along the bottom seam when it arrived. Kibble was loose in the box, so I didn’t feed it.”<span style="display:block;margin-top:4px;font-size:12px;color:#4F5E57">Faisal, Sat 28 Nov 09:40</span></blockquote>
+
+        <p class="m" style="margin:14px 0 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Faisal’s photos · 2</p>
+        <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <sc-if value="{{ photosOk }}">
+            <button aria-label="Open photo 1: the bag on arrival" style="min-width:0;text-align:left">
+              <span style="display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#E8ECE4">
+                <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+                <span class="m" style="position:absolute;left:8px;top:8px;height:20px;padding:0 7px;border-radius:10px;background:rgba(16,38,31,.8);color:#FFFFFF;font-size:10px;display:flex;align-items:center">1</span>
+              </span>
+              <span style="display:block;margin-top:5px;font-size:12px;color:#4F5E57">On arrival · Wed 14:22</span>
+            </button>
+            <button aria-label="Open photo 2: close-up of the split seam" style="min-width:0;text-align:left">
+              <span style="display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#E8ECE4">
+                <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:100%;height:100%;object-fit:cover;object-position:25% 85%;display:block;transform:scale(1.9);transform-origin:30% 80%">
+                <span aria-hidden="true" style="position:absolute;left:28%;top:40%;width:44%;height:34%;border-radius:50%;box-shadow:0 0 0 2.5px #C2441F"></span>
+                <span class="m" style="position:absolute;left:8px;top:8px;height:20px;padding:0 7px;border-radius:10px;background:rgba(16,38,31,.8);color:#FFFFFF;font-size:10px;display:flex;align-items:center">2</span>
+              </span>
+              <span style="display:block;margin-top:5px;font-size:12px;color:#4F5E57">Close-up of the seam</span>
+            </button>
+          </sc-if>
+          <sc-if value="{{ photoErr }}">
+            <sc-for list="{{ brokenPhotos }}" as="bp">
+              <button onClick="{{ retry }}" aria-label="{{ bp.aria }}" style="min-width:0;text-align:left">
+                <span style="aspect-ratio:4/3;border-radius:16px;background:#F8E1D8;box-shadow:inset 0 0 0 1.5px #E8B8A6;color:#B23D1B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"></rect><path d="M3.5 15l4.5-4.5 4 4 2.5-2.5 6 6"></path><path d="M3 3l18 18"></path></svg>{{ bp.label }}
+                </span>
+                <span style="display:block;margin-top:5px;font-size:12px;color:#4F5E57">{{ bp.cap }}</span>
+              </button>
+            </sc-for>
+          </sc-if>
+        </div>
+      </section>
+
+      <section aria-label="Who pays the pickup" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Return pickup</p>
+          <span style="height:22px;padding:0 9px;border-radius:11px;background:#10261F;color:#FFFFFF;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center">You pay</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.4"><b style="font-weight:600">A split seam is a packing or product fault,</b> so the <span class="m">৳60</span> Pawly Express pickup comes from your money <span style="font-size:12px;color:#4F5E57">(placeholder)</span>.</p>
+        <p style="margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Damaged in transit: Pawly Express pays. Wrong item, or a packing or product fault: you pay. Changed mind, sealed items only: the customer pays.</p>
+      </section>
+
+      <section aria-label="Refund" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 16px">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Refund</p>
+        <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:15px;font-weight:600">Faisal gets back</span><span class="d" style="font-size:24px;font-weight:750;letter-spacing:-.02em">৳1,150</span></div>
+        <p style="margin:2px 0 0;font-size:12.5px;color:#4F5E57">To his bKash, once the bag is back with you.</p>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid #E3E8DF">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px;font-size:14px"><span style="color:#4F5E57;min-width:0">Your pending money for this order</span><span class="m" style="flex:none">−৳1,035</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px;font-size:14px"><span style="color:#4F5E57;min-width:0">Return pickup</span><span class="m" style="flex:none">−৳60</span></div>
+        </div>
+        <p style="margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Pawly gives back its <span class="m">৳115</span> commission, so you lose <span class="m">৳1,095</span> in all. It comes off pending money, not a payout already sent.</p>
+      </section>
+
+      <section aria-label="What happens next" style="margin-top:10px;border-radius:24px;background:#FFFFFF;padding:14px 16px 8px">
+        <p class="m" style="margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">{{ nextTitle }}</p>
+        <ol style="list-style:none;margin:8px 0 0;padding:0">
+          <sc-for list="{{ nextSteps }}" as="n">
+            <li style="display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-top:{{ n.line }}">
+              <span class="m" style="width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:50%;background:{{ n.dot }};box-shadow:{{ n.ring }};color:{{ n.numCol }};font-size:11px;display:flex;align-items:center;justify-content:center"><sc-if value="{{ n.done }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ n.num }}">{{ n.n }}</sc-if></span>
+              <span style="flex:1;min-width:0;font-size:13.5px;line-height:1.4"><b style="display:block;font-weight:600">{{ n.title }}</b><span style="color:#4F5E57">{{ n.sub }}</span></span>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <a href="SellerAccount.dc.html" style="margin-top:8px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z"></path><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"></path></svg>
+        <span style="flex:1;min-width:0"><b style="font-weight:600">Not sure? Ask Pawly support</b><span style="display:block;font-size:12px;color:#4F5E57">A second opinion before you answer</span></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showDock }}">
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:12px 16px max(12px, var(--safe-bottom, 34px))">
+    <sc-if value="{{ dockOpen }}">
+      <sc-if value="{{ photoErr }}"><p style="margin:0 0 8px;text-align:center;font-size:13px;color:#4F5E57">See the photos before you decline.</p></sc-if>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px">
+        <button onClick="{{ openDecline }}" disabled="{{ photoErr }}" style="height:56px;border-radius:28px;background:{{ decBg }};color:{{ decFg }};box-shadow:{{ decRing }};font-size:16px;font-weight:600">Decline</button>
+        <button onClick="{{ approve }}" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Approve return</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isApproved }}">
+      <button onClick="{{ confirmBack }}" style="width:100%;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>The bag is back · confirm</button>
+      <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:#4F5E57">Faisal is refunded as soon as you confirm.</p>
+    </sc-if>
+    <sc-if value="{{ isReturned }}">
+      <a href="SellerOrders.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">Done</a>
+    </sc-if>
+    <sc-if value="{{ isLoading }}">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px">
+        <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600">Decline</button>
+        <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><span class="pw-spin" style="width:16px;height:16px"></span>Approve return</button>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetDecline }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:rgba(16,38,31,.45)">
+      <button aria-label="Close" onClick="{{ closeSheet }}" style="flex:1 0 40px;cursor:default"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="sr-dec-t" data-scroll style="flex:none;max-height:calc(100% - 40px);overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:10px 20px max(16px, var(--safe-bottom, 34px))">
+        <span style="display:block;width:38px;height:4px;border-radius:2px;background:#C9D2C5;margin:0 auto"></span>
+        <h2 id="sr-dec-t" class="d" style="margin:14px 0 0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Decline this return?</h2>
+        <p style="margin:4px 0 0;font-size:14px;line-height:1.4;color:#4F5E57">Faisal sees your reason and can ask Pawly support to look. Support decides within 48 hours, with photos from both of you.</p>
+        <div role="radiogroup" aria-label="Reason" style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ reasons }}" as="rs">
+            <button role="radio" aria-checked="{{ rs.on }}" onClick="{{ rs.pick }}" style="min-height:48px;padding:10px 14px;border-radius:16px;background:{{ rs.bg }};box-shadow:{{ rs.ring }};display:flex;align-items:center;gap:12px;text-align:left;font-size:14.5px;font-weight:500">
+              <span style="width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 {{ rs.dotW }} #10261F;background:#FFFFFF"></span>{{ rs.label }}
+            </button>
+          </sc-for>
+        </div>
+        <label for="sr-msg" class="m" style="display:block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Message for Faisal · optional</label>
+        <textarea id="sr-msg" rows="2" placeholder="What you checked, and what you can offer" style="margin-top:6px;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;border-radius:16px;background:#E8ECE4;padding:12px 14px;font-size:14.5px;line-height:1.4"></textarea>
+        <button style="margin-top:8px;width:100%;min-height:48px;padding:0 14px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #C9D2C5;display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="flex:1;min-width:0">Add your parcel photo<span style="display:block;font-size:12px;font-weight:400;color:#4F5E57">If you took one when packing, support will see it</span></span></button>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button onClick="{{ closeSheet }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Keep it open</button>
+          <a href="SellerOrders.dc.html" style="height:52px;border-radius:26px;background:#C2441F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Decline return</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: Sat 28 Nov, 17:45. Faisal Ahmed asked at 09:40 to return Salmon & Pea 800 g (PWL-20437, delivered
+    // Wed 25 Nov): damaged bag, 2 photos. Reply by Mon 30 Nov 09:40. The order stays Delivered until the bag is back,
+    // then becomes Returned. empty = no requests; loading = skeletons, answers disabled; error = photos didn't load.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const showDetail = variant === 'default' || isError;
+    const photoErr = isError && !st.photosBack;
+    const decision = showDetail ? (st.decision || 'open') : 'open';
+    const sheet = showDetail ? st.sheet : null;
+
+    const REASONS = ['The photos don’t show damage from delivery', 'The bag was opened and used', 'It was sealed and fine when it left', 'Something else'];
+    const reason = st.reason === undefined ? 0 : st.reason;
+    const stage = { open: -1, approved: 0, returned: 3 }[decision];
+    const STEPS = [
+      { title: 'Pawly Express picks it up from Faisal', sub: 'Mon 30 Nov, 11:00–13:00, after you approve' },
+      { title: 'You check the bag when it’s back', sub: 'Pawly Express brings it to your shop' },
+      { title: 'Faisal gets ৳1,150 back', sub: 'The order becomes Returned' }
+    ];
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      showDetail: showDetail,
+      showDock: !isEmpty,
+      scrollPad: isEmpty ? 'calc(var(--safe-bottom, 34px) + 16px)' : '16px',
+      photoErr: photoErr,
+      photosOk: !photoErr,
+      isOpen: decision === 'open',
+      isApproved: decision === 'approved',
+      isReturned: decision === 'returned',
+      dockOpen: showDetail && decision === 'open',
+      chip: decision === 'returned'
+        ? { label: 'Returned', bg: '#F8E1D8', fg: '#B23D1B' }
+        : { label: 'Delivered', bg: '#2F5A47', fg: '#FFFFFF' },
+      nextTitle: decision === 'returned' ? 'Done' : 'What happens next',
+      nextSteps: STEPS.map((s, i) => {
+        const done = i < stage;
+        const cur = i === stage;
+        return {
+          title: s.title,
+          sub: s.sub,
+          n: String(i + 1),
+          done: done,
+          num: !done,
+          line: i === 0 ? 'none' : '1px solid #E3E8DF',
+          dot: done ? '#2F5A47' : (cur ? '#F3B33D' : '#FFFFFF'),
+          ring: done || cur ? 'none' : 'inset 0 0 0 1.5px #C9D2C5',
+          numCol: cur ? '#10261F' : '#74827B'
+        };
+      }),
+      brokenPhotos: [
+        { label: st.retrying ? 'Loading…' : 'Tap to retry', cap: 'Photo 1 of 2', aria: 'Photo 1 didn’t load. Retry' },
+        { label: st.retrying ? 'Loading…' : 'Tap to retry', cap: 'Photo 2 of 2', aria: 'Photo 2 didn’t load. Retry' }
+      ],
+      decBg: photoErr ? '#E3E8DF' : '#FFFFFF',
+      decFg: photoErr ? '#74827B' : '#10261F',
+      decRing: photoErr ? 'none' : 'inset 0 0 0 1.5px #C9D2C5',
+      approve: () => this.setState({ decision: 'approved' }),
+      confirmBack: () => this.setState({ decision: 'returned' }),
+      openDecline: () => this.setState({ sheet: 'decline' }),
+      closeSheet: () => this.setState({ sheet: null }),
+      sheetDecline: sheet === 'decline',
+      reasons: REASONS.map((label, k) => ({
+        label: label,
+        on: k === reason,
+        bg: k === reason ? '#FFFFFF' : '#E8ECE4',
+        ring: k === reason ? 'inset 0 0 0 2px #10261F' : 'none',
+        dotW: k === reason ? '6px' : '1.5px',
+        pick: () => this.setState({ reason: k })
+      })),
+      skRows: ['46%', '58%', '40%', '52%'],
+      retryLabel: st.retrying ? 'Loading…' : 'Retry',
+      retry: () => {
+        this.setState({ retrying: true });
+        setTimeout(() => this.setState({ retrying: false, photosBack: true }), 900);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

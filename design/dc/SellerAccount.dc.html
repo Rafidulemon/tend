@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seller · account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+.sec{margin:20px 4px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
+.nv{min-height:58px;display:flex;align-items:center;gap:12px;padding:8px 0;box-sizing:border-box}
+.ln{box-shadow:0 1px 0 #E3E8DF}
+.lt{display:block;font-size:14.5px;font-weight:600}
+.ls{display:block;font-size:12px;line-height:1.35;color:#4F5E57;margin-top:1px}
+.hb{width:100%;height:52px;display:flex;align-items:center;gap:12px;text-align:left}
+.role{height:20px;padding:0 7px;border-radius:10px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+.acc{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px;font-size:12px;line-height:1.35;color:#4F5E57}
+.acc span{display:inline-flex;align-items:center;gap:4px}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pill{flex:none;height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;padding:2px 16px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px">
+      <a href="SellerHome.dc.html" aria-label="Pawly Seller, home" style="display:flex;align-items:center;gap:8px;min-width:0">
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:32px;height:32px;flex:none;border-radius:9px;display:block">
+        <span class="d" style="font-size:19px;font-weight:750;letter-spacing:-.03em;white-space:nowrap">Pawly</span>
+        <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:#F3B33D;color:#10261F;font-size:12px;font-weight:700;display:flex;align-items:center">Seller</span>
+      </a>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px">
+      <h1 class="d" style="margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Me</h1>
+      <span class="m" style="flex:none;margin-bottom:3px;font-size:12px;color:#4F5E57">Store, staff &amp; settings</span>
+    </div>
+    <sc-if value="{{ showErr }}">
+      <div class="pw-banner" role="alert" style="margin-top:12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>Couldn’t turn off auto-hide.</b> It’s still on, so the scratching post stays hidden from the shop.</span>
+        <button onClick="{{ retry }}">Retry</button>
+      </div>
+    </sc-if>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <!-- LOADING -->
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading your account">
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:16px">
+        <span style="display:flex;align-items:center;gap:14px"><span class="sk-w" style="width:64px;height:64px;border-radius:20px;flex:none"></span><span style="flex:1;min-width:0"><span class="sk-w" style="height:20px;width:76%"></span><span class="sk-w" style="height:12px;width:44%;margin-top:9px"></span><span class="sk-w" style="height:11px;width:52%;margin-top:7px"></span></span></span>
+        <span style="display:flex;align-items:center;gap:12px;height:52px;margin-top:14px;border-top:1px solid #E3E8DF"><span class="sk-w" style="width:19px;height:19px;border-radius:6px;flex:none"></span><span class="sk-w" style="height:13px;width:38%"></span></span>
+        <span style="display:flex;align-items:center;gap:12px;height:52px;border-top:1px solid #E3E8DF"><span class="sk-w" style="width:19px;height:19px;border-radius:6px;flex:none"></span><span class="sk-w" style="height:13px;width:56%"></span></span>
+      </div>
+      <span class="sk" style="height:10px;width:120px;margin:20px 4px 8px"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:4px 14px">
+        <sc-for list="{{ skStaff }}" as="r">
+          <span style="display:flex;align-items:center;gap:12px;padding:12px 0;box-shadow:{{ r.line }}"><span class="sk-w" style="width:44px;height:44px;border-radius:50%;flex:none"></span><span style="flex:1;min-width:0"><span class="sk-w" style="height:13px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span></span><span class="sk-w" style="width:56px;height:20px;border-radius:10px;flex:none"></span></span>
+        </sc-for>
+      </div>
+      <sc-for list="{{ skGroups }}" as="g">
+        <span class="sk" style="height:10px;width:{{ g.label }};margin:20px 4px 8px"></span>
+        <div style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+          <sc-for list="{{ g.rows }}" as="r">
+            <div style="height:58px;display:flex;align-items:center;gap:12px;box-shadow:{{ r.line }}">
+              <span class="sk-w" style="width:19px;height:19px;border-radius:6px;flex:none"></span>
+              <span style="flex:1;min-width:0"><span class="sk-w" style="height:12px;width:{{ r.w }}"></span><span class="sk-w" style="height:10px;width:{{ r.s }};margin-top:7px"></span></span>
+              <span class="sk-w" style="height:10px;width:48px;flex:none"></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showData }}">
+
+  <!-- Store card -->
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:24px;padding:16px 16px 4px">
+    <a href="SellerStore.dc.html" aria-label="{{ storeAria }}" style="display:flex;align-items:center;gap:14px;padding-bottom:14px">
+      <span style="position:relative;width:64px;height:64px;flex:none;display:block">
+        <span class="d" aria-hidden="true" style="width:64px;height:64px;border-radius:20px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:750;letter-spacing:-.03em">P&amp;C</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;right:-4px;bottom:-4px;background:#FFFFFF;border-radius:50%"><circle cx="12" cy="12" r="9.5" fill="#2F5A47"></circle><path d="M7.8 12.3l2.8 2.8 5.6-5.8" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </span>
+      <span style="flex:1;min-width:0">
+        <span class="d" style="display:block;font-size:21px;line-height:1.1;font-weight:700;letter-spacing:-.02em">Paws &amp; Claws Pet Shop</span>
+        <span style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:12.5px">
+          <sc-if value="{{ hasReviews }}"><span style="display:inline-flex;align-items:center;gap:3px;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F3B33D" stroke="#D99A22" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>4.7</span><span class="m" style="font-size:11px;color:#4F5E57">186 reviews</span></sc-if>
+          <sc-if value="{{ isEmpty }}"><span class="m" style="font-size:11px;color:#4F5E57">No reviews yet</span></sc-if>
+        </span>
+        <span style="display:flex;align-items:center;gap:5px;margin-top:4px;font-size:12.5px;font-weight:600;color:#2F5A47"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Approved Sun 4 Oct</span>
+      </span>
+    </a>
+    <a href="SellerStore.dc.html" class="nv" style="min-height:52px;border-top:1px solid #E3E8DF">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 9.5L5.5 4.5h13L20 9.5"></path><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5.5 12v7.5h13V12"></path><path d="M10 19.5v-4h4v4"></path></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Store profile</span><span class="ls">Logo, address, hours, delivery and returns</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <div class="nv" style="min-height:52px;border-top:1px solid #E3E8DF">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 3.5h7.5L19 8v12.5H7z"></path><path d="M14.5 3.5V8H19"></path><path d="M10 12.5h6M10 16h4"></path></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Trade licence</span><span class="ls"><span class="m">TRAD/DNCC/045812/2026</span> · expires 30 Jun 2027</span></span>
+      <span class="pill" style="background:#DBE8DF;color:#2F5A47">Verified</span>
+    </div>
+  </section>
+
+  <!-- EMPTY: just approved, nothing listed yet -->
+  <sc-if value="{{ isEmpty }}">
+    <section style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span class="st-ic care" style="width:56px;height:56px;margin-bottom:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg></span>
+      <h2 class="d" style="margin:0;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em">You’re live on Pawly</h2>
+      <p style="margin:6px 0 0;max-width:290px;font-size:13.5px;line-height:1.45;color:#4F5E57">Buyers can find Paws &amp; Claws now. Add your first product: photos, price and stock take about a minute.</p>
+      <a href="SellerAddProduct.dc.html" class="st-btn" style="margin-top:14px">Add your first product</a>
+    </section>
+  </sc-if>
+
+  <!-- Staff and roles -->
+  <p class="m sec"><span>Staff and roles · {{ staffCount }}</span><sc-if value="{{ hasPending }}"><span style="letter-spacing:.06em">{{ pendingLabel }}</span></sc-if></p>
+  <ul style="list-style:none;margin:0;padding:4px 14px 12px;background:#FFFFFF;border-radius:22px">
+    <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;box-shadow:0 1px 0 #E3E8DF">
+      <span class="av" aria-hidden="true" style="background:#FBE7BC">KH</span>
+      <span style="flex:1;min-width:0">
+        <span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Kamrul Hasan</span><span class="m" style="flex:none;font-size:10.5px;color:#4F5E57">You</span></span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="role" style="background:#10261F;color:#F3B33D">Owner</span><span class="m" style="font-size:11.5px;color:#4F5E57">+880 1712-650318</span></span>
+        <span class="acc"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Everything: orders, products, payouts, staff and settings</span></span>
+      </span>
+    </li>
+
+    <sc-if value="{{ hasTeam }}">
+    <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;box-shadow:0 1px 0 #E3E8DF">
+      <span class="av" aria-hidden="true" style="background:#DBE8DF;color:#2F5A47">SA</span>
+      <span style="flex:1;min-width:0">
+        <span style="display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0"><span style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Sumi Akter</span><span class="m" style="flex:none;font-size:10.5px;color:#4F5E57">Active 16:40</span></span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px"><span class="role" style="background:#DBE8DF;color:#2F5A47">Packer</span><span style="font-size:12.5px;color:#4F5E57">Orders only</span></span>
+        <span class="acc"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Accept, pack and hand over orders</span><span style="color:#B23D1B"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>No payouts, prices or settings</span></span>
+      </span>
+    </li>
+    </sc-if>
+
+    <sc-for list="{{ invites }}" as="iv">
+    <li style="display:flex;align-items:center;gap:12px;padding:12px 0;box-shadow:0 1px 0 #E3E8DF">
+      <span aria-hidden="true" style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:50%;border:1.5px dashed #8C9A93;color:#4F5E57;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg></span>
+      <span style="flex:1;min-width:0">
+        <span class="m" style="display:block;font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ iv.phone }}</span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="role" style="background:#E8ECE4;color:#10261F">{{ iv.role }}</span><span style="font-size:12px;color:#4F5E57">Invited just now · not joined yet</span></span>
+      </span>
+      <button onClick="{{ iv.resend }}" style="flex:none;height:36px;padding:0 13px;border-radius:18px;background:#E8ECE4;font-size:13px;font-weight:600">Resend</button>
+    </li>
+    </sc-for>
+
+    <sc-if value="{{ isEmpty }}">
+    <li style="padding:12px 2px 0;font-size:13px;line-height:1.45;color:#4F5E57">It’s just you so far. Add a packer so orders still go out when you’re away. Each person sees only what their role allows.</li>
+    </sc-if>
+    <li style="padding-top:12px">
+      <button onClick="{{ openInvite }}" style="width:100%;height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #10261F;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"></path><path d="M18 8v6M15 11h6"></path></svg>Invite staff</button>
+    </li>
+  </ul>
+
+  <!-- Money -->
+  <p class="m sec"><span>Money</span></p>
+  <nav aria-label="Money" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <a href="SellerPayouts.dc.html" class="nv ln">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Payout account</span><span class="ls">bKash merchant <span class="m">••7741</span> · Kamrul Hasan</span></span>
+      <span class="pill" style="background:#DBE8DF;color:#2F5A47">Verified</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="SellerPayouts.dc.html" class="nv ln">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Next payout</span><span class="ls">{{ payoutSub }}</span></span>
+      <span class="m" style="flex:none;font-size:12.5px">{{ payoutMeta }}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="SellerStatement.dc.html" class="nv">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5z"></path><path d="M9 8h6M9 11.5h6M9 15h3.5"></path></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Commission statement</span><span class="ls">Every order with its commission (placeholder rates)</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </nav>
+
+  <!-- Grow -->
+  <p class="m sec"><span>Grow</span></p>
+  <nav aria-label="Grow" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <a href="SellerPromotions.dc.html" class="nv ln">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Promotions</span><span class="ls">{{ promoSub }}</span></span>
+      <sc-if value="{{ hasPromo }}"><span class="pill" style="background:#DBE8DF;color:#2F5A47">1 running</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="SellerReviews.dc.html" class="nv ln">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Reviews</span><span class="ls">{{ reviewSub }}</span></span>
+      <sc-if value="{{ hasReviews }}"><span class="m pill" style="background:#F3B33D;font-weight:500">2 new</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="SellerReports.dc.html" class="nv">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 19.5h16"></path><path d="M6.5 16v-4M11 16V8M15.5 16v-6M20 16V5"></path></svg>
+      <span style="flex:1;min-width:0"><span class="lt">Sales reports</span><span class="ls">Sales by day, top products, repeat buyers and returns</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </nav>
+
+  <!-- Order settings -->
+  <p class="m sec"><span>Order settings</span></p>
+  <section style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <div style="min-height:62px;display:flex;align-items:center;gap:12px;padding:8px 0;box-sizing:border-box">
+      <span style="flex:1;min-width:0"><span class="lt">Accept-within reminder</span><span class="ls">{{ remindSub }}</span></span>
+      <button role="switch" aria-checked="{{ remind.on }}" aria-label="Accept-within reminder" onClick="{{ remind.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ remind.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ remind.x }});transition:transform .2s"></span></button>
+    </div>
+    <div style="padding:0 0 14px;box-shadow:0 1px 0 #E3E8DF;opacity:{{ leadOpacity }}">
+      <div role="radiogroup" aria-label="Remind me when this much time is left" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+        <sc-for list="{{ leads }}" as="l">
+          <button role="radio" aria-checked="{{ l.on }}" onClick="{{ l.pick }}" disabled="{{ leadOff }}" class="m" style="height:44px;border-radius:22px;background:{{ l.bg }};color:{{ l.fg }};box-shadow:{{ l.ring }};font-size:13px">{{ l.label }}</button>
+        </sc-for>
+      </div>
+      <p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#4F5E57">Orders not accepted within 30 minutes are cancelled and the buyer is refunded.</p>
+    </div>
+    <div style="min-height:62px;display:flex;align-items:center;gap:12px;padding:{{ hidePad }};box-sizing:border-box">
+      <span style="flex:1;min-width:0"><span class="lt">Auto-hide out of stock</span><span class="ls">{{ hideSub }}</span><sc-if value="{{ showErr }}"><span class="pw-err-text" style="margin-top:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Not saved — still on</span></sc-if></span>
+      <button role="switch" aria-checked="{{ hide.on }}" aria-label="Auto-hide out of stock" onClick="{{ hide.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ hide.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ hide.x }});transition:transform .2s"></span></button>
+    </div>
+  </section>
+
+  <!-- Notifications -->
+  <p class="m sec"><span>Notifications</span><span style="letter-spacing:.06em">Push · SMS</span></p>
+  <section style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <div style="min-height:60px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 #E3E8DF">
+      <span style="flex:1;min-width:0;padding:8px 0"><span class="lt">New orders and returns</span><span class="ls">Push, then SMS if the app stays closed for 5 min</span></span>
+      <span class="pill" style="background:#E8ECE4;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>Always on</span>
+    </div>
+    <sc-for list="{{ notifs }}" as="n">
+      <div style="min-height:60px;display:flex;align-items:center;gap:12px;box-shadow:{{ n.line }}">
+        <span style="flex:1;min-width:0;padding:8px 0"><span class="lt">{{ n.label }}</span><span class="ls">{{ n.sub }}</span></span>
+        <button role="switch" aria-checked="{{ n.on }}" aria-label="{{ n.label }}" onClick="{{ n.toggle }}" style="position:relative;width:48px;height:28px;border-radius:14px;background:{{ n.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transform:translateX({{ n.x }});transition:transform .2s"></span></button>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- Help and support -->
+  <p class="m sec"><span>Help and support</span></p>
+  <nav aria-label="Help and support" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <button class="hb ln">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"></path></svg>
+      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Help centre</span><span class="m" style="font-size:11px;color:#4F5E57">Selling guides</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <button class="hb ln">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"></path><path d="M8 10h8M8 13h5"></path></svg>
+      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Chat with Pawly seller support</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+    <button class="hb">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5.5 21V4.5"></path><path d="M5.5 4.5h11l-2 4 2 4h-11"></path></svg>
+      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Report a problem</span><span class="m" style="font-size:11px;color:#4F5E57">Adds a screenshot</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+    </button>
+  </nav>
+
+  <!-- Legal -->
+  <p class="m sec"><span>Legal</span></p>
+  <nav aria-label="Legal" style="background:#FFFFFF;border-radius:20px;padding:0 14px">
+    <button class="hb ln" style="height:48px"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Seller terms</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <button class="hb ln" style="height:48px"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Commission and fees</span><span class="m" style="font-size:11px;color:#4F5E57">Placeholder</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <button class="hb ln" style="height:48px"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Privacy policy</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <button class="hb" style="height:48px"><span style="flex:1;min-width:0;font-size:14.5px;font-weight:500">Open-source licences</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </nav>
+
+  <button onClick="{{ askSignOut }}" style="display:block;margin:12px auto 0;height:44px;padding:0 16px;font-size:14px;font-weight:600;color:#B23D1B">Sign out</button>
+  <p class="m" style="margin:2px 0 0;text-align:center;font-size:10.5px;color:#4F5E57">Signed in as Kamrul Hasan · +880 1712-650318</p>
+  </sc-if>
+  </div>
+
+  <div style="flex:none;padding:8px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))">
+  <nav aria-label="Main" style="height:66px;border-radius:33px;background:#10261F;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-sizing:border-box;box-shadow:0 14px 30px rgba(16,38,31,.25)">
+    <a href="SellerHome.dc.html" aria-label="Home" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"></path></svg></a>
+    <a href="SellerOrders.dc.html" aria-label="{{ ordersAria }}" style="position:relative;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"></path></svg><sc-if value="{{ hasOrders }}"><span class="m" aria-hidden="true" style="position:absolute;top:6px;right:5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#C2441F;color:#FFFFFF;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #10261F">3</span></sc-if></a>
+    <a href="SellerProducts.dc.html" aria-label="Products" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"></path><circle cx="8" cy="8.5" r="1.4"></circle></svg></a>
+    <a href="SellerPayouts.dc.html" aria-label="Payouts" style="width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#A9BDB3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><circle cx="16" cy="13.5" r="1.3"></circle></svg></a>
+    <a href="SellerAccount.dc.html" aria-current="page" style="height:48px;padding:0 16px 0 13px;border-radius:24px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"></path></svg>Me</a>
+  </nav>
+  </div>
+
+  <sc-if value="{{ toast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, calc(var(--safe-bottom, 34px) - 12px)) + 82px)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span style="flex:1;min-width:0">{{ toastText }}</span>
+    </div>
+  </sc-if>
+
+  <!-- Invite staff -->
+  <sc-if value="{{ inviteOpen }}">
+  <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(16,38,31,.42)">
+    <button onClick="{{ closeInvite }}" aria-label="Close invite" tabindex="-1" style="flex:1;min-height:0;cursor:default"></button>
+    <div role="dialog" aria-modal="true" aria-label="Invite staff" data-scroll style="flex:none;max-height:calc(100% - var(--safe-top, 54px));overflow-y:auto;background:#FFFFFF;border-radius:28px 28px 0 0;box-sizing:border-box;padding:8px 20px max(16px, var(--safe-bottom, 34px))">
+      <span aria-hidden="true" style="display:block;width:40px;height:5px;margin:0 auto 6px;border-radius:3px;background:#C9D2C5"></span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <h2 class="d" style="flex:1;min-width:0;margin:0;font-size:24px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Invite staff</h2>
+        <button onClick="{{ closeInvite }}" aria-label="Close" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <p style="margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#4F5E57">They get an SMS with a link to Pawly Seller and sign in with this number. You can change their role or remove them any time.</p>
+
+      <label style="margin-top:14px;height:52px;border-radius:16px;background:#E8ECE4;display:flex;align-items:center;gap:10px;padding:0 14px">
+        <span class="m" style="font-size:15px;color:#4F5E57;flex:none">+880</span>
+        <span aria-hidden="true" style="width:1px;height:22px;background:#C9D2C5;flex:none"></span>
+        <input type="tel" inputmode="tel" autocomplete="off" placeholder="1XXX-XXXXXX" aria-label="Mobile number, without +880" onInput="{{ setPhone }}" class="m" style="flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0;font-size:16px">
+      </label>
+
+      <p class="m" style="margin:16px 2px 8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Role</p>
+      <div role="radiogroup" aria-label="Role" style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ roles }}" as="ro">
+          <button role="radio" aria-checked="{{ ro.on }}" onClick="{{ ro.pick }}" style="min-height:60px;border-radius:16px;box-shadow:{{ ro.ring }};background:{{ ro.bg }};padding:10px 14px;box-sizing:border-box;display:flex;align-items:center;gap:12px;text-align:left">
+            <span aria-hidden="true" style="width:20px;height:20px;flex:none;box-sizing:border-box;border-radius:50%;border:{{ ro.dot }}"></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">{{ ro.t }}</span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ ro.s }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin:10px 2px 0;font-size:12px;line-height:1.4;color:#4F5E57">Only the owner sees payouts, the bank or bKash account and staff.</p>
+
+      <sc-if value="{{ canSend }}">
+      <button onClick="{{ send }}" style="margin-top:14px;width:100%;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">Send invite by SMS</button>
+      </sc-if>
+      <sc-if value="{{ cantSend }}">
+      <button disabled aria-disabled="true" style="margin-top:14px;width:100%;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600">Send invite by SMS</button>
+      <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:#4F5E57">Add their 10-digit mobile number to send.</p>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- Sign out confirmation -->
+  <sc-if value="{{ showSignOut }}">
+  <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end">
+    <button aria-label="Close" onClick="{{ closeSignOut }}" style="position:absolute;inset:0;background:rgba(16,38,31,.45)"></button>
+    <section role="dialog" aria-modal="true" aria-label="Sign out" style="position:relative;background:#FFFFFF;border-radius:28px 28px 0 0;padding:10px 20px max(16px, var(--safe-bottom, 34px));box-shadow:0 -10px 30px rgba(16,38,31,.18)">
+      <span aria-hidden="true" style="display:block;width:40px;height:5px;border-radius:3px;background:#C9D2C5;margin:0 auto 14px"></span>
+      <h2 class="d" style="margin:0;font-size:26px;line-height:1.1;font-weight:750;letter-spacing:-.03em">Sign out of Pawly Seller?</h2>
+      <p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#4F5E57">New-order alerts stop on this phone until you sign in again. {{ signOutNote }}</p>
+      <div style="margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+        <button onClick="{{ closeSignOut }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:15px;font-weight:600">Stay signed in</button>
+        <a href="SellerSignUp.dc.html" style="height:52px;border-radius:26px;background:#C2441F;color:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Sign out</a>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98 (KAN-231, KAN-232): every screen designs empty, loading and error states (prop set by the prototype and the canvas).
+    // empty = just approved: no products, staff, promotions or reviews; loading = skeletons;
+    // error = turning off auto-hide out of stock didn't save, so it stays on (on is the default, as in Inventory).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const showErr = isError && !st.saved && st.hide === undefined;
+    const sw = (on, toggle) => ({ on: on, bg: on ? '#10261F' : '#C9D2C5', x: on ? '20px' : '0px', toggle: toggle });
+    const flash = (text) => {
+      this.setState({ toast: true, toastText: text });
+      setTimeout(() => this.setState({ toast: false }), 2600);
+    };
+
+    // Order settings
+    const remindOn = st.remind === undefined ? true : st.remind;
+    const lead = st.lead || '15 min';
+    const leads = ['10 min', '15 min', '20 min'].map((label) => {
+      const on = lead === label;
+      return {
+        label: label + ' left', on: on,
+        bg: on ? '#10261F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#10261F', ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+        pick: () => this.setState({ lead: label })
+      };
+    });
+    const hideOn = st.hide === undefined ? true : st.hide;
+
+    // Notifications (new orders and returns are always on)
+    const N = [
+      ['stock', 'Stock alerts', 'When a product runs low or sells out'],
+      ['payouts', 'Payouts and statements', 'When money is sent, or a payout fails'],
+      ['reviews', 'New reviews', 'Once a day, with the rating'],
+      ['promos', 'Promotion updates', 'When one starts, ends or hits its budget cap']
+    ];
+    const nOn = st.n || { stock: true, payouts: true, reviews: true, promos: false };
+    const notifs = N.map((x, i) => {
+      const on = !!nOn[x[0]];
+      return Object.assign(sw(on, () => this.setState({ n: Object.assign({}, nOn, { [x[0]]: !on }) })), {
+        label: x[1], sub: x[2], line: i < N.length - 1 ? '0 1px 0 #E3E8DF' : 'none'
+      });
+    });
+
+    // Staff invites (KAN-231)
+    const fmtPhone = (d) => '+880 ' + d.slice(0, 4) + '-' + d.slice(4);
+    const ROLE = {
+      packer: { t: 'Packer', s: 'Orders only: accept, pack and hand over to the courier. No payouts, prices or settings.' },
+      manager: { t: 'Manager', s: 'Orders, products, stock, promotions and reviews. No payouts, staff or payout account.' }
+    };
+    const role = st.role || 'packer';
+    const roles = ['packer', 'manager'].map((k) => {
+      const on = k === role;
+      return {
+        t: ROLE[k].t, s: ROLE[k].s, on: on,
+        bg: on ? '#F4F7F1' : '#FFFFFF',
+        ring: on ? 'inset 0 0 0 2px #10261F' : 'inset 0 0 0 1px #C9D2C5',
+        dot: on ? '6px solid #10261F' : '1.5px solid #8C9A93',
+        pick: () => this.setState({ role: k })
+      };
+    });
+    const sent = st.sent || [];
+    const invites = sent.map((s) => ({
+      phone: fmtPhone(s.d), role: ROLE[s.r].t,
+      resend: () => flash('Invite sent again to ' + fmtPhone(s.d))
+    }));
+    const digits = String(st.phone || '').replace(/\D/g, '').replace(/^880/, '').replace(/^0/, '');
+    const phoneOk = /^1\d{9}$/.test(digits);
+    const staffCount = (isEmpty ? 1 : 2);
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      showData: !isLoading,
+      showErr: showErr,
+      retry: () => { this.setState({ saved: true, hide: false }); flash('Auto-hide is off. Buyers see the scratching post as out of stock.'); },
+      storeAria: isEmpty ? 'Paws & Claws Pet Shop, approved Sun 4 Oct, no reviews yet. Store profile' : 'Paws & Claws Pet Shop, 4.7 stars from 186 reviews, approved Sun 4 Oct. Store profile',
+      hasReviews: !isEmpty,
+      hasTeam: !isEmpty,
+      staffCount: staffCount + sent.length,
+      hasPending: sent.length > 0,
+      pendingLabel: sent.length === 1 ? '1 invite pending' : sent.length + ' invites pending',
+      invites: invites,
+      payoutSub: isEmpty ? 'On a Tuesday after your first delivered order' : 'Tue 1 Dec, 10:00 · ৳39,986 still pending',
+      payoutMeta: isEmpty ? '৳0' : '৳13,799',
+      promoSub: isEmpty ? 'None yet · run a discount or a promo code' : 'Winter warmers · 10% off beds, ends Sun 13 Dec',
+      hasPromo: !isEmpty,
+      reviewSub: isEmpty ? 'No reviews yet' : '★ 4.7 · 186 reviews',
+      remind: sw(remindOn, () => this.setState({ remind: !remindOn })),
+      remindSub: remindOn ? 'Push and SMS when a new order has ' + lead + ' left to accept' : 'Off — only the new-order alert',
+      leads: leads,
+      leadOff: !remindOn,
+      leadOpacity: remindOn ? '1' : '.45',
+      hide: sw(hideOn, () => this.setState({ hide: !hideOn })),
+      hideSub: hideOn ? 'On — products at 0 leave the shop until you restock' : 'Off — buyers see them as “Out of stock” and can ask to be told when they’re back',
+      hidePad: showErr ? '10px 0' : '8px 0',
+      notifs: notifs,
+      hasOrders: !isEmpty,
+      ordersAria: isEmpty ? 'Orders, nothing waiting' : 'Orders, 3 need you',
+      toast: !!st.toast,
+      toastText: st.toastText || '',
+
+      inviteOpen: !!st.invite && !isLoading,
+      openInvite: () => this.setState({ invite: true, phone: '' }),
+      closeInvite: () => this.setState({ invite: false }),
+      setPhone: (e) => this.setState({ phone: e.target.value }),
+      roles: roles,
+      canSend: phoneOk,
+      cantSend: !phoneOk,
+      send: () => {
+        if (!phoneOk) return;
+        this.setState({ invite: false, sent: sent.concat([{ d: digits, r: role }]) });
+        flash('Invite sent by SMS to ' + fmtPhone(digits));
+      },
+
+      showSignOut: !!st.signOut && !isLoading,
+      signOutNote: isEmpty
+        ? 'New orders still reach +880 1712-650318 by SMS.'
+        : 'Tahmina’s order PWL-20517 still needs accepting within 14 min. Sumi can accept it on her phone.',
+      askSignOut: () => this.setState({ signOut: true }),
+      closeSignOut: () => this.setState({ signOut: false }),
+
+      skStaff: [{ a: '46%', b: '78%', line: '0 1px 0 #E3E8DF' }, { a: '38%', b: '64%', line: 'none' }],
+      skGroups: [
+        { label: '56px', rows: [{ w: '40%', s: '62%', line: '0 1px 0 #E3E8DF' }, { w: '34%', s: '52%', line: '0 1px 0 #E3E8DF' }, { w: '50%', s: '70%', line: 'none' }] },
+        { label: '52px', rows: [{ w: '32%', s: '66%', line: '0 1px 0 #E3E8DF' }, { w: '28%', s: '40%', line: '0 1px 0 #E3E8DF' }, { w: '36%', s: '58%', line: 'none' }] },
+        { label: '108px', rows: [{ w: '48%', s: '72%', line: '0 1px 0 #E3E8DF' }, { w: '44%', s: '80%', line: 'none' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

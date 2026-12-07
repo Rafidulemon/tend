@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — add product</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input,textarea{font:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:#5E6D66}
+.lb{margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57;font-weight:400}
+.cd{background:#FFFFFF;border-radius:22px;padding:14px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:24px}
+.ht{margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;white-space:nowrap}
+.bd{width:22px;height:22px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.hn{margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#4F5E57}
+.cell{min-width:0;height:44px;box-sizing:border-box;border-radius:12px;background:#F1F4EE}
+.cin{min-width:0;width:100%;border:0;outline:0;background:transparent;padding:0;font-size:14px}
+</style>
+</helmet>
+<div data-sap-root style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 16px 0">
+    <header style="display:flex;align-items:center;gap:12px;height:46px">
+      <a href="SellerProducts.dc.html" aria-label="Back to products" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Add product</h1>
+    </header>
+    <div style="margin:10px 4px 0">
+      <div role="progressbar" aria-label="{{ progAria }}" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ done }}" style="display:grid;grid-template-columns:repeat({{ total }},minmax(0,1fr));gap:4px">
+        <sc-for list="{{ segs }}" as="g"><span style="height:6px;border-radius:3px;background:{{ g }};transition:background .25s"></span></sc-for>
+      </div>
+      <p class="m" aria-live="polite" style="margin:7px 0 0;display:flex;align-items:center;gap:6px;font-size:11.5px;color:{{ progCol }};white-space:nowrap;overflow:hidden">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9.5 2.5h5"></path></svg>
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ progText }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:10px 16px 16px">
+
+    <sc-if value="{{ showFix }}">
+      <div class="pw-banner" role="alert" style="margin-bottom:10px;flex-direction:column;align-items:stretch;gap:8px">
+        <span style="display:flex;align-items:flex-start;gap:10px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+          <span><b>{{ fixTitle }}</b> Everything else is kept.</span>
+        </span>
+        <span style="display:flex;flex-wrap:wrap;gap:6px;padding-left:28px">
+          <sc-for list="{{ missing }}" as="x">
+            <button onClick="{{ x.go }}" style="margin-left:0;height:44px;padding:0 14px 0 12px;border-radius:22px;background:#FFFFFF;color:#B23D1B;font-size:13.5px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>{{ x.label }}</button>
+          </sc-for>
+        </span>
+      </div>
+    </sc-if>
+
+    <div key="{{ formKey }}" style="display:flex;flex-direction:column;gap:10px">
+
+      <section data-jump="photos" class="cd {{ photoCls }}" style="pointer-events:{{ formEvents }}">
+        <div class="hd">
+          <h2 class="ht"><span class="bd" style="background:{{ b1.bg }};color:{{ b1.fg }}"><sc-if value="{{ b1.ok }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ b1.showN }}"><span class="m">1</span></sc-if></span>Photos</h2>
+          <span class="m" style="font-size:11px;color:#4F5E57;white-space:nowrap">{{ photoCount }}</span>
+        </div>
+        <sc-if value="{{ hasPhotos }}">
+          <div style="margin-top:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+            <span style="position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:block">
+              <img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Cover photo: Salmon and pea kibble" style="width:100%;height:100%;object-fit:cover;display:block">
+              <span class="m" style="position:absolute;left:4px;bottom:4px;height:16px;padding:0 5px;border-radius:8px;background:#10261F;color:#F3B33D;font-size:8.5px;letter-spacing:.06em;display:flex;align-items:center">COVER</span>
+            </span>
+            <sc-if value="{{ ph2 }}"><span style="aspect-ratio:1;border-radius:14px;overflow:hidden;display:block"><img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="Close-up of the kibble" style="width:100%;height:100%;object-fit:cover;object-position:30% 70%;display:block;transform:scale(1.8)"></span></sc-if>
+            <sc-if value="{{ ph3 }}"><span style="position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:block">
+              <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="A cat eating from a bowl" style="width:100%;height:100%;object-fit:cover;display:block">
+              <sc-if value="{{ isLoading }}"><span style="position:absolute;inset:0;background:rgba(16,38,31,.6);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><span class="pw-spin" style="width:15px;height:15px;border-width:2px"></span><span class="m" style="font-size:10px">68%</span></span></sc-if>
+            </span></sc-if>
+            <sc-if value="{{ canAddPhoto }}">
+              <button onClick="{{ addPhoto }}" aria-label="Take a photo with the camera" style="aspect-ratio:1;min-width:0;border-radius:14px;border:1.5px dashed #C9D2C5;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#10261F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"></path><circle cx="12" cy="13" r="3.2"></circle></svg><span style="font-size:10.5px;font-weight:600">Camera</span></button>
+              <button onClick="{{ addPhoto }}" aria-label="Pick photos from the gallery" style="aspect-ratio:1;min-width:0;border-radius:14px;border:1.5px dashed #C9D2C5;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#10261F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><circle cx="9" cy="9.5" r="1.6"></circle><path d="M4.5 17l4.5-4.5 3.5 3.5 2.5-2.5 4.5 4.5"></path></svg><span style="font-size:10.5px;font-weight:600">Gallery</span></button>
+            </sc-if>
+          </div>
+          <p class="hn">{{ photoHint }}</p>
+        </sc-if>
+        <sc-if value="{{ noPhotos }}">
+          <div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <button onClick="{{ addPhoto }}" style="min-width:0;height:92px;border-radius:18px;background:#10261F;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"></path><circle cx="12" cy="13" r="3.2"></circle></svg>Take photo</button>
+            <button onClick="{{ addPhoto }}" style="min-width:0;height:92px;border-radius:18px;border:1.5px dashed #C9D2C5;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><circle cx="9" cy="9.5" r="1.6"></circle><path d="M4.5 17l4.5-4.5 3.5 3.5 2.5-2.5 4.5 4.5"></path></svg>Gallery</button>
+          </div>
+          <p class="hn">At least 1, up to 8. Plain background, whole pack in frame.</p>
+        </sc-if>
+        <sc-if value="{{ photoErr }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Add at least 1 photo. The first one is the cover.</p></sc-if>
+      </section>
+
+      <section data-jump="details" class="cd" style="opacity:{{ dim }};pointer-events:{{ formEvents }};transition:opacity .2s">
+        <button onClick="{{ scan }}" style="width:100%;min-height:56px;border-radius:16px;background:{{ scanBg }};padding:8px 12px 8px 8px;box-sizing:border-box;display:flex;align-items:center;gap:10px;text-align:left">
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:600">{{ scanTitle }}</span><span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ scanSub }}</span></span>
+          <span style="flex:none;font-size:13px;font-weight:600;color:{{ scanActCol }}">{{ scanAct }}</span>
+        </button>
+
+        <div class="hd" style="margin-top:16px">
+          <h2 class="ht"><span class="bd" style="background:{{ b2.bg }};color:{{ b2.fg }}"><sc-if value="{{ b2.ok }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ b2.showN }}"><span class="m">2</span></sc-if></span>Name</h2>
+          <sc-if value="{{ scanned }}"><span style="font-size:12px;color:#4F5E57;white-space:nowrap">Brand · Northfield</span></sc-if>
+        </div>
+        <input type="text" aria-label="Product name" class="{{ nameCls }}" value="{{ nameInit }}" placeholder="e.g. Salmon &amp; Pea Adult Dry" onChange="{{ onName }}" disabled="{{ isLoading }}" autocomplete="off" style="margin-top:8px;width:100%;height:48px;box-sizing:border-box;border:0;outline:0;border-radius:14px;background:#F1F4EE;padding:0 14px;font-size:15.5px;font-weight:500">
+        <sc-if value="{{ nameErr }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Add the name shoppers search for: brand, product and size.</p></sc-if>
+
+        <div class="hd" style="margin-top:16px">
+          <h2 class="ht"><span class="bd" style="background:{{ b3.bg }};color:{{ b3.fg }}"><sc-if value="{{ b3.ok }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ b3.showN }}"><span class="m">3</span></sc-if></span>Category and pet</h2>
+          <span style="font-size:12px;color:#4F5E57;white-space:nowrap">{{ catHint }}</span>
+        </div>
+        <div data-scroll role="radiogroup" aria-label="Category" style="margin:4px -14px 0;padding:0 14px;display:flex;gap:6px;overflow-x:auto">
+          <sc-for list="{{ cats }}" as="c">
+            <button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" disabled="{{ isLoading }}" style="flex:none;height:44px;display:flex;align-items:center">
+              <span style="height:36px;padding:0 13px;border-radius:18px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.ring }};font-size:13.5px;font-weight:{{ c.weight }};display:flex;align-items:center;white-space:nowrap;transition:background .2s">{{ c.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div role="group" aria-label="For which pets" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="m lb" style="width:28px;flex:none">For</span>
+          <sc-for list="{{ species }}" as="s">
+            <button aria-pressed="{{ s.on }}" onClick="{{ s.pick }}" disabled="{{ isLoading }}" style="flex:none;height:44px;display:flex;align-items:center">
+              <span style="height:36px;padding:0 13px;border-radius:18px;background:{{ s.bg }};color:{{ s.fg }};box-shadow:{{ s.ring }};font-size:13.5px;font-weight:{{ s.weight }};display:flex;align-items:center;white-space:nowrap;transition:background .2s">{{ s.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ catErr }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Pick a category and at least one pet.</p></sc-if>
+      </section>
+
+      <section data-jump="price" class="cd" style="opacity:{{ dim }};pointer-events:{{ formEvents }};transition:opacity .2s">
+        <div class="hd">
+          <h2 class="ht"><span class="bd" style="background:{{ b4.bg }};color:{{ b4.fg }}"><sc-if value="{{ b4.ok }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ b4.showN }}"><span class="m">4</span></sc-if></span>Sizes, price and stock</h2>
+        </div>
+        <div aria-hidden="true" style="margin-top:12px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.75fr);gap:6px;padding:0 2px">
+          <span class="m lb">Size</span><span class="m lb">Price</span><span class="m lb">Pet Plus</span><span class="m lb">Stock</span>
+        </div>
+        <sc-for list="{{ rows }}" as="r">
+          <div style="margin-top:6px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.75fr);gap:6px">
+            <span class="cell {{ r.sizeCls }}" style="display:flex;align-items:center;padding:0 9px"><input type="text" class="m cin" aria-label="{{ r.sizeAria }}" value="{{ r.size }}" placeholder="2 kg" onChange="{{ r.onSize }}" disabled="{{ isLoading }}" autocomplete="off"></span>
+            <span class="cell {{ r.priceCls }}" style="display:flex;align-items:center;gap:2px;padding:0 9px"><span class="m" aria-hidden="true" style="flex:none;font-size:13px;color:#4F5E57">৳</span><input type="text" inputmode="numeric" class="m cin" aria-label="{{ r.priceAria }}" value="{{ r.price }}" placeholder="0" onChange="{{ r.onPrice }}" disabled="{{ isLoading }}" autocomplete="off"></span>
+            <span class="cell {{ r.plusCls }}" style="display:flex;align-items:center;gap:2px;padding:0 9px"><span class="m" aria-hidden="true" style="flex:none;font-size:13px;color:#4F5E57">৳</span><input type="text" inputmode="numeric" class="m cin" aria-label="{{ r.plusAria }}" value="{{ r.plus }}" placeholder="—" onChange="{{ r.onPlus }}" disabled="{{ isLoading }}" autocomplete="off"></span>
+            <span class="cell {{ r.stockCls }}" style="display:flex;align-items:center;padding:0 9px"><input type="text" inputmode="numeric" class="m cin" aria-label="{{ r.stockAria }}" value="{{ r.stock }}" placeholder="0" onChange="{{ r.onStock }}" disabled="{{ isLoading }}" autocomplete="off"></span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ rowErr }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>{{ rowErr }}</p></sc-if>
+        <button onClick="{{ addRow }}" disabled="{{ isLoading }}" style="margin-top:8px;width:100%;height:44px;border-radius:12px;border:1.5px dashed #C9D2C5;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a size</button>
+        <p class="hn">Pet Plus price is optional and must be lower than the price. A new size copies the row above.</p>
+      </section>
+
+      <section data-jump="contains" class="cd {{ containsCls }}" style="opacity:{{ dim }};pointer-events:{{ formEvents }};transition:opacity .2s">
+        <div class="hd">
+          <h2 class="ht"><span class="bd" style="background:{{ b5.bg }};color:{{ b5.fg }}"><sc-if value="{{ b5.ok }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ b5.showN }}"><span class="m">5</span></sc-if></span>Contains</h2>
+          <span style="font-size:12px;color:{{ containsNoteCol }};white-space:nowrap">{{ containsNote }}</span>
+        </div>
+        <p class="hn" style="margin-top:6px">Pets with allergies are matched against this list, so pick everything in the recipe.</p>
+        <div role="group" aria-label="Contains" style="margin-top:4px;display:flex;flex-wrap:wrap;column-gap:6px">
+          <sc-for list="{{ allergens }}" as="a">
+            <button aria-pressed="{{ a.on }}" onClick="{{ a.pick }}" disabled="{{ isLoading }}" style="flex:none;height:44px;display:flex;align-items:center">
+              <span style="height:36px;padding:0 13px;border-radius:18px;background:{{ a.bg }};color:{{ a.fg }};box-shadow:{{ a.ring }};font-size:13.5px;font-weight:{{ a.weight }};display:flex;align-items:center;gap:5px;white-space:nowrap;transition:background .2s"><sc-if value="{{ a.on }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ a.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ notSure }}"><p class="hn" style="margin-top:4px">The allergy check stays off for this product until you update it.</p></sc-if>
+        <sc-if value="{{ containsErr }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Pick at least one — or Not sure.</p></sc-if>
+      </section>
+
+      <section class="cd" style="padding:0;opacity:{{ dim }};pointer-events:{{ formEvents }};transition:opacity .2s">
+        <button aria-expanded="{{ descOpen }}" onClick="{{ toggleDesc }}" style="width:100%;min-height:58px;padding:8px 14px;box-sizing:border-box;display:flex;align-items:center;gap:10px;text-align:left">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:650">Description <span style="font-weight:500;color:#4F5E57">· optional</span></span><span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57">Skip it to finish faster. Add it any time.</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;transform:rotate({{ descRot }});transition:transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{ descOpen }}">
+          <div style="padding:0 14px 14px">
+            <textarea aria-label="Description" rows="3" placeholder="Who it’s for, what’s in it, how to feed it." disabled="{{ isLoading }}" style="width:100%;box-sizing:border-box;border:0;outline:0;resize:none;border-radius:14px;background:#F1F4EE;padding:12px 14px;font-size:14.5px;line-height:1.45"></textarea>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </div>
+
+  <div style="flex:none;box-sizing:border-box;padding:10px 16px max(12px, var(--safe-bottom, 34px))">
+    <p role="status" style="margin:0 0 8px;text-align:center;font-size:12.5px;line-height:1.35;font-weight:500;color:{{ hintCol }}">{{ hint }}</p>
+    <div style="display:flex;gap:8px">
+      <sc-if value="{{ canDraft }}"><a href="SellerProducts.dc.html" style="flex:none;height:56px;padding:0 20px;border-radius:28px;box-shadow:inset 0 0 0 1.5px #C9D2C5;display:flex;align-items:center;font-size:15px;font-weight:600;white-space:nowrap">Save draft</a></sc-if>
+      <sc-if value="{{ noDraft }}"><span aria-disabled="true" style="flex:none;height:56px;padding:0 20px;border-radius:28px;box-shadow:inset 0 0 0 1.5px #E3E8DF;color:#74827B;display:flex;align-items:center;font-size:15px;font-weight:600;white-space:nowrap">Save draft</span></sc-if>
+      <sc-if value="{{ pubLink }}"><a href="SellerProducts.dc.html" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;white-space:nowrap">Publish<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+      <sc-if value="{{ pubCheck }}"><button onClick="{{ tryPublish }}" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;white-space:nowrap">Publish<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></sc-if>
+      <sc-if value="{{ pubOff }}"><span aria-disabled="true" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">Publish</span></sc-if>
+      <sc-if value="{{ isLoading }}"><span aria-disabled="true" style="flex:1;min-width:0;height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap"><span class="pw-spin" style="width:16px;height:16px"></span>Publishing…</span></sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98 acceptance: a product in under two minutes on a phone. One screen, photos first, barcode prefill,
+    // five required steps with a live "about 1 min left" line; description optional and collapsed.
+    // default = Salmon & Pea scanned in, 4 of 5 done (only "Contains" left); empty = untouched form;
+    // loading = publishing while the last photo uploads; error = Publish tapped with no photo and no 4 kg price.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+
+    const init = {
+      photos: isEmpty || isError ? 0 : 3,
+      scanned: !isEmpty,
+      name: isEmpty ? '' : 'Salmon & Pea Adult Dry',
+      cat: isEmpty ? '' : 'Dry food',
+      species: isEmpty ? [] : ['Cat'],
+      rows: isEmpty
+        ? [{ size: '', price: '', plus: '', stock: '' }]
+        : [
+            { size: '800 g', price: '1,150', plus: '1,035', stock: '8' },
+            { size: '2 kg', price: '2,450', plus: '2,205', stock: '14' },
+            { size: '4 kg', price: isError ? '' : '4,600', plus: isError ? '' : '4,140', stock: '6' }
+          ],
+      contains: isError || isLoading ? ['Fish'] : [],
+      tried: isError
+    };
+    const g = (k) => (st[k] !== undefined ? st[k] : init[k]);
+    const photos = g('photos');
+    const scanned = g('scanned');
+    const name = g('name');
+    const cat = g('cat');
+    const species = g('species');
+    const rows = g('rows');
+    const contains = g('contains');
+    const tried = g('tried');
+    const descOpen = !!st.descOpen;
+
+    const num = (s) => {
+      const n = parseInt(String(s || '').replace(/[^0-9]/g, ''), 10);
+      return isNaN(n) ? null : n;
+    };
+    const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-US');
+
+    // Sizes: price and stock are required per size; Pet Plus is optional but must be lower than the price.
+    const issues = rows.map((r) => {
+      const p = num(r.price);
+      const pl = num(r.plus);
+      const sk = num(r.stock);
+      return {
+        size: !String(r.size || '').trim(),
+        price: p === null || p === 0,
+        plus: pl !== null && p !== null && pl >= p,
+        stock: sk === null
+      };
+    });
+    let bad = -1;
+    issues.forEach((x, i) => { if (bad < 0 && (x.size || x.price || x.plus || x.stock)) bad = i; });
+    const badLabel = bad >= 0 ? (String(rows[bad].size || '').trim() || 'this size') : '';
+    let rowMsg = '';
+    let priceFix = 'Sizes and price';
+    if (bad >= 0) {
+      const x = issues[bad];
+      if (x.price) { rowMsg = 'Add a price for ' + badLabel + '.'; priceFix = 'Price for ' + badLabel; }
+      else if (x.stock) { rowMsg = 'Add stock for ' + badLabel + ' — 0 is fine if you have none.'; priceFix = 'Stock for ' + badLabel; }
+      else if (x.plus) { rowMsg = 'Pet Plus price for ' + badLabel + ' must be lower than ' + fmt(num(rows[bad].price)) + '.'; priceFix = 'Pet Plus for ' + badLabel; }
+      else { rowMsg = 'Name each size, like 2 kg.'; priceFix = 'Size name'; }
+    }
+
+    const FOOD = ['Dry food', 'Wet food', 'Treats'];
+    const needsContains = !cat || FOOD.indexOf(cat) >= 0;
+    const steps = [
+      { key: 'photos', ok: photos > 0, fix: 'Add a photo', left: 'a photo' },
+      { key: 'details', ok: !!String(name).trim(), fix: 'Add the name', left: 'the name' },
+      { key: 'details', ok: !!cat && species.length > 0, fix: 'Category and pet', left: 'category and pet' },
+      { key: 'price', ok: bad < 0, fix: priceFix, left: 'price and stock' }
+    ];
+    if (needsContains) steps.push({ key: 'contains', ok: contains.length > 0, fix: 'What it contains', left: 'what it contains' });
+    const total = steps.length;
+    const done = steps.filter((s) => s.ok).length;
+    const left = steps.filter((s) => !s.ok);
+    const complete = done === total;
+    const showErrs = tried && !isLoading;
+
+    const jump = (key, e) => {
+      try {
+        const root = e.currentTarget.closest('[data-sap-root]');
+        const el = root && root.querySelector('[data-jump="' + key + '"]');
+        if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } catch (err) { /* nothing to scroll to */ }
+    };
+
+    let progText;
+    if (isLoading) progText = 'Publishing · ' + done + ' of ' + total + ' done';
+    else if (complete) progText = 'Ready to publish · ' + done + ' of ' + total + ' done';
+    else if (showErrs) progText = left.length + (left.length === 1 ? ' thing' : ' things') + ' to fix · ' + done + ' of ' + total + ' done';
+    else if (done === 0) progText = 'About 2 min · 0 of ' + total + ' done';
+    else progText = (left.length >= 3 ? 'About 1½ min left' : 'About 1 min left') + ' · ' + done + ' of ' + total + ' done';
+
+    const badge = (s) => ({
+      ok: !!(s && s.ok),
+      showN: !(s && s.ok),
+      bg: s && s.ok ? '#2F5A47' : (showErrs && s ? '#C2441F' : '#E8ECE4'),
+      fg: (s && s.ok) || (showErrs && s) ? '#FFFFFF' : '#10261F'
+    });
+    const chip = (on) => ({
+      on: on,
+      bg: on ? '#10261F' : '#FFFFFF',
+      fg: on ? '#FFFFFF' : '#10261F',
+      ring: on ? 'none' : 'inset 0 0 0 1px #C9D2C5',
+      weight: on ? 600 : 500
+    });
+
+    const setRow = (i, field) => (e) => {
+      const val = e && e.target ? e.target.value : '';
+      // Read the latest rows so quick edits in several cells never overwrite each other.
+      this.setState((prev) => {
+        const cur = prev && prev.rows ? prev.rows : init.rows;
+        return { rows: cur.map((r, j) => (j === i ? Object.assign({}, r, { [field]: val }) : r)) };
+      });
+    };
+    const last = rows[rows.length - 1] || { price: '', plus: '', stock: '' };
+
+    let hint;
+    let hintCol = '#4F5E57';
+    if (isLoading) hint = 'Sending as soon as the last photo is up (2 of 3). Pawly checks it next.';
+    else if (complete) hint = 'Pawly checks new products, usually in under 2 hours.';
+    else if (showErrs) { hint = 'Fix ' + (left.length === 1 ? 'the marked field' : 'the ' + left.length + ' marked fields') + ' to publish, or save a draft.'; hintCol = '#B23D1B'; }
+    else if (done === 0) hint = 'Start with a photo, or scan the barcode to fill most of it in.';
+    else hint = left.length + ' left: ' + left.map((s) => s.left).join(', ') + '. Then Pawly checks it in under 2 hours.';
+
+    const CATS = ['Dry food', 'Wet food', 'Treats', 'Health', 'Litter', 'Toys', 'Beds'];
+    const SPECIES = ['Cat', 'Dog', 'Bird', 'Fish', 'Small pets'];
+    const ALLERGENS = ['Chicken', 'Beef', 'Fish', 'Grain', 'Dairy', 'Egg', 'Soy', 'Not sure'];
+
+    return {
+      isLoading: isLoading,
+      formKey: 'f' + (st.formKey || 0),
+      formEvents: isLoading ? 'none' : 'auto',
+      dim: isLoading ? 0.55 : 1,
+
+      total: total,
+      done: done,
+      segs: steps.map((s) => (s.ok || isLoading ? '#2F5A47' : (showErrs ? '#C2441F' : '#C9D2C5'))),
+      progText: progText,
+      progAria: 'Add product progress: ' + done + ' of ' + total + ' required steps done',
+      progCol: showErrs && !complete ? '#B23D1B' : '#10261F',
+
+      showFix: showErrs && left.length > 0,
+      fixTitle: left.length === 1 ? '1 thing to fix before publishing.' : left.length + ' things to fix before publishing.',
+      missing: left.map((s) => ({ label: s.fix, go: (e) => jump(s.key, e) })),
+
+      b1: badge(steps[0]), b2: badge(steps[1]), b3: badge(steps[2]), b4: badge(steps[3]),
+      b5: needsContains ? badge(steps[4]) : { ok: contains.length > 0, showN: contains.length === 0, bg: contains.length ? '#2F5A47' : '#E8ECE4', fg: contains.length ? '#FFFFFF' : '#10261F' },
+
+      hasPhotos: photos > 0,
+      noPhotos: photos === 0,
+      ph2: photos >= 2,
+      ph3: photos >= 3,
+      canAddPhoto: photos < 3 || !isLoading,
+      photoCount: isLoading ? '2 of 3 uploaded' : photos + ' of 8',
+      photoHint: isLoading ? 'Uploading the last photo · 68%' : 'The first photo is the cover. Hold and drag to reorder.',
+      photoCls: showErrs && photos === 0 ? 'pw-field-err' : '',
+      photoErr: showErrs && photos === 0,
+      addPhoto: () => this.setState({ photos: Math.min(3, photos + 1) }),
+
+      scanned: scanned,
+      scanBg: scanned ? '#F1F4EE' : '#FBE7BC',
+      scanTitle: scanned ? 'Filled in from the barcode' : 'Scan the barcode',
+      scanSub: scanned ? 'Name, brand, category and 3 sizes' : 'Fills in the name, category and sizes',
+      scanAct: scanned ? 'Scan again' : 'Scan',
+      scanActCol: scanned ? '#4F5E57' : '#10261F',
+      scan: () => {
+        if (scanned) return;
+        this.setState({
+          scanned: true,
+          name: 'Salmon & Pea Adult Dry',
+          cat: 'Dry food',
+          species: ['Cat'],
+          rows: [
+            { size: '800 g', price: '', plus: '', stock: '' },
+            { size: '2 kg', price: '', plus: '', stock: '' },
+            { size: '4 kg', price: '', plus: '', stock: '' }
+          ],
+          formKey: (st.formKey || 0) + 1
+        });
+      },
+
+      nameInit: name,
+      nameCls: showErrs && !String(name).trim() ? 'pw-field-err' : '',
+      nameErr: showErrs && !String(name).trim(),
+      onName: (e) => this.setState({ name: e && e.target ? e.target.value : '' }),
+
+      catHint: cat ? (scanned && cat === 'Dry food' ? 'From the barcode' : 'Change any time') : 'Pick one',
+      cats: CATS.map((label) => Object.assign({ label: label, pick: () => this.setState({ cat: cat === label ? '' : label }) }, chip(cat === label))),
+      species: SPECIES.map((label) => {
+        const on = species.indexOf(label) >= 0;
+        return Object.assign({ label: label, pick: () => this.setState({ species: on ? species.filter((x) => x !== label) : species.concat([label]) }) }, chip(on));
+      }),
+      catErr: showErrs && !steps[2].ok,
+
+      rows: rows.map((r, i) => {
+        const x = issues[i];
+        const err = showErrs && i === bad;
+        const label = String(r.size || '').trim() || 'new size';
+        return {
+          size: r.size, price: r.price, plus: r.plus, stock: r.stock,
+          sizeCls: err && x.size ? 'pw-field-err' : '',
+          priceCls: err && x.price ? 'pw-field-err' : '',
+          plusCls: err && !x.price && x.plus ? 'pw-field-err' : '',
+          stockCls: err && !x.price && x.stock ? 'pw-field-err' : '',
+          sizeAria: 'Size ' + (i + 1),
+          priceAria: 'Price for ' + label + ', in taka',
+          plusAria: 'Pet Plus price for ' + label + ', optional',
+          stockAria: 'Stock for ' + label,
+          onSize: setRow(i, 'size'),
+          onPrice: setRow(i, 'price'),
+          onPlus: setRow(i, 'plus'),
+          onStock: setRow(i, 'stock')
+        };
+      }),
+      rowErr: showErrs && bad >= 0 ? rowMsg : '',
+      addRow: () => this.setState({ rows: rows.concat([{ size: '', price: last.price, plus: last.plus, stock: last.stock }]) }),
+
+      containsNote: needsContains ? 'Required for food and treats' : 'Optional for ' + String(cat).toLowerCase(),
+      containsNoteCol: showErrs && needsContains && !contains.length ? '#B23D1B' : '#4F5E57',
+      containsCls: showErrs && needsContains && !contains.length ? 'pw-field-err' : '',
+      containsErr: showErrs && needsContains && !contains.length,
+      notSure: contains.indexOf('Not sure') >= 0,
+      allergens: ALLERGENS.map((label) => {
+        const on = contains.indexOf(label) >= 0;
+        const pick = () => {
+          if (label === 'Not sure') { this.setState({ contains: on ? [] : ['Not sure'] }); return; }
+          const rest = contains.filter((x) => x !== 'Not sure');
+          this.setState({ contains: on ? rest.filter((x) => x !== label) : rest.concat([label]) });
+        };
+        return Object.assign({ label: label, pick: pick }, chip(on));
+      }),
+
+      descOpen: descOpen,
+      descRot: descOpen ? '180deg' : '0deg',
+      toggleDesc: () => this.setState({ descOpen: !descOpen }),
+
+      hint: hint,
+      hintCol: hintCol,
+      canDraft: !isLoading && done > 0,
+      noDraft: isLoading || done === 0,
+      pubLink: !isLoading && complete,
+      pubCheck: !isLoading && !complete && done > 0,
+      pubOff: !isLoading && done === 0,
+      tryPublish: (e) => {
+        this.setState({ tried: true });
+        if (left.length) jump(left[0].key, e);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

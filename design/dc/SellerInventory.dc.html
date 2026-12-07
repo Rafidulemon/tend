@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — inventory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+.sec{margin:18px 4px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
+.cd{background:#FFFFFF;border-radius:22px;padding:12px}
+.stp{display:flex;align-items:center;height:48px;border-radius:24px;box-shadow:inset 0 0 0 1px #C9D2C5;flex:none}
+.sb{width:44px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:2px 16px 0">
+    <a href="SellerHome.dc.html" aria-label="Back to Home" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="flex:1;min-width:0">
+      <h1 class="d" style="margin:0;font-size:30px;line-height:1;font-weight:750;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Inventory</h1>
+      <p class="m" style="margin:3px 0 0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ kicker }}</p>
+    </div>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:4px 16px calc(var(--safe-bottom, 34px) + 16px)">
+
+    <sc-if value="{{ showSaveErr }}">
+      <div class="pw-banner" role="alert" style="margin-top:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>Couldn’t save the new Whiskas stock.</b> The shop still shows 3 left. Check your connection and try again.</span>
+        <button onClick="{{ w.save }}">Retry</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" aria-label="Loading your stock">
+        <div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <span class="sk-w" style="height:74px;border-radius:18px"></span><span class="sk-w" style="height:74px;border-radius:18px"></span><span class="sk-w" style="height:74px;border-radius:18px"></span>
+        </div>
+        <span class="sk" style="width:110px;height:10px;margin:20px 4px 10px"></span>
+        <sc-for list="{{ skCards }}" as="k">
+          <div style="background:#FFFFFF;border-radius:22px;padding:12px;margin-bottom:8px">
+            <span style="display:flex;gap:12px;align-items:center"><span class="sk-w" style="width:56px;height:56px;border-radius:16px;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:{{ k }};height:13px"></span><span class="sk-w" style="width:46%;height:10px;margin-top:8px"></span><span class="sk-w" style="width:58%;height:10px;margin-top:7px"></span></span></span>
+            <span style="display:flex;gap:8px;margin-top:12px"><span class="sk-w" style="width:132px;height:48px;border-radius:24px"></span><span class="sk-w" style="flex:1;height:48px;border-radius:24px"></span></span>
+          </div>
+        </sc-for>
+        <span class="sk" style="width:90px;height:10px;margin:20px 4px 10px"></span>
+        <div style="background:#FFFFFF;border-radius:22px;padding:6px 14px">
+          <sc-for list="{{ skRows }}" as="r">
+            <span style="display:flex;gap:12px;align-items:center;height:60px"><span class="sk-w" style="width:40px;height:40px;border-radius:12px;flex:none"></span><span style="flex:1"><span class="sk-w" style="width:{{ r }};height:12px"></span><span class="sk-w" style="width:40%;height:10px;margin-top:7px"></span></span><span class="sk-w" style="width:52px;height:10px"></span></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasData }}">
+      <div role="group" aria-label="{{ sumAria }}" style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <div style="min-width:0;border-radius:18px;background:{{ outBg }};padding:10px 12px 11px">
+          <span class="d" style="display:block;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ outCount }}</span>
+          <span style="display:block;margin-top:6px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Out of stock</span>
+        </div>
+        <div style="min-width:0;border-radius:18px;background:{{ lowBg }};padding:10px 12px 11px">
+          <span class="d" style="display:block;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ lowCount }}</span>
+          <span style="display:block;margin-top:6px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Running low</span>
+        </div>
+        <div style="min-width:0;border-radius:18px;background:#DBE8DF;padding:10px 12px 11px">
+          <span class="d" style="display:block;font-size:26px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ okCount }}</span>
+          <span style="display:block;margin-top:6px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Healthy</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}">
+      <div class="st" style="padding:28px 16px 8px">
+        <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"></path><path d="M14.5 15.5l1.6 1.6 3-3.2"></path></svg></span>
+        <h2 class="st-t">Nothing to restock</h2>
+        <p class="st-b">Every product is above its alert level. We’ll tell you the moment one runs low.</p>
+        <a href="SellerHome.dc.html" class="st-btn">Back to Home</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showAlerts }}">
+      <p class="m sec"><span>Out of stock · {{ outCount }}</span><span style="letter-spacing:.06em">{{ hideNote }}</span></p>
+      <div class="cd" style="box-shadow:{{ c.ring }}">
+        <div style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center">
+          <img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:56px;height:56px;border-radius:16px;object-fit:cover;display:block;filter:{{ c.gray }}">
+          <span style="min-width:0">
+            <span style="display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cactus Scratching Post 72 cm</span>
+            <span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:{{ c.subCol }}">{{ c.sub }}</span>
+            <span class="m" style="display:block;margin-top:2px;font-size:11px;color:#4F5E57">{{ c.meta }}</span>
+          </span>
+        </div>
+        <sc-if value="{{ c.open }}">
+          <div style="margin-top:12px;display:flex;align-items:center;gap:8px">
+            <div class="stp" role="group" aria-label="Amount to add">
+              <button class="sb" aria-label="Add one less" onClick="{{ c.dec }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+              <span class="m" aria-live="polite" style="min-width:34px;text-align:center;font-size:16px;font-weight:500">+{{ c.add }}</span>
+              <button class="sb" aria-label="Add one more" onClick="{{ c.inc }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+            </div>
+            <button onClick="{{ c.save }}" style="flex:1;min-width:0;height:48px;border-radius:24px;background:#10261F;color:#FFFFFF;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px">Restock</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ c.done }}">
+          <div style="margin-top:10px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 12px;border-radius:14px;background:#DBE8DF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <span style="flex:1;min-width:0;font-size:13.5px;font-weight:600">Back in the shop · {{ c.add }} in stock</span>
+            <button onClick="{{ c.undo }}" style="flex:none;height:44px;padding:0 10px;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px">Undo</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <p class="m sec"><span>{{ lowLabel }}</span><span style="letter-spacing:.06em">At or under the alert</span></p>
+      <div class="cd" style="box-shadow:{{ w.ring }}">
+        <div style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center">
+          <span style="width:56px;height:56px;border-radius:16px;overflow:hidden;display:block"><img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:56px;height:56px;object-fit:cover;object-position:70% 30%;display:block;transform:scale(1.25)"></span>
+          <span style="min-width:0">
+            <span style="display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Whiskas Adult Ocean Fish 1.2 kg</span>
+            <span style="display:block;margin-top:2px;font-size:12.5px;color:#4F5E57"><b style="font-weight:600;color:{{ w.stockCol }}">{{ w.stockText }}</b> · alert at {{ w.alert }}</span>
+            <span class="m" style="display:block;margin-top:2px;font-size:11px;color:#4F5E57">{{ w.meta }}</span>
+          </span>
+        </div>
+        <sc-if value="{{ w.open }}">
+          <p style="margin:10px 0 0;display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-radius:14px;background:#FBE7BC;font-size:12.5px;line-height:1.4">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"></path></svg>
+            <span><a href="SellerOrder.dc.html" style="font-weight:600;text-decoration:underline;text-underline-offset:2px">Tahmina’s new order</a> has 2 — accepting it leaves 1.</span>
+          </p>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+            <div class="stp {{ w.stepCls }}" role="group" aria-label="Amount to add">
+              <button class="sb" aria-label="Add one less" onClick="{{ w.dec }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+              <span class="m" aria-live="polite" style="min-width:34px;text-align:center;font-size:16px;font-weight:500">+{{ w.add }}</span>
+              <button class="sb" aria-label="Add one more" onClick="{{ w.inc }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+            </div>
+            <button onClick="{{ w.save }}" style="flex:1;min-width:0;height:48px;border-radius:24px;background:#10261F;color:#FFFFFF;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px">{{ w.saveLabel }}</button>
+          </div>
+          <sc-if value="{{ w.err }}"><p class="pw-err-text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg>Not saved yet: +{{ w.add }} is kept on this phone.</p></sc-if>
+        </sc-if>
+        <sc-if value="{{ w.done }}">
+          <div style="margin-top:10px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 12px;border-radius:14px;background:#DBE8DF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <span style="flex:1;min-width:0;font-size:13.5px;font-weight:600">Restocked · {{ w.stock }} in stock</span>
+            <button onClick="{{ w.undo }}" style="flex:none;height:44px;padding:0 10px;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px">Undo</button>
+          </div>
+        </sc-if>
+        <div style="margin-top:10px;padding-top:6px;border-top:1px solid #E3E8DF;display:flex;align-items:center;gap:10px">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Alert me at</span><span style="display:block;margin-top:1px;font-size:12px;color:#4F5E57">Push when stock reaches this</span></span>
+          <div class="stp" role="group" aria-label="Alert level for Whiskas">
+            <button class="sb" aria-label="Lower the alert level" onClick="{{ w.alertDec }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+            <span class="m" aria-live="polite" style="min-width:24px;text-align:center;font-size:16px;font-weight:500">{{ w.alert }}</span>
+            <button class="sb" aria-label="Raise the alert level" onClick="{{ w.alertInc }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasData }}">
+      <p class="m sec"><span>Healthy · {{ healthyCount }}</span><span style="letter-spacing:.06em">Alert level</span></p>
+      <ul class="cd" style="list-style:none;margin:0;padding:2px 14px">
+        <sc-for list="{{ healthy }}" as="h">
+          <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;border-top:{{ h.line }}">
+            <sc-if value="{{ h.kib }}"><img src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+            <sc-if value="{{ h.wsk }}"><span style="width:40px;height:40px;border-radius:12px;overflow:hidden;display:block"><img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:40px;height:40px;object-fit:cover;object-position:70% 30%;display:block;transform:scale(1.25)"></span></sc-if>
+            <sc-if value="{{ h.scr }}"><img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+            <sc-if value="{{ h.den }}"><img src="/_blob/87999754119adae0ce868335f0477896" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;object-position:50% 55%;display:block"></sc-if>
+            <sc-if value="{{ h.eat }}"><img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+            <sc-if value="{{ h.sup }}"><img src="/_blob/44cbe18df39ec93bd27148ea2756c131" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+            <sc-if value="{{ h.trt }}"><img src="/_blob/54d330782cba31d9f770c0b52123029c" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+            <sc-if value="{{ h.bed }}"><img src="/_blob/2ee7b9e244a08934444783905ad1517d" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block"></sc-if>
+            <span style="min-width:0">
+              <span style="display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.name }}</span>
+              <span style="display:block;margin-top:1px;font-size:12.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="m" style="font-size:12px;color:#10261F">{{ h.stock }}</span> · {{ h.when }}</span>
+            </span>
+            <span class="m" style="height:26px;padding:0 9px;border-radius:13px;background:#F1F4EE;font-size:11.5px;display:flex;align-items:center;white-space:nowrap">at {{ h.alert }}</span>
+          </li>
+        </sc-for>
+      </ul>
+
+      <p class="m sec"><span>Alerts and hiding</span></p>
+      <div class="cd" style="padding:4px 14px">
+        <button role="switch" aria-checked="{{ autoHide }}" onClick="{{ toggleHide }}" style="width:100%;min-height:72px;padding:10px 0;box-sizing:border-box;display:flex;align-items:center;gap:12px;text-align:left">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Hide when out of stock</span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#4F5E57">It comes back on its own when you restock. Orders already placed aren’t affected.</span></span>
+          <span aria-hidden="true" style="flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:{{ swBg }};transition:background .2s"><span style="position:absolute;top:3px;left:{{ swX }};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,38,31,.25);transition:left .2s"></span></span>
+        </button>
+        <div style="min-height:72px;padding:10px 0;box-sizing:border-box;border-top:1px solid #E3E8DF;display:flex;align-items:center;gap:12px">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">New products alert at</span><span style="display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#4F5E57">Per size. Change it on any product above.</span></span>
+          <div class="stp" role="group" aria-label="Default alert level">
+            <button class="sb" aria-label="Lower the default alert level" onClick="{{ defDec }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+            <span class="m" aria-live="polite" style="min-width:24px;text-align:center;font-size:16px;font-weight:500">{{ defAlert }}</span>
+            <button class="sb" aria-label="Raise the default alert level" onClick="{{ defInc }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ hasToast }}">
+    <div class="pw-toast" role="status">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD1A4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span>{{ toast }}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-200: stock levels and alerts on Sat 28 Nov, 17:45. Alerts are per size; the default level is 5.
+    // empty = nothing to restock (both alerts already handled); loading = skeletons under the real header;
+    // error = the Whiskas restock didn't save on a weak connection, the shop still shows 3 left.
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const hasData = !isLoading;
+
+    const cDone = isEmpty || !!st.cDone;
+    const wDone = isEmpty || !!st.wDone;
+    const cAdd = st.cAdd !== undefined ? st.cAdd : 6;
+    const wAdd = st.wAdd !== undefined ? st.wAdd : 12;
+    const wAlert = st.wAlert !== undefined ? st.wAlert : 5;
+    const autoHide = st.autoHide !== undefined ? st.autoHide : true;
+    const defAlert = st.defAlert !== undefined ? st.defAlert : 5;
+    const wStock = wDone ? 3 + wAdd : 3;
+    const saveErr = isError && !wDone && !st.retried;
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+    const flash = (text) => {
+      this.setState({ toast: text });
+      setTimeout(() => this.setState({ toast: '' }), 3200);
+    };
+
+    const outCount = cDone ? 0 : 1;
+    const lowCount = wDone || wStock > wAlert ? 0 : 1;
+    const HEALTHY = [
+      { ph: 'kib', name: 'Salmon & Pea Adult Dry', stock: '8 / 14 / 6', when: 'by size · restocked Mon 23 Nov', alert: 5 },
+      { ph: 'den', name: 'Enzymatic Dental Gel 70 g', stock: '9', when: 'restocked Thu 19 Nov', alert: 5 },
+      { ph: 'eat', name: 'Tuna in Gravy Pouches', stock: '18', when: 'restocked Wed 25 Nov', alert: 5 },
+      { ph: 'sup', name: 'Omega-3 Skin & Coat', stock: '12', when: 'restocked Sat 21 Nov', alert: 5 },
+      { ph: 'trt', name: 'Bone Treats for dogs 500 g', stock: '22', when: 'restocked Thu 26 Nov', alert: 5 },
+      { ph: 'bed', name: 'Donut Bed medium', stock: '5', when: 'restocked Sun 1 Nov', alert: 2 }
+    ];
+    // In the empty state both alerts were handled earlier today, so those products sit with the healthy ones.
+    const extra = isEmpty
+      ? [
+          { ph: 'wsk', name: 'Whiskas Adult Ocean Fish 1.2 kg', stock: '15', when: 'restocked today 16:20', alert: 5 },
+          { ph: 'scr', name: 'Cactus Scratching Post 72 cm', stock: '6', when: 'restocked today 16:20', alert: 3 }
+        ]
+      : [];
+    const rows = extra.concat(HEALTHY);
+    const okCount = 6 + (cDone ? 1 : 0) + (lowCount ? 0 : 1);
+
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      hasData: hasData,
+      showAlerts: hasData && !isEmpty,
+      showSaveErr: saveErr,
+      kicker: isEmpty ? 'Stock alerts · all clear' : 'Stock alerts · 8 live products',
+      sumAria: outCount + ' out of stock, ' + lowCount + ' running low, ' + okCount + ' healthy',
+      outCount: outCount,
+      lowCount: lowCount,
+      okCount: okCount,
+      outBg: outCount ? '#F8E1D8' : '#FFFFFF',
+      lowBg: lowCount ? '#FBE7BC' : '#FFFFFF',
+      hideNote: cDone ? 'Back on sale' : (autoHide ? 'Auto-hide on' : 'Auto-hide off'),
+      lowLabel: lowCount ? 'Running low · 1' : 'Running low · 0',
+      healthyCount: rows.length,
+
+      c: {
+        open: !cDone,
+        done: cDone && !isEmpty,
+        ring: cDone ? 'none' : 'inset 0 0 0 1.5px #F8E1D8',
+        gray: cDone ? 'none' : 'grayscale(.6)',
+        sub: cDone ? 'Back on sale at ৳1,950' : (autoHide ? 'Sold out today · hidden from the shop until you restock' : 'Sold out today · still listed as “Out of stock”'),
+        subCol: cDone ? '#2F5A47' : '#B23D1B',
+        meta: cDone ? 'Restocked just now' : 'Last restocked Sat 14 Nov · ৳1,950',
+        add: cAdd,
+        dec: () => this.setState({ cAdd: clamp(cAdd - 1, 1, 99) }),
+        inc: () => this.setState({ cAdd: clamp(cAdd + 1, 1, 99) }),
+        save: () => { this.setState({ cDone: true }); flash('Cactus Scratching Post is back in the shop'); },
+        undo: () => this.setState({ cDone: false })
+      },
+
+      w: {
+        open: !wDone,
+        done: wDone && !isEmpty,
+        ring: saveErr ? 'inset 0 0 0 1.5px #C2441F' : 'none',
+        stock: wStock,
+        stockText: wDone ? wStock + ' in stock' : '3 left',
+        stockCol: wDone ? '#2F5A47' : '#B23D1B',
+        meta: wDone ? 'Restocked just now' : 'Last restocked Wed 18 Nov · about 2 sold a day',
+        alert: wAlert,
+        add: wAdd,
+        stepCls: saveErr ? 'pw-field-err' : '',
+        err: saveErr,
+        saveLabel: saveErr ? 'Try again' : 'Restock',
+        dec: () => this.setState({ wAdd: clamp(wAdd - 1, 1, 99) }),
+        inc: () => this.setState({ wAdd: clamp(wAdd + 1, 1, 99) }),
+        save: () => { this.setState({ wDone: true, retried: true }); flash('Whiskas restocked · ' + (3 + wAdd) + ' in stock'); },
+        undo: () => this.setState({ wDone: false }),
+        alertDec: () => this.setState({ wAlert: clamp(wAlert - 1, 1, 50) }),
+        alertInc: () => this.setState({ wAlert: clamp(wAlert + 1, 1, 50) })
+      },
+
+      healthy: rows.map((h, i) => ({
+        name: h.name,
+        stock: h.stock,
+        when: h.when,
+        alert: h.alert,
+        line: i === 0 ? 'none' : '1px solid #E3E8DF',
+        kib: h.ph === 'kib', wsk: h.ph === 'wsk', scr: h.ph === 'scr', den: h.ph === 'den',
+        eat: h.ph === 'eat', sup: h.ph === 'sup', trt: h.ph === 'trt', bed: h.ph === 'bed'
+      })),
+
+      autoHide: autoHide,
+      swBg: autoHide ? '#10261F' : '#C9D2C5',
+      swX: autoHide ? '23px' : '3px',
+      toggleHide: () => this.setState({ autoHide: !autoHide }),
+      defAlert: defAlert,
+      defDec: () => this.setState({ defAlert: clamp(defAlert - 1, 1, 50) }),
+      defInc: () => this.setState({ defAlert: clamp(defAlert + 1, 1, 50) }),
+
+      hasToast: !!st.toast,
+      toast: st.toast || '',
+      skCards: ['66%', '72%'],
+      skRows: ['60%', '52%', '66%', '48%', '58%', '54%']
+    };
+  }
+}
+</script>
+</body>
+</html>

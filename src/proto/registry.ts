@@ -11,14 +11,15 @@ export type ScreenMeta = {
   tryThis: string[];
 };
 
-/** Which phone app a flow belongs to: the Pawly pet-parent app (KAN-96) or the Pawly Vet app (KAN-97). */
-export type App = 'parent' | 'vet';
+/** Which phone app a flow belongs to: the Pawly pet-parent app (KAN-96), Pawly Vet (KAN-97) or Pawly Seller (KAN-98). */
+export type App = 'parent' | 'vet' | 'seller';
 
 export type Flow = { id: string; title: string; blurb: string; screens: string[]; app?: App };
 
 export const APPS: Record<App, { title: string; blurb: string }> = {
   parent: { title: 'Pawly', blurb: 'The pet-parent app for iOS and Android.' },
   vet: { title: 'Pawly Vet', blurb: 'The separate app for BVC-verified vets and clinic staff.' },
+  seller: { title: 'Pawly Seller', blurb: 'The app for pet shops and brands that sell through the Pawly shop.' },
 };
 
 export type TourStep = { screen: string; title: string; caption: string };
@@ -104,6 +105,26 @@ export const SCREEN_LIST: ScreenMeta[] = [
   S('VetPublicProfile', 'Vet · public profile', 'light', 'Her profile exactly as pet parents see it, marked as a preview.', ['Switch Chat / Clinic — the times change', 'Tap Continue — booking is off in preview', '“Edit profile”']),
   S('VetClinic', 'Vet · clinic team', 'dark', 'Pawly Partner Clinic: vets and staff, what each role can see, and inviting someone new.', ['Invite staff — enter a number and pick a role', 'Read what each role can see', 'Open the clinic calendar']),
   S('VetClinicCalendar', 'Vet · clinic calendar', 'dark', 'The clinic’s day across vets: bookings, rooms and gaps.', ['Tap Mishti’s 10:30 booking', 'Filter to one vet', 'Switch the day (Friday is closed)']),
+  // Pawly Seller app (KAN-98)
+  S('SellerSignUp', 'Seller · join', 'dark', 'Sell on Pawly: the owner’s phone with a one-time code, business type, shop name, address and pickup area.', ['Change the number and resend', '“Continue” goes to KYC']),
+  S('SellerKyc', 'Seller · KYC', 'dark', 'Trade licence, owner NID and the payout account (bKash, Nagad or bank), then submit for Pawly’s review.', ['Switch to Nagad or bank', 'Fix the account name', '“Submit for review”']),
+  S('SellerStatus', 'Seller · application', 'dark', 'In review on Sun 4 Oct, what to prepare meanwhile, and the approval at 13:58.', ['“Refresh status”', '“Set up your store”']),
+  S('SellerStore', 'Seller · store profile', 'dark', 'Store name, logo, address and pickup point, hours and holiday mode, delivery, returns, categories and contact.', ['Change Friday’s hours', 'Move the pickup pin', '“Save”']),
+  S('SellerHome', 'Seller · today', 'dark', 'Sat 28 Nov, 17:45: Tahmina’s new order with its accept timer, today’s 7 orders and ৳18,640 sales, orders by the seven backend states, stock alerts, the Tue 1 Dec payout and the ★ 4.7 rating.', ['“Review and accept”', 'Tap a status', '“Restock in Inventory”']),
+  S('SellerProducts', 'Seller · products', 'dark', 'All 10 products with photo, price, sizes, stock and status (Live, In review, Draft, Out of stock), searchable, needs-attention first.', ['Filter to Out of stock', 'Search “whiskas”', '“Add product”']),
+  S('SellerAddProduct', 'Seller · add product', 'dark', 'A product in under two minutes: photos first, barcode prefill, category and pet chips, sizes with price, Pet Plus price and stock in one table, required Contains chips and a live “About 1 min left” line.', ['Tap Publish before Contains — it jumps there', 'Pick Fish to unlock Publish', 'In the Empty state, “Scan the barcode”']),
+  S('SellerInventory', 'Seller · inventory', 'dark', 'Out of stock, running low and healthy products with quick restock, per-product alert levels, last restocked dates and auto-hide.', ['Restock Whiskas +12', 'Lower its alert level', 'Turn off “Hide when out of stock”']),
+  S('SellerOrders', 'Seller · orders', 'dark', 'Orders by the backend states — New, Accepted, Packed, Shipped, Delivered, Cancelled, Returned — with a legend of the flow and payment and time on every row.', ['Tap a status filter', 'Open Tahmina’s new order (14 min left)', 'Open Faisal’s return request']),
+  S('SellerOrder', 'Seller · order detail', 'dark', 'Tahmina’s new order: items, what the shop earns after the 10% placeholder commission, customer details that unlock on Accept, and the five-step status with the next action.', ['“Accept order”, tick the checklist, “Mark as packed”', '“Can’t fulfil all of it?” ships the rest', '“Arrange delivery”']),
+  S('SellerShip', 'Seller · arrange delivery', 'dark', 'Book a Pawly Express pickup (slot, bike or van, pickup code for the rider) or print an A6 label with the order QR for Pathao, Steadfast or RedX.', ['Pick a slot, “Book pickup”', 'Switch to own courier and tap Scan', 'Error state: Retry shows today is full']),
+  S('SellerReturn', 'Seller · return request', 'dark', 'A return within 7 days: damaged bag, 2 photos, who pays the pickup, the refund, then approve, decline or ask support.', ['“Approve return”, then “The bag is back”', '“Decline” opens the reasons', 'Error state: retry the photos']),
+  S('SellerPayouts', 'Seller · payouts', 'dark', 'Available and pending money, the next Tuesday payout to bKash ••7741, November so far, payout history and links to the statement and reports.', ['“Request payout” opens the confirmation', '“See all 7 payouts”', 'In the Error state, tap “Fix payout account”']),
+  S('SellerStatement', 'Seller · commission statement', 'dark', 'November’s statement: items paid, refunds, 10% / 12% commission (placeholder), delivery excluded, gateway fees paid by Pawly, net and every order line. October is final.', ['Switch to October', 'Download the PDF or CSV']),
+  S('SellerReports', 'Seller · sales reports', 'dark', 'Sales by day for 7 days, 30 days or the month, with orders, average order, net, top products, repeat customers, returns rate and Pet Plus share.', ['Switch the period', '“Restock” on Whiskas']),
+  S('SellerPromotions', 'Seller · promotions', 'dark', 'Discounts and promo codes the shop pays for: running, scheduled and ended, with a sheet to create one and a preview of what buyers and Pet Plus members pay.', ['“New promotion”: switch the type and watch the preview', 'Pick Donut Bed to see the clash', 'Pause Winter warmers']),
+  S('SellerReviews', 'Seller · reviews', 'dark', 'Store ★ 4.7 across 186 reviews, ratings per product, and recent reviews to answer publicly or report.', ['Tap a product to filter', '“Reply publicly” on Nusrat’s review', 'The flag reports a review']),
+  S('SellerNotifications', 'Seller · notifications', 'dark', 'New orders with the accept timer, returns, stock alerts, payouts, reviews and approvals in one inbox.', ['Open the new order PWL-20517', 'Filter to Stock', '“Mark all read”']),
+  S('SellerAccount', 'Seller · account', 'dark', 'The Me tab: store card, staff and roles, payout account, promotions and reviews, order and notification settings, help and sign out.', ['Invite staff: enter a number and pick a role', 'Turn the reminder off and the times grey out', 'Sign out asks first']),
 ];
 
 export const SCREENS: Record<string, ScreenMeta> = Object.fromEntries(SCREEN_LIST.map((m) => [m.name, m]));
@@ -122,6 +143,11 @@ export const FLOWS: Flow[] = [
   { id: 'vet-consult', app: 'vet', title: 'Vet · consult and prescription', blurb: 'The live chat with the record pinned, the digital prescription and the follow-up.', screens: ['VetConsult', 'VetPrescription', 'VetFollowUp'] },
   { id: 'vet-patients', app: 'vet', title: 'Vet · patients and schedule', blurb: 'Patients and their records, chamber and chat hours, and leave.', screens: ['VetPatients', 'VetPatient', 'VetSchedule', 'VetHours'] },
   { id: 'vet-business', app: 'vet', title: 'Vet · earnings, profile and clinic', blurb: 'Earnings and payouts, reviews, the public profile, the clinic team and calendar, and the account.', screens: ['VetEarnings', 'VetReviews', 'VetProfileEdit', 'VetPublicProfile', 'VetClinic', 'VetClinicCalendar', 'VetAccount'] },
+  { id: 'seller-join', app: 'seller', title: 'Seller · join and store', blurb: 'Sign up, pass KYC with the trade licence, NID and payout account, get approved and set up the store.', screens: ['SellerSignUp', 'SellerKyc', 'SellerStatus', 'SellerStore'] },
+  { id: 'seller-products', app: 'seller', title: 'Seller · today and products', blurb: 'The day at a glance, the product list, adding a product in under two minutes, and inventory alerts.', screens: ['SellerHome', 'SellerProducts', 'SellerAddProduct', 'SellerInventory'] },
+  { id: 'seller-orders', app: 'seller', title: 'Seller · orders', blurb: 'Orders through the backend states, the order detail, delivery pickup and labels, and returns.', screens: ['SellerOrders', 'SellerOrder', 'SellerShip', 'SellerReturn'] },
+  { id: 'seller-money', app: 'seller', title: 'Seller · payouts and reports', blurb: 'Balance and payouts, the commission statement and sales reports.', screens: ['SellerPayouts', 'SellerStatement', 'SellerReports'] },
+  { id: 'seller-grow', app: 'seller', title: 'Seller · growth and account', blurb: 'Promotions, reviews, notifications, and the account with staff and support.', screens: ['SellerPromotions', 'SellerReviews', 'SellerNotifications', 'SellerAccount'] },
 ];
 
 export const flowOf = (name: string) => FLOWS.find((f) => f.screens.includes(name));

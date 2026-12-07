@@ -3,8 +3,8 @@
 A Next.js showcase for **Pawly**, a pet-care app for Bangladesh: a 15-day free trial, pet
 profiles, a dashboard with date-based records and record alerts, Sense (AI guidance), live vet
 consults (chat, with video when the vet offers it), a pet shop and the Pet Plus membership — plus
-**Pawly Vet**, the separate app for verified vets and clinic staff. All 63 designed screens across
-the two apps are live and clickable, in their default, empty, loading and error states, on an
+**Pawly Vet**, the separate app for verified vets and clinic staff, and **Pawly Seller** for pet
+shops and brands. All 82 designed screens across the three apps are live and clickable, in their default, empty, loading and error states, on an
 iPhone SE, an iPhone 15 or a large Android phone. The public business site is at
 https://pawly-phi-inky.vercel.app/ (linked from the home page).
 
@@ -22,6 +22,7 @@ Open http://localhost:3000.
   - `/prototype/welcome?tour=1` starts the 26-step guided demo.
   - add `?present=1` to start in present mode, `?device=iphone-se` (or `iphone-15`, `android-large`) for a device, `?state=empty` (or `loading`, `error`) for a screen state.
 - **Pawly Vet (`/prototype/vet-home`)** — the vet app in the same presenter, listed under "Pawly Vet app" in the sidebar.
+- **Pawly Seller (`/prototype/seller-home`)** — the seller app, listed under "Pawly Seller app".
 - **Screen states (`/screens`)** — every screen in all four states side by side, for any device. Click a frame to open it in the prototype.
 
 ### Presenter shortcuts
@@ -85,6 +86,22 @@ The final hi-fi designs for the pet-parent app. The brief, decisions and contrac
 - **Readable mid-consult:** the patient record and the prescription keep the allergy, weight and dose large and pinned.
 - **Design canvas:** the same artboards are published to a Pawly Vet design Artifact (private to the owner until shared), where states switch from the Tweaks panel. Files there are copies: the repo's `design/dc/Vet*.dc.html` are the source.
 - Placeholders still to decide: the 15% commission, the weekly Sunday payout with a ৳1,000 minimum, and every vet plan price.
+
+## Seller app UI (KAN-98)
+
+**Pawly Seller** is the phone app for pet shops and brands that sell through the Pawly shop. The brief is `design/SPEC-seller-app.md` (it builds on `design/SPEC-app-ui.md`).
+
+- **19 screens** in five flows:
+  - Join and store: sign-up with a phone code, KYC (trade licence, NID, bKash / Nagad / bank payout account with a name check), application status, store profile and settings.
+  - Today and products: the dashboard, the product list, adding a product in under two minutes, inventory and stock alerts.
+  - Orders: the list by status, the order detail with the status timeline, Pawly Express pickup or an A6 label, returns.
+  - Payouts and reports: balance and payouts, the commission statement, sales reports.
+  - Growth and account: promotions, reviews, notifications, and the account with staff roles and support.
+- **Order states match the backend:** New → Accepted → Packed → Shipped → Delivered, plus Cancelled and Returned, with the same names in every chip, filter and timeline.
+- **Under two minutes:** the add-product screen puts photos first, prefills from a barcode, keeps sizes, price, Pet Plus price and stock in one table, and shows "About 1 min left".
+- **One ledger:** today's 7 orders, the balance and the payouts add up the same on Home, Orders, Payouts, the statement and reports.
+- **Design canvas:** the same artboards are on a Pawly Seller design Artifact (private to the owner until shared).
+- Placeholders still to decide: commission 10% (12% toys and accessories), Tuesday payouts with a ৳500 minimum, the ৳60 return pickup fee.
 
 ## Design system (`/design-system`)
 

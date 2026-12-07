@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly Seller — commission statement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default;opacity:.35}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <header style="flex:none;padding:2px 16px 0">
+    <div style="display:flex;align-items:center;gap:12px;height:46px">
+      <a href="SellerPayouts.dc.html" aria-label="Back to Payouts" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <h1 class="d" style="flex:1;min-width:0;margin:0;font-size:34px;line-height:1;font-weight:750;letter-spacing:-.04em">Statement</h1>
+      <span class="m" style="flex:none;margin-top:8px;font-size:12px;color:#4F5E57">Commission</span>
+    </div>
+    <div role="group" aria-label="Month" style="margin-top:12px;height:52px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;gap:6px;padding:0 4px;box-sizing:border-box">
+      <button onClick="{{ prevMonth }}" disabled="{{ prevOff }}" aria-label="Previous month" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <span aria-live="polite" style="flex:1;min-width:0;text-align:center">
+        <span style="display:block;font-size:15px;font-weight:600">{{ m.title }}</span>
+        <span class="m" style="display:block;margin-top:1px;font-size:10.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.range }}</span>
+      </span>
+      <button onClick="{{ nextMonth }}" disabled="{{ nextOff }}" aria-label="Next month" style="width:44px;height:44px;flex:none;border-radius:50%;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+  </header>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 16px 16px">
+
+  <!-- ERROR: the PDF couldn't be made; the lines and the CSV still work -->
+  <sc-if value="{{ isError }}">
+    <div class="pw-banner" role="alert" style="margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+      <span><b>We couldn’t create the PDF.</b> Every line is here, and the CSV still downloads.</span>
+      <button onClick="{{ retry }}">{{ retryLabel }}</button>
+    </div>
+  </sc-if>
+
+  <!-- LOADING -->
+  <sc-if value="{{ isLoading }}">
+    <div aria-busy="true" aria-label="Loading the statement">
+      <div style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <span class="sk-w" style="height:10px;width:96px"></span>
+        <span class="sk-w" style="height:36px;width:52%;border-radius:10px"></span>
+        <span class="sk-w" style="height:11px;width:62%"></span>
+        <sc-for list="{{ skSum }}" as="r">
+          <span style="display:flex;justify-content:space-between"><span class="sk-w" style="height:12px;width:{{ r }}"></span><span class="sk-w" style="height:12px;width:64px"></span></span>
+        </sc-for>
+        <span style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #E3E8DF"><span class="sk-w" style="height:14px;width:96px"></span><span class="sk-w" style="height:20px;width:92px"></span></span>
+      </div>
+      <span class="sk" style="height:10px;width:120px;margin:18px 4px 8px"></span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:4px 14px">
+        <sc-for list="{{ skRows }}" as="r">
+          <div style="display:flex;gap:12px;padding:12px 0;box-shadow:{{ r.line }}">
+            <span style="flex:1;display:block"><span class="sk-w" style="height:13px;width:{{ r.a }}"></span><span class="sk-w" style="height:10px;width:{{ r.b }};margin-top:8px"></span><span class="sk-w" style="height:20px;width:84px;margin-top:8px;border-radius:10px"></span></span>
+            <span style="display:flex;flex-direction:column;align-items:flex-end"><span class="sk-w" style="height:14px;width:58px"></span><span class="sk-w" style="height:9px;width:76px;margin-top:8px"></span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- EMPTY: no orders yet, so no statement lines -->
+  <sc-if value="{{ isEmpty }}">
+    <div class="st" style="padding-top:26px;padding-bottom:18px">
+      <span class="st-ic care"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10261F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v12.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"></path><path d="M14 3.5V8h4"></path><path d="M9 13h6M9 16.5h4"></path></svg></span>
+      <h2 class="st-t">No statement lines yet</h2>
+      <p class="st-b">Each order you sell gets a line here: what the customer paid, Pawly’s commission and what you get.</p>
+      <a href="SellerProducts.dc.html" class="st-btn">See your products</a>
+    </div>
+    <p class="m" style="margin:0 4px 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">How a line reads · example</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 14px;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1.5px #C9D2C5">
+      <span style="min-width:0">
+        <span style="display:block;font-size:14.5px;font-weight:600">Your first order</span>
+        <span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">Salmon &amp; Pea Adult Dry · 2 kg</span>
+        <span style="display:inline-flex;align-items:center;height:20px;margin-top:6px;padding:0 8px;border-radius:10px;background:#FBE7BC;font-size:11px;font-weight:600">New</span>
+      </span>
+      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+        <span class="m" style="font-size:14.5px;font-weight:500">৳2,205</span>
+        <span class="m" style="font-size:10.5px;color:#4F5E57;white-space:nowrap">৳2,450 − ৳245</span>
+      </span>
+    </div>
+  </sc-if>
+
+  <!-- DEFAULT (and ERROR, over the same data) -->
+  <sc-if value="{{ showData }}">
+
+  <section style="margin-top:12px;background:#FFFFFF;border-radius:22px;padding:14px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="m" style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Net earnings</span>
+      <span style="flex:none;height:22px;padding:0 9px;border-radius:11px;background:{{ m.tagBg }};color:{{ m.tagFg }};font-size:11.5px;font-weight:600;display:flex;align-items:center">{{ m.tag }}</span>
+    </div>
+    <p class="d" style="margin:6px 0 0;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.03em">{{ m.net }}</p>
+    <p style="margin:6px 0 0;font-size:13px;color:#4F5E57">{{ m.sub }}</p>
+    <div style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">Item price paid · {{ m.orders }} orders</span><span class="m" style="flex:none">{{ m.gross }}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">{{ m.refundLabel }}</span><span class="m" style="flex:none">{{ m.refunds }}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">Pawly commission · 10% / 12%</span><span class="m" style="flex:none">{{ m.comm }}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">Delivery fees</span><span style="flex:none;font-size:13px;color:#4F5E57">Not included</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">Payment gateway fees</span><span style="flex:none;font-size:13px"><span class="m">৳0</span> · paid by Pawly</span></div>
+      <div style="margin-top:6px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:600">Net earnings</span><span class="d" style="font-size:22px;font-weight:700;letter-spacing:-.02em">{{ m.net }}</span></div>
+    </div>
+    <p style="margin:10px 0 0;padding:9px 12px;border-radius:14px;background:#E8ECE4;font-size:12.5px;line-height:1.4;color:#4F5E57">VAT on Pawly’s commission and tax deducted at source (TDS) will show here once Pawly finance confirms what applies.</p>
+  </section>
+
+  <section aria-label="Commission rates" style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:14px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <h2 class="d" style="margin:0;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Commission rates</h2>
+      <span class="m" style="flex:none;font-size:11px;color:#4F5E57">Placeholder</span>
+    </div>
+    <div style="margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+      <div style="min-width:0;background:#E8ECE4;border-radius:16px;padding:10px 12px"><span class="d" style="display:block;font-size:24px;line-height:1;font-weight:750;letter-spacing:-.03em">10%</span><span style="display:block;margin-top:4px;font-size:12px;line-height:1.3;color:#4F5E57">Food, treats and health</span></div>
+      <div style="min-width:0;background:#E8ECE4;border-radius:16px;padding:10px 12px"><span class="d" style="display:block;font-size:24px;line-height:1;font-weight:750;letter-spacing:-.03em">12%</span><span style="display:block;margin-top:4px;font-size:12px;line-height:1.3;color:#4F5E57">Toys and accessories</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Charged on the item price the customer paid, after member prices. Not on delivery. When an item is refunded, so is its commission.</p>
+  </section>
+
+  <div style="margin:18px 4px 7px;display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+    <h2 class="m" style="margin:0;font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Orders</h2>
+    <span class="m" style="font-size:10.5px;color:#4F5E57">Price − commission = net</span>
+  </div>
+  <sc-for list="{{ groups }}" as="g">
+    <p class="m" style="margin:12px 4px 6px;display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#10261F"><span>{{ g.title }}</span><span style="color:#4F5E57">{{ g.meta }}</span></p>
+    <ul style="list-style:none;margin:0;padding:0 14px;background:#FFFFFF;border-radius:22px">
+      <sc-for list="{{ g.rows }}" as="r">
+        <li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;box-shadow:{{ r.line }}">
+          <span style="min-width:0">
+            <span style="display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="m" style="font-size:12.5px;font-weight:500">{{ r.id }}</span> · {{ r.who }}</span>
+            <span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">{{ r.items }}</span>
+            <span style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px">
+              <span style="flex:none;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:10px;background:{{ r.chipBg }};color:{{ r.chipFg }};font-size:11px;font-weight:600;white-space:nowrap">{{ r.status }}<sc-if value="{{ r.step }}"><span class="m" style="font-size:9.5px;font-weight:500;opacity:.75">{{ r.step }}</span></sc-if></span>
+              <span style="font-size:11.5px;color:#4F5E57">{{ r.pay }}</span>
+            </span>
+          </span>
+          <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+            <span class="m" style="font-size:14.5px;font-weight:500">{{ r.net }}</span>
+            <span class="m" style="font-size:10.5px;color:#4F5E57;white-space:nowrap">{{ r.calc }}</span>
+            <span style="margin-top:4px;height:20px;padding:0 8px;border-radius:10px;background:{{ r.moneyBg }};color:{{ r.moneyFg }};font-size:11px;font-weight:600;display:flex;align-items:center;white-space:nowrap">{{ r.money }}</span>
+          </span>
+        </li>
+      </sc-for>
+    </ul>
+  </sc-for>
+  <button style="margin-top:4px;width:100%;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600">See all {{ m.orders }} orders<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+
+  <p class="m" style="margin:14px 4px 7px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57">Refunds and returns</p>
+  <sc-if value="{{ hasRefunds }}">
+  <ul style="list-style:none;margin:0;padding:0 14px;background:#FFFFFF;border-radius:22px">
+    <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;box-shadow:0 1px 0 #E3E8DF">
+      <img src="/_blob/8c83ad46ac76d6fd306633c165aa554e" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block">
+      <span style="min-width:0">
+        <span style="display:block;font-size:14.5px;font-weight:600"><span class="m" style="font-size:12.5px;font-weight:500">PWL-20481</span> · Fri 27 Nov</span>
+        <span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">Cactus Scratching Post went out of stock · refunded to Nusrat’s bKash</span>
+      </span>
+      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;align-self:start;padding-top:1px"><span class="m" style="font-size:14.5px;font-weight:500">−৳1,950</span><span class="m" style="font-size:10.5px;color:#2F5A47;white-space:nowrap">৳234 not charged</span></span>
+    </li>
+    <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0">
+      <img src="/_blob/02c0ac1c049e1c8247104aa5d3e4a149" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block">
+      <span style="min-width:0">
+        <span style="display:block;font-size:14.5px;font-weight:600"><span class="m" style="font-size:12.5px;font-weight:500">PWL-20312</span> · Thu 12 Nov</span>
+        <span style="display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#4F5E57">Whiskas 1.2 kg returned, bag torn in transit · refunded Tue 17 Nov</span>
+        <span style="display:inline-flex;align-items:center;height:20px;margin-top:5px;padding:0 8px;border-radius:10px;background:#F8E1D8;font-size:11px;font-weight:600">Returned</span>
+      </span>
+      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;align-self:start;padding-top:1px"><span class="m" style="font-size:14.5px;font-weight:500">−৳1,250</span><span class="m" style="font-size:10.5px;color:#2F5A47;white-space:nowrap">৳125 returned</span></span>
+    </li>
+  </ul>
+  <p style="margin:8px 4px 0;font-size:12.5px;line-height:1.45;color:#4F5E57">The return pickup was paid by Pawly Express, so nothing else came off your balance.</p>
+  </sc-if>
+  <sc-if value="{{ noRefunds }}">
+    <p style="margin:0;padding:14px 16px;background:#FFFFFF;border-radius:22px;font-size:13.5px;color:#4F5E57">No refunds or returns in October.</p>
+  </sc-if>
+
+  <section aria-label="How it adds up" style="margin-top:14px;background:#FFFFFF;border-radius:22px;padding:14px 16px">
+    <h2 class="d" style="margin:0;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.02em">How it adds up</h2>
+    <div style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">{{ m.openLabel }}</span><span class="m" style="flex:none">{{ m.open }}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">+ {{ m.netLabel }}</span><span class="m" style="flex:none">{{ m.net }}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center;font-size:14px"><span style="color:#4F5E57;min-width:0">− {{ m.paidLabel }}</span><span class="m" style="flex:none">{{ m.paid }}</span></div>
+      <div style="margin-top:6px;padding-top:10px;border-top:1px solid #E3E8DF;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:15px;font-weight:600;min-width:0">{{ m.closeLabel }}</span><span class="d" style="flex:none;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ m.close }}</span></div>
+      <p class="m" style="margin:4px 0 0;font-size:11px;line-height:1.5;color:#4F5E57">{{ m.closeSub }}</p>
+    </div>
+    <a href="SellerPayouts.dc.html" style="margin-top:10px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:14px;font-weight:600">Open payouts<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </section>
+  <p style="margin:8px 4px 0;font-size:12.5px;line-height:1.45;color:#4F5E57">Paws &amp; Claws Pet Shop · trade licence TRAD/DNCC/045812/2026. The PDF and CSV match Pawly’s finance records line by line.</p>
+
+  </sc-if>
+  </div>
+
+  <div style="flex:none;background:#E8ECE4;box-sizing:border-box;padding:10px 16px max(12px, var(--safe-bottom, 34px));box-shadow:0 -1px 0 #DCE2D7">
+    <p class="m" style="margin:0 0 8px;text-align:center;font-size:10.5px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dockHint }}</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px">
+      <sc-if value="{{ canDownload }}">
+        <button onClick="{{ savePdf }}" style="height:52px;border-radius:26px;background:{{ pdf.bg }};color:{{ pdf.fg }};box-shadow:{{ pdf.ring }};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><sc-if value="{{ pdf.spin }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if><sc-if value="{{ pdf.icon }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></sc-if>{{ pdf.label }}</button>
+        <button onClick="{{ saveCsv }}" style="height:52px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #C9D2C5;background:#FFFFFF;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px">CSV</button>
+      </sc-if>
+      <sc-if value="{{ cantDownload }}">
+        <span aria-disabled="true" style="height:52px;border-radius:26px;background:#E3E8DF;color:#74827B;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><sc-if value="{{ isLoading }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>PDF</span>
+        <span aria-disabled="true" style="height:52px;border-radius:26px;background:#E3E8DF;color:#74827B;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">CSV</span>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ showToast }}">
+    <div class="pw-toast" role="status" style="bottom:calc(max(12px, var(--safe-bottom, 34px)) + 90px)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <span style="flex:1;min-width:0">{{ toast }}</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98 · KAN-201: the commission statement, same ledger as SellerPayouts and SellerReports.
+    // November so far (1–28 Nov): 55 orders, items paid ৳97,205 − refunds ৳3,200 − commission ৳9,569 = net ৳84,436;
+    // owed on 1 Nov ৳22,391 + ৳84,436 − paid out ৳53,042 = ৳53,785 (available ৳13,799 + pending ৳39,986).
+    // October (final): 37 orders, ৳60,550 − ৳6,219 = ৳54,331; paid out ৳31,940; carried ৳22,391 into November.
+    // Commission 10% (12% toys & accessories) is a placeholder; per-order amounts round to the nearest taka.
+    // empty = no orders yet; loading = skeletons, downloads wait; error = the PDF couldn't be created (lines + CSV still work).
+    const variant = (this.props && this.props.variant) || 'default';
+    const isLoading = variant === 'loading';
+    const isEmpty = variant === 'empty';
+    const isError = variant === 'error';
+    const showData = variant === 'default' || isError;
+    const oct = showData && st.month === 'oct';
+
+    const PEND = { moneyBg: '#FBE7BC', moneyFg: '#10261F' };
+    const PAID = { moneyBg: '#E8ECE4', moneyFg: '#10261F' };
+    const CHIP = {
+      New: { chipBg: '#FBE7BC', chipFg: '#10261F', step: '' },
+      Accepted: { chipBg: '#DBE8DF', chipFg: '#10261F', step: '2/5' },
+      Packed: { chipBg: '#DBE8DF', chipFg: '#10261F', step: '3/5' },
+      Shipped: { chipBg: '#DBE8DF', chipFg: '#10261F', step: '4/5' },
+      Delivered: { chipBg: '#2F5A47', chipFg: '#FFFFFF', step: '' }
+    };
+    const line = (id, who, items, status, pay, net, calc, money, look) =>
+      Object.assign({ id: id, who: who, items: items, status: status, pay: pay, net: net, calc: calc, money: money }, CHIP[status], look);
+    const rule = (rows) => rows.map((r, i) => Object.assign({}, r, { line: i === rows.length - 1 ? 'none' : '0 1px 0 #E3E8DF' }));
+
+    const novGroups = [
+      { title: 'Today · Sat 28 Nov', meta: '7 orders · net ৳16,734', rows: rule([
+        line('PWL-20517', 'Tahmina A.', 'Whiskas Adult Ocean Fish 1.2 kg ×2 · Bone Treats 500 g', 'New', 'Cash on delivery · 17:29', '৳2,655', '৳2,950 − ৳295', 'Pending', PEND),
+        line('PWL-20512', 'Faisal A.', 'Whiskas Adult Ocean Fish 1.2 kg · Enzymatic Dental Gel 70 g', 'Accepted', 'bKash · 16:48', '৳1,890', '৳2,100 − ৳210', 'Pending', PEND),
+        line('PWL-20508', 'Lamia H.', 'Bone Treats 500 g ×3', 'Accepted', 'Cash on delivery · 15:20', '৳1,215', '৳1,350 − ৳135', 'Pending', PEND),
+        line('PWL-20503', 'Sabrina H.', 'Salmon & Pea Adult Dry 4 kg (member price) · Bone Treats 500 g', 'Packed', 'Card · Pet Plus · 13:05', '৳4,131', '৳4,590 − ৳459', 'Pending', PEND),
+        line('PWL-20496', 'Mahmud R.', 'Donut Bed medium (12%) · Bone Treats 500 g', 'Shipped', 'Nagad · 11:42', '৳2,253', '৳2,550 − ৳297', 'Pending', PEND),
+        line('PWL-20491', 'Rumana I.', 'Salmon & Pea Adult Dry 800 g · Enzymatic Dental Gel 70 g (member prices)', 'Shipped', 'bKash · Pet Plus · 10:26', '৳1,620', '৳1,800 − ৳180', 'Pending', PEND),
+        line('PWL-20488', 'Imtiaz K.', 'Salmon & Pea Adult Dry 2 kg · Enzymatic Dental Gel 70 g', 'Shipped', 'Cash on delivery · 10:04', '৳2,970', '৳3,300 − ৳330', 'Pending', PEND)
+      ]) },
+      { title: 'Fri 27 Nov', meta: '3 orders · net ৳6,048', rows: rule([
+        line('PWL-20481', 'Nusrat J.', 'Salmon & Pea Adult Dry 2 kg · Enzymatic Dental Gel 70 g (member prices) · scratching post refunded −৳1,950', 'Shipped', 'bKash · Pet Plus · out for delivery', '৳2,673', '৳2,970 − ৳297', 'Pending', PEND),
+        line('PWL-20470', 'Farhan M.', 'Salmon & Pea Adult Dry 2 kg', 'Delivered', 'Nagad · delivered Sat 28 Nov', '৳2,205', '৳2,450 − ৳245', 'Till Sat 5 Dec', PEND),
+        line('PWL-20462', 'Bithi S.', 'Enzymatic Dental Gel 70 g · Bone Treats 500 g', 'Delivered', 'bKash · delivered Sat 28 Nov', '৳1,170', '৳1,300 − ৳130', 'Till Sat 5 Dec', PEND)
+      ]) },
+      { title: 'Thu 26 Nov', meta: '2 orders · net ৳1,530', rows: rule([
+        line('PWL-20444', 'Tamim R.', 'Whiskas Adult Ocean Fish 1.2 kg', 'Delivered', 'Cash on delivery · delivered Fri 27 Nov', '৳1,125', '৳1,250 − ৳125', 'Till Fri 4 Dec', PEND),
+        line('PWL-20436', 'Nusrat J.', 'Bone Treats 500 g · for Lalu', 'Delivered', 'Cash on delivery · delivered Fri 27 Nov', '৳405', '৳450 − ৳45', 'Till Fri 4 Dec', PEND)
+      ]) }
+    ];
+    const octGroups = [
+      { title: 'Sat 31 Oct', meta: '1 order · net ৳1,716', rows: rule([
+        line('PWL-20203', 'Shamima N.', 'Cactus Scratching Post 72 cm (12%)', 'Delivered', 'bKash · delivered Sun 1 Nov', '৳1,716', '৳1,950 − ৳234', 'Paid Tue 10 Nov', PAID)
+      ]) },
+      { title: 'Fri 30 Oct', meta: '2 orders · net ৳2,970', rows: rule([
+        line('PWL-20191', 'Imtiaz K.', 'Enzymatic Dental Gel 70 g', 'Delivered', 'Cash on delivery · delivered Sat 31 Oct', '৳765', '৳850 − ৳85', 'Paid Tue 10 Nov', PAID),
+        line('PWL-20188', 'Fahim C.', 'Salmon & Pea Adult Dry 2 kg', 'Delivered', 'Card · delivered Sat 31 Oct', '৳2,205', '৳2,450 − ৳245', 'Paid Tue 10 Nov', PAID)
+      ]) }
+    ];
+
+    const NOV = {
+      title: 'November 2026', range: isEmpty ? 'No orders yet' : '1–28 Nov · in progress · updated 17:45',
+      tag: 'So far', tagBg: '#FBE7BC', tagFg: '#10261F',
+      net: '৳84,436', sub: '55 orders · ৳94,005 in sales after refunds',
+      orders: '55', gross: '৳97,205', refundLabel: 'Refunds and returns · 2', refunds: '−৳3,200', comm: '−৳9,569',
+      openLabel: 'Owed to you on 1 Nov', open: '৳22,391', netLabel: 'November net earnings', paidLabel: 'Paid out in November · 4 payouts', paid: '৳53,042',
+      closeLabel: 'Your balance now', close: '৳53,785', closeSub: 'Available ৳13,799 · pending ৳39,986'
+    };
+    const OCT = {
+      title: 'October 2026', range: '5–31 Oct · final · sent Sun 1 Nov',
+      tag: 'Final', tagBg: '#DBE8DF', tagFg: '#2F5A47',
+      net: '৳54,331', sub: '37 orders · your first month on Pawly',
+      orders: '37', gross: '৳60,550', refundLabel: 'Refunds and returns', refunds: '৳0', comm: '−৳6,219',
+      openLabel: 'Owed to you on 4 Oct (approved)', open: '৳0', netLabel: 'October net earnings', paidLabel: 'Paid out in October · 3 payouts', paid: '৳31,940',
+      closeLabel: 'Carried into November', close: '৳22,391', closeSub: 'Paid on Tue 3 Nov and Tue 10 Nov'
+    };
+    const m = oct ? OCT : NOV;
+
+    const retrying = !!st.retrying;
+    let pdf = { label: oct ? 'Download PDF' : 'PDF so far', bg: '#10261F', fg: '#FFFFFF', ring: 'none', spin: false, icon: true };
+    if (isError) pdf = retrying
+      ? { label: 'Creating PDF…', bg: '#E3E8DF', fg: '#74827B', ring: 'none', spin: true, icon: false }
+      : { label: 'Try PDF again', bg: '#FFFFFF', fg: '#B23D1B', ring: 'inset 0 0 0 1.5px #C2441F', spin: false, icon: false };
+    let dockHint = oct ? 'October 2026 · final statement' : 'November so far · final statement on Tue 1 Dec';
+    if (isLoading) dockHint = 'Preparing your statement…';
+    if (isEmpty) dockHint = 'Nothing to download yet';
+    if (isError) dockHint = retrying ? 'Creating the PDF again…' : 'PDF didn’t work this time · CSV is ready';
+
+    const toast = (msg) => () => this.setState({ toast: msg });
+    return {
+      isLoading: isLoading,
+      isEmpty: isEmpty,
+      isError: isError,
+      showData: showData,
+      m: m,
+      groups: oct ? octGroups : novGroups,
+      hasRefunds: !oct,
+      noRefunds: oct,
+      prevOff: !showData || oct,
+      nextOff: !showData || !oct,
+      prevMonth: () => this.setState({ month: 'oct', toast: null }),
+      nextMonth: () => this.setState({ month: 'nov', toast: null }),
+      retryLabel: retrying ? 'Retrying…' : 'Retry',
+      retry: () => this.setState({ retrying: true }),
+      pdf: pdf,
+      dockHint: dockHint,
+      canDownload: showData,
+      cantDownload: !showData,
+      savePdf: isError
+        ? () => this.setState({ retrying: true })
+        : toast(oct ? 'October 2026 statement saved as PDF.' : 'November so far saved as PDF. The final one comes on Tue 1 Dec.'),
+      saveCsv: toast(oct ? 'October 2026 saved as CSV · 37 order lines.' : 'November so far saved as CSV · 55 order lines.'),
+      skSum: ['138px', '120px', '150px', '96px'],
+      skRows: [
+        { a: '58%', b: '80%', line: '0 1px 0 #E3E8DF' }, { a: '50%', b: '70%', line: '0 1px 0 #E3E8DF' },
+        { a: '54%', b: '76%', line: '0 1px 0 #E3E8DF' }, { a: '46%', b: '66%', line: 'none' }
+      ],
+      showToast: !!st.toast && showData,
+      toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

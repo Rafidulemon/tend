@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify your business</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:#10261F;text-decoration:none}a:hover{color:#1D3B30}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.m{font-family:'DM Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;color:inherit}
+input::placeholder{color:#5E6D66}
+input:disabled{color:#4F5E57;-webkit-text-fill-color:#4F5E57;opacity:1}
+.lbl{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
+.opt{height:18px;padding:0 7px;border-radius:9px;background:#E8ECE4;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57;display:inline-flex;align-items:center;vertical-align:1px}
+.fld{margin-top:6px;height:48px;border-radius:14px;background:#E8ECE4;display:flex;align-items:center;overflow:hidden;box-sizing:border-box}
+.fin{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0 14px;font-size:15.5px}
+</style>
+</helmet>
+<div data-kyc-root style="position:relative;width:100%;height:100%;overflow:hidden;background:#E8ECE4;box-sizing:border-box;padding-top:var(--safe-top, 54px);display:flex;flex-direction:column">
+
+  <div style="flex:none;padding:2px 20px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+      <a href="SellerSignUp.dc.html" aria-label="Back to your shop details" style="width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <span class="m" style="font-size:12px;letter-spacing:.08em">02 <span style="color:#4F5E57">/ 03</span></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px">
+      <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Your shop</p></div>
+      <div><div style="height:4px;border-radius:2px;background:#10261F"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">Documents</p></div>
+      <div><div style="height:4px;border-radius:2px;background:#C9D2C5"></div><p class="m" style="margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57">Review</p></div>
+    </div>
+  </div>
+
+  <div data-scroll style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:0 20px 16px">
+    <h1 class="d" style="margin:20px 0 0;font-size:32px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Verify your business</h1>
+    <p style="margin:6px 0 0;font-size:14.5px;line-height:1.4;color:#4F5E57">Four documents and where Pawly pays you. Clear photos mean most shops are approved the same day.</p>
+
+    <sc-if value="{{ showBanner }}">
+      <div class="pw-banner" role="alert" style="margin-top:14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B23D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l9.5 16.5h-19z"></path><path d="M12 10v4M12 17.5h.01"></path></svg>
+        <span><b>The payout name doesn’t match.</b> Use the name on your trade licence or NID, or payouts can’t be sent.</span>
+        <button onClick="{{ showPayout }}">Show</button>
+      </div>
+    </sc-if>
+
+    <fieldset disabled="{{ busy }}" style="border:0;margin:0;padding:0;min-width:0;opacity:{{ formOp }};transition:opacity .2s">
+
+    <div style="margin-top:22px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <h2 class="d" style="margin:0;font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.025em">Documents</h2>
+      <span class="m" style="font-size:12px;color:{{ docCountCol }}">{{ docCount }}</span>
+    </div>
+    <p style="margin:6px 0 0;display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.4;color:#4F5E57">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>
+      <span>Lay each one flat in daylight, all four corners in the frame. Encrypted — only Pawly’s seller team sees them.</span>
+    </p>
+
+    <ul aria-label="Documents" style="list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ docs }}" as="dc">
+        <li style="background:#FFFFFF;border-radius:20px;padding:12px">
+          <div style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center">
+            <span style="width:40px;height:40px;border-radius:13px;background:{{ dc.icBg }};color:{{ dc.icFg }};display:flex;align-items:center;justify-content:center">
+              <sc-if value="{{ dc.isLic }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17H5.5a1.5 1.5 0 0 1-1.5-1.5V5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 5v6"></path><path d="M8 8h8M8 11.5h4.5"></path><circle cx="17.5" cy="15.5" r="2.6"></circle><path d="M16.2 17.8l-.7 3.2 2-1.1 2 1.1-.7-3.2"></path></svg></sc-if>
+              <sc-if value="{{ dc.isId }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><circle cx="8.5" cy="11" r="2"></circle><path d="M5.8 15.5c.6-1.2 1.6-1.8 2.7-1.8s2.1.6 2.7 1.8M14 10h4M14 13.5h3"></path></svg></sc-if>
+              <sc-if value="{{ dc.isShop }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l1.5-5h13L20 9.5"></path><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5.5 12.5v8h13v-8"></path><path d="M10 20.5v-4.5h4v4.5"></path></svg></sc-if>
+              <sc-if value="{{ dc.isTax }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"></path><path d="M14.5 3.5V8H19"></path><path d="M9.5 16.5l5-5"></path><circle cx="10" cy="12" r=".9"></circle><circle cx="14" cy="16" r=".9"></circle></svg></sc-if>
+            </span>
+            <span style="min-width:0">
+              <span style="display:block;font-size:14.5px;font-weight:600;line-height:1.25">{{ dc.title }}<sc-if value="{{ dc.opt }}"> <span class="m opt">Optional</span></sc-if></span>
+              <span class="m" style="display:block;margin-top:2px;font-size:11px;color:#4F5E57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dc.sub }}</span>
+            </span>
+            <sc-if value="{{ dc.done }}">
+              <span style="height:28px;padding:0 10px 0 7px;border-radius:14px;background:#DBE8DF;color:#2F5A47;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Uploaded</span>
+            </sc-if>
+            <sc-if value="{{ dc.up }}">
+              <span class="m" role="status" style="font-size:12px;font-weight:500;color:#2F5A47">64%</span>
+            </sc-if>
+            <sc-if value="{{ dc.canAdd }}">
+              <button onClick="{{ dc.add }}" aria-label="{{ dc.addAria }}" style="height:44px;padding:0 14px 0 12px;border-radius:22px;background:{{ dc.btnBg }};color:{{ dc.btnFg }};box-shadow:{{ dc.btnRing }};font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z"></path><circle cx="12" cy="13.3" r="3.2"></circle></svg>Add
+              </button>
+            </sc-if>
+          </div>
+          <sc-if value="{{ dc.up }}">
+            <span style="display:block;height:4px;border-radius:2px;background:#E3E8DF;margin-top:10px;overflow:hidden"><span style="display:block;height:100%;width:64%;border-radius:2px;background:#2F5A47"></span></span>
+          </sc-if>
+          <sc-if value="{{ dc.read }}">
+            <div style="margin-top:10px;padding:9px 12px;border-radius:14px;background:#E8ECE4;display:flex;align-items:flex-start;gap:10px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M8 10h8M8 14h5"></path></svg>
+              <span style="min-width:0;font-size:12.5px;line-height:1.45">
+                <span class="m" style="display:block;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">TRAD/DNCC/045812/2026</span>
+                <span style="display:block;color:#4F5E57">Valid to 30 Jun 2027 · read from your photo</span>
+              </span>
+            </div>
+          </sc-if>
+        </li>
+      </sc-for>
+    </ul>
+
+    <div data-payout style="margin-top:26px;display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <h2 class="d" style="margin:0;font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.025em">Payout account</h2>
+      <span class="m" style="font-size:12px;color:{{ payTagCol }}">{{ payTag }}</span>
+    </div>
+    <p style="margin:6px 0 0;font-size:13px;line-height:1.4;color:#4F5E57">Paid every Tuesday when your balance is ৳500 or more, plus one free on-demand request a week.</p>
+
+    <div role="radiogroup" aria-label="Payout account" style="margin-top:10px;background:#FFFFFF;border-radius:22px;padding:4px">
+      <button role="radio" aria-checked="{{ bk.on }}" onClick="{{ bk.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:10px 12px;border-radius:18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ bk.ring }}">
+        <span aria-hidden="true" class="m" style="width:40px;height:40px;flex:none;border-radius:12px;background:#F8E1D8;color:#B23D1B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">bK</span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">bKash merchant</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:2px">Your shop’s merchant wallet</span></span>
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:{{ bk.dot }}"></span>
+      </button>
+      <div style="height:1px;background:#E3E8DF;margin:0 12px"></div>
+      <button role="radio" aria-checked="{{ ng.on }}" onClick="{{ ng.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:10px 12px;border-radius:18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ ng.ring }}">
+        <span aria-hidden="true" class="m" style="width:40px;height:40px;flex:none;border-radius:12px;background:#FBE7BC;color:#10261F;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">N</span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Nagad merchant</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:2px">Your shop’s merchant wallet</span></span>
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:{{ ng.dot }}"></span>
+      </button>
+      <div style="height:1px;background:#E3E8DF;margin:0 12px"></div>
+      <button role="radio" aria-checked="{{ bn.on }}" onClick="{{ bn.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:10px 12px;border-radius:18px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:{{ bn.ring }}">
+        <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:12px;background:#E8ECE4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5L12 4l8.5 5.5"></path><path d="M5 9.5h14M6.5 12v6M10 12v6M14 12v6M17.5 12v6M4 20.5h16"></path></svg></span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Bank account</span><span style="display:block;font-size:12.5px;color:#4F5E57;margin-top:2px">BEFTN transfer to any bank in Bangladesh</span></span>
+        <span aria-hidden="true" style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:50%;box-shadow:{{ bn.dot }}"></span>
+      </button>
+    </div>
+
+    <sc-if value="{{ hasMethod }}">
+      <section data-payout-card aria-label="{{ cardAria }}" style="margin-top:8px;background:#FFFFFF;border-radius:22px;padding:14px 16px 16px">
+
+        <sc-if value="{{ isBk }}">
+          <label for="ky-bk" class="m lbl">bKash merchant number</label>
+          <div class="fld {{ numCls }}">
+            <span class="m" style="height:48px;flex:none;padding:0 10px 0 14px;display:flex;align-items:center;font-size:14.5px;font-weight:500;box-shadow:1px 0 0 #D4DBD0">+880</span>
+            <input id="ky-bk" class="fin" type="tel" inputmode="numeric" value="{{ bkNum }}" onInput="{{ setNum }}" placeholder="1XXX-XXXXXX" style="letter-spacing:.04em">
+          </div>
+        </sc-if>
+        <sc-if value="{{ isNg }}">
+          <label for="ky-ng" class="m lbl">Nagad merchant number</label>
+          <div class="fld {{ numCls }}">
+            <span class="m" style="height:48px;flex:none;padding:0 10px 0 14px;display:flex;align-items:center;font-size:14.5px;font-weight:500;box-shadow:1px 0 0 #D4DBD0">+880</span>
+            <input id="ky-ng" class="fin" type="tel" inputmode="numeric" value="" onInput="{{ setNum }}" placeholder="1XXX-XXXXXX" style="letter-spacing:.04em">
+          </div>
+        </sc-if>
+        <sc-if value="{{ isBank }}">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <div style="min-width:0">
+              <p class="m lbl" style="margin:0">Bank</p>
+              <button aria-haspopup="listbox" aria-label="{{ bankAria }}" class="fld" style="width:100%;padding:0 10px 0 14px;gap:6px;text-align:left"><span style="flex:1;min-width:0;font-size:15px;color:{{ bankFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ bankName }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg></button>
+            </div>
+            <div style="min-width:0">
+              <p class="m lbl" style="margin:0">Branch</p>
+              <button aria-haspopup="listbox" aria-label="{{ branchAria }}" class="fld" style="width:100%;padding:0 10px 0 14px;gap:6px;text-align:left"><span style="flex:1;min-width:0;font-size:15px;color:{{ bankFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ branchName }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg></button>
+            </div>
+          </div>
+          <label for="ky-acct" class="m lbl" style="margin-top:12px">Account number</label>
+          <div class="fld"><input id="ky-acct" class="fin m" type="text" inputmode="numeric" value="{{ acctNum }}" placeholder="13 digits" style="font-size:15px;letter-spacing:.04em"></div>
+          <p style="margin:6px 2px 0;font-size:12px;line-height:1.4;color:#4F5E57">The routing number is filled in from the branch.</p>
+        </sc-if>
+
+        <label for="ky-name" class="m lbl" style="margin-top:14px">Account name</label>
+        <sc-if value="{{ nm.lic }}">
+          <div class="fld {{ nameCls }}"><input id="ky-name" data-acct-name class="fin" type="text" value="Paws &amp; Claws Pet Shop" onInput="{{ setName }}" placeholder="Exactly as registered"><sc-if value="{{ nameOk }}"><span aria-hidden="true" style="flex:none;width:22px;height:22px;margin-right:12px;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if></div>
+        </sc-if>
+        <sc-if value="{{ nm.nid }}">
+          <div class="fld {{ nameCls }}"><input id="ky-name" data-acct-name class="fin" type="text" value="Kamrul Hasan" onInput="{{ setName }}" placeholder="Exactly as registered"><sc-if value="{{ nameOk }}"><span aria-hidden="true" style="flex:none;width:22px;height:22px;margin-right:12px;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if></div>
+        </sc-if>
+        <sc-if value="{{ nm.bad }}">
+          <div class="fld {{ nameCls }}"><input id="ky-name" data-acct-name class="fin" type="text" value="Kamrul Traders" onInput="{{ setName }}" aria-invalid="{{ nameBad }}" placeholder="Exactly as registered"><sc-if value="{{ nameOk }}"><span aria-hidden="true" style="flex:none;width:22px;height:22px;margin-right:12px;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if></div>
+        </sc-if>
+        <sc-if value="{{ nm.blank }}">
+          <div class="fld {{ nameCls }}"><input id="ky-name" data-acct-name class="fin" type="text" value="" onInput="{{ setName }}" placeholder="Exactly as registered"><sc-if value="{{ nameOk }}"><span aria-hidden="true" style="flex:none;width:22px;height:22px;margin-right:12px;border-radius:50%;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if></div>
+        </sc-if>
+
+        <sc-if value="{{ nameOk }}">
+          <p role="status" style="margin:8px 2px 0;font-size:12.5px;line-height:1.4;font-weight:600;color:#2F5A47">{{ okText }}</p>
+        </sc-if>
+        <sc-if value="{{ nameBlank }}">
+          <p style="margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#4F5E57">Exactly as registered with {{ provider }}. It must match your trade licence (Paws &amp; Claws Pet Shop) or your NID (Kamrul Hasan).</p>
+        </sc-if>
+        <sc-if value="{{ nameBad }}">
+          <p class="pw-err-text" role="alert" style="align-items:flex-start;line-height:1.35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg><span>“{{ nameShown }}” doesn’t match your trade licence or NID, so payouts to it would bounce.</span></p>
+          <p style="margin:10px 2px 0;font-size:12.5px;color:#4F5E57">Use the name on:</p>
+          <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">
+            <button onClick="{{ useLic }}" style="min-height:44px;padding:4px 14px;border-radius:22px;background:#10261F;color:#FFFFFF;text-align:left;display:flex;flex-direction:column;justify-content:center"><span style="font-size:13.5px;font-weight:600">Paws &amp; Claws Pet Shop</span><span class="m" style="font-size:10px;letter-spacing:.06em;color:#A9BDB3">TRADE LICENCE</span></button>
+            <button onClick="{{ useNid }}" style="min-height:44px;padding:4px 14px;border-radius:22px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;text-align:left;display:flex;flex-direction:column;justify-content:center"><span style="font-size:13.5px;font-weight:600">Kamrul Hasan</span><span class="m" style="font-size:10px;letter-spacing:.06em;color:#4F5E57">OWNER’S NID</span></button>
+          </div>
+        </sc-if>
+
+        <p style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E3E8DF;display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;color:#4F5E57"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg><span>After this we only show the last 4 digits{{ maskHint }}. Changing the account later needs a new code and a Pawly check.</span></p>
+      </section>
+    </sc-if>
+
+    <button role="checkbox" aria-checked="{{ declOn }}" onClick="{{ toggleDecl }}" style="margin-top:16px;width:100%;min-height:44px;display:flex;align-items:flex-start;gap:12px;text-align:left">
+      <span style="width:24px;height:24px;flex:none;border-radius:8px;background:{{ dBg }};box-shadow:{{ dRing }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-top:1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:{{ dCk }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span style="min-width:0;font-size:13.5px;line-height:1.45;color:#4F5E57;padding-top:3px">These details are true, and the shop and the payout account belong to me or my business.</span>
+    </button>
+
+    </fieldset>
+  </div>
+
+  <div style="flex:none;padding:12px 20px max(14px, calc(var(--safe-bottom, 34px) - 10px));display:flex;flex-direction:column;gap:6px">
+    <sc-if value="{{ ctaHint }}">
+      <p role="status" style="margin:0 0 4px;text-align:center;font-size:12.5px;color:{{ hintCol }};font-weight:{{ hintWeight }}">{{ ctaHint }}</p>
+    </sc-if>
+    <sc-if value="{{ canGo }}">
+      <a href="SellerStatus.dc.html" style="height:56px;border-radius:28px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px">Submit for review<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ cantGo }}">
+      <button disabled aria-disabled="true" style="height:56px;border-radius:28px;background:#E3E8DF;color:#74827B;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;cursor:not-allowed"><sc-if value="{{ busy }}"><span class="pw-spin" style="width:16px;height:16px"></span></sc-if>{{ ctaLabel }}</button>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","empty","loading","error"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // KAN-98: empty = a fresh step (no documents, no payout account); loading = submitting for review;
+    // error = the bKash account name doesn't match the trade licence or the owner's NID (the most common payout failure).
+    // Default: the four required documents are in, TIN/BIN is optional (tap Add to watch it upload), bKash merchant ··7741.
+    // The name check runs as he types: Paws & Claws Pet Shop (licence) or Kamrul Hasan (NID) pass.
+    const variant = (this.props && this.props.variant) || 'default';
+    const empty = variant === 'empty';
+    const loading = variant === 'loading';
+    const bad = variant === 'error';
+
+    // Documents: base status per variant, then whatever he has tapped since (st.d0…st.d4).
+    const DOCS = [
+      { title: 'Trade licence', file: 'trade-licence.jpg · 1.8 MB', hint: 'This year’s licence from DNCC or DSCC', kind: 'lic', opt: false },
+      { title: 'Owner’s NID — front', file: 'nid-front.jpg · 0.9 MB', hint: 'Kamrul Hasan’s NID, photo side', kind: 'id', opt: false },
+      { title: 'Owner’s NID — back', file: 'nid-back.jpg · 0.8 MB', hint: 'Photo of the back', kind: 'id', opt: false },
+      { title: 'Shop front photo', file: 'shop-front.jpg · 2.3 MB', hint: 'Signboard visible', kind: 'shop', opt: false },
+      { title: 'TIN or BIN certificate', file: 'bin-certificate.pdf · 0.6 MB', hint: 'If you have one', kind: 'tax', opt: true }
+    ];
+    const base = (k) => (empty || k === 4 ? 'add' : 'done');
+    const upload = (k) => {
+      if (this['_t' + k]) return;
+      this.setState({ ['d' + k]: 'up' });
+      this['_t' + k] = setTimeout(() => { this['_t' + k] = null; this.setState({ ['d' + k]: 'done' }); }, 1400);
+    };
+    const status = DOCS.map((d, k) => st['d' + k] || base(k));
+    const docs = DOCS.map((d, k) => {
+      const s = status[k];
+      return {
+        title: d.title,
+        opt: d.opt,
+        sub: s === 'done' ? d.file : (s === 'up' ? 'Uploading ' + d.file.split(' ·')[0] + '…' : d.hint),
+        isLic: d.kind === 'lic',
+        isId: d.kind === 'id',
+        isShop: d.kind === 'shop',
+        isTax: d.kind === 'tax',
+        icBg: s === 'done' ? '#DBE8DF' : '#E8ECE4',
+        icFg: s === 'done' ? '#2F5A47' : '#10261F',
+        done: s === 'done',
+        up: s === 'up',
+        read: s === 'done' && d.kind === 'lic',
+        canAdd: s === 'add',
+        addAria: 'Add ' + d.title,
+        btnBg: d.opt ? '#FFFFFF' : '#10261F',
+        btnFg: d.opt ? '#10261F' : '#FFFFFF',
+        btnRing: d.opt ? 'inset 0 0 0 1.5px #C9D2C5' : 'none',
+        add: () => upload(k)
+      };
+    });
+    const reqDone = status.slice(0, 4).filter((s) => s === 'done').length;
+    const uploading = status.indexOf('up') >= 0;
+
+    // Payout account: bKash merchant (default), Nagad merchant or bank (City Bank ··3305).
+    const method = st.method !== undefined ? st.method : (empty ? null : 'bkash');
+    const radio = (k) => {
+      const on = method === k;
+      return {
+        on: on,
+        ring: on ? 'inset 0 0 0 1.5px #10261F' : 'none',
+        dot: on ? 'inset 0 0 0 7px #10261F' : 'inset 0 0 0 1.5px #8C9A93',
+        pick: () => this.setState({ method: k })
+      };
+    };
+    const nums = st.nums || {};
+    const NUM0 = { bkash: empty ? '' : '1715-207741', nagad: '' };
+    const numNow = method && method !== 'bank' ? (nums[method] !== undefined ? nums[method] : NUM0[method]) : '';
+    const numDigits = String(numNow).replace(/\D/g, '');
+    const numOk = method === 'bank' ? !empty : /^1\d{9}$/.test(numDigits);
+    const numWrong = method && method !== 'bank' && numDigits.length > 0 && !numOk && numDigits.length >= 10;
+
+    // Account name: which prefilled input to show, then a live check against the licence and NID names.
+    let branch = 'blank';
+    if (!empty && method === 'bkash') branch = bad ? 'bad' : 'lic';
+    if (!empty && method === 'bank') branch = 'nid';
+    const NAME0 = { lic: 'Paws & Claws Pet Shop', nid: 'Kamrul Hasan', bad: 'Kamrul Traders', blank: '' };
+    const typed = st.typed || {};
+    const key = method + ':' + branch;
+    const nameNow = typed[key] !== undefined ? typed[key] : NAME0[branch];
+    const norm = (s) => String(s || '').toLowerCase().replace(/\band\b/g, '&').replace(/[^a-z&]+/g, ' ').trim();
+    let check = 'bad';
+    if (!norm(nameNow)) check = 'blank';
+    else if (norm(nameNow) === norm('Paws & Claws Pet Shop')) check = 'lic';
+    else if (norm(nameNow) === norm('Kamrul Hasan')) check = 'nid';
+    const nameOk = check === 'lic' || check === 'nid';
+    const useName = (name) => (e) => {
+      try {
+        const card = e.currentTarget.closest('[data-payout-card]');
+        const inp = card && card.querySelector('[data-acct-name]');
+        if (inp) inp.value = name;
+      } catch (err) { /* nothing to fill */ }
+      this.setState({ typed: Object.assign({}, typed, { [key]: name }) });
+    };
+
+    const payReady = !!method && numOk && nameOk;
+    const declOn = loading ? true : (empty ? !!st.decl : !st.declOff);
+    const ready = reqDone === 4 && !uploading && payReady && declOn;
+
+    let payTag = 'Not chosen';
+    let payTagCol = '#4F5E57';
+    if (method && nameOk && numOk) { payTag = 'Name checked'; payTagCol = '#2F5A47'; }
+    else if (method && check === 'bad') { payTag = 'Name doesn’t match'; payTagCol = '#B23D1B'; }
+    else if (method) payTag = 'Details to add';
+
+    const left = 4 - reqDone;
+    const provider = { bkash: 'bKash', nagad: 'Nagad', bank: 'your bank' }[method] || 'bKash';
+    let ctaHint = '';
+    if (uploading) ctaHint = 'Uploading securely…';
+    else if (left) ctaHint = 'Add ' + (left === 4 ? 'the 4 required documents' : left + ' more document' + (left > 1 ? 's' : '')) + (method ? '' : ' and a payout account');
+    else if (!method) ctaHint = 'Choose where Pawly pays you';
+    else if (!numOk) ctaHint = method === 'bank' ? 'Add your bank details' : 'Add your ' + provider + ' merchant number';
+    else if (check === 'blank') ctaHint = 'Add the account name';
+    else if (check === 'bad') ctaHint = 'Fix the account name to submit';
+    else if (!declOn) ctaHint = 'Tick the confirmation to submit';
+    if (loading) ctaHint = 'Sending securely — keep Pawly Seller open';
+    const hintRed = !loading && check === 'bad' && !!method && left === 0 && !uploading && numOk;
+
+    return {
+      busy: loading,
+      formOp: loading ? 0.6 : 1,
+      showBanner: bad && check === 'bad' && method === 'bkash',
+      showPayout: (e) => {
+        try {
+          const root = e.currentTarget.closest('[data-kyc-root]');
+          const sec = root && root.querySelector('[data-payout-card]');
+          if (sec) sec.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          const inp = root && root.querySelector('[data-acct-name]');
+          if (inp && inp.focus) inp.focus({ preventScroll: true });
+        } catch (err) { /* nothing to scroll to */ }
+      },
+      docs: docs,
+      docCount: reqDone + ' of 4 required',
+      docCountCol: reqDone === 4 ? '#2F5A47' : '#4F5E57',
+      payTag: payTag,
+      payTagCol: payTagCol,
+      bk: radio('bkash'),
+      ng: radio('nagad'),
+      bn: radio('bank'),
+      hasMethod: !!method,
+      cardAria: provider === 'your bank' ? 'Bank account details' : provider + ' merchant details',
+      isBk: method === 'bkash',
+      isNg: method === 'nagad',
+      isBank: method === 'bank',
+      bkNum: NUM0.bkash,
+      numCls: numWrong ? 'pw-field-err' : '',
+      setNum: (e) => this.setState({ nums: Object.assign({}, nums, { [method]: e.target.value }) }),
+      bankName: empty ? 'Choose' : 'City Bank',
+      branchName: empty ? 'Choose' : 'Dhanmondi',
+      bankFg: empty ? '#5E6D66' : '#10261F',
+      bankAria: empty ? 'Bank, not chosen' : 'Bank: City Bank. Change',
+      branchAria: empty ? 'Branch, not chosen' : 'Branch: Dhanmondi. Change',
+      acctNum: empty ? '' : '1502 3410 73305',
+      nm: { lic: branch === 'lic', nid: branch === 'nid', bad: branch === 'bad', blank: branch === 'blank' },
+      nameCls: check === 'bad' ? 'pw-field-err' : '',
+      setName: (e) => this.setState({ typed: Object.assign({}, typed, { [key]: e.target.value }) }),
+      nameOk: nameOk,
+      nameBad: check === 'bad',
+      nameBlank: check === 'blank',
+      nameShown: String(nameNow).trim(),
+      okText: check === 'lic' ? 'Matches your trade licence' : 'Matches the owner’s NID',
+      provider: provider,
+      useLic: useName('Paws & Claws Pet Shop'),
+      useNid: useName('Kamrul Hasan'),
+      maskHint: method === 'bank' ? ' (City Bank ··3305)' : (numOk ?' (··' + numDigits.slice(-4) + ')' : ''),
+      declOn: declOn,
+      toggleDecl: () => (empty ? this.setState({ decl: !st.decl }) : this.setState({ declOff: !st.declOff })),
+      dBg: declOn ? '#10261F' : '#FFFFFF',
+      dRing: declOn ? 'none' : 'inset 0 0 0 1.5px #8C9A93',
+      dCk: declOn ? 1 : 0,
+      ctaHint: ctaHint,
+      hintCol: hintRed ? '#B23D1B' : '#4F5E57',
+      hintWeight: hintRed ? 600 : 400,
+      canGo: ready && !loading,
+      cantGo: !(ready && !loading),
+      ctaLabel: loading ? 'Submitting for review…' : 'Submit for review'
+    };
+  }
+}
+</script>
+</body>
+</html>
