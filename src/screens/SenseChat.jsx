@@ -277,7 +277,7 @@ class SenseChatScreen extends React.Component {
             </p>
             {" "}
             <div style={{ height: "54px", borderRadius: "27px", background: "#FFFFFF", display: "flex", alignItems: "center", padding: "0 7px 0 18px", gap: "6px", boxShadow: "0 8px 22px rgba(16,38,31,.08)" }}>
-              <input type={"text"} aria-label={"Ask a follow-up about Mishti"} placeholder={v.placeholder} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px", textOverflow: "ellipsis" }} />
+              <input type={"text"} aria-label={"Ask a follow-up about Mishti"} placeholder={v.placeholder} style={{ flex: "1", minWidth: "0", alignSelf: "stretch", border: "0", outline: "0", background: "transparent", fontSize: "15px", textOverflow: "ellipsis" }} />
               {" "}
               <button aria-label={"Voice input"} style={{ width: "40px", height: "40px", flex: "none", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
                 <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>

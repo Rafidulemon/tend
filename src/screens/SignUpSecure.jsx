@@ -258,7 +258,7 @@ class SignUpSecureScreen extends React.Component {
             <div style={{ marginTop: "8px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
               <button disabled={v.busy} aria-label={"Country: Bangladesh. Change"} style={{ height: "58px", minWidth: "0", borderRadius: "18px", background: "#FFFFFF", padding: "0 12px 0 14px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "8px", textAlign: "left" }}>
                 <span style={{ flex: "1", minWidth: "0", display: "block" }}>
-                  <span className={"m"} style={{ display: "block", fontSize: "9.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57", whiteSpace: "nowrap" }}>
                     {"Country"}
                   </span>
                   {" "}
@@ -274,7 +274,7 @@ class SignUpSecureScreen extends React.Component {
               {" "}
               <button onClick={v.nextDivision} disabled={v.busy} aria-label={`State or division: ${(v.division) ?? ""}. Change`} style={{ height: "58px", minWidth: "0", borderRadius: "18px", background: "#FFFFFF", padding: "0 12px 0 14px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "8px", textAlign: "left" }}>
                 <span style={{ flex: "1", minWidth: "0", display: "block" }}>
-                  <span className={"m"} style={{ display: "block", fontSize: "9.5px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
+                  <span className={"m"} style={{ display: "block", fontSize: "10.5px", letterSpacing: ".06em", textTransform: "uppercase", color: "#4F5E57", whiteSpace: "nowrap" }}>
                     {"State / Division"}
                   </span>
                   {" "}

@@ -149,6 +149,23 @@ menu, footer, chat assistant, cookie notice and language switch).
 - **Design canvas:** a Pawly Business Website design Artifact (private to the owner until shared). Each page
   has a row: the desktop page, then tablet, phone and Bangla phone boards that import it.
 
+## UX research (KAN-205, `/research`)
+
+The kit for testing the three apps with real people before they are built. The brief is `design/SPEC-ux-research.md`.
+
+- **Round 0 (done):** automated checks render all 82 phone screens at iPhone SE size and measure tap targets, small text,
+  text cut off and unnamed controls. With an expert walkthrough, they found 23 tap targets under 24 px (WCAG 2.2 AA) and
+  vaccine stamps at 7–9 px. Both are fixed in 9 artboards; the check now finds 0. Rerun it from the page after any design change.
+- **Round 1 (to run):** the plan for 8 pet parents, 6 vets and 6 pet shop owners, screeners and invitations in English and
+  Bangla, consent, task scripts that link into the prototype, SEQ and SUS, and a 12-question wording survey.
+- **In the session:** the survey and the session log save in the browser and export CSV or JSON. The log ranks issues by
+  people × severity, and note-takers can merge their files.
+
+| Path | What it is |
+| --- | --- |
+| `src/kit/research/data.ts` | Plan, screeners, scripts, survey and the Round 0 findings |
+| `src/kit/research/checks.ts` | The pre-test checks; saved runs in `audit-snapshots.json` |
+
 ## Design system (`/design-system`)
 
 The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the admin panel and the website:

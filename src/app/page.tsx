@@ -114,6 +114,13 @@ const LIVE: { title: string; ticket: string; body: string; href: string; label: 
     label: 'Open the vet web panel',
   },
   {
+    title: 'UX research',
+    ticket: 'KAN-205',
+    body: 'The usability-test kit for all three apps: screeners, scripts, an English and Bangla wording survey, a session log, and the pre-test checks with fixes.',
+    href: '/research',
+    label: 'Open the research kit',
+  },
+  {
     title: 'Screen states',
     ticket: 'KAN-96 – KAN-100',
     body: 'Every app and panel screen in all four states, and every website page on desktop, tablet and phone in English and Bangla, side by side.',

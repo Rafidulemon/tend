@@ -494,7 +494,7 @@ class LiveScreen extends React.Component {
                 </svg>
               </button>
               {" "}
-              <input type={"text"} aria-label={"Message Dr. Farhana"} placeholder={v.placeholder} disabled={v.composerOff} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px", padding: "0 4px" }} />
+              <input type={"text"} aria-label={"Message Dr. Farhana"} placeholder={v.placeholder} disabled={v.composerOff} style={{ flex: "1", minWidth: "0", alignSelf: "stretch", border: "0", outline: "0", background: "transparent", fontSize: "15px", padding: "0 4px" }} />
               {" "}
               <button aria-label={"Send"} disabled={v.composerOff} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "50%", background: v.sendBg, color: v.sendFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>

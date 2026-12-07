@@ -398,10 +398,10 @@ class LearnMoreScreen extends React.Component {
                 </div>
                 {" "}
                 <div style={{ flex: "none", height: "24px", margin: "12px 20px 10px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <div role={"tablist"} aria-label={"Slides"} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div role={"tablist"} aria-label={"Slides"} style={{ display: "flex", alignItems: "center", marginLeft: "-8px" }}>
                     {(v.dots || []).map((_d, i0) => (
                       <React.Fragment key={i0}>
-                        <button role={"tab"} aria-selected={_d?.on} aria-label={_d?.label} onClick={_d?.go} style={{ height: "24px", display: "flex", alignItems: "center" }}>
+                        <button role={"tab"} aria-selected={_d?.on} aria-label={_d?.label} onClick={_d?.go} style={{ height: "44px", margin: "-10px 0", padding: "0 8px", display: "flex", alignItems: "center" }}>
                           <span style={{ display: "block", width: _d?.w, height: "8px", borderRadius: "4px", background: _d?.bg, transition: "width .3s,background .3s" }}></span>
                         </button>
                       </React.Fragment>

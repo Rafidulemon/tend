@@ -275,7 +275,7 @@ class TodayScreen extends React.Component {
                 {" "}
                 {(v.showStat) ? (
                   <>
-                    <PLink to="Routine" style={{ flex: "none", margin: "0 0 2px", fontSize: "13px", color: "#4F5E57", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
+                    <PLink to="Routine" style={{ flex: "none", margin: "-14px 0 -12px", padding: "14px 0", fontSize: "13px", color: "#4F5E57", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
                       <strong style={{ color: "#10261F", fontWeight: "600" }}>
                         {v.stat?.big}
                       </strong>
@@ -341,12 +341,12 @@ class TodayScreen extends React.Component {
                       {"Record alert · Today 10:00"}
                     </span>
                     {" "}
-                    <div role={"tablist"} aria-label={"Alerts"} style={{ display: "flex", alignItems: "center", marginRight: "-3px" }}>
-                      <button role={"tab"} aria-selected={"true"} aria-label={"Alert 1 of 2, fresh water"} onClick={v.showA} style={{ height: "22px", padding: "0 3px", display: "flex", alignItems: "center" }}>
+                    <div role={"tablist"} aria-label={"Alerts"} style={{ display: "flex", alignItems: "center", marginRight: "-9px" }}>
+                      <button role={"tab"} aria-selected={"true"} aria-label={"Alert 1 of 2, fresh water"} onClick={v.showA} style={{ height: "44px", margin: "-11px 0", padding: "0 9px", display: "flex", alignItems: "center" }}>
                         <span style={{ display: "block", width: "16px", height: "6px", borderRadius: "3px", background: "#C2441F" }}></span>
                       </button>
                       {" "}
-                      <button role={"tab"} aria-selected={"false"} aria-label={"Alert 2 of 2, rabies booster"} onClick={v.showB} style={{ height: "22px", padding: "0 3px", display: "flex", alignItems: "center" }}>
+                      <button role={"tab"} aria-selected={"false"} aria-label={"Alert 2 of 2, rabies booster"} onClick={v.showB} style={{ height: "44px", margin: "-11px 0", padding: "0 9px", display: "flex", alignItems: "center" }}>
                         <span style={{ display: "block", width: "6px", height: "6px", borderRadius: "3px", background: "#C9D2C5" }}></span>
                       </button>
                     </div>
@@ -385,12 +385,12 @@ class TodayScreen extends React.Component {
                       {"Sense · due soon"}
                     </span>
                     {" "}
-                    <div role={"tablist"} aria-label={"Alerts"} style={{ display: "flex", alignItems: "center", marginRight: "-3px" }}>
-                      <button role={"tab"} aria-selected={"false"} aria-label={"Alert 1 of 2, fresh water"} onClick={v.showA} style={{ height: "22px", padding: "0 3px", display: "flex", alignItems: "center" }}>
+                    <div role={"tablist"} aria-label={"Alerts"} style={{ display: "flex", alignItems: "center", marginRight: "-9px" }}>
+                      <button role={"tab"} aria-selected={"false"} aria-label={"Alert 1 of 2, fresh water"} onClick={v.showA} style={{ height: "44px", margin: "-11px 0", padding: "0 9px", display: "flex", alignItems: "center" }}>
                         <span style={{ display: "block", width: "6px", height: "6px", borderRadius: "3px", background: "rgba(16,38,31,.28)" }}></span>
                       </button>
                       {" "}
-                      <button role={"tab"} aria-selected={"true"} aria-label={"Alert 2 of 2, rabies booster"} onClick={v.showB} style={{ height: "22px", padding: "0 3px", display: "flex", alignItems: "center" }}>
+                      <button role={"tab"} aria-selected={"true"} aria-label={"Alert 2 of 2, rabies booster"} onClick={v.showB} style={{ height: "44px", margin: "-11px 0", padding: "0 9px", display: "flex", alignItems: "center" }}>
                         <span style={{ display: "block", width: "16px", height: "6px", borderRadius: "3px", background: "#10261F" }}></span>
                       </button>
                     </div>

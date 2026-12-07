@@ -267,7 +267,7 @@ class PassportScreen extends React.Component {
                     <div style={{ marginTop: "10px", background: "#FFFFFF", borderRadius: "22px", padding: "18px 14px 14px" }}>
                       <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", gap: "6px" }}>
                         <div className={"stamp"} style={{ boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #10261F", transform: "rotate(-8deg)" }}>
-                          <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
+                          <span className={"m"} style={{ fontSize: "10px", fontWeight: "500", letterSpacing: ".06em" }}>
                             {"VACCINATED"}
                           </span>
                           {" "}
@@ -275,27 +275,27 @@ class PassportScreen extends React.Component {
                             {"FVRCP"}
                           </span>
                           {" "}
-                          <span className={"m"} style={{ fontSize: "9px" }}>
+                          <span className={"m"} style={{ fontSize: "11px" }}>
                             {"03 JAN 26"}
                           </span>
                         </div>
                         {" "}
                         <div className={"stamp"} style={{ boxShadow: "inset 0 0 0 2px #C2441F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #C2441F", color: "#C2441F", transform: "rotate(5deg)" }}>
-                          <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
-                            {"DUE IN 9 DAYS"}
+                          <span className={"m"} style={{ fontSize: "10px", fontWeight: "500", letterSpacing: ".06em" }}>
+                            {"DUE SOON"}
                           </span>
                           {" "}
                           <span className={"d"} style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-.02em", lineHeight: "1.15" }}>
                             {"RABIES"}
                           </span>
                           {" "}
-                          <span className={"m"} style={{ fontSize: "9px" }}>
+                          <span className={"m"} style={{ fontSize: "11px" }}>
                             {"07 DEC 26"}
                           </span>
                         </div>
                         {" "}
                         <div className={"stamp"} style={{ boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 6px #FFFFFF,inset 0 0 0 7.5px #10261F", transform: "rotate(-3deg)" }}>
-                          <span className={"m"} style={{ fontSize: "8px", letterSpacing: ".14em" }}>
+                          <span className={"m"} style={{ fontSize: "10px", fontWeight: "500", letterSpacing: ".06em" }}>
                             {"VACCINATED"}
                           </span>
                           {" "}
@@ -303,7 +303,7 @@ class PassportScreen extends React.Component {
                             {"FeLV"}
                           </span>
                           {" "}
-                          <span className={"m"} style={{ fontSize: "9px" }}>
+                          <span className={"m"} style={{ fontSize: "11px" }}>
                             {"14 FEB 26"}
                           </span>
                         </div>

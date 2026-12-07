@@ -603,7 +603,7 @@ class VetConsultScreen extends React.Component {
               {" "}
               {(v.noDraft) ? (
                 <>
-                  <input type={"text"} aria-label={"Message Nusrat"} placeholder={v.placeholder} disabled={v.isLoading} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px", padding: "0 4px" }} />
+                  <input type={"text"} aria-label={"Message Nusrat"} placeholder={v.placeholder} disabled={v.isLoading} style={{ flex: "1", minWidth: "0", alignSelf: "stretch", border: "0", outline: "0", background: "transparent", fontSize: "15px", padding: "0 4px" }} />
                 </>
               ) : null}
               {" "}
@@ -611,7 +611,7 @@ class VetConsultScreen extends React.Component {
                 <React.Fragment key={i0}>
                   {(_t?.active) ? (
                     <>
-                      <input type={"text"} aria-label={"Message Nusrat"} defaultValue={_t?.text} style={{ flex: "1", minWidth: "0", border: "0", outline: "0", background: "transparent", fontSize: "15px", padding: "0 4px" }} />
+                      <input type={"text"} aria-label={"Message Nusrat"} defaultValue={_t?.text} style={{ flex: "1", minWidth: "0", alignSelf: "stretch", border: "0", outline: "0", background: "transparent", fontSize: "15px", padding: "0 4px" }} />
                     </>
                   ) : null}
                 </React.Fragment>

@@ -238,7 +238,7 @@ class HealthScreen extends React.Component {
                 <section style={{ background: "#FFFFFF", borderRadius: "22px", padding: "14px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "2px" }}>
                     <div style={{ width: "76px", height: "76px", flex: "none", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #C2441F,inset 0 0 0 5px #FFFFFF,inset 0 0 0 6.5px #C2441F", color: "#C2441F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(5deg)", textAlign: "center" }}>
-                      <span className={"m"} style={{ fontSize: "7px", letterSpacing: ".12em" }}>
+                      <span className={"m"} style={{ fontSize: "9.5px", fontWeight: "500", letterSpacing: ".08em" }}>
                         {"DUE"}
                       </span>
                       {" "}
@@ -246,13 +246,13 @@ class HealthScreen extends React.Component {
                         {"RABIES"}
                       </span>
                       {" "}
-                      <span className={"m"} style={{ fontSize: "8px" }}>
+                      <span className={"m"} style={{ fontSize: "10.5px" }}>
                         {"07 DEC"}
                       </span>
                     </div>
                     {" "}
                     <div style={{ width: "76px", height: "76px", flex: "none", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 5px #FFFFFF,inset 0 0 0 6.5px #10261F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(-7deg)", textAlign: "center" }}>
-                      <span className={"m"} style={{ fontSize: "7px", letterSpacing: ".12em" }}>
+                      <span className={"m"} style={{ fontSize: "9.5px", fontWeight: "500", letterSpacing: ".08em" }}>
                         {"DONE"}
                       </span>
                       {" "}
@@ -260,13 +260,13 @@ class HealthScreen extends React.Component {
                         {"FVRCP"}
                       </span>
                       {" "}
-                      <span className={"m"} style={{ fontSize: "8px" }}>
-                        {"03 JAN 26"}
+                      <span className={"m"} style={{ fontSize: "10.5px" }}>
+                        {"03 JAN"}
                       </span>
                     </div>
                     {" "}
                     <div style={{ width: "76px", height: "76px", flex: "none", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 5px #FFFFFF,inset 0 0 0 6.5px #10261F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(3deg)", textAlign: "center" }}>
-                      <span className={"m"} style={{ fontSize: "7px", letterSpacing: ".12em" }}>
+                      <span className={"m"} style={{ fontSize: "9.5px", fontWeight: "500", letterSpacing: ".08em" }}>
                         {"DONE"}
                       </span>
                       {" "}
@@ -274,13 +274,13 @@ class HealthScreen extends React.Component {
                         {"FeLV"}
                       </span>
                       {" "}
-                      <span className={"m"} style={{ fontSize: "8px" }}>
-                        {"14 FEB 26"}
+                      <span className={"m"} style={{ fontSize: "10.5px" }}>
+                        {"14 FEB"}
                       </span>
                     </div>
                     {" "}
                     <div style={{ width: "76px", height: "76px", flex: "none", borderRadius: "50%", boxShadow: "inset 0 0 0 2px #10261F,inset 0 0 0 5px #FFFFFF,inset 0 0 0 6.5px #10261F", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(-4deg)", textAlign: "center" }}>
-                      <span className={"m"} style={{ fontSize: "7px", letterSpacing: ".12em" }}>
+                      <span className={"m"} style={{ fontSize: "9.5px", fontWeight: "500", letterSpacing: ".08em" }}>
                         {"DONE"}
                       </span>
                       {" "}
@@ -288,8 +288,8 @@ class HealthScreen extends React.Component {
                         {"DEWORM"}
                       </span>
                       {" "}
-                      <span className={"m"} style={{ fontSize: "8px" }}>
-                        {"02 NOV 26"}
+                      <span className={"m"} style={{ fontSize: "10.5px" }}>
+                        {"02 NOV"}
                       </span>
                     </div>
                   </div>
@@ -369,7 +369,7 @@ class HealthScreen extends React.Component {
                     {"Documents"}
                   </h2>
                   {" "}
-                  <button aria-disabled={v.isError} style={{ fontSize: "13px", fontWeight: "600", color: v.uploadCol }}>
+                  <button aria-disabled={v.isError} style={{ margin: "-14px 0", padding: "14px 0", fontSize: "13px", fontWeight: "600", color: v.uploadCol }}>
                     {v.uploadLabel}
                   </button>
                 </div>

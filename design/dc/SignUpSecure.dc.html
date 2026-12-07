@@ -79,14 +79,14 @@ input:disabled{color:#4F5E57;-webkit-text-fill-color:#4F5E57;opacity:1}
     <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
       <button disabled="{{ busy }}" aria-label="Country: Bangladesh. Change" style="height:58px;min-width:0;border-radius:18px;background:#FFFFFF;padding:0 12px 0 14px;box-sizing:border-box;display:flex;align-items:center;gap:8px;text-align:left">
         <span style="flex:1;min-width:0;display:block">
-          <span class="m" style="display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">Country</span>
+          <span class="m" style="display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57;white-space:nowrap">Country</span>
           <span style="display:block;margin-top:3px;font-size:15px;font-weight:600">Bangladesh</span>
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
       <button onClick="{{ nextDivision }}" disabled="{{ busy }}" aria-label="State or division: {{ division }}. Change" style="height:58px;min-width:0;border-radius:18px;background:#FFFFFF;padding:0 12px 0 14px;box-sizing:border-box;display:flex;align-items:center;gap:8px;text-align:left">
         <span style="flex:1;min-width:0;display:block">
-          <span class="m" style="display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">State / Division</span>
+          <span class="m" style="display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4F5E57;white-space:nowrap">State / Division</span>
           <span style="display:block;margin-top:3px;font-size:15px;font-weight:600;color:{{ divFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ division }}</span>
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg>
