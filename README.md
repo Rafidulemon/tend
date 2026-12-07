@@ -5,10 +5,11 @@ profiles, a dashboard with date-based records and record alerts, Sense (AI guida
 consults (chat, with video when the vet offers it), a pet shop and the Pet Plus membership — plus
 **Pawly Vet**, the separate app for verified vets and clinic staff, and **Pawly Seller** for pet
 shops and brands. The **Pawly Admin Panel** and the **Pawly Vet web panel** are the desktop web
-tools for Pawly's team and for vets at their desks. All 108 designed screens are live and clickable, in their default, empty, loading
-and error states: the apps on an iPhone SE, an iPhone 15 or a large Android phone, and the web panels in a 1440 or 1280 laptop
-browser or a 1024 tablet. The public business site is at
-https://pawly-phi-inky.vercel.app/ (linked from the home page).
+tools for Pawly's team and for vets at their desks, and the **Pawly website** is the public site at pawly.app.
+All 132 designed screens are live and clickable: the app and panel screens in their default, empty, loading
+and error states (the apps on an iPhone SE, an iPhone 15 or a large Android phone, the web panels in a 1440 or
+1280 laptop browser or a 1024 tablet), and the website's pages on a desktop, tablet or phone browser in English
+and Bangla. The current business site is at https://pawly-phi-inky.vercel.app/ (linked from the home page).
 
 ## Run it
 
@@ -26,7 +27,8 @@ Open http://localhost:3000.
 - **Pawly Vet (`/prototype/vet-home`)** — the vet app in the same presenter, listed under "Pawly Vet app" in the sidebar.
 - **Pawly Seller (`/prototype/seller-home`)** — the seller app, listed under "Pawly Seller app".
 - **Pawly Admin (`/prototype/admin-dashboard`)** and **Pawly Vet web (`/prototype/vet-web-overview`)** — the web panels, shown in a browser frame. `?device=laptop-1440` (or `laptop-1280`, `tablet-1024`) picks the browser size.
-- **Screen states (`/screens`)** — every screen in all four states side by side, for any device. Click a frame to open it in the prototype.
+- **Pawly website (`/prototype/web-home`)** — the public website in the same presenter, in a desktop, tablet or phone browser. `?device=web-desktop` (or `web-tablet`, `web-phone`) picks the size and `?lang=bn` opens it in Bangla.
+- **Screen states (`/screens`)** — every screen in all four states side by side, for any device, and every website page on desktop, tablet and phone in English and Bangla. Click a frame to open it in the prototype.
 
 ### Presenter shortcuts
 
@@ -38,8 +40,9 @@ Open http://localhost:3000.
 | P | Present mode — only the phone |
 | F | Fullscreen |
 | I | Inspect CSS (developer mode) |
-| D | Device size: iPhone 15 → iPhone SE → large Android (web panels: 1440 → 1280 → 1024 browser) |
+| D | Device size: iPhone 15 → iPhone SE → large Android (web panels: 1440 → 1280 → 1024 browser; website: desktop → tablet → phone) |
 | S | Screen state: default → empty → loading → error |
+| L | Website language: English ↔ Bangla |
 | Esc | Leave present mode / close the screen list / clear the inspected element |
 
 On a phone the prototype switches to a compact layout with the screen filling the display.
@@ -123,6 +126,28 @@ The desktop-first web panels. The brief, data and contracts are in `design/SPEC-
 - **Desktop presenter:** the web panels open in a browser frame (`src/components/PhoneFrame.tsx` → `BrowserFrame`) at 1440 × 900, 1280 × 800 or 1024 × 768. Phone and browser sizes are remembered separately, and `/screens` has its own browser-size switch.
 - **Design canvas:** the same artboards are on a Pawly Admin Panel design Artifact (private to the owner until shared).
 - Placeholders still to decide: commissions (vets 15%, sellers 10% / 12%), payout days and minimums, and the session limits (12 hours, 30 minutes idle).
+
+## Business website (KAN-100)
+
+The final design of the public website at pawly.app, building on the current site. The brief is
+`design/SPEC-business-web.md`; every page copies `design/web-template.dc.html` (shared header and mobile
+menu, footer, chat assistant, cookie notice and language switch).
+
+- **24 artboards** in five flows: home, features, pets we support, user stories, app screens and live demo,
+  pricing; for vets and clinics and for sellers (with lead forms), the public vet directory and a vet's page;
+  download, the pre-launch waitlist, referral and campaign landing pages; the blog and an article, help
+  centre, about and contact; privacy, terms and refunds, the 404 page, and a components sheet for handoff.
+- **Desktop, tablet and phone:** each page is one responsive artboard. Layout changes use CSS container
+  queries on the page (`@container page`), so the same file adapts to the prototype's browser frames
+  (1440, 834 and 390 wide) and to the design canvas. `scripts/convert-dc.mjs` scopes `@container`,
+  `@media` and `@keyframes` blocks.
+- **English and Bangla:** every visible word comes from a two-language dictionary in the artboard, switched by
+  the `lang` prop (the **L** key or the buttons under the frame; the page's own globe button switches the
+  whole prototype). Bangla uses Anek Bangla and Noto Sans Bengali (loaded with `next/font`, not preloaded),
+  Bangla digits and looser line heights. The Bangla copy is a first draft for length checks; KAN-165
+  reviews it. The apps stay English only.
+- **Design canvas:** a Pawly Business Website design Artifact (private to the owner until shared). Each page
+  has a row: the desktop page, then tablet, phone and Bangla phone boards that import it.
 
 ## Design system (`/design-system`)
 

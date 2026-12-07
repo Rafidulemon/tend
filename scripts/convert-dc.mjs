@@ -24,6 +24,9 @@ const FONT_MAP = [
   [/['"]?Bricolage Grotesque['"]?/g, 'var(--font-display)'],
   [/['"]?Instrument Sans['"]?/g, 'var(--font-sans)'],
   [/['"]?DM Mono['"]?/g, 'var(--font-mono)'],
+  // Bangla (KAN-100 website only; the apps are English only).
+  [/['"]?Anek Bangla['"]?/g, 'var(--font-bn-display)'],
+  [/['"]?Noto Sans Bengali['"]?/g, 'var(--font-bn-sans)'],
 ];
 const mapFonts = (s) => FONT_MAP.reduce((acc, [re, rep]) => acc.replace(re, rep), s);
 
@@ -53,6 +56,7 @@ const wholeHole = (s) => {
 };
 const tplEsc = (s) => s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
 const warnings = [];
+let usesCssHole = false;
 
 function holeExpr(raw, scope) {
   const p = raw.trim();
@@ -215,7 +219,12 @@ function genEl(el, scope, ind, file) {
     } else expr = interp(val, scope);
     props.push(`${name}={${expr}}`);
   }
-  if (A.style !== undefined || Object.keys(styleExtra).length) props.push(`style={${styleObj(A.style || '', scope, styleExtra)}}`);
+  const styleHole = A.style !== undefined ? wholeHole(A.style) : null;
+  if (styleHole !== null) {
+    // style="{{ x }}": a CSS string computed in renderVals(), parsed at runtime.
+    usesCssHole = true;
+    props.push(`style={__css(${holeExpr(styleHole, scope)})}`);
+  } else if (A.style !== undefined || Object.keys(styleExtra).length) props.push(`style={${styleObj(A.style || '', scope, styleExtra)}}`);
 
   const open = props.length ? `<${jsxTag} ${props.join(' ')}` : `<${jsxTag}`;
   if (VOID.has(tag)) return `${ind}${open} />`;
@@ -224,17 +233,46 @@ function genEl(el, scope, ind, file) {
   return `${ind}${open}>\n${kids}\n${ind}</${jsxTag}>`;
 }
 
+// Splits CSS into top-level blocks ({ head, body }), matching braces so @-rules can nest.
+function cssBlocks(css) {
+  const blocks = [];
+  let i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i);
+    if (open < 0) break;
+    let depth = 1;
+    let j = open + 1;
+    while (j < css.length && depth) {
+      if (css[j] === '{') depth++;
+      else if (css[j] === '}') depth--;
+      j++;
+    }
+    blocks.push({ head: css.slice(i, open).trim(), body: css.slice(open + 1, j - 1) });
+    i = j;
+  }
+  return blocks;
+}
+
+// Scopes every rule to .<cls>. @container / @media / @supports keep their wrapper and scope the rules
+// inside; @keyframes and @font-face pass through unchanged (KAN-100 web pages are responsive).
 function scopeCss(css, cls) {
   const out = [];
-  const re = /([^{}]+)\{([^{}]*)\}/g;
-  let m;
-  while ((m = re.exec(mapFonts(css)))) {
-    const sels = m[1].split(',').map((s) => s.trim()).filter(Boolean).map((s) => {
+  const src = mapFonts(css).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const { head, body } of cssBlocks(src)) {
+    if (/^@(container|media|supports)\b/.test(head)) {
+      out.push(`${head}{${scopeCss(body, cls)}}`);
+      continue;
+    }
+    if (head.startsWith('@')) {
+      out.push(`${head}{${body.trim()}}`);
+      continue;
+    }
+    const sels = head.split(',').map((s) => s.trim()).filter(Boolean).map((s) => {
       if (s === 'body' || s === 'html' || s === ':root') return `.${cls}`;
       if (s.startsWith('body ')) return `.${cls}${s.slice(4)}`;
       return `.${cls} ${s}`;
     });
-    out.push(`${sels.join(',')}{${m[2].trim()}}`);
+    out.push(`${sels.join(',')}{${body.trim()}}`);
   }
   return out.join('\n');
 }
@@ -248,6 +286,21 @@ function find(node, pred) {
   return null;
 }
 const textOf = (n) => (n.childNodes || []).map((c) => c.value || '').join('');
+
+// Runtime helper for style="{{ x }}" holes: turns "a-b:c;d:e" into { aB: 'c', d: 'e' }.
+const CSS_HOLE_HELPER = `const __css = (str) => {
+  const out = {};
+  String(str || '').split(';').forEach((decl) => {
+    const i = decl.indexOf(':');
+    if (i < 0) return;
+    const prop = decl.slice(0, i).trim();
+    const val = decl.slice(i + 1).trim();
+    if (!prop) return;
+    out[prop.startsWith('--') ? prop : prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = val;
+  });
+  return out;
+};
+`;
 
 fs.mkdirSync(OUT, { recursive: true });
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith('.dc.html')).sort();
@@ -264,6 +317,7 @@ for (const file of files) {
   const script = scriptEl ? textOf(scriptEl) : '';
   const m = script.match(/class\s+Component\s+extends\s+DCLogic\s*\{([\s\S]*)\}\s*$/);
   const body = m ? m[1].replace(/^\n+|\s+$/g, '') : '';
+  usesCssHole = false;
   const jsx = genChildren(xdc, { vars: {}, idx: null, depth: 0 }, '        ', file);
   const usesLink = jsx.includes('<PLink');
   // KAN-96 contract: phone screens are fluid and design empty, loading and error states.
@@ -271,7 +325,11 @@ for (const file of files) {
     const root = find(xdc, (n) => n.tagName === 'div');
     const rootStyle = (root?.attrs || []).find((a) => a.name === 'style')?.value || '';
     if (/width:\s*390px|height:\s*844px/.test(rootStyle)) warnings.push(`${file}: root is fixed 390×844; make it fluid (width:100%;height:100%)`);
-    if (!/this\.props\??\.variant/.test(script)) warnings.push(`${file}: no variant states (empty / loading / error)`);
+    // KAN-100 website pages switch language (English / Bangla) instead of data states.
+    if (name.startsWith('Web')) {
+      if (!/this\.props\??\.lang/.test(script)) warnings.push(`${file}: no language switch (this.props.lang: en / bn)`);
+      if (!/container-type:\s*inline-size/.test(rootStyle)) warnings.push(`${file}: root needs container-type:inline-size (responsive web page)`);
+    } else if (!/this\.props\??\.variant/.test(script)) warnings.push(`${file}: no variant states (empty / loading / error)`);
   }
 
   const code = `'use client';
@@ -281,7 +339,7 @@ for (const file of files) {
 import React from 'react';
 ${usesLink ? "import { PLink } from '@/proto/PLink';\n" : ''}
 const css = ${JSON.stringify(css)};
-
+${usesCssHole ? CSS_HOLE_HELPER : ''}
 class ${name}Screen extends React.Component {
 ${body}
 

@@ -3,7 +3,7 @@ import { Logo } from '@/components/Logo';
 import { FramedScreen, ScreenThumb } from '@/components/ScreenThumb';
 import { ScaleToFit } from '@/components/ScaleToFit';
 import { ScreenView } from '@/proto/ScreenView';
-import { APPS, FLOWS, ORDER, SCREENS, TOUR, isDesktopScreen, toSlug } from '@/proto/registry';
+import { APPS, FLOWS, ORDER, SCREENS, TOUR, isDesktopScreen, isWebScreen, toSlug } from '@/proto/registry';
 import s from './page.module.css';
 
 const FEATURES = [
@@ -63,13 +63,20 @@ const BUSINESS_SITE = 'https://pawly-phi-inky.vercel.app/';
 /** Everything that is live, for the team and stakeholders. */
 const LIVE: { title: string; ticket: string; body: string; href: string; label: string; external?: boolean; highlight?: boolean }[] = [
   {
-    title: 'Business site',
+    title: 'Pawly website',
     ticket: 'KAN-100',
-    body: 'The public Pawly website for pet parents and vets: what Pawly does, how it works, and where to get the app.',
+    body: 'The final design of the public website: 23 pages and a components sheet, each on desktop, tablet and phone, in English and Bangla.',
+    href: '/prototype/web-home',
+    label: 'Open the website design',
+    highlight: true,
+  },
+  {
+    title: 'Business site (current)',
+    ticket: 'KAN-92',
+    body: 'The site that is live today. KAN-157 brings the KAN-100 designs to it.',
     href: BUSINESS_SITE,
     label: 'pawly-phi-inky.vercel.app',
     external: true,
-    highlight: true,
   },
   {
     title: 'Pawly app',
@@ -108,8 +115,8 @@ const LIVE: { title: string; ticket: string; body: string; href: string; label: 
   },
   {
     title: 'Screen states',
-    ticket: 'KAN-96 – KAN-99',
-    body: 'Every screen of the three apps and two web panels in all four states side by side, on phones and on laptop and tablet browsers.',
+    ticket: 'KAN-96 – KAN-100',
+    body: 'Every app and panel screen in all four states, and every website page on desktop, tablet and phone in English and Bangla, side by side.',
     href: '/screens',
     label: 'See all states',
   },
@@ -148,6 +155,7 @@ export default function Home() {
           <Link href="/screens">Screen states</Link>
           <Link href="/flows">User flows</Link>
           <Link href="/design-system">Design system</Link>
+          <Link href="/prototype/web-home">Website</Link>
           <a href={BUSINESS_SITE} target="_blank" rel="noreferrer">
             Business site ↗
           </a>
@@ -288,7 +296,7 @@ export default function Home() {
         <div className={s.sectionHead}>
           <p className={s.eyebrowDark}>All screens</p>
           <h2 className={s.sectionTitle}>
-            Three apps, two web panels, {FLOWS.length} flows, {ORDER.length} screens
+            Three apps, two web panels, the website, {FLOWS.length} flows, {ORDER.length} screens
           </h2>
         </div>
         {FLOWS.map((f, i) => (
@@ -310,7 +318,7 @@ export default function Home() {
             <div className={s.thumbRow}>
               {f.screens.map((n) => (
                 <div key={n} className={s.thumbCard}>
-                  {isDesktopScreen(n) ? <ScreenThumb name={n} zoom={0.21} desktop /> : <ScreenThumb name={n} zoom={0.36} />}
+                  {isDesktopScreen(n) || isWebScreen(n) ? <ScreenThumb name={n} zoom={0.21} desktop /> : <ScreenThumb name={n} zoom={0.36} />}
                   <p className={s.thumbLabel}>
                     <span>{String(ORDER.indexOf(n) + 1).padStart(2, '0')}</span> {SCREENS[n].title}
                   </p>

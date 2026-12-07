@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly — Dr. Farhana Rahman, feline medicine, Dhanmondi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Anek+Bangla:wght@400..800&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.d,.h1,.h2{font-family:'Bricolage Grotesque','Anek Bangla',sans-serif}
+.m,.eb{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+.bn{font-family:'Noto Sans Bengali','Instrument Sans',sans-serif}
+.bn .d,.bn .h1,.bn .h2{font-family:'Anek Bangla','Bricolage Grotesque',sans-serif;letter-spacing:0!important;line-height:1.3!important}
+.bn .m,.bn .eb{font-family:'Noto Sans Bengali',sans-serif;letter-spacing:.02em!important;text-transform:none!important}
+.bn p,.bn li{line-height:1.75!important}
+.skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}
+.skip:focus{left:16px}
+.wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}
+.sec{padding-top:96px;padding-bottom:96px}
+.eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#2F5A47}
+.h1{margin:0;font-weight:760;font-size:clamp(38px,5.4cqi,70px);line-height:1.02;letter-spacing:-.035em}
+.h2{margin:0;font-weight:720;font-size:clamp(28px,3.4cqi,46px);line-height:1.06;letter-spacing:-.03em}
+.h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.lead{margin:18px 0 0;font-size:clamp(16px,1.5cqi,19px);line-height:1.6;color:#4F5E57}
+.tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}
+.g2,.g3,.g4{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.cd{box-sizing:border-box;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:26px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font-size:15px;font-weight:650;white-space:nowrap;box-sizing:border-box}
+.btn-a{background:#F3B33D;color:#10261F}.btn-a:hover{background:#F6C460}
+.btn-p{background:#10261F;color:#FFFFFF}.btn-p:hover{background:#1D3B30}
+.btn-o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}.btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F}
+.btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(241,244,238,.34)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #F1F4EE}
+.nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}
+.nl:hover{color:#FFFFFF;background:#1D3B30}
+.nl.on{color:#FFFFFF;background:#24473A}
+.ml{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:#F1F4EE;border-bottom:1px solid #24473A}
+.ml.on{color:#F3B33D}
+.fl{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#A9BDB3}.fl:hover{color:#FFFFFF}
+.sb{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:14px;background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4F5E57;box-sizing:border-box}
+.sb-s{display:block;font-size:10.5px;line-height:1.1;opacity:.85}.sb-b{display:block;font-size:17px;font-weight:650;line-height:1.15}
+.lbl{display:block;margin:0 0 6px;font-size:14px;font-weight:600}
+.inp{display:block;width:100%;box-sizing:border-box;min-height:48px;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:12px 14px;font-size:15px;line-height:1.4}
+.inp:focus{box-shadow:inset 0 0 0 2px #10261F}
+.inp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}
+.hint{margin:6px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}
+.errt{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:550;color:#B23D1B}
+.chp{min-height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5}
+.chp.on{background:#10261F;color:#FFFFFF;box-shadow:none}
+.qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}
+.phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}
+.scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}
+.hd-mb,.ph-only{display:none}
+@container page (max-width:1180px){.hd-live{display:none!important}}
+@container page (max-width:1023px){
+.wrap{padding-left:32px;padding-right:32px}
+.sec{padding-top:72px;padding-bottom:72px}
+.hd-nav{display:none!important}
+.hd-mb{display:inline-flex!important}
+.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,1fr);gap:40px}
+.ft-top{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+}
+@container page (max-width:639px){
+.wrap{padding-left:20px;padding-right:20px}
+.sec{padding-top:56px;padding-bottom:56px}
+.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+.hd-in{height:64px!important}
+.hd-cta,.hd-lng-t{display:none!important}
+.row-ph>.btn{flex:1 1 100%}
+.ph-only{display:flex!important}
+.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}
+.chat-pn{left:12px!important;right:12px!important;width:auto!important;bottom:12px!important}
+.ck{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}
+.fab{right:16px!important;bottom:16px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- Page classes ---- */
+.vp-top{padding-top:24px;padding-bottom:72px}
+.vp-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 36px;padding:0;list-style:none;font-size:13.5px;color:#A9BDB3}
+.vp-crumb a{color:#C9D6CF;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.vp-crumb a:hover{color:#FFFFFF}
+.vp-hero{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:center}
+.vp-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:46% 18%;border-radius:28px;display:block}
+.vp-pill{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px 0 10px;border-radius:17px;font-size:14px;font-weight:650;box-sizing:border-box}
+.vp-facts{margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.vp-facts div{padding-top:12px;border-top:1px solid #24473A;min-width:0}
+.vp-facts dt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9BDB3}
+.vp-facts dd{margin:5px 0 0;font-size:16px;line-height:1.45;font-weight:600;color:#F1F4EE}
+.vp-bsec{padding-top:56px;padding-bottom:96px}
+.vp-body{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:40px;align-items:start}
+.vp-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.vp-aside{position:sticky;top:96px;min-width:0}
+.vp-h{margin:0;font-size:24px;line-height:1.2;font-weight:720;letter-spacing:-.02em}
+.vp-anchor{scroll-margin-top:96px}
+.vp-hrs{margin:18px 0 0;padding:0;list-style:none}
+.vp-hrs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;min-height:50px;align-items:center;border-bottom:1px solid #E3E8DF;font-size:15px}
+.vp-hrs li:last-child{border-bottom:0}
+.vp-week{margin-top:18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.vp-day{min-width:0;border-radius:14px;background:#F4F6F1;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.vp-bar{width:100%;max-width:44px;height:8px;border-radius:4px}
+.vp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vp-tag{min-height:34px;padding:0 14px;border-radius:17px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;background:#F4F6F1;box-shadow:inset 0 0 0 1px #E3E8DF}
+.vp-cred{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px 18px;font-size:15px;line-height:1.5}
+.vp-cred dt{color:#4F5E57}
+.vp-cred dd{margin:0;font-weight:550}
+.vp-rv{display:flex;flex-direction:column}
+.vp-other{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:16px;padding:14px;border-radius:18px;background:#F4F6F1}
+.vp-other-fee{grid-column:2}
+.vp-revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.vp-book{background:#10261F;color:#F1F4EE;box-shadow:none;border-radius:28px;padding:28px}
+.vp-opt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px 0;border-top:1px solid #24473A}
+.vp-oic{width:40px;height:40px;border-radius:13px;background:#1D3B30;color:#F3B33D;display:flex;align-items:center;justify-content:center}
+.vp-qr{margin-top:6px;display:flex;gap:16px;align-items:center;padding:16px;border-radius:20px;background:#FFFFFF;color:#10261F}
+.vp-qrbox{position:relative;width:128px;height:128px;flex:none}
+.vp-badges{margin-top:14px}
+.vp-badges .sb{height:46px;padding:0 14px 0 12px}
+.vp-badges .sb-b{font-size:15px}
+.vp-deep{display:none;flex-direction:column;gap:8px;margin-top:6px}
+.vp-deep .btn{width:100%;min-height:54px;font-size:16px}
+@container page (max-width:1023px){
+.vp-hero{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:32px;align-items:start}
+.vp-facts{grid-template-columns:minmax(0,1fr)}
+.vp-body{grid-template-columns:minmax(0,1fr)}
+.vp-aside{position:static;order:-1}
+.vp-qr,.vp-badges{display:none}
+.vp-deep{display:flex}
+.vp-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+}
+@container page (max-width:639px){
+.vp-top{padding-top:16px;padding-bottom:44px}
+.vp-crumb{margin-bottom:22px}
+.vp-hero{grid-template-columns:minmax(0,1fr);gap:24px}
+.vp-photo{aspect-ratio:4/3;object-position:50% 22%;border-radius:24px}
+.vp-bsec{padding-top:24px;padding-bottom:56px}
+.vp-book{padding:22px 20px}
+.vp-opts{grid-template-columns:minmax(0,1fr)}
+.vp-cred{grid-template-columns:minmax(0,1fr);gap:2px}
+.vp-cred dd{margin-bottom:10px}
+.vp-other{grid-template-columns:56px minmax(0,1fr)}
+.vp-other-fee{grid-column:1 / -1}
+.vp-h{font-size:21px}
+}
+</style>
+</helmet>
+<div data-pe-root class="{{ rootCls }}" lang="{{ lang }}" style="position:relative;width:100%;background:#F4F6F1;container-type:inline-size;container-name:page;overflow-x:clip">
+  <a class="skip" href="#main">{{ t.skip }}</a>
+
+  <!-- ===== SHARED CHROME: header (copy unchanged; only `here` in the script changes) ===== -->
+  <header style="position:sticky;top:0;z-index:30;background:#10261F;color:#F1F4EE;box-shadow:0 1px 0 #1D3B30">
+    <sc-if value="{{ showAppBanner }}" hint-placeholder-val="{{ false }}">
+      <div class="ph-only" style="align-items:center;gap:12px;padding:10px 14px 10px 12px;background:#F1F4EE;color:#10261F">
+        <button type="button" onClick="{{ closeBanner }}" aria-label="{{ t.bannerClose }}" style="width:32px;height:32px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:40px;height:40px;border-radius:10px;flex:none;display:block">
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:650">{{ t.bannerTitle }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ t.bannerSub }}</span></span>
+        <a class="btn btn-p" href="WebDownload.dc.html" style="min-height:36px;padding:0 16px;font-size:14px">{{ t.bannerOpen }}</a>
+      </div>
+    </sc-if>
+    <div class="wrap hd-in" style="display:flex;align-items:center;gap:16px;height:72px">
+      <a href="WebHome.dc.html" aria-label="{{ t.homeLabel }}" style="display:flex;align-items:center;flex:none;min-height:44px">
+        <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
+      </a>
+      <nav class="hd-nav" aria-label="{{ t.navLabel }}" style="flex:1;min-width:0;display:flex;justify-content:center;gap:2px">
+        <a class="{{ nc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+        <a class="{{ nc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
+        <a class="{{ nc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
+        <a class="{{ nc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVets }}</a>
+        <a class="{{ nc.sellers }}" aria-current="{{ cur.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+        <a class="{{ nc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+        <a class="{{ nc.blog }}" aria-current="{{ cur.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+      </nav>
+      <span style="flex:1" class="hd-mb"></span>
+      <button type="button" onClick="{{ toggleLang }}" aria-label="{{ t.langLabel }}" style="height:40px;padding:0 10px;border-radius:20px;display:inline-flex;align-items:center;gap:7px;color:#C9D6CF;font-size:14px;font-weight:600;flex:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"></path></svg>
+        <span class="hd-lng-t">{{ t.langOther }}</span>
+      </button>
+      <a class="btn btn-g hd-live" href="WebAppScreens.dc.html" style="min-height:42px;padding:0 16px;font-size:14px;flex:none">{{ t.liveDemo }}</a>
+      <a class="btn btn-a hd-cta" href="WebDownload.dc.html" style="min-height:42px;padding:0 18px;font-size:14px;flex:none">{{ t.getApp }}</a>
+      <button type="button" class="hd-mb" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;border-radius:22px;align-items:center;justify-content:center;background:#1D3B30;color:#F1F4EE;flex:none">
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+      </button>
+    </div>
+    <!-- Mobile menu (tablet and phone) -->
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="wrap" style="padding-top:4px;padding-bottom:24px;border-top:1px solid #1D3B30">
+        <nav aria-label="{{ t.navLabel }}" style="display:flex;flex-direction:column">
+          <a class="{{ mc.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+          <a class="{{ mc.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
+          <a class="{{ mc.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
+          <a class="{{ mc.app }}" href="WebAppScreens.dc.html">{{ t.liveDemo }}</a>
+          <a class="{{ mc.vets }}" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
+          <a class="{{ mc.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+          <a class="{{ mc.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+          <a class="{{ mc.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+          <a class="{{ mc.help }}" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+        </nav>
+        <div class="row" style="margin-top:20px">
+          <a class="btn btn-a" href="WebDownload.dc.html" style="flex:1 1 200px">{{ t.getApp }}</a>
+          <button type="button" class="btn btn-g" onClick="{{ toggleLang }}" style="flex:1 1 140px">{{ t.langOther }}</button>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <main id="main">
+    <!-- KAN-233 · A vet's public page (/vets/dr-farhana-rahman). Same facts as the app profile (VetPublicProfile). -->
+    <section style="background:#10261F;color:#F1F4EE">
+      <div class="wrap vp-top">
+        <nav aria-label="{{ t.crumbLabel }}">
+          <ol class="vp-crumb">
+            <li><a href="WebVetDirectory.dc.html">{{ t.crumbVets }}</a></li>
+            <li aria-hidden="true" style="display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></li>
+            <li><a href="WebVetDirectory.dc.html">{{ t.crumbArea }}</a></li>
+            <li aria-hidden="true" style="display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></li>
+            <li><span aria-current="page" style="color:#F1F4EE">{{ t.name }}</span></li>
+          </ol>
+        </nav>
+        <div class="vp-hero">
+          <img class="vp-photo" src="/_blob/968e68712d535fe573d33b47946767bb" alt="{{ t.photoAlt }}">
+          <div style="min-width:0">
+            <p class="eb" style="color:#F3B33D">{{ t.heroEb }}</p>
+            <h1 class="h1">{{ t.name }}</h1>
+            <div class="row" style="margin-top:20px;gap:10px">
+              <span class="vp-pill" style="background:#DBE8DF;color:#2F5A47"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ t.bvc }}<span class="m" style="font-size:12.5px;font-weight:500">· BVC-04217</span></span>
+              <span class="vp-pill" style="background:#1D3B30;color:#F1F4EE"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true" style="flex:none"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><span class="m" style="font-weight:500">{{ t.rating }}</span><span style="font-weight:500;color:#C9D6CF">· {{ t.reviews }}</span></span>
+            </div>
+            <p class="lead" style="color:#C9D6CF;max-width:600px">{{ t.heroLead }}</p>
+            <dl class="vp-facts">
+              <div><dt class="m">{{ t.fExp }}</dt><dd>{{ t.exp }}</dd></div>
+              <div><dt class="m">{{ t.fEdu }}</dt><dd>{{ t.edu }}</dd></div>
+              <div><dt class="m">{{ t.fLang }}</dt><dd>{{ t.langs }}</dd></div>
+              <div><dt class="m">{{ t.fFees }}</dt><dd>{{ t.fees }}</dd></div>
+            </dl>
+            <div class="row row-ph" style="margin-top:30px">
+              <button type="button" class="btn btn-a" onClick="{{ goBook }}">{{ t.bookCta }}</button>
+              <button type="button" class="btn btn-g" onClick="{{ goReviews }}">{{ t.readReviews }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vp-bsec">
+      <div class="wrap vp-body">
+        <div class="vp-main">
+
+          <!-- Hours -->
+          <section class="cd" aria-labelledby="vp-hours-h">
+            <h2 class="d vp-h" id="vp-hours-h">{{ t.hoursTitle }}</h2>
+            <p class="tx">{{ t.hoursSub }}</p>
+            <div class="vp-week" role="img" aria-label="{{ t.weekAria }}">
+              <sc-for list="{{ week }}" as="w" hint-placeholder-count="7">
+                <span class="vp-day">
+                  <span class="m" style="font-size:11.5px;color:#4F5E57">{{ w.d }}</span>
+                  <span class="vp-bar" style="background:{{ w.clinicBg }}"></span>
+                  <span class="vp-bar" style="background:{{ w.chatBg }}"></span>
+                </span>
+              </sc-for>
+            </div>
+            <div class="row" style="margin-top:10px;gap:16px;font-size:13px;color:#4F5E57">
+              <span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:14px;height:8px;border-radius:4px;background:#F3B33D"></span>{{ t.legendClinic }}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:14px;height:8px;border-radius:4px;background:#2F5A47"></span>{{ t.legendChat }}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:14px;height:8px;border-radius:4px;background:#E3E8DF"></span>{{ t.closedShort }}</span>
+            </div>
+            <ul class="vp-hrs">
+              <li><span style="font-weight:600">{{ t.hClinic }}</span><span class="m" style="font-size:14px">{{ t.hClinicV }}</span></li>
+              <li><span style="font-weight:600">{{ t.hChat }}</span><span class="m" style="font-size:14px">{{ t.hChatV }}</span></li>
+              <li><span style="font-weight:600">{{ t.hFri }}</span><span class="m" style="font-size:14px">{{ t.hFriV }}</span></li>
+              <li><span style="font-weight:600;display:inline-flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:4px;background:#F3B33D"></span>{{ t.hAway }}</span><span class="m" style="font-size:14px">{{ t.hAwayV }}</span></li>
+            </ul>
+          </section>
+
+          <!-- Clinic with a drawn map -->
+          <section class="cd" aria-labelledby="vp-clinic-h" style="padding:0;overflow:hidden">
+            <svg viewBox="140 120 260 120" width="100%" role="img" aria-label="{{ t.mapImg }}" style="display:block;width:100%;height:auto;background:#E2E8DB">
+              <rect x="0" y="0" width="420" height="300" fill="#E2E8DB"></rect>
+              <g stroke="#F6F8F2" stroke-width="6" fill="none">
+                <path d="M0 130H420M0 270H420"></path>
+                <path d="M222 0V300M284 0V300M370 0V300"></path>
+              </g>
+              <rect x="296" y="140" width="22" height="26" rx="6" fill="#D0E0C6"></rect>
+              <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#D0E0C6" stroke-width="46" stroke-linecap="round"></path>
+              <path d="M176 -20C168 40 196 80 186 130C178 170 150 200 156 245C162 290 206 312 200 360" fill="none" stroke="#BBD3D1" stroke-width="24" stroke-linecap="round"></path>
+              <g fill="none" stroke-linecap="butt">
+                <path d="M330 -10L312 850M-10 208L410 200" stroke="#D2DACB" stroke-width="17"></path>
+                <path d="M330 -10L312 850M-10 208L410 200" stroke="#FFFFFF" stroke-width="13"></path>
+              </g>
+              <text x="236" y="206" class="m" font-size="7.5" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">{{ t.mapRoad27 }}</text>
+              <text x="0" y="0" transform="translate(326 160) rotate(91)" class="m" font-size="7.5" letter-spacing=".4" fill="#4F5E57" text-anchor="middle" dominant-baseline="central">{{ t.mapMirpur }}</text>
+              <text x="200" y="152" font-size="10" font-style="italic" font-weight="500" fill="#4E7A78" stroke="#E2E8DB" stroke-width="3" paint-order="stroke">{{ t.mapLake }}</text>
+              <ellipse cx="262" cy="203" rx="6" ry="2.4" fill="rgba(16,38,31,.28)"></ellipse>
+              <path d="M262 202.5s-11-10-11-19.5a11 11 0 0 1 22 0c0 9.5-11 19.5-11 19.5z" fill="#10261F" stroke="#FFFFFF" stroke-width="1.8"></path>
+              <circle cx="262" cy="183" r="4.6" fill="#F3B33D"></circle>
+            </svg>
+            <div style="padding:22px 26px 24px">
+              <p class="eb" id="vp-clinic-h">{{ t.clinicTitle }}</p>
+              <h3 class="h3">{{ t.clinicName }}</h3>
+              <p class="tx" style="margin-top:4px">{{ t.clinicAddr }}</p>
+              <div class="row" style="margin-top:14px;gap:8px">
+                <span class="vp-tag">{{ t.clinicClosed }}</span>
+                <span class="vp-tag">{{ t.mapNote }}</span>
+              </div>
+              <p class="hint" style="margin-top:14px">{{ t.clinicPay }}</p>
+            </div>
+          </section>
+
+          <!-- About and credentials -->
+          <section class="cd" aria-labelledby="vp-about-h">
+            <h2 class="d vp-h" id="vp-about-h">{{ t.aboutTitle }}</h2>
+            <p style="margin:12px 0 0;font-size:16px;line-height:1.65">{{ t.about }}</p>
+            <p class="m" style="margin:22px 0 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">{{ t.treatsLabel }}</p>
+            <div class="vp-chips">
+              <sc-for list="{{ treats }}" as="x" hint-placeholder-count="6"><span class="vp-tag">{{ x }}</span></sc-for>
+            </div>
+            <p class="m" style="margin:24px 0 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">{{ t.credTitle }}</p>
+            <dl class="vp-cred">
+              <dt>{{ t.cred1L }}</dt><dd>{{ t.cred1 }}</dd>
+              <dt>{{ t.cred2L }}</dt><dd>{{ t.cred2 }}</dd>
+              <dt>{{ t.cred3L }}</dt><dd>{{ t.cred3 }}</dd>
+            </dl>
+          </section>
+
+          <!-- Reviews -->
+          <section class="vp-anchor" id="vp-reviews" aria-labelledby="vp-rev-h">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-top:12px">
+              <h2 class="d vp-h" id="vp-rev-h">{{ t.reviewsTitle }}</h2>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><b class="m" style="font-weight:500">{{ t.rating }}</b><span style="color:#4F5E57">· {{ t.reviews }}</span></span>
+            </div>
+            <div class="vp-revs">
+              <sc-for list="{{ reviewList }}" as="r" hint-placeholder-count="3">
+                <figure class="cd vp-rv" style="margin:0;padding:22px">
+                  <span role="img" aria-label="{{ r.starsLabel }}" style="display:flex;gap:2px;color:#F3B33D">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>
+                  </span>
+                  <blockquote style="margin:12px 0 0;flex:1">
+                    <p style="margin:0;font-size:16px;font-weight:650;line-height:1.35">{{ r.title }}</p>
+                    <p class="tx">{{ r.body }}</p>
+                  </blockquote>
+                  <figcaption style="margin-top:14px;font-size:13.5px;color:#4F5E57"><b style="color:#10261F;font-weight:650">{{ r.who }}</b> · {{ r.pet }} · {{ r.when }}</figcaption>
+                </figure>
+              </sc-for>
+            </div>
+            <p class="hint" style="margin-top:14px">{{ t.reviewsNote }}</p>
+          </section>
+
+          <!-- Other vets at this clinic -->
+          <section class="cd" aria-labelledby="vp-other-h">
+            <h2 class="d vp-h" id="vp-other-h">{{ t.otherTitle }}</h2>
+            <div class="vp-other">
+              <img src="/_blob/9b8f27ba75efb197c640b9925d8dd200" alt="{{ t.imranName }}" style="width:100%;aspect-ratio:1/1;border-radius:18px;object-fit:cover;object-position:50% 20%;display:block">
+              <div style="min-width:0">
+                <p style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><b style="font-size:17px;font-weight:650">{{ t.imranName }}</b><span style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 5px;border-radius:12px;background:#DBE8DF;color:#2F5A47;font-size:12px;font-weight:650;white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.8-7.5-10.4V5.5z" fill="#2F5A47"></path><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ t.bvc }}</span></p>
+                <p style="margin:4px 0 0;font-size:14px;color:#4F5E57">{{ t.imranSpec }}</p>
+                <p style="margin:4px 0 0;display:flex;align-items:center;gap:5px;font-size:14px;color:#4F5E57"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F3B33D" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><b class="m" style="font-weight:500;color:#10261F">{{ t.imranRate }}</b> · {{ t.imranReviews }}</p>
+              </div>
+              <div class="vp-other-fee" style="text-align:left;font-size:14px;line-height:1.5"><b class="m" style="display:block;font-weight:500">{{ t.imranFee }}</b><span style="color:#4F5E57">{{ t.imranNext }}</span></div>
+            </div>
+            <a href="WebVetDirectory.dc.html" style="margin-top:16px;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px">{{ t.allDhanmondi }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          </section>
+
+          <!-- Public information note -->
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border-radius:20px;background:#E8ECE4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>
+            <div style="min-width:0">
+              <p style="margin:0;font-size:14.5px;line-height:1.55">{{ t.publicNote }}</p>
+              <div class="row" style="margin-top:8px;gap:4px 20px;font-size:14px;font-weight:600">
+                <a href="WebContact.dc.html" style="min-height:40px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px">{{ t.wrongLink }}</a>
+                <a href="WebVets.dc.html" style="min-height:40px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px">{{ t.vetsLink }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking block: QR on desktop, a deep-link button on tablet and phone -->
+        <aside class="vp-aside vp-anchor" id="vp-book" aria-labelledby="vp-book-h">
+          <div class="cd vp-book">
+            <p class="eb" style="color:#F3B33D">{{ t.bookEb }}</p>
+            <h2 class="d" id="vp-book-h" style="margin:0 0 18px;font-size:30px;line-height:1.08;font-weight:740;letter-spacing:-.03em">{{ t.bookTitle }}</h2>
+            <div class="vp-opts">
+              <div class="vp-opt">
+                <span class="vp-oic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"></path><path d="M8.5 10h7M8.5 13h4.5"></path></svg></span>
+                <div style="min-width:0">
+                  <p style="margin:0;font-size:16px;font-weight:650">{{ t.optChat }}</p>
+                  <p style="margin:2px 0 0;font-size:13.5px;line-height:1.45;color:#C9D6CF">{{ t.optChatSub }}</p>
+                  <p style="margin:6px 0 0;font-size:13px;line-height:1.45;color:#F3B33D">{{ t.optChatPlus }}</p>
+                  <p style="margin:4px 0 0;font-size:13px;line-height:1.45;color:#A9BDB3">{{ t.optChatNext }}</p>
+                </div>
+                <span class="m" style="font-size:16px;font-weight:500;white-space:nowrap">{{ t.optChatFee }}</span>
+              </div>
+              <div class="vp-opt">
+                <span class="vp-oic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M5 20.5V9l7-5 7 5v11.5"></path><path d="M12 10v6M9 13h6"></path></svg></span>
+                <div style="min-width:0">
+                  <p style="margin:0;font-size:16px;font-weight:650">{{ t.optClinic }}</p>
+                  <p style="margin:2px 0 0;font-size:13.5px;line-height:1.45;color:#C9D6CF">{{ t.optClinicSub }}</p>
+                  <p style="margin:6px 0 0;font-size:13px;line-height:1.45;color:#C9D6CF">{{ t.optClinicNote }}</p>
+                  <p style="margin:4px 0 0;font-size:13px;line-height:1.45;color:#A9BDB3">{{ t.optClinicNext }}</p>
+                </div>
+                <span class="m" style="font-size:16px;font-weight:500;white-space:nowrap">{{ t.optClinicFee }}</span>
+              </div>
+            </div>
+            <div class="vp-qr">
+              <div class="vp-qrbox">
+                <svg viewBox="-2 -2 29 29" width="128" height="128" role="img" aria-label="{{ t.qrAlt }}" style="display:block">
+                  <rect x="-2" y="-2" width="29" height="29" fill="#FFFFFF"></rect>
+                  <path d="{{ qrPath }}" fill="#10261F" fill-rule="evenodd"></path>
+                  <rect x="9" y="9" width="7" height="7" rx="1.6" fill="#FFFFFF"></rect>
+                </svg>
+                <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:7px;display:block">
+              </div>
+              <div style="min-width:0">
+                <p style="margin:0;font-size:15px;font-weight:650;line-height:1.35">{{ t.qrTitle }}</p>
+                <p style="margin:6px 0 0;font-size:13px;line-height:1.5;color:#4F5E57">{{ t.qrBody }}</p>
+              </div>
+            </div>
+            <div class="row vp-badges" style="gap:8px">
+              <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgeIosLabel }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 18.5h3"></path></svg>
+                <span><span class="sb-s">{{ t.badgeIosSmall }}</span><span class="sb-b">App Store</span></span>
+              </a>
+              <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgePlayLabel }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C5.9 2.3 5 2.8 5 3.6z"></path></svg>
+                <span><span class="sb-s">{{ t.badgePlaySmall }}</span><span class="sb-b">Google Play</span></span>
+              </a>
+            </div>
+            <div class="vp-deep">
+              <a class="btn btn-a" href="WebDownload.dc.html">{{ t.openApp }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h5.5V10"></path><path d="M19.5 4.5L11 13"></path><path d="M18 14v5.5H4.5V6H10"></path></svg></a>
+              <p style="margin:0;text-align:center;font-size:13px;line-height:1.45;color:#C9D6CF">{{ t.openHint }}</p>
+            </div>
+            <p style="margin:16px 0 0;padding-top:14px;border-top:1px solid #24473A;font-size:13px;line-height:1.5;color:#A9BDB3">{{ t.bookSmall }}</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== SHARED CHROME: footer (copy unchanged) ===== -->
+  <footer style="background:#0B1A15;color:#F1F4EE">
+    <div class="wrap" style="padding-top:64px;padding-bottom:32px">
+      <div class="ft-top" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:48px">
+        <div>
+          <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
+          <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#C9D6CF;max-width:320px">{{ t.ftTagline }}</p>
+          <div class="row" style="margin-top:20px;gap:8px">
+            <a href="https://facebook.com" aria-label="Facebook" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"></path></svg></a>
+            <a href="https://instagram.com" aria-label="Instagram" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+            <a href="https://youtube.com" aria-label="YouTube" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"></path></svg></a>
+          </div>
+        </div>
+        <div class="ft-cols" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftProduct }}</p>
+            <a class="fl" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+            <a class="fl" href="WebPets.dc.html">{{ t.ftPets }}</a>
+            <a class="fl" href="WebStories.dc.html">{{ t.navStories }}</a>
+            <a class="fl" href="WebAppScreens.dc.html">{{ t.ftScreens }}</a>
+            <a class="fl" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+            <a class="fl" href="WebDownload.dc.html">{{ t.ftDownload }}</a>
+          </div>
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftPartners }}</p>
+            <a class="fl" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
+            <a class="fl" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+            <a class="fl" href="WebVetDirectory.dc.html">{{ t.ftFindVet }}</a>
+            <a class="fl" href="VetWebOverview.dc.html">{{ t.ftVetWeb }}</a>
+          </div>
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftCompany }}</p>
+            <a class="fl" href="WebAbout.dc.html">{{ t.ftAbout }}</a>
+            <a class="fl" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+            <a class="fl" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+            <a class="fl" href="WebContact.dc.html">{{ t.ftContact }}</a>
+          </div>
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftLegal }}</p>
+            <a class="fl" href="WebPrivacy.dc.html">{{ t.ftPrivacy }}</a>
+            <a class="fl" href="WebTerms.dc.html">{{ t.ftTerms }}</a>
+            <a class="fl" href="WebRefund.dc.html">{{ t.ftRefund }}</a>
+            <button type="button" class="fl" onClick="{{ openCookie }}" style="text-align:left">{{ t.ftCookies }}</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:48px;padding-top:24px;border-top:1px solid #1D3B30;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:13px;color:#A9BDB3">
+        <span>{{ t.ftCopy }}</span>
+        <span style="max-width:620px;line-height:1.5">{{ t.ftCare }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SHARED CHROME: cookie notice and chat assistant (copy unchanged) ===== -->
+  <div style="position:sticky;bottom:0;z-index:40;height:0">
+    <sc-if value="{{ showCookie }}" hint-placeholder-val="{{ false }}">
+      <div class="ck" role="dialog" aria-label="{{ t.ckTitle }}" style="position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(16,38,31,.22),inset 0 0 0 1px #E3E8DF">
+        <p style="margin:0;font-size:15px;font-weight:650">{{ t.ckTitle }}</p>
+        <p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4F5E57">{{ t.ckBody }}</p>
+        <sc-if value="{{ cookieMore }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+            <span style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1"><span>{{ t.ckEssential }}</span><span class="m" style="font-size:12px;color:#2F5A47">{{ t.ckAlwaysOn }}</span></span>
+            <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1;cursor:pointer"><span>{{ t.ckAnalytics }}</span><input type="checkbox" onChange="{{ toggleAnalytics }}" checked="{{ analytics }}" style="width:20px;height:20px;accent-color:#10261F"></label>
+          </div>
+        </sc-if>
+        <div class="row" style="margin-top:14px;gap:8px">
+          <button type="button" class="btn btn-o" onClick="{{ cookieEssential }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ t.ckOnly }}</button>
+          <button type="button" class="btn btn-p" onClick="{{ cookieAll }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ cookieAllLabel }}</button>
+          <button type="button" onClick="{{ toggleCookieMore }}" style="min-height:42px;padding:0 6px;font-size:13.5px;font-weight:600;text-decoration:underline">{{ cookieMoreLabel }}</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="fab" onClick="{{ openChat }}" aria-label="{{ t.chatOpen }}" style="position:absolute;right:24px;bottom:24px;height:56px;padding:0 20px 0 16px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;box-shadow:0 10px 30px rgba(16,38,31,.28)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg>
+        <span>{{ t.chatFab }}</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="chat-pn" role="dialog" aria-label="{{ t.chatTitle }}" style="position:absolute;right:24px;bottom:24px;width:380px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(16,38,31,.3),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column">
+        <div style="padding:16px 16px 14px 18px;background:#10261F;color:#F1F4EE;display:flex;align-items:center;gap:12px">
+          <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:36px;height:36px;border-radius:10px;display:block;flex:none">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:650">{{ t.chatTitle }}</span><span style="display:block;font-size:12.5px;color:#A9BDB3">{{ t.chatSub }}</span></span>
+          <button type="button" onClick="{{ closeChat }}" aria-label="{{ t.chatClose }}" style="width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#1D3B30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div data-scroll aria-live="polite" style="max-height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F4F6F1">
+          <sc-for list="{{ chatMsgs }}" as="msg" hint-placeholder-count="1">
+            <div style="{{ msg.wrap }}"><p style="{{ msg.bubble }}">{{ msg.text }}</p></div>
+          </sc-for>
+          <sc-if value="{{ chatVetLink }}" hint-placeholder-val="{{ false }}"><a href="WebVets.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.navVetsLong }} →</a></sc-if>
+          <sc-if value="{{ chatPersonLink }}" hint-placeholder-val="{{ false }}"><a href="WebContact.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.ftContact }} →</a></sc-if>
+        </div>
+        <div style="padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+            <button type="button" onClick="{{ q.ask }}" style="min-height:36px;padding:6px 12px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:13px;font-weight:600;text-align:left">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <div style="padding:12px 16px 14px;display:flex;gap:8px;align-items:center">
+          <label style="flex:1;min-width:0"><span style="position:absolute;left:-9999px">{{ t.chatInput }}</span><input type="text" placeholder="{{ t.chatInput }}" style="width:100%;box-sizing:border-box;height:44px;border:0;outline:0;border-radius:22px;background:#F4F6F1;padding:0 16px;font-size:14px"></label>
+          <button type="button" aria-label="{{ t.chatSend }}" style="width:44px;height:44px;flex:none;border-radius:22px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"></path></svg></button>
+        </div>
+        <p style="margin:0;padding:0 16px 14px;font-size:12px;line-height:1.45;color:#4F5E57">{{ t.chatNote }}</p>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","bn"],"default":"en"},"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const lang = st.lang || (this.props && this.props.lang) || 'en';
+    const bn = lang === 'bn';
+    // Per page: which nav item is current (features pets stories vets sellers pricing blog app help, or none),
+    // whether the cookie notice shows on arrival (WebHome only) and whether the phone app banner shows (WebHome, WebDownload).
+    const here = 'none';
+    const cookieFirst = false;
+    const bannerFirst = false;
+
+    // ---- Shared chrome strings (copy unchanged) ----
+    const C = {
+      en: {
+        skip: 'Skip to content', homeLabel: 'Pawly home', navLabel: 'Main', langLabel: 'বাংলায় দেখুন (Bangla)', langOther: 'বাংলা',
+        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
+        liveDemo: 'Live demo', getApp: 'Get the app', menuOpen: 'Open menu', menuClose: 'Close menu',
+        bannerTitle: 'Pawly: pet care', bannerSub: 'Free on Android and iPhone', bannerOpen: 'Get', bannerClose: 'Close the app banner',
+        badgeIosSmall: 'Download on the', badgePlaySmall: 'Get it on', badgeIosLabel: 'Download Pawly on the App Store', badgePlayLabel: 'Get Pawly on Google Play',
+        ftTagline: 'Gentle care for every pet: routines, health records, verified vets and a pet shop in one calm app.',
+        ftProduct: 'Product', ftPets: 'Pets we support', ftScreens: 'App screens and demo', ftDownload: 'Download',
+        ftPartners: 'Partners', ftFindVet: 'Find a vet', ftVetWeb: 'Vet web panel sign-in',
+        ftCompany: 'Company', ftAbout: 'About', ftHelp: 'Help centre', ftContact: 'Contact',
+        ftLegal: 'Legal', ftPrivacy: 'Privacy policy', ftTerms: 'Terms of use', ftRefund: 'Refund policy', ftCookies: 'Cookie settings',
+        ftCopy: '© 2026 Pawly. Made in Dhaka.', ftCare: 'Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now.',
+        ckTitle: 'Cookies on pawly.app', ckBody: 'We use essential cookies to run the site. With your OK we also count visits to improve it. We never sell your data.',
+        ckOnly: 'Only essential', ckAll: 'Accept all', ckSave: 'Save choices', ckMore: 'Settings', ckLess: 'Hide settings', ckEssential: 'Essential: sign-in, language, this choice', ckAlwaysOn: 'Always on', ckAnalytics: 'Analytics: anonymous visit counts',
+        chatFab: 'Ask Pawly', chatOpen: 'Open the Pawly assistant', chatClose: 'Close the assistant', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
+        chatInput: 'Type a question', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
+        chatHello: 'Hi! I can help with plans, vets, the shop, or joining as a vet or seller. What would you like to know?',
+        q_plus: 'How much is Pet Plus?', a_plus: 'Pet Plus is ৳499 a month or ৳4,990 a year. It adds 2 vet chats a month, Sense guidance, unlimited pets and 10% member prices. Every new account starts with 15 days free.',
+        q_chat: 'How do vet chats work?', a_chat: 'Pick a BVC-verified vet and one of their open times. The chat opens then, with your pet’s records attached. The vet can switch to video for a closer look.',
+        q_vet: 'I’m a vet or a clinic', a_vet: 'Pawly Vet is a separate app for verified vets and clinic staff. Leave your details on the For vets page and our partner team will call you.',
+        q_person: 'Talk to a person', a_person: 'Our team answers on WhatsApp Sat–Thu 09:00–21:00 and Friday 15:00–21:00. You can also use the contact form.'
+      },
+      bn: {
+        skip: 'মূল অংশে যান', homeLabel: 'Pawly হোম', navLabel: 'প্রধান', langLabel: 'View in English', langOther: 'English',
+        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
+        liveDemo: 'লাইভ ডেমো', getApp: 'অ্যাপ নিন', menuOpen: 'মেনু খুলুন', menuClose: 'মেনু বন্ধ করুন',
+        bannerTitle: 'Pawly: পোষা প্রাণীর যত্ন', bannerSub: 'Android ও iPhone-এ ফ্রি', bannerOpen: 'নিন', bannerClose: 'অ্যাপ ব্যানার বন্ধ করুন',
+        badgeIosSmall: 'ডাউনলোড করুন', badgePlaySmall: 'ডাউনলোড করুন', badgeIosLabel: 'App Store থেকে Pawly ডাউনলোড করুন', badgePlayLabel: 'Google Play থেকে Pawly ডাউনলোড করুন',
+        ftTagline: 'প্রতিটি পোষা প্রাণীর জন্য কোমল যত্ন: রুটিন, স্বাস্থ্য রেকর্ড, যাচাইকৃত ভেট আর পেট শপ, একটি শান্ত অ্যাপে।',
+        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
+        ftPartners: 'পার্টনার', ftFindVet: 'ভেট খুঁজুন', ftVetWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন',
+        ftCompany: 'প্রতিষ্ঠান', ftAbout: 'আমাদের কথা', ftHelp: 'সহায়তা কেন্দ্র', ftContact: 'যোগাযোগ',
+        ftLegal: 'আইনি তথ্য', ftPrivacy: 'গোপনীয়তা নীতি', ftTerms: 'ব্যবহারের শর্তাবলি', ftRefund: 'রিফান্ড নীতি', ftCookies: 'কুকি সেটিংস',
+        ftCopy: '© ২০২৬ Pawly। ঢাকায় তৈরি।', ftCare: 'Pawly যত্নের পরামর্শ দেয়, রোগ নির্ণয় করে না। আপনার পোষা প্রাণী বিপদে থাকলে এখনই নিকটস্থ ভেটের কাছে যান।',
+        ckTitle: 'pawly.app-এ কুকি', ckBody: 'সাইট চালাতে আমরা প্রয়োজনীয় কুকি ব্যবহার করি। আপনি সম্মতি দিলে সাইট উন্নত করতে ভিজিটও গুনি। আমরা কখনো আপনার তথ্য বিক্রি করি না।',
+        ckOnly: 'শুধু প্রয়োজনীয়', ckAll: 'সব মেনে নিন', ckSave: 'পছন্দ সংরক্ষণ করুন', ckMore: 'সেটিংস', ckLess: 'সেটিংস লুকান', ckEssential: 'প্রয়োজনীয়: সাইন ইন, ভাষা, এই পছন্দ', ckAlwaysOn: 'সবসময় চালু', ckAnalytics: 'অ্যানালিটিক্স: নামহীন ভিজিট গণনা',
+        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly সহকারী খুলুন', chatClose: 'সহকারী বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
+        chatInput: 'প্রশ্ন লিখুন', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
+        chatHello: 'হ্যালো! প্ল্যান, ভেট, শপ, কিংবা ভেট বা বিক্রেতা হিসেবে যোগ দেওয়া নিয়ে সাহায্য করতে পারি। কী জানতে চান?',
+        q_plus: 'Pet Plus-এর দাম কত?', a_plus: 'Pet Plus মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০। এতে মাসে ২টি ভেট চ্যাট, Sense-এর পরামর্শ, যত খুশি পোষা প্রাণী আর ১০% সদস্য-মূল্য আছে। প্রতিটি নতুন অ্যাকাউন্ট ১৫ দিন ফ্রি দিয়ে শুরু হয়।',
+        q_chat: 'ভেট চ্যাট কীভাবে কাজ করে?', a_chat: 'একজন BVC-যাচাইকৃত ভেট আর তাঁর খালি একটি সময় বেছে নিন। সেই সময়ে চ্যাট খুলবে, সাথে থাকবে আপনার পোষা প্রাণীর রেকর্ড। কাছ থেকে দেখতে ভেট ভিডিওতে যেতে পারেন।',
+        q_vet: 'আমি ভেট বা ক্লিনিক', a_vet: 'Pawly Vet যাচাইকৃত ভেট ও ক্লিনিক কর্মীদের জন্য আলাদা অ্যাপ। ভেটদের পাতায় আপনার তথ্য দিন, আমাদের পার্টনার টিম আপনাকে ফোন করবে।',
+        q_person: 'একজন মানুষের সাথে কথা বলুন', a_person: 'আমাদের টিম হোয়াটসঅ্যাপে উত্তর দেয় শনি–বৃহস্পতি ০৯:০০–২১:০০ আর শুক্রবার ১৫:০০–২১:০০। যোগাযোগ ফর্মও ব্যবহার করতে পারেন।'
+      }
+    };
+
+    // ---- Page strings: every visible word, in both languages ----
+    // KAN-233 · /vets/dr-farhana-rahman. Shows only what the vet made public in Pawly Vet (VetProfileEdit): photo, name,
+    // speciality, BVC number, degree, languages, fees, hours, chamber, about, rating and reviews (first names only).
+    // Booking always happens in the app: QR on desktop (≥ 1024), a deep link on tablet and phone that opens the app at
+    // this vet, or the store when the app isn't installed (the store keeps the target for after install).
+    const P = {
+      en: {
+        crumbLabel: 'Breadcrumb', crumbVets: 'Find a vet', crumbArea: 'Dhanmondi', name: 'Dr. Farhana Rahman',
+        photoAlt: 'Dr. Farhana Rahman in her white coat with a stethoscope',
+        heroEb: 'Feline medicine · Dhanmondi', bvc: 'BVC verified', rating: '4.9', reviews: '312 reviews',
+        heroLead: 'A calm, careful cat vet in Dhanmondi: vaccines, dental care, skin and tummy troubles, and the nervous ones who hate the carrier.',
+        fExp: 'Practice', exp: '11 years', fEdu: 'Degree', edu: 'DVM, Bangladesh Agricultural University', fLang: 'Speaks', langs: 'Bangla, English', fFees: 'Fees', fees: 'Chat ৳800 · clinic visit ৳1,200',
+        bookCta: 'Book in the Pawly app', readReviews: 'Read reviews',
+        hoursTitle: 'Hours', hoursSub: 'Dhaka time. Free times update live in the app.',
+        weekAria: 'Clinic visits and chat consults from Saturday to Thursday; closed on Friday',
+        legendClinic: 'Clinic visits', legendChat: 'Chat consults', closedShort: 'Closed',
+        hClinic: 'Clinic visits', hClinicV: 'Sat–Thu · 10:00–13:00', hChat: 'Chat consults', hChatV: 'Sat–Thu · 18:00–21:00', hFri: 'Friday', hFriV: 'Closed', hAway: 'Away', hAwayV: 'Thu 24 – Sat 26 Dec',
+        mapImg: 'Map: Pawly Partner Clinic on Road 27, Dhanmondi, near Dhanmondi Lake', mapRoad27: 'Road 27', mapMirpur: 'Mirpur Rd', mapLake: 'Dhanmondi Lake',
+        clinicTitle: 'Where she sees pets', clinicName: 'Pawly Partner Clinic', clinicAddr: 'Road 27, Dhanmondi, Dhaka', clinicClosed: 'Closed Fridays', mapNote: 'Exact pin and directions in the app',
+        clinicPay: 'Clinic visits are paid in the app. Vaccines and medicines are paid at the clinic.',
+        aboutTitle: 'About', about: 'I’ve looked after cats in Dhanmondi for 11 years: vaccines, dental care, skin and tummy troubles, and the nervous ones who hate the carrier. I take time to explain what I see, in Bangla or English.',
+        treatsLabel: 'Often sees', credTitle: 'Credentials',
+        cred1L: 'Degree', cred1: 'DVM, Bangladesh Agricultural University, 2015', cred2L: 'Registration', cred2: 'BVC-04217 · checked by Pawly’s vet team with the Bangladesh Veterinary Council', cred3L: 'Languages', cred3: 'Bangla, English',
+        reviewsTitle: 'Reviews', reviewsNote: 'Only pet parents who had a consult with her through Pawly can leave a review, and only their first name is shown. All 312 reviews are in the app.',
+        otherTitle: 'Other vets at this clinic', imranName: 'Dr. Imran Chowdhury', imranSpec: 'Surgery and dental', imranRate: '4.7', imranReviews: '208 reviews', imranFee: 'Clinic visit ৳1,500', imranNext: 'Next free: tomorrow 11:00',
+        allDhanmondi: 'All vets in Dhanmondi',
+        publicNote: 'Public pages show public information only: what Dr. Farhana chose to share in Pawly Vet. Pet records, chats and prescriptions are never shown here.',
+        wrongLink: 'Something wrong on this page? Tell us', vetsLink: 'Are you a vet? Get listed',
+        bookEb: 'Book Dr. Farhana', bookTitle: 'Book in the Pawly app',
+        optChat: 'Chat consult', optChatSub: '20 minutes, from home', optChatFee: '৳800', optChatPlus: 'Included in Pet Plus: 2 chats a month', optChatNext: 'Next free: today 18:40',
+        optClinic: 'Clinic visit', optClinicSub: 'Pawly Partner Clinic, Road 27', optClinicFee: '৳1,200', optClinicNote: 'Needed for vaccines', optClinicNext: 'Next free: tomorrow 10:00',
+        qrTitle: 'Scan with your phone camera', qrBody: 'It opens Dr. Farhana in the Pawly app, or the store if you don’t have the app yet.', qrAlt: 'QR code that opens Dr. Farhana Rahman in the Pawly app',
+        openApp: 'Open in the Pawly app', openHint: 'Opens the app, or the store if you don’t have it yet.',
+        bookSmall: 'Pay with bKash, Nagad or card. Free cancellation up to 12 hours before a visit.'
+      },
+      bn: {
+        crumbLabel: 'পাতার পথ', crumbVets: 'ভেট খুঁজুন', crumbArea: 'ধানমন্ডি', name: 'ডা. ফারহানা রহমান',
+        photoAlt: 'সাদা অ্যাপ্রন আর স্টেথোস্কোপ পরা ডা. ফারহানা রহমান',
+        heroEb: 'বিড়ালের চিকিৎসা · ধানমন্ডি', bvc: 'BVC যাচাইকৃত', rating: '৪.৯', reviews: '৩১২টি রিভিউ',
+        heroLead: 'ধানমন্ডির একজন শান্ত, যত্নশীল বিড়াল-ভেট: টিকা, দাঁতের যত্ন, ত্বক আর পেটের সমস্যা, আর ক্যারিয়ারে ঢুকতে না-চাওয়া ভীতু বিড়ালও।',
+        fExp: 'অভিজ্ঞতা', exp: '১১ বছর', fEdu: 'ডিগ্রি', edu: 'DVM, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়', fLang: 'ভাষা', langs: 'বাংলা, ইংরেজি', fFees: 'ফি', fees: 'চ্যাট ৳৮০০ · ক্লিনিক ভিজিট ৳১,২০০',
+        bookCta: 'Pawly অ্যাপে বুক করুন', readReviews: 'রিভিউ পড়ুন',
+        hoursTitle: 'সময়সূচি', hoursSub: 'ঢাকার সময়। খালি সময় অ্যাপে সঙ্গে সঙ্গে আপডেট হয়।',
+        weekAria: 'শনি থেকে বৃহস্পতি ক্লিনিক ভিজিট আর চ্যাট পরামর্শ; শুক্রবার বন্ধ',
+        legendClinic: 'ক্লিনিক ভিজিট', legendChat: 'চ্যাট পরামর্শ', closedShort: 'বন্ধ',
+        hClinic: 'ক্লিনিক ভিজিট', hClinicV: 'শনি–বৃহস্পতি · ১০:০০–১৩:০০', hChat: 'চ্যাট পরামর্শ', hChatV: 'শনি–বৃহস্পতি · ১৮:০০–২১:০০', hFri: 'শুক্রবার', hFriV: 'বন্ধ', hAway: 'ছুটিতে', hAwayV: 'বৃহস্পতি ২৪ – শনি ২৬ ডিসেম্বর',
+        mapImg: 'ম্যাপ: ধানমন্ডি লেকের কাছে রোড ২৭-এ Pawly পার্টনার ক্লিনিক', mapRoad27: 'রোড ২৭', mapMirpur: 'মিরপুর রোড', mapLake: 'ধানমন্ডি লেক',
+        clinicTitle: 'কোথায় দেখেন', clinicName: 'Pawly পার্টনার ক্লিনিক', clinicAddr: 'রোড ২৭, ধানমন্ডি, ঢাকা', clinicClosed: 'শুক্রবার বন্ধ', mapNote: 'সঠিক পিন আর পথনির্দেশ অ্যাপে',
+        clinicPay: 'ক্লিনিক ভিজিটের ফি অ্যাপে দিতে হয়। টিকা আর ওষুধের দাম ক্লিনিকে।',
+        aboutTitle: 'পরিচিতি', about: '১১ বছর ধরে ধানমন্ডিতে বিড়ালদের দেখাশোনা করছি: টিকা, দাঁতের যত্ন, ত্বক আর পেটের সমস্যা, আর সেই ভীতু বিড়ালরাও, যারা ক্যারিয়ার একদম পছন্দ করে না। যা দেখি, তা বাংলা বা ইংরেজিতে সময় নিয়ে বুঝিয়ে বলি।',
+        treatsLabel: 'যা বেশি দেখেন', credTitle: 'যোগ্যতা',
+        cred1L: 'ডিগ্রি', cred1: 'DVM, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, ২০১৫', cred2L: 'নিবন্ধন', cred2: 'BVC-04217 · বাংলাদেশ ভেটেরিনারি কাউন্সিলের সাথে মিলিয়ে যাচাই করেছে Pawly-র ভেট টিম', cred3L: 'ভাষা', cred3: 'বাংলা, ইংরেজি',
+        reviewsTitle: 'রিভিউ', reviewsNote: 'শুধু যাঁরা Pawly-তে তাঁর কাছে পরামর্শ নিয়েছেন, তাঁরাই রিভিউ দিতে পারেন; দেখানো হয় শুধু প্রথম নাম। ৩১২টি রিভিউই অ্যাপে আছে।',
+        otherTitle: 'এই ক্লিনিকের অন্য ভেট', imranName: 'ডা. ইমরান চৌধুরী', imranSpec: 'সার্জারি ও ডেন্টাল', imranRate: '৪.৭', imranReviews: '২০৮টি রিভিউ', imranFee: 'ক্লিনিক ভিজিট ৳১,৫০০', imranNext: 'পরের খালি সময়: আগামীকাল ১১:০০',
+        allDhanmondi: 'ধানমন্ডির সব ভেট',
+        publicNote: 'পাবলিক পাতায় শুধু পাবলিক তথ্য থাকে: ডা. ফারহানা Pawly Vet-এ যা দেখাতে চেয়েছেন। পোষা প্রাণীর রেকর্ড, চ্যাট বা প্রেসক্রিপশন এখানে কখনো দেখানো হয় না।',
+        wrongLink: 'এই পাতায় কিছু ভুল আছে? আমাদের জানান', vetsLink: 'আপনি ভেট? তালিকায় যোগ দিন',
+        bookEb: 'ডা. ফারহানাকে বুক করুন', bookTitle: 'Pawly অ্যাপে বুক করুন',
+        optChat: 'চ্যাট পরামর্শ', optChatSub: '২০ মিনিট, বাসা থেকেই', optChatFee: '৳৮০০', optChatPlus: 'Pet Plus-এ মাসে ২টি চ্যাট অন্তর্ভুক্ত', optChatNext: 'পরের খালি সময়: আজ ১৮:৪০',
+        optClinic: 'ক্লিনিক ভিজিট', optClinicSub: 'Pawly পার্টনার ক্লিনিক, রোড ২৭', optClinicFee: '৳১,২০০', optClinicNote: 'টিকার জন্য ক্লিনিকে আসতে হয়', optClinicNext: 'পরের খালি সময়: আগামীকাল ১০:০০',
+        qrTitle: 'ফোনের ক্যামেরা দিয়ে স্ক্যান করুন', qrBody: 'Pawly অ্যাপে ডা. ফারহানার প্রোফাইল খুলবে; অ্যাপ না থাকলে খুলবে স্টোর।', qrAlt: 'Pawly অ্যাপে ডা. ফারহানা রহমানের প্রোফাইল খোলার QR কোড',
+        openApp: 'Pawly অ্যাপে খুলুন', openHint: 'অ্যাপ খুলবে; অ্যাপ না থাকলে খুলবে স্টোর।',
+        bookSmall: 'bKash, Nagad বা কার্ডে পেমেন্ট। ভিজিটের ১২ ঘণ্টা আগে পর্যন্ত বাতিল করা ফ্রি।'
+      }
+    };
+    const t = Object.assign({}, C[lang], P[lang]);
+    // A drawn QR (not a real code): seeded cells plus the three finder squares.
+    const qrPath = (() => {
+      const N = 25;
+      let s = 4217;
+      const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+      const finder = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+      let d = '';
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > 0.5) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+      [[0, 0], [N - 7, 0], [0, N - 7]].forEach((p) => { const x = p[0], y = p[1]; d += 'M' + x + ' ' + y + 'h7v7h-7zM' + (x + 1) + ' ' + (y + 1) + 'v5h5v-5zM' + (x + 2) + ' ' + (y + 2) + 'h3v3h-3z'; });
+      return d;
+    })();
+    const days = bn ? ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'] : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    const scrollTo = (id) => { if (typeof document !== 'undefined') { const el = document.getElementById(id); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+    const pg = {
+      qrPath,
+      week: days.map((d, i) => ({ d, clinicBg: i < 6 ? '#F3B33D' : '#E3E8DF', chatBg: i < 6 ? '#2F5A47' : '#E3E8DF' })),
+      treats: bn ? ['বিড়াল ও বিড়ালছানা', 'টিকা', 'দাঁতের যত্ন', 'ত্বকের সমস্যা', 'পেটের সমস্যা', 'ভীতু পোষা প্রাণী'] : ['Cats and kittens', 'Vaccines', 'Dental care', 'Skin problems', 'Tummy troubles', 'Nervous pets'],
+      reviewList: bn
+        ? [{ title: 'ভীতু বিড়ালের সাথেও শান্ত', body: 'বেলা ক্যারিয়ার একদম সহ্য করতে পারে না। ডা. ফারহানা আগে ওকে শান্ত হতে দিলেন, তারপর প্রতিটি ধাপ আমাকে বুঝিয়ে বললেন।', who: 'তাহমিনা', pet: 'পার্সিয়ান', when: 'নভেম্বর ২০২৬', starsLabel: '৫-এ ৫ তারা' },
+           { title: 'পরিকল্পনা পরিষ্কার করে বুঝিয়েছেন', body: 'চিকিৎসার পরিকল্পনা অ্যাপে লিখে দিয়েছেন, তাই বাসায় মেনে চলা সহজ হয়েছে। ফলো-আপও ঠিক সময়ে এসেছে।', who: 'রাশেদ', pet: 'বিগল', when: 'অক্টোবর ২০২৬', starsLabel: '৫-এ ৫ তারা' },
+           { title: 'চ্যাটের আগেই সব জানা ছিল', body: 'চ্যাট শুরুর আগেই সিম্বার রেকর্ড পড়ে নিয়েছিলেন, তাই কোনো কথা আবার বলতে হয়নি।', who: 'রুমানা', pet: 'দেশি শর্টহেয়ার', when: 'নভেম্বর ২০২৬', starsLabel: '৫-এ ৫ তারা' }]
+        : [{ title: 'Calm with nervous cats', body: 'Bella hates the carrier. Dr. Farhana let her settle first and explained each step to me.', who: 'Tahmina', pet: 'Persian', when: 'Nov 2026', starsLabel: '5 out of 5 stars' },
+           { title: 'Explained the plan clearly', body: 'She wrote the plan in the app, so it was easy to follow at home, and the follow-up came right on time.', who: 'Rashed', pet: 'Beagle', when: 'Oct 2026', starsLabel: '5 out of 5 stars' },
+           { title: 'Ready before the chat began', body: 'She had read Simba’s records before the chat started, so I didn’t have to repeat anything.', who: 'Rumana', pet: 'Domestic shorthair', when: 'Nov 2026', starsLabel: '5 out of 5 stars' }],
+      goBook: () => scrollTo('vp-book'),
+      goReviews: () => scrollTo('vp-reviews')
+    };
+
+    // ---- Shared chrome logic (copy unchanged) ----
+    const keys = ['features', 'pets', 'stories', 'vets', 'sellers', 'pricing', 'blog', 'app', 'help'];
+    const nc = {}, mc = {}, cur = {};
+    keys.forEach((k) => { nc[k] = k === here ? 'nl on' : 'nl'; mc[k] = k === here ? 'ml on' : 'ml'; cur[k] = k === here ? 'page' : undefined; });
+    const menuOpen = !!st.menu;
+    const chatOpen = !!st.chat;
+    const asked = st.asked || [];
+    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;line-height:1.5' };
+    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#10261F;color:#FFFFFF;font-size:14px;line-height:1.5' };
+    const chatMsgs = [Object.assign({ text: t.chatHello }, bot)];
+    asked.forEach((k) => { chatMsgs.push(Object.assign({ text: t['q_' + k] }, me)); chatMsgs.push(Object.assign({ text: t['a_' + k] }, bot)); });
+    const last = asked[asked.length - 1];
+    const cookieDone = st.cookie !== undefined ? st.cookie : !cookieFirst;
+    return {
+      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+      menuOpen, menuClosed: !menuOpen, menuLabel: menuOpen ? t.menuClose : t.menuOpen,
+      toggleMenu: () => this.setState({ menu: !menuOpen }),
+      toggleLang: () => { const nx = bn ? 'en' : 'bn'; if (this.props && this.props.onLang) { this.setState({ menu: false }); this.props.onLang(nx); } else this.setState({ lang: nx, menu: false }); },
+      showAppBanner: bannerFirst && !st.bannerClosed, closeBanner: () => this.setState({ bannerClosed: true }),
+      chatOpen: chatOpen && !menuOpen, chatClosed: !chatOpen && !menuOpen, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person',
+      quick: ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) })),
+      showCookie: !cookieDone && !menuOpen, cookieMore: !!st.ckMore, analytics: !!st.analytics,
+      cookieAllLabel: st.ckMore ? t.ckSave : t.ckAll, cookieMoreLabel: st.ckMore ? t.ckLess : t.ckMore,
+      toggleCookieMore: () => this.setState({ ckMore: !st.ckMore }), toggleAnalytics: () => this.setState({ analytics: !st.analytics }),
+      cookieEssential: () => this.setState({ cookie: true, analytics: false, ckMore: false }),
+      cookieAll: () => this.setState({ cookie: true, analytics: st.ckMore ? !!st.analytics : true, ckMore: false }),
+      openCookie: () => this.setState({ cookie: false, ckMore: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

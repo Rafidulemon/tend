@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { DEFAULT_DEVICE, DEVICES, deviceVars, frameSize, type DeviceId } from '@/proto/devices';
 import type { Bar } from '@/proto/registry';
 import s from './PhoneFrame.module.css';
@@ -52,11 +52,54 @@ function BrowserFrame({ children, device, url }: { children: ReactNode; device: 
   );
 }
 
+/** A phone showing a web page (KAN-100): status bar and address bar on top, the page in between, home indicator below. */
+function MobileBrowserFrame({ children, device, url }: { children: ReactNode; device: DeviceId; url: string }) {
+  const d = DEVICES[device];
+  const f = frameSize(d);
+  return (
+    <div
+      className={s.device}
+      data-device={d.id}
+      style={{ width: f.w, height: f.h, padding: `${d.bezel.top}px ${d.bezel.x}px ${d.bezel.bottom}px`, borderRadius: d.frameRadius }}
+    >
+      <div
+        className={s.screen}
+        style={{ width: d.w, height: d.h, borderRadius: d.screenRadius, display: 'flex', flexDirection: 'column', ...deviceVars(d), '--safe-top': '0px', '--safe-bottom': '0px' } as CSSProperties}
+      >
+        <div className={s.mobileTop} aria-hidden="true">
+          <div className={s.status} data-tone="dark" data-kind="island" style={{ height: d.safeTop }}>
+            <span className={s.time}>17:42</span>
+            <span className={s.icons}>
+              <Signal />
+              <Wifi />
+              <Battery />
+            </span>
+          </div>
+          <div className={s.mobileBar}>
+            <span className={s.mobileAddress}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              <span>{url}</span>
+            </span>
+          </div>
+        </div>
+        <div className={s.mobilePage}>{children}</div>
+        <div className={s.mobileBottom} style={{ height: d.safeBottom }} aria-hidden="true" />
+        <div className={s.home} data-tone="dark" aria-hidden="true" />
+      </div>
+      <div className={s.island} aria-hidden="true" />
+    </div>
+  );
+}
+
 /** A device frame around a fluid screen: bezel, camera cut-out, status bar and home indicator (or a browser window for desktop devices). */
 export function PhoneFrame({ children, bar = 'dark', device = DEFAULT_DEVICE, url = 'admin.pawly.app' }: { children: ReactNode; bar?: Bar; device?: DeviceId; url?: string }) {
   const d = DEVICES[device];
   const f = frameSize(d);
-  if (d.kind === 'desktop') return <BrowserFrame device={device} url={url}>{children}</BrowserFrame>;
+  if (d.cutout === 'browser') return <BrowserFrame device={device} url={url}>{children}</BrowserFrame>;
+  if (d.cutout === 'mobile-browser') return <MobileBrowserFrame device={device} url={url}>{children}</MobileBrowserFrame>;
   return (
     <div
       className={s.device}

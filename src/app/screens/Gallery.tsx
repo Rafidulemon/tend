@@ -13,6 +13,7 @@ import {
   VARIANT_LABEL,
   frameSize,
   type DeviceId,
+  type Lang,
 } from "@/proto/devices";
 import {
   APPS,
@@ -29,6 +30,14 @@ import s from "./gallery.module.css";
 const SCALE = 0.42;
 /** Desktop web panels (KAN-99) are 1024–1440 wide, so they preview smaller. */
 const SCALE_DESKTOP = 0.24;
+
+/** Website pages (KAN-100): one page at each width, plus the phone in Bangla. */
+const WEB_VIEWS: { device: DeviceId; lang: Lang; scale: number; label: string; note: string }[] = [
+  { device: "web-desktop", lang: "en", scale: 0.24, label: "Desktop 1440", note: "1024 px and up." },
+  { device: "web-tablet", lang: "en", scale: 0.24, label: "Tablet 834", note: "640–1023 px: the menu folds into a button." },
+  { device: "web-phone", lang: "en", scale: 0.42, label: "Phone 390", note: "Under 640 px: one column." },
+  { device: "web-phone", lang: "bn", scale: 0.42, label: "Phone · বাংলা", note: "Bangla draft, checked for text length." },
+];
 
 /** Renders its children once the row comes near the viewport (or straight away with ?all). */
 function Lazy({
@@ -178,13 +187,14 @@ export function Gallery() {
       </header>
       <main className={s.main}>
         <section className={s.hero}>
-          <p className={s.eyebrow}>KAN-96 · Consumer App UI</p>
-          <h1 className={s.h1}>{total} screens × 4 states.</h1>
+          <p className={s.eyebrow}>KAN-96 – KAN-100 · Screens and states</p>
+          <h1 className={s.h1}>{total} screens, every state.</h1>
           <p className={s.lead}>
             Every screen of the Pawly apps and web panels in its default, empty,
-            loading and error state. Switch the phone size to check small
-            (iPhone SE) and large Android layouts, and the window size for the
-            desktop panels. Click a screen to open it in the clickable
+            loading and error state, and every website page on desktop, tablet
+            and phone, in English and Bangla. Switch the phone size to check
+            small (iPhone SE) and large Android layouts, and the window size for
+            the desktop panels. Click a screen to open it in the clickable
             prototype.
           </p>
           <div className={s.seg} role="group" aria-label="Device">
@@ -223,6 +233,7 @@ export function Gallery() {
 
         {ready &&
           FLOWS.map((flow) => {
+            const isWeb = !!APPS[flow.app ?? "parent"].web;
             const desktop = !!APPS[flow.app ?? "parent"].desktop;
             const dev = desktop ? desk : device;
             const fs = frameSize(DEVICES[dev]);
@@ -247,6 +258,42 @@ export function Gallery() {
                         {SCREENS[name].summary}
                       </span>
                     </div>
+                    {isWeb ? (
+                    <Lazy eager={eager} height={frameSize(DEVICES["web-phone"]).h * 0.42 + 90}>
+                      <div className={s.frames}>
+                        {WEB_VIEWS.map((wv) => {
+                          const wfs = frameSize(DEVICES[wv.device]);
+                          return (
+                            <figure key={`${wv.device}-${wv.lang}`} className={s.fig}>
+                              <div className={s.frameBox}>
+                                <div style={{ width: wfs.w * wv.scale, height: wfs.h * wv.scale }}>
+                                  <div
+                                    style={{ width: wfs.w, height: wfs.h, transform: `scale(${wv.scale})`, transformOrigin: "0 0" }}
+                                    inert
+                                  >
+                                    <PhoneFrame device={wv.device} bar={SCREENS[name].bar} url={addressOf(name, wv.lang)}>
+                                      <div data-frame={`${name}:${wv.device}:${wv.lang}`} style={{ position: "absolute", inset: 0 }}>
+                                        <ScreenView name={name} lang={wv.lang} mode="static" />
+                                      </div>
+                                    </PhoneFrame>
+                                  </div>
+                                </div>
+                                <Link
+                                  href={`/prototype/${toSlug(name)}?device=${wv.device}&lang=${wv.lang}`}
+                                  className={s.frameLink}
+                                  aria-label={`Open ${SCREENS[name].title}, ${wv.label}, in the prototype`}
+                                />
+                              </div>
+                              <figcaption className={s.cap}>
+                                <strong>{wv.label}</strong>
+                                <span>{wv.note}</span>
+                              </figcaption>
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    </Lazy>
+                    ) : (
                     <Lazy eager={eager} height={fs.h * scale + 90}>
                       <div className={s.frames}>
                         {VARIANTS.map((v) => (
@@ -305,6 +352,7 @@ export function Gallery() {
                         ))}
                       </div>
                     </Lazy>
+                    )}
                   </article>
                 ))}
               </section>

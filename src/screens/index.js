@@ -107,6 +107,30 @@ import VetWebProfile from './VetWebProfile';
 import Vets from './Vets';
 import VetsMap from './VetsMap';
 import WaitingRoom from './WaitingRoom';
+import WebAbout from './WebAbout';
+import WebAppScreens from './WebAppScreens';
+import WebArticle from './WebArticle';
+import WebBlog from './WebBlog';
+import WebCampaign from './WebCampaign';
+import WebContact from './WebContact';
+import WebDownload from './WebDownload';
+import WebFeatures from './WebFeatures';
+import WebHelp from './WebHelp';
+import WebHome from './WebHome';
+import WebKit from './WebKit';
+import WebNotFound from './WebNotFound';
+import WebPets from './WebPets';
+import WebPricing from './WebPricing';
+import WebPrivacy from './WebPrivacy';
+import WebReferral from './WebReferral';
+import WebRefund from './WebRefund';
+import WebSellers from './WebSellers';
+import WebStories from './WebStories';
+import WebTerms from './WebTerms';
+import WebVetDirectory from './WebVetDirectory';
+import WebVetPublic from './WebVetPublic';
+import WebVets from './WebVets';
+import WebWaitlist from './WebWaitlist';
 import Welcome from './Welcome';
 
 export const screenComponents = {
@@ -218,5 +242,29 @@ export const screenComponents = {
   Vets,
   VetsMap,
   WaitingRoom,
+  WebAbout,
+  WebAppScreens,
+  WebArticle,
+  WebBlog,
+  WebCampaign,
+  WebContact,
+  WebDownload,
+  WebFeatures,
+  WebHelp,
+  WebHome,
+  WebKit,
+  WebNotFound,
+  WebPets,
+  WebPricing,
+  WebPrivacy,
+  WebReferral,
+  WebRefund,
+  WebSellers,
+  WebStories,
+  WebTerms,
+  WebVetDirectory,
+  WebVetPublic,
+  WebVets,
+  WebWaitlist,
   Welcome,
 };

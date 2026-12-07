@@ -12,16 +12,17 @@ export type ScreenMeta = {
 };
 
 /** Which phone app a flow belongs to: the Pawly pet-parent app (KAN-96), Pawly Vet (KAN-97) or Pawly Seller (KAN-98). */
-export type App = 'parent' | 'vet' | 'seller' | 'admin' | 'vetweb';
+export type App = 'parent' | 'vet' | 'seller' | 'admin' | 'vetweb' | 'web';
 
 export type Flow = { id: string; title: string; blurb: string; screens: string[]; app?: App };
 
-export const APPS: Record<App, { title: string; blurb: string; desktop?: boolean; host?: string }> = {
+export const APPS: Record<App, { title: string; blurb: string; desktop?: boolean; web?: boolean; host?: string }> = {
   parent: { title: 'Pawly', blurb: 'The pet-parent app for iOS and Android.' },
   vet: { title: 'Pawly Vet', blurb: 'The separate app for BVC-verified vets and clinic staff.' },
   seller: { title: 'Pawly Seller', blurb: 'The app for pet shops and brands that sell through the Pawly shop.' },
   admin: { title: 'Pawly Admin', blurb: 'The web panel for Pawly’s operations, finance and support teams. Desktop first.', desktop: true, host: 'admin.pawly.app' },
   vetweb: { title: 'Pawly Vet web', blurb: 'The vet and clinic web panel for the desk: hours, patients, live consults and profile.', desktop: true, host: 'vet.pawly.app' },
+  web: { title: 'Pawly website', blurb: 'The public website at pawly.app (KAN-100): every page on desktop, tablet and phone, in English and Bangla.', web: true, host: 'pawly.app' },
 };
 
 export type TourStep = { screen: string; title: string; caption: string };
@@ -155,6 +156,31 @@ export const SCREEN_LIST: ScreenMeta[] = [
   S('VetWebPatients', 'Vet web · patients', 'dark', 'Patients in a data table (search, filters, sort, pagination, export) with the record beside it, allergy first.', ['Sort by Next due', 'Open Mishti’s Logs tab', 'Search a microchip number']),
   S('VetWebConsult', 'Vet web · live consult', 'dark', 'The live chat in the middle, the full record with the allergy pinned on the left, and the prescription builder on the right.', ['Switch the gel to Poultry', 'Send the prescription', 'End the consult — it asks for an outcome']),
   S('VetWebProfile', 'Vet web · profile', 'dark', 'The profile editor with a live public preview: fees, chamber pin, speciality, about and Cal.com.', ['Type a fee of 12000', 'Drag the chamber pin', 'Edit About and watch the preview']),
+  // Pawly website (KAN-100) — responsive web pages in English and Bangla
+  S('WebHome', 'Website · home', 'dark', 'The home page: hero, what Pawly does, the three apps, pricing, a story, the blog and an FAQ.', ['Switch to Bangla with the globe button', 'Open the chat assistant', 'Choose “Only essential” on the cookie notice']),
+  S('WebFeatures', 'Website · features', 'dark', 'Everything the app does, from routines and records to Sense, vets and the shop.', ['Try the tablet and phone sizes', 'Open pricing from the Pet Plus note']),
+  S('WebPets', 'Website · pets we support', 'dark', 'Dogs, cats, birds, rabbits, fish and small pets, each with a starter routine.', ['Switch species in the routine panel']),
+  S('WebStories', 'Website · user stories', 'dark', 'Example stories of pet parents, a vet and a seller, each linked into the live demo.', ['Filter to Vets', 'Play a story in the demo']),
+  S('WebAppScreens', 'Website · app screens and live demo', 'dark', 'The three apps and the vet web panel, their flows, and links into the live demo.', ['Switch to Pawly Vet', 'Open the live demo']),
+  S('WebPricing', 'Website · pricing', 'dark', 'Free and Pet Plus for pet parents, vet and clinic plans, and seller fees.', ['Switch Monthly / Yearly', 'Switch to Vets and clinics']),
+  S('WebVets', 'Website · for vets and clinics', 'dark', 'Pawly Vet for verified vets and clinics, how joining works, plans, and the “Bring your practice to Pawly” form.', ['Send the form empty to see the errors', 'Fill it in and send']),
+  S('WebSellers', 'Website · for sellers', 'dark', 'Selling through the Pawly shop: how it works, fees, payouts and the seller interest form.', ['Pick “Pharmacy” in the form', 'Send the form']),
+  S('WebVetDirectory', 'Website · find a vet', 'dark', 'The public directory of BVC-verified vets by area and speciality, with a map.', ['Filter to Feline medicine', 'Birds and exotics: nobody is listed yet', 'Open Dr. Farhana Rahman']),
+  S('WebVetPublic', 'Website · vet profile', 'dark', 'Dr. Farhana Rahman’s public page: fees, hours, clinic, reviews and “Book in the Pawly app”.', ['Try the phone size: the QR code becomes a button']),
+  S('WebDownload', 'Website · download', 'dark', 'Get Pawly, Pawly Vet or Pawly Seller, with store badges and a QR code on desktop.', ['Try the phone size: the QR code makes way for the badges']),
+  S('WebWaitlist', 'Website · waitlist (before launch)', 'dark', 'The pre-launch download page: join the waitlist with your area and pets.', ['Send it empty', 'Join the list']),
+  S('WebReferral', 'Website · referral landing', 'dark', 'Nusrat’s invite: 30 days of Pet Plus free, the code kept through the install.', ['Copy the code', 'Try another code']),
+  S('WebCampaign', 'Website · campaign landing', 'dark', 'The winter offer page for PLUSWINTER: 20% off the first year of Pet Plus.', ['Copy the code']),
+  S('WebBlog', 'Website · blog', 'dark', 'Pet care articles reviewed by vets, by species, with an email signup.', ['Filter to Fish (no articles yet)', 'Open the featured article']),
+  S('WebArticle', 'Website · article', 'dark', '“Winter care for cats”, reviewed by Dr. Farhana Rahman, with contents, a when-to-call-a-vet box and related posts.', ['Copy the link', 'Open the contents on a phone']),
+  S('WebHelp', 'Website · help centre', 'dark', 'Help topics, popular questions and ways to reach the team.', ['Search “refund”', 'Open an answer and say if it helped']),
+  S('WebAbout', 'Website · about', 'dark', 'Why Pawly exists, what it builds, how it works and who is behind it.', ['Scroll to the team']),
+  S('WebContact', 'Website · contact', 'dark', 'WhatsApp, email and the contact form with its errors and success.', ['Send the form empty', 'Fill it in and send']),
+  S('WebPrivacy', 'Website · privacy policy', 'dark', 'The privacy policy (draft wording): summary, contents and sections.', ['Open the contents on a phone']),
+  S('WebTerms', 'Website · terms of use', 'dark', 'The terms of use (draft wording), in the shared legal layout.', ['Jump to a section']),
+  S('WebRefund', 'Website · refund policy', 'dark', 'The refund policy (draft wording): consults, Pet Plus and shop orders.', ['Jump to shop orders']),
+  S('WebNotFound', 'Website · page not found', 'dark', 'The 404 page: a friendly note, search and popular links.', ['Switch to Bangla']),
+  S('WebKit', 'Website · components', 'dark', 'The components sheet for handoff: header and menu, footer, buttons, badges, forms, cookie notice, chat, type and colour.', ['Compare the English and Bangla type']),
 ];
 
 export const SCREENS: Record<string, ScreenMeta> = Object.fromEntries(SCREEN_LIST.map((m) => [m.name, m]));
@@ -184,15 +210,54 @@ export const FLOWS: Flow[] = [
   { id: 'admin-money', app: 'admin', title: 'Admin · payments and plans', blurb: 'Payments and reconciliation, payout runs and commissions, plans, promo codes and referrals.', screens: ['AdminPayments', 'AdminPayouts', 'AdminPlans'] },
   { id: 'admin-content', app: 'admin', title: 'Admin · content, support and reports', blurb: 'Website and app content, campaigns, support and moderation, and reports.', screens: ['AdminContent', 'AdminCampaigns', 'AdminSupport', 'AdminReports'] },
   { id: 'vetweb', app: 'vetweb', title: 'Vet web panel', blurb: 'The vet and clinic web panel: overview, weekly hours, patients, live consults and profile.', screens: ['VetWebOverview', 'VetWebHours', 'VetWebPatients', 'VetWebConsult', 'VetWebProfile'] },
+  { id: 'web-core', app: 'web', title: 'Website · the product', blurb: 'Home, features, pets we support, user stories, the app screens and live demo, and pricing.', screens: ['WebHome', 'WebFeatures', 'WebPets', 'WebStories', 'WebAppScreens', 'WebPricing'] },
+  { id: 'web-partners', app: 'web', title: 'Website · vets, clinics and sellers', blurb: 'Partner pages with lead forms, the public vet directory and a vet’s public page.', screens: ['WebVets', 'WebSellers', 'WebVetDirectory', 'WebVetPublic'] },
+  { id: 'web-get', app: 'web', title: 'Website · get the app', blurb: 'Download, the pre-launch waitlist, and the referral and campaign landing pages.', screens: ['WebDownload', 'WebWaitlist', 'WebReferral', 'WebCampaign'] },
+  { id: 'web-content', app: 'web', title: 'Website · blog, help and company', blurb: 'The blog and an article, the help centre, about and contact.', screens: ['WebBlog', 'WebArticle', 'WebHelp', 'WebAbout', 'WebContact'] },
+  { id: 'web-legal', app: 'web', title: 'Website · legal, 404 and components', blurb: 'Privacy, terms and refunds in one legal layout, the 404 page, and the components sheet for handoff.', screens: ['WebPrivacy', 'WebTerms', 'WebRefund', 'WebNotFound', 'WebKit'] },
 ];
 
 export const flowOf = (name: string) => FLOWS.find((f) => f.screens.includes(name));
 export const appOf = (name: string): App => flowOf(name)?.app ?? 'parent';
 /** Desktop web panels (KAN-99) render in a browser window instead of a phone. */
 export const isDesktopScreen = (name: string) => !!APPS[appOf(name)].desktop;
+/** Website pages (KAN-100) render in a desktop, tablet or phone browser and switch language. */
+export const isWebScreen = (name: string) => !!APPS[appOf(name)].web;
 export const hostOf = (name: string) => APPS[appOf(name)].host ?? 'pawly.app';
-/** The address shown in a desktop panel's browser bar, e.g. admin.pawly.app/vet-queue. */
-export const addressOf = (name: string) => `${hostOf(name)}/${toSlug(name).replace(/^(admin|vet-web)-/, '')}`;
+
+/** Public paths of the website pages; Bangla lives under /bn. */
+export const WEB_PATHS: Record<string, string> = {
+  WebHome: '',
+  WebFeatures: '/features',
+  WebPets: '/pets',
+  WebStories: '/stories',
+  WebAppScreens: '/app',
+  WebVets: '/business',
+  WebSellers: '/sellers',
+  WebPricing: '/pricing',
+  WebBlog: '/blog',
+  WebArticle: '/blog/winter-care-for-cats',
+  WebHelp: '/help',
+  WebAbout: '/about',
+  WebContact: '/contact',
+  WebDownload: '/download',
+  WebWaitlist: '/download',
+  WebPrivacy: '/privacy',
+  WebTerms: '/terms',
+  WebRefund: '/refunds',
+  WebNotFound: '/vets/dr-farhana-rahmann',
+  WebVetDirectory: '/vets/dhanmondi',
+  WebVetPublic: '/vets/dr-farhana-rahman',
+  WebReferral: '/r/NUSRAT-7Q4K',
+  WebCampaign: '/offers/winter?utm_source=facebook&utm_campaign=plus-winter',
+  WebKit: '/design/components',
+};
+
+/** The address shown in the browser bar, e.g. admin.pawly.app/vet-queue or pawly.app/bn/pricing. */
+export const addressOf = (name: string, lang: 'en' | 'bn' = 'en') => {
+  if (isWebScreen(name)) return `pawly.app${lang === 'bn' ? '/bn' : ''}${WEB_PATHS[name] ?? ''}`;
+  return `${hostOf(name)}/${toSlug(name).replace(/^(admin|vet-web)-/, '')}`;
+};
 
 export const TOUR: TourStep[] = [
   { screen: 'Welcome', title: 'Meet Nusrat', caption: 'Nusrat lives in Dhanmondi with Mishti the cat, Lalu the beagle and Tia the budgie. Pawly opens with one welcome screen.' },

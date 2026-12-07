@@ -233,3 +233,15 @@ body {
   font-size: 14px;
   box-shadow: 0 12px 30px rgba(16, 38, 31, 0.28);
 }
+
+/* Website pages (KAN-100) grow with their content and scroll inside the browser frame. */
+[data-web-page] {
+  scrollbar-width: none;
+}
+[data-web-page]::-webkit-scrollbar {
+  display: none;
+}
+[data-web-page] > .scr {
+  height: auto;
+  min-height: 100%;
+}

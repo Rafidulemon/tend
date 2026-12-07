@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawly — Winter care for cats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;family=Anek+Bangla:wght@400..800&amp;family=Noto+Sans+Bengali:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans','Noto Sans Bengali',system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.d,.h1,.h2{font-family:'Bricolage Grotesque','Anek Bangla',sans-serif}
+.m,.eb{font-family:'DM Mono','Noto Sans Bengali',ui-monospace,monospace}
+.bn{font-family:'Noto Sans Bengali','Instrument Sans',sans-serif}
+.bn .d,.bn .h1,.bn .h2{font-family:'Anek Bangla','Bricolage Grotesque',sans-serif;letter-spacing:0!important;line-height:1.3!important}
+.bn .m,.bn .eb{font-family:'Noto Sans Bengali',sans-serif;letter-spacing:.02em!important;text-transform:none!important}
+.bn p,.bn li{line-height:1.75!important}
+.skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}
+.skip:focus{left:16px}
+.wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}
+.sec{padding-top:96px;padding-bottom:96px}
+.eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#2F5A47}
+.h1{margin:0;font-weight:760;font-size:clamp(38px,5.4cqi,70px);line-height:1.02;letter-spacing:-.035em}
+.h2{margin:0;font-weight:720;font-size:clamp(28px,3.4cqi,46px);line-height:1.06;letter-spacing:-.03em}
+.h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.lead{margin:18px 0 0;font-size:clamp(16px,1.5cqi,19px);line-height:1.6;color:#4F5E57}
+.tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}
+.g2,.g3,.g4{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.cd{box-sizing:border-box;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:26px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font-size:15px;font-weight:650;white-space:nowrap;box-sizing:border-box}
+.btn-a{background:#F3B33D;color:#10261F}.btn-a:hover{background:#F6C460}
+.btn-p{background:#10261F;color:#FFFFFF}.btn-p:hover{background:#1D3B30}
+.btn-o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}.btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F}
+.btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(241,244,238,.34)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #F1F4EE}
+.nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}
+.nl:hover{color:#FFFFFF;background:#1D3B30}
+.nl.on{color:#FFFFFF;background:#24473A}
+.ml{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:#F1F4EE;border-bottom:1px solid #24473A}
+.ml.on{color:#F3B33D}
+.fl{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#A9BDB3}.fl:hover{color:#FFFFFF}
+.sb{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:14px;background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4F5E57;box-sizing:border-box}
+.sb-s{display:block;font-size:10.5px;line-height:1.1;opacity:.85}.sb-b{display:block;font-size:17px;font-weight:650;line-height:1.15}
+.lbl{display:block;margin:0 0 6px;font-size:14px;font-weight:600}
+.inp{display:block;width:100%;box-sizing:border-box;min-height:48px;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:12px 14px;font-size:15px;line-height:1.4}
+.inp:focus{box-shadow:inset 0 0 0 2px #10261F}
+.inp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}
+.hint{margin:6px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}
+.errt{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:550;color:#B23D1B}
+.chp{min-height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5}
+.chp.on{background:#10261F;color:#FFFFFF;box-shadow:none}
+.qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}
+.phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}
+.scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}
+.hd-mb,.ph-only{display:none}
+@container page (max-width:1180px){.hd-live{display:none!important}}
+@container page (max-width:1023px){
+.wrap{padding-left:32px;padding-right:32px}
+.sec{padding-top:72px;padding-bottom:72px}
+.hd-nav{display:none!important}
+.hd-mb{display:inline-flex!important}
+.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,1fr);gap:40px}
+.ft-top{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+}
+@container page (max-width:639px){
+.wrap{padding-left:20px;padding-right:20px}
+.sec{padding-top:56px;padding-bottom:56px}
+.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+.hd-in{height:64px!important}
+.hd-cta,.hd-lng-t{display:none!important}
+.row-ph>.btn{flex:1 1 100%}
+.ph-only{display:flex!important}
+.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}
+.chat-pn{left:12px!important;right:12px!important;width:auto!important;bottom:12px!important}
+.ck{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}
+.fab{right:16px!important;bottom:16px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- Page classes ---- */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:3px solid #F3B33D;outline-offset:2px}
+.aw{max-width:980px;margin:0 auto}
+.art-hd{padding-top:40px}
+.crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#4F5E57}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.crumb a:hover{color:#10261F}
+.art-h1{margin-top:22px;max-width:820px}
+.art-dek{max-width:720px;font-size:clamp(18px,1.7cqi,22px)}
+.byl{display:flex;align-items:center;gap:14px;margin-top:28px}
+.avs{display:flex;flex:none}
+.av{width:44px;height:44px;border-radius:22px;display:block;object-fit:cover;box-shadow:0 0 0 3px #F4F6F1;background:#FFFFFF}
+.av2{margin-left:-10px}
+.byn{display:block;font-size:14.5px;font-weight:600;line-height:1.45}
+.bym{display:block;margin-top:3px;font-size:12.5px;color:#4F5E57}
+.ahero{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 38%;border-radius:28px;display:block;margin-top:34px}
+.art-body{padding-top:56px;padding-bottom:88px}
+.art{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start}
+.toc-side{position:sticky;top:104px}
+.tl{display:block;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;font-weight:550;color:#4F5E57}
+.tl:hover{color:#10261F;background:#EDF0E9}
+.tl.on{color:#10261F;background:#E3E8DF;font-weight:650}
+.ts{margin-top:24px;padding-top:20px;border-top:1px solid #E3E8DF}
+.ib{width:44px;height:44px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;color:#10261F}
+.ib:hover{box-shadow:inset 0 0 0 1.5px #10261F}
+.ib.ok{background:#DBE8DF;color:#2F5A47;box-shadow:none}
+.ts-ok{margin:10px 0 0;font-size:13px;font-weight:600;color:#2F5A47}
+.toc-mb{display:none}
+.tocb{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:15px;font-weight:650;box-sizing:border-box}
+.tocm{margin-top:8px;padding:8px;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF}
+.tocm .tl{padding:11px 12px;font-size:15px}
+.prose{max-width:68ch;font-size:18px;line-height:1.72;color:#10261F}
+.prose p{margin:0 0 20px}
+.prose .pi{font-size:20px;line-height:1.65}
+.ph2{display:flex;align-items:baseline;gap:12px;margin:52px 0 14px;font-size:clamp(23px,2.1cqi,28px);font-weight:700;line-height:1.22;letter-spacing:-.02em;scroll-margin-top:100px}
+.pn{flex:none;position:relative;top:-3px;padding:4px 8px;border-radius:10px;background:#DBE8DF;color:#2F5A47;font-size:13px;font-weight:500;line-height:1.2}
+.shop{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:center;margin:32px 0;padding:18px;border-radius:24px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF}
+.shop-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}
+.prose .shop p{margin:0}
+.shop-n{font-size:18px;font-weight:650;line-height:1.3}
+.prose .shop .shop-b{margin-top:4px;font-size:15px;line-height:1.5;color:#4F5E57}
+.prose .shop .shop-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:12px}
+.price{font-size:17px;font-weight:500}
+.mem{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:13px;background:#FBE7BC;font-size:13px;font-weight:600;line-height:1.35}
+.prose .shop .hint{margin-top:6px}
+.shop .btn{margin-top:14px;min-height:44px}
+.sense{margin:32px 0;padding:24px 26px;border-radius:24px;background:#ECE7FC}
+.prose .sense p{margin:0;font-size:16.5px;line-height:1.65}
+.prose .sense .sense-eb{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#4B3A8C}
+.sense-ic{width:28px;height:28px;border-radius:14px;background:#C3B4F4;color:#10261F;display:flex;align-items:center;justify-content:center;flex:none}
+.vetbox{margin:52px 0 32px;padding:28px;border-radius:24px;background:#F8E1D8}
+.vh2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:clamp(22px,2cqi,26px);font-weight:700;line-height:1.2;color:#B23D1B;scroll-margin-top:100px}
+.prose .vetbox p{font-size:16.5px;line-height:1.6}
+.vl{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+.vl li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.55}
+.vd{flex:none;width:8px;height:8px;border-radius:4px;background:#C2441F;margin-top:9px}
+.prose .vetbox .em{display:flex;gap:10px;align-items:flex-start;margin:0 0 20px;padding:14px 16px;border-radius:16px;background:#FFFFFF;font-weight:600;color:#10261F}
+.em svg{flex:none;margin-top:2px;color:#B23D1B}
+.track{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center;margin:44px 0 0;padding:32px;border-radius:28px;background:#10261F;color:#F1F4EE}
+.trk-h{margin:0;font-size:clamp(24px,2.3cqi,30px);font-weight:720;line-height:1.12;letter-spacing:-.025em}
+.prose .track p{margin:12px 0 0;font-size:16px;line-height:1.6;color:#C9D6CF}
+.prose .track .eb{margin:0 0 10px;font-size:12px;line-height:1.4;color:#F3B33D}
+.track .row{margin-top:22px}
+.trk-mini{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:22px;background:#E8ECE4;color:#10261F}
+.prose .trk-mini .tm-h{margin:0 0 2px 4px;font-size:13px;font-weight:650;color:#10261F;line-height:1.3}
+.tm-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#FFFFFF;font-size:13px;font-weight:600;line-height:1.3}
+.tm-t{flex:none;font-size:11.5px;color:#4F5E57}
+.tm-n{flex:1;min-width:0}
+.tm-ok{flex:none;width:22px;height:22px;border-radius:11px;background:#2F5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.tm-w{padding:10px 12px;border-radius:14px;background:#FFFFFF;font-size:12.5px;font-weight:600;line-height:1.3}
+.tm-dots{display:flex;gap:5px;margin:8px 0 6px}
+.tm-d{width:18px;height:18px;border-radius:9px;background:#2F5A47}
+.tm-d.off{background:#E3E8DF}
+.tm-wn{font-size:11.5px;color:#4F5E57}
+.share{margin-top:40px}
+.shb{min-height:44px;padding:0 16px;font-size:14px}
+.shb.ok{background:#DBE8DF;color:#2F5A47;box-shadow:none}
+.revbox{display:flex;gap:18px;align-items:flex-start;margin-top:36px;padding-top:32px;border-top:1px solid #E3E8DF}
+.rev-img{width:64px;height:64px;border-radius:32px;object-fit:cover;flex:none;display:block}
+.prose .revbox p{margin:0}
+.rev-n{font-size:17px;font-weight:650;line-height:1.35}
+.prose .revbox .rev-r{margin-top:2px;font-size:14px;line-height:1.45;color:#4F5E57}
+.prose .revbox .rev-x{margin-top:10px;font-size:15px;line-height:1.6;color:#4F5E57}
+.ulink{display:inline-block;margin-top:10px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.rel-h{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:13px;background:#DBE8DF;color:#2F5A47;font-size:12.5px;font-weight:600}
+.rev{display:flex;align-items:center;gap:6px;margin:16px 0 0;font-size:13.5px;font-weight:600;line-height:1.4;color:#2F5A47}
+.rev svg{flex:none}
+.meta{display:block;margin:4px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}
+.ac{display:flex;flex-direction:column;min-width:0;background:#FFFFFF;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px #E3E8DF}
+.ac:hover{box-shadow:inset 0 0 0 1.5px #10261F}
+.ac:hover .ac-t{text-decoration:underline;text-underline-offset:3px}
+.ac-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#E3E8DF}
+.ac-b{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px 22px 22px}
+.ac-t{margin:12px 0 0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.ac-s{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#4F5E57}
+.ac-f{display:block;margin-top:auto;padding-top:4px;width:100%}
+@container page (max-width:1023px){
+.aw{max-width:680px}
+.art{grid-template-columns:minmax(0,1fr);gap:0}
+.toc-side{display:none}
+.toc-mb{display:block;margin-bottom:36px}
+.ahero{aspect-ratio:3/2;border-radius:24px}
+.art-body{padding-top:40px;padding-bottom:72px}
+}
+@container page (max-width:639px){
+.art-hd{padding-top:24px}
+.art-h1{margin-top:16px}
+.byl{align-items:flex-start}
+.ahero{aspect-ratio:4/3;border-radius:20px;margin-top:26px}
+.art-body{padding-top:28px;padding-bottom:56px}
+.toc-mb{margin-bottom:28px}
+.prose{font-size:17px}
+.prose .pi{font-size:18px}
+.ph2{margin-top:40px}
+.shop{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px;align-items:start}
+.shop .btn{width:100%}
+.sense{padding:20px}
+.vetbox{padding:22px 20px;border-radius:20px}
+.track{grid-template-columns:minmax(0,1fr);padding:24px 20px;border-radius:24px}
+.trk-mini{display:none}
+.share .row .btn{flex:1 1 100%}
+.revbox{flex-direction:column;gap:12px}
+}
+</style>
+</helmet>
+<div data-pe-root class="{{ rootCls }}" lang="{{ lang }}" style="position:relative;width:100%;background:#F4F6F1;container-type:inline-size;container-name:page;overflow-x:clip">
+  <a class="skip" href="#main">{{ t.skip }}</a>
+
+  <!-- ===== SHARED CHROME: header (copy unchanged; only `here` in the script changes) ===== -->
+  <header style="position:sticky;top:0;z-index:30;background:#10261F;color:#F1F4EE;box-shadow:0 1px 0 #1D3B30">
+    <sc-if value="{{ showAppBanner }}" hint-placeholder-val="{{ false }}">
+      <div class="ph-only" style="align-items:center;gap:12px;padding:10px 14px 10px 12px;background:#F1F4EE;color:#10261F">
+        <button type="button" onClick="{{ closeBanner }}" aria-label="{{ t.bannerClose }}" style="width:32px;height:32px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:40px;height:40px;border-radius:10px;flex:none;display:block">
+        <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:650">{{ t.bannerTitle }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ t.bannerSub }}</span></span>
+        <a class="btn btn-p" href="WebDownload.dc.html" style="min-height:36px;padding:0 16px;font-size:14px">{{ t.bannerOpen }}</a>
+      </div>
+    </sc-if>
+    <div class="wrap hd-in" style="display:flex;align-items:center;gap:16px;height:72px">
+      <a href="WebHome.dc.html" aria-label="{{ t.homeLabel }}" style="display:flex;align-items:center;flex:none;min-height:44px">
+        <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
+      </a>
+      <nav class="hd-nav" aria-label="{{ t.navLabel }}" style="flex:1;min-width:0;display:flex;justify-content:center;gap:2px">
+        <a class="{{ nc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+        <a class="{{ nc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
+        <a class="{{ nc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
+        <a class="{{ nc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVets }}</a>
+        <a class="{{ nc.sellers }}" aria-current="{{ cur.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+        <a class="{{ nc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+        <a class="{{ nc.blog }}" aria-current="{{ cur.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+      </nav>
+      <span style="flex:1" class="hd-mb"></span>
+      <button type="button" onClick="{{ toggleLang }}" aria-label="{{ t.langLabel }}" style="height:40px;padding:0 10px;border-radius:20px;display:inline-flex;align-items:center;gap:7px;color:#C9D6CF;font-size:14px;font-weight:600;flex:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"></path></svg>
+        <span class="hd-lng-t">{{ t.langOther }}</span>
+      </button>
+      <a class="btn btn-g hd-live" href="WebAppScreens.dc.html" style="min-height:42px;padding:0 16px;font-size:14px;flex:none">{{ t.liveDemo }}</a>
+      <a class="btn btn-a hd-cta" href="WebDownload.dc.html" style="min-height:42px;padding:0 18px;font-size:14px;flex:none">{{ t.getApp }}</a>
+      <button type="button" class="hd-mb" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;border-radius:22px;align-items:center;justify-content:center;background:#1D3B30;color:#F1F4EE;flex:none">
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+      </button>
+    </div>
+    <!-- Mobile menu (tablet and phone) -->
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="wrap" style="padding-top:4px;padding-bottom:24px;border-top:1px solid #1D3B30">
+        <nav aria-label="{{ t.navLabel }}" style="display:flex;flex-direction:column">
+          <a class="{{ mc.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+          <a class="{{ mc.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
+          <a class="{{ mc.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
+          <a class="{{ mc.app }}" href="WebAppScreens.dc.html">{{ t.liveDemo }}</a>
+          <a class="{{ mc.vets }}" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
+          <a class="{{ mc.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+          <a class="{{ mc.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+          <a class="{{ mc.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+          <a class="{{ mc.help }}" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+        </nav>
+        <div class="row" style="margin-top:20px">
+          <a class="btn btn-a" href="WebDownload.dc.html" style="flex:1 1 200px">{{ t.getApp }}</a>
+          <button type="button" class="btn btn-g" onClick="{{ toggleLang }}" style="flex:1 1 140px">{{ t.langOther }}</button>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <main id="main">
+    <article>
+      <!-- Article header -->
+      <header class="wrap art-hd">
+        <div class="aw">
+          <nav class="crumb" aria-label="{{ t.crumbLabel }}">
+            <ol>
+              <li><a href="WebBlog.dc.html">{{ t.crumbBlog }}</a></li>
+              <li aria-hidden="true">›</li>
+              <li><a href="WebBlog.dc.html">{{ t.crumbCats }}</a></li>
+            </ol>
+          </nav>
+          <h1 class="h1 art-h1">{{ t.title }}</h1>
+          <p class="lead art-dek">{{ t.dek }}</p>
+          <div class="byl">
+            <span class="avs" aria-hidden="true">
+              <img class="av" src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="">
+              <img class="av av2" src="/_blob/968e68712d535fe573d33b47946767bb" alt="">
+            </span>
+            <span>
+              <span class="byn">{{ t.byTeam }} · {{ t.byRev }}</span>
+              <span class="m bym"><time datetime="2026-12-01">{{ t.date }}</time> · {{ t.read }}</span>
+            </span>
+          </div>
+          <img class="ahero" src="/_blob/f9ec2c5de84725645e8ea22d492e9659" alt="{{ t.heroAlt }}">
+        </div>
+      </header>
+
+      <!-- Body: sticky contents on desktop, collapsible "On this page" on tablet and phone -->
+      <div class="wrap art-body">
+        <div class="aw art">
+          <aside class="toc-side">
+            <nav class="toc" aria-label="{{ t.tocTitle }}">
+              <p class="eb" style="margin:0 0 10px 12px">{{ t.tocTitle }}</p>
+              <a class="{{ tc.s1 }}" aria-current="{{ tca.s1 }}" href="#warm-bed" onClick="{{ go.s1 }}">{{ t.toc1 }}</a>
+              <a class="{{ tc.s2 }}" aria-current="{{ tca.s2 }}" href="#water" onClick="{{ go.s2 }}">{{ t.toc2 }}</a>
+              <a class="{{ tc.s3 }}" aria-current="{{ tca.s3 }}" href="#play" onClick="{{ go.s3 }}">{{ t.toc3 }}</a>
+              <a class="{{ tc.s4 }}" aria-current="{{ tca.s4 }}" href="#grooming" onClick="{{ go.s4 }}">{{ t.toc4 }}</a>
+              <a class="{{ tc.s5 }}" aria-current="{{ tca.s5 }}" href="#heaters" onClick="{{ go.s5 }}">{{ t.toc5 }}</a>
+              <a class="{{ tc.s6 }}" aria-current="{{ tca.s6 }}" href="#call-a-vet" onClick="{{ go.s6 }}">{{ t.toc6 }}</a>
+              <div class="ts">
+                <p class="eb" style="margin:0 0 10px">{{ t.shareTitle }}</p>
+                <div class="row" style="gap:8px">
+                  <a class="ib" href="{{ fbHref }}" target="_blank" rel="noopener" aria-label="{{ t.shareFb }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"></path></svg></a>
+                  <a class="ib" href="{{ waHref }}" target="_blank" rel="noopener" aria-label="{{ t.shareWa }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"></path><path d="M9.2 8.6c.2-.4.6-.5.9-.3l.9 1.6c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.6.9c.3.2.4.6.2.9-.4.8-1.2 1.2-2 1-2.6-.6-4.6-2.6-5.2-5.2-.2-.7.1-1.5.5-2z"></path></svg></a>
+                  <button type="button" class="{{ copyIb }}" onClick="{{ copyLink }}" aria-label="{{ copyLabel }}">
+                    <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                    <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></sc-if>
+                  </button>
+                </div>
+                <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><p class="ts-ok">{{ t.shareCopied }}</p></sc-if>
+              </div>
+            </nav>
+          </aside>
+
+          <div>
+            <div class="toc-mb">
+              <button type="button" class="tocb" aria-expanded="{{ tocOpen }}" aria-controls="toc-list" onClick="{{ toggleToc }}">
+                <span>{{ t.tocTitle }}</span>
+                <sc-if value="{{ tocOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></sc-if>
+                <sc-if value="{{ tocShut }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if>
+              </button>
+              <sc-if value="{{ tocOpen }}" hint-placeholder-val="{{ false }}">
+                <nav class="tocm" id="toc-list" aria-label="{{ t.tocTitle }}">
+                  <a class="{{ tc.s1 }}" href="#warm-bed" onClick="{{ goMb.s1 }}">{{ t.toc1 }}</a>
+                  <a class="{{ tc.s2 }}" href="#water" onClick="{{ goMb.s2 }}">{{ t.toc2 }}</a>
+                  <a class="{{ tc.s3 }}" href="#play" onClick="{{ goMb.s3 }}">{{ t.toc3 }}</a>
+                  <a class="{{ tc.s4 }}" href="#grooming" onClick="{{ goMb.s4 }}">{{ t.toc4 }}</a>
+                  <a class="{{ tc.s5 }}" href="#heaters" onClick="{{ goMb.s5 }}">{{ t.toc5 }}</a>
+                  <a class="{{ tc.s6 }}" href="#call-a-vet" onClick="{{ goMb.s6 }}">{{ t.toc6 }}</a>
+                </nav>
+              </sc-if>
+            </div>
+
+            <div class="prose">
+              <p class="pi">{{ t.intro1 }}</p>
+              <p>{{ t.intro2 }}</p>
+
+              <h2 class="d ph2" id="warm-bed"><span class="m pn">{{ t.n1 }}</span><span>{{ t.h1 }}</span></h2>
+              <p>{{ t.p1a }}</p>
+              <p>{{ t.p1b }}</p>
+
+              <aside class="shop" aria-label="{{ t.shopEb }}">
+                <img class="shop-img" src="/_blob/2ee7b9e244a08934444783905ad1517d" alt="{{ t.shopAlt }}">
+                <div style="min-width:0">
+                  <p class="eb" style="margin:0 0 6px;font-size:11.5px">{{ t.shopEb }}</p>
+                  <p class="shop-n">{{ t.shopName }}</p>
+                  <p class="shop-b">{{ t.shopBody }}</p>
+                  <p class="shop-p"><span class="m price">{{ t.shopPrice }}</span><span class="mem">{{ t.shopMember }}</span></p>
+                  <p class="hint">{{ t.shopDeliv }}</p>
+                  <a class="btn btn-o" href="WebDownload.dc.html">{{ t.shopCta }}</a>
+                </div>
+              </aside>
+
+              <h2 class="d ph2" id="water"><span class="m pn">{{ t.n2 }}</span><span>{{ t.h2 }}</span></h2>
+              <p>{{ t.p2a }}</p>
+              <p>{{ t.p2b }}</p>
+
+              <aside class="sense" aria-label="{{ t.senseEb }}">
+                <p class="m sense-eb"><span class="sense-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path></svg></span>{{ t.senseEb }}</p>
+                <p>{{ t.senseBody }}</p>
+              </aside>
+
+              <h2 class="d ph2" id="play"><span class="m pn">{{ t.n3 }}</span><span>{{ t.h3 }}</span></h2>
+              <p>{{ t.p3a }}</p>
+              <p>{{ t.p3b }}</p>
+
+              <h2 class="d ph2" id="grooming"><span class="m pn">{{ t.n4 }}</span><span>{{ t.h4 }}</span></h2>
+              <p>{{ t.p4a }}</p>
+              <p>{{ t.p4b }}</p>
+
+              <h2 class="d ph2" id="heaters"><span class="m pn">{{ t.n5 }}</span><span>{{ t.h5 }}</span></h2>
+              <p>{{ t.p5a }}</p>
+              <p>{{ t.p5b }}</p>
+
+              <section class="vetbox" aria-labelledby="call-a-vet">
+                <h2 class="d vh2" id="call-a-vet"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg><span>{{ t.vetTitle }}</span></h2>
+                <p>{{ t.vetLead }}</p>
+                <ul class="vl">
+                  <li><span class="vd" aria-hidden="true"></span><span>{{ t.vet1 }}</span></li>
+                  <li><span class="vd" aria-hidden="true"></span><span>{{ t.vet2 }}</span></li>
+                  <li><span class="vd" aria-hidden="true"></span><span>{{ t.vet3 }}</span></li>
+                  <li><span class="vd" aria-hidden="true"></span><span>{{ t.vet4 }}</span></li>
+                  <li><span class="vd" aria-hidden="true"></span><span>{{ t.vet5 }}</span></li>
+                  <li><span class="vd" aria-hidden="true"></span><span>{{ t.vet6 }}</span></li>
+                </ul>
+                <p class="em"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg><span>{{ t.vetEmerg }}</span></p>
+                <div class="row row-ph"><a class="btn btn-p" href="WebVetDirectory.dc.html">{{ t.vetCta }}</a></div>
+              </section>
+
+              <aside class="track" aria-labelledby="trk-h">
+                <div style="min-width:0">
+                  <p class="eb">{{ t.trackEb }}</p>
+                  <h2 class="d trk-h" id="trk-h">{{ t.trackTitle }}</h2>
+                  <p>{{ t.trackBody }}</p>
+                  <div class="row row-ph">
+                    <a class="btn btn-a" href="WebDownload.dc.html">{{ t.trackCta }}</a>
+                    <a class="btn btn-g" href="Today.dc.html">{{ t.trackDemo }}</a>
+                  </div>
+                </div>
+                <div class="trk-mini" aria-hidden="true">
+                  <p class="tm-h">{{ t.miniTitle }}</p>
+                  <div class="tm-row"><span class="m tm-t">{{ t.mi1t }}</span><span class="tm-n">{{ t.mi1 }}</span><span class="tm-ok" title="{{ t.miDone }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></div>
+                  <div class="tm-row"><span class="m tm-t">{{ t.mi2t }}</span><span class="tm-n">{{ t.mi2 }}</span><span class="tm-ok" title="{{ t.miDone }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></div>
+                  <div class="tm-w">
+                    <span>{{ t.miWeek }}</span>
+                    <span class="tm-dots"><span class="tm-d"></span><span class="tm-d"></span><span class="tm-d"></span><span class="tm-d off"></span><span class="tm-d"></span><span class="tm-d"></span><span class="tm-d"></span></span>
+                    <span class="m tm-wn">{{ t.miWeekN }}</span>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="share">
+                <p class="lbl">{{ t.shareTitle }}</p>
+                <div class="row" style="gap:8px">
+                  <a class="btn btn-o shb" href="{{ fbHref }}" target="_blank" rel="noopener" aria-label="{{ t.shareFb }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"></path></svg>Facebook</a>
+                  <a class="btn btn-o shb" href="{{ waHref }}" target="_blank" rel="noopener" aria-label="{{ t.shareWa }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"></path><path d="M9.2 8.6c.2-.4.6-.5.9-.3l.9 1.6c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.6.9c.3.2.4.6.2.9-.4.8-1.2 1.2-2 1-2.6-.6-4.6-2.6-5.2-5.2-.2-.7.1-1.5.5-2z"></path></svg>WhatsApp</a>
+                  <button type="button" class="{{ copyBtn }}" onClick="{{ copyLink }}">
+                    <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                    <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></sc-if>
+                    <span>{{ copyLabel }}</span>
+                  </button>
+                </div>
+                <p class="vh" role="status">{{ copyStatus }}</p>
+              </div>
+
+              <div class="revbox">
+                <img class="rev-img" src="/_blob/968e68712d535fe573d33b47946767bb" alt="{{ t.revAlt }}">
+                <div>
+                  <p class="eb" style="margin:0 0 6px">{{ t.revEb }}</p>
+                  <p class="rev-n">{{ t.revName }}</p>
+                  <p class="rev-r">{{ t.revRole }}</p>
+                  <p class="rev-x">{{ t.revNote }}</p>
+                  <a class="ulink" href="WebVetPublic.dc.html">{{ t.revLink }}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Related articles -->
+    <section class="sec" style="background:#E8ECE4">
+      <div class="wrap">
+        <div class="rel-h">
+          <div>
+            <p class="eb">{{ t.relEb }}</p>
+            <h2 class="h2">{{ t.relTitle }}</h2>
+          </div>
+          <a class="btn btn-o" href="WebBlog.dc.html">{{ t.relAll }}</a>
+        </div>
+        <div class="g3 rel" style="margin-top:32px">
+          <a class="ac" href="WebArticle.dc.html">
+            <img class="ac-img" src="/_blob/6de13c95bce8970a991782b12761584a" alt="" style="object-position:50% 62%">
+            <div class="ac-b">
+              <span class="tag">{{ r1.tag }}</span>
+              <h3 class="ac-t">{{ r1.title }}</h3>
+              <p class="ac-s">{{ r1.sum }}</p>
+              <span class="ac-f"><span class="rev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg><span>{{ r1.rev }}</span></span><span class="meta">{{ r1.read }} · {{ r1.date }}</span></span>
+            </div>
+          </a>
+          <a class="ac" href="WebArticle.dc.html">
+            <img class="ac-img" src="/_blob/e6799ae1e13003df6a030deef12490dd" alt="">
+            <div class="ac-b">
+              <span class="tag">{{ r2.tag }}</span>
+              <h3 class="ac-t">{{ r2.title }}</h3>
+              <p class="ac-s">{{ r2.sum }}</p>
+              <span class="ac-f"><span class="rev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg><span>{{ r2.rev }}</span></span><span class="meta">{{ r2.read }} · {{ r2.date }}</span></span>
+            </div>
+          </a>
+          <a class="ac" href="WebArticle.dc.html">
+            <img class="ac-img" src="/_blob/a5db5394ed7ef5852d63922840845fe9" alt="">
+            <div class="ac-b">
+              <span class="tag">{{ r3.tag }}</span>
+              <h3 class="ac-t">{{ r3.title }}</h3>
+              <p class="ac-s">{{ r3.sum }}</p>
+              <span class="ac-f"><span class="rev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg><span>{{ r3.rev }}</span></span><span class="meta">{{ r3.read }} · {{ r3.date }}</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="sec">
+      <div class="wrap">
+        <div style="border-radius:32px;background:#10261F;color:#F1F4EE;padding:clamp(32px,5cqi,64px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+          <div style="flex:1 1 420px;min-width:0">
+            <h2 class="h2">{{ t.ctaTitle }}</h2>
+            <p class="lead" style="color:#C9D6CF">{{ t.ctaLead }}</p>
+          </div>
+          <div class="row">
+            <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgeIosLabel }}">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 18.5h3"></path></svg>
+              <span><span class="sb-s">{{ t.badgeIosSmall }}</span><span class="sb-b">App Store</span></span>
+            </a>
+            <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgePlayLabel }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C5.9 2.3 5 2.8 5 3.6z"></path></svg>
+              <span><span class="sb-s">{{ t.badgePlaySmall }}</span><span class="sb-b">Google Play</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== SHARED CHROME: footer (copy unchanged) ===== -->
+  <footer style="background:#0B1A15;color:#F1F4EE">
+    <div class="wrap" style="padding-top:64px;padding-bottom:32px">
+      <div class="ft-top" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:48px">
+        <div>
+          <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
+          <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#C9D6CF;max-width:320px">{{ t.ftTagline }}</p>
+          <div class="row" style="margin-top:20px;gap:8px">
+            <a href="https://facebook.com" aria-label="Facebook" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"></path></svg></a>
+            <a href="https://instagram.com" aria-label="Instagram" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+            <a href="https://youtube.com" aria-label="YouTube" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"></path></svg></a>
+          </div>
+        </div>
+        <div class="ft-cols" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftProduct }}</p>
+            <a class="fl" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+            <a class="fl" href="WebPets.dc.html">{{ t.ftPets }}</a>
+            <a class="fl" href="WebStories.dc.html">{{ t.navStories }}</a>
+            <a class="fl" href="WebAppScreens.dc.html">{{ t.ftScreens }}</a>
+            <a class="fl" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+            <a class="fl" href="WebDownload.dc.html">{{ t.ftDownload }}</a>
+          </div>
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftPartners }}</p>
+            <a class="fl" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
+            <a class="fl" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+            <a class="fl" href="WebVetDirectory.dc.html">{{ t.ftFindVet }}</a>
+            <a class="fl" href="VetWebOverview.dc.html">{{ t.ftVetWeb }}</a>
+          </div>
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftCompany }}</p>
+            <a class="fl" href="WebAbout.dc.html">{{ t.ftAbout }}</a>
+            <a class="fl" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+            <a class="fl" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+            <a class="fl" href="WebContact.dc.html">{{ t.ftContact }}</a>
+          </div>
+          <div>
+            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftLegal }}</p>
+            <a class="fl" href="WebPrivacy.dc.html">{{ t.ftPrivacy }}</a>
+            <a class="fl" href="WebTerms.dc.html">{{ t.ftTerms }}</a>
+            <a class="fl" href="WebRefund.dc.html">{{ t.ftRefund }}</a>
+            <button type="button" class="fl" onClick="{{ openCookie }}" style="text-align:left">{{ t.ftCookies }}</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:48px;padding-top:24px;border-top:1px solid #1D3B30;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:13px;color:#A9BDB3">
+        <span>{{ t.ftCopy }}</span>
+        <span style="max-width:620px;line-height:1.5">{{ t.ftCare }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SHARED CHROME: cookie notice and chat assistant (copy unchanged) ===== -->
+  <div style="position:sticky;bottom:0;z-index:40;height:0">
+    <sc-if value="{{ showCookie }}" hint-placeholder-val="{{ false }}">
+      <div class="ck" role="dialog" aria-label="{{ t.ckTitle }}" style="position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(16,38,31,.22),inset 0 0 0 1px #E3E8DF">
+        <p style="margin:0;font-size:15px;font-weight:650">{{ t.ckTitle }}</p>
+        <p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4F5E57">{{ t.ckBody }}</p>
+        <sc-if value="{{ cookieMore }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+            <span style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1"><span>{{ t.ckEssential }}</span><span class="m" style="font-size:12px;color:#2F5A47">{{ t.ckAlwaysOn }}</span></span>
+            <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1;cursor:pointer"><span>{{ t.ckAnalytics }}</span><input type="checkbox" onChange="{{ toggleAnalytics }}" checked="{{ analytics }}" style="width:20px;height:20px;accent-color:#10261F"></label>
+          </div>
+        </sc-if>
+        <div class="row" style="margin-top:14px;gap:8px">
+          <button type="button" class="btn btn-o" onClick="{{ cookieEssential }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ t.ckOnly }}</button>
+          <button type="button" class="btn btn-p" onClick="{{ cookieAll }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ cookieAllLabel }}</button>
+          <button type="button" onClick="{{ toggleCookieMore }}" style="min-height:42px;padding:0 6px;font-size:13.5px;font-weight:600;text-decoration:underline">{{ cookieMoreLabel }}</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="fab" onClick="{{ openChat }}" aria-label="{{ t.chatOpen }}" style="position:absolute;right:24px;bottom:24px;height:56px;padding:0 20px 0 16px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;box-shadow:0 10px 30px rgba(16,38,31,.28)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg>
+        <span>{{ t.chatFab }}</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="chat-pn" role="dialog" aria-label="{{ t.chatTitle }}" style="position:absolute;right:24px;bottom:24px;width:380px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(16,38,31,.3),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column">
+        <div style="padding:16px 16px 14px 18px;background:#10261F;color:#F1F4EE;display:flex;align-items:center;gap:12px">
+          <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:36px;height:36px;border-radius:10px;display:block;flex:none">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:650">{{ t.chatTitle }}</span><span style="display:block;font-size:12.5px;color:#A9BDB3">{{ t.chatSub }}</span></span>
+          <button type="button" onClick="{{ closeChat }}" aria-label="{{ t.chatClose }}" style="width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#1D3B30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div data-scroll aria-live="polite" style="max-height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F4F6F1">
+          <sc-for list="{{ chatMsgs }}" as="msg" hint-placeholder-count="1">
+            <div style="{{ msg.wrap }}"><p style="{{ msg.bubble }}">{{ msg.text }}</p></div>
+          </sc-for>
+          <sc-if value="{{ chatVetLink }}" hint-placeholder-val="{{ false }}"><a href="WebVets.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.navVetsLong }} →</a></sc-if>
+          <sc-if value="{{ chatPersonLink }}" hint-placeholder-val="{{ false }}"><a href="WebContact.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.ftContact }} →</a></sc-if>
+        </div>
+        <div style="padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+            <button type="button" onClick="{{ q.ask }}" style="min-height:36px;padding:6px 12px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:13px;font-weight:600;text-align:left">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <div style="padding:12px 16px 14px;display:flex;gap:8px;align-items:center">
+          <label style="flex:1;min-width:0"><span style="position:absolute;left:-9999px">{{ t.chatInput }}</span><input type="text" placeholder="{{ t.chatInput }}" style="width:100%;box-sizing:border-box;height:44px;border:0;outline:0;border-radius:22px;background:#F4F6F1;padding:0 16px;font-size:14px"></label>
+          <button type="button" aria-label="{{ t.chatSend }}" style="width:44px;height:44px;flex:none;border-radius:22px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"></path></svg></button>
+        </div>
+        <p style="margin:0;padding:0 16px 14px;font-size:12px;line-height:1.45;color:#4F5E57">{{ t.chatNote }}</p>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","bn"],"default":"en"},"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const lang = st.lang || (this.props && this.props.lang) || 'en';
+    const bn = lang === 'bn';
+    // Per page: which nav item is current (features pets stories vets sellers pricing blog app help, or none),
+    // whether the cookie notice shows on arrival (WebHome only) and whether the phone app banner shows (WebHome, WebDownload).
+    const here = 'blog';
+    const cookieFirst = false;
+    const bannerFirst = false;
+
+    // ---- Shared chrome strings (copy unchanged) ----
+    const C = {
+      en: {
+        skip: 'Skip to content', homeLabel: 'Pawly home', navLabel: 'Main', langLabel: 'বাংলায় দেখুন (Bangla)', langOther: 'বাংলা',
+        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
+        liveDemo: 'Live demo', getApp: 'Get the app', menuOpen: 'Open menu', menuClose: 'Close menu',
+        bannerTitle: 'Pawly: pet care', bannerSub: 'Free on Android and iPhone', bannerOpen: 'Get', bannerClose: 'Close the app banner',
+        badgeIosSmall: 'Download on the', badgePlaySmall: 'Get it on', badgeIosLabel: 'Download Pawly on the App Store', badgePlayLabel: 'Get Pawly on Google Play',
+        ftTagline: 'Gentle care for every pet: routines, health records, verified vets and a pet shop in one calm app.',
+        ftProduct: 'Product', ftPets: 'Pets we support', ftScreens: 'App screens and demo', ftDownload: 'Download',
+        ftPartners: 'Partners', ftFindVet: 'Find a vet', ftVetWeb: 'Vet web panel sign-in',
+        ftCompany: 'Company', ftAbout: 'About', ftHelp: 'Help centre', ftContact: 'Contact',
+        ftLegal: 'Legal', ftPrivacy: 'Privacy policy', ftTerms: 'Terms of use', ftRefund: 'Refund policy', ftCookies: 'Cookie settings',
+        ftCopy: '© 2026 Pawly. Made in Dhaka.', ftCare: 'Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now.',
+        ckTitle: 'Cookies on pawly.app', ckBody: 'We use essential cookies to run the site. With your OK we also count visits to improve it. We never sell your data.',
+        ckOnly: 'Only essential', ckAll: 'Accept all', ckSave: 'Save choices', ckMore: 'Settings', ckLess: 'Hide settings', ckEssential: 'Essential: sign-in, language, this choice', ckAlwaysOn: 'Always on', ckAnalytics: 'Analytics: anonymous visit counts',
+        chatFab: 'Ask Pawly', chatOpen: 'Open the Pawly assistant', chatClose: 'Close the assistant', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
+        chatInput: 'Type a question', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
+        chatHello: 'Hi! I can help with plans, vets, the shop, or joining as a vet or seller. What would you like to know?',
+        q_plus: 'How much is Pet Plus?', a_plus: 'Pet Plus is ৳499 a month or ৳4,990 a year. It adds 2 vet chats a month, Sense guidance, unlimited pets and 10% member prices. Every new account starts with 15 days free.',
+        q_chat: 'How do vet chats work?', a_chat: 'Pick a BVC-verified vet and one of their open times. The chat opens then, with your pet’s records attached. The vet can switch to video for a closer look.',
+        q_vet: 'I’m a vet or a clinic', a_vet: 'Pawly Vet is a separate app for verified vets and clinic staff. Leave your details on the For vets page and our partner team will call you.',
+        q_person: 'Talk to a person', a_person: 'Our team answers on WhatsApp Sat–Thu 09:00–21:00 and Friday 15:00–21:00. You can also use the contact form.'
+      },
+      bn: {
+        skip: 'মূল অংশে যান', homeLabel: 'Pawly হোম', navLabel: 'প্রধান', langLabel: 'View in English', langOther: 'English',
+        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
+        liveDemo: 'লাইভ ডেমো', getApp: 'অ্যাপ নিন', menuOpen: 'মেনু খুলুন', menuClose: 'মেনু বন্ধ করুন',
+        bannerTitle: 'Pawly: পোষা প্রাণীর যত্ন', bannerSub: 'Android ও iPhone-এ ফ্রি', bannerOpen: 'নিন', bannerClose: 'অ্যাপ ব্যানার বন্ধ করুন',
+        badgeIosSmall: 'ডাউনলোড করুন', badgePlaySmall: 'ডাউনলোড করুন', badgeIosLabel: 'App Store থেকে Pawly ডাউনলোড করুন', badgePlayLabel: 'Google Play থেকে Pawly ডাউনলোড করুন',
+        ftTagline: 'প্রতিটি পোষা প্রাণীর জন্য কোমল যত্ন: রুটিন, স্বাস্থ্য রেকর্ড, যাচাইকৃত ভেট আর পেট শপ, একটি শান্ত অ্যাপে।',
+        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
+        ftPartners: 'পার্টনার', ftFindVet: 'ভেট খুঁজুন', ftVetWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন',
+        ftCompany: 'প্রতিষ্ঠান', ftAbout: 'আমাদের কথা', ftHelp: 'সহায়তা কেন্দ্র', ftContact: 'যোগাযোগ',
+        ftLegal: 'আইনি তথ্য', ftPrivacy: 'গোপনীয়তা নীতি', ftTerms: 'ব্যবহারের শর্তাবলি', ftRefund: 'রিফান্ড নীতি', ftCookies: 'কুকি সেটিংস',
+        ftCopy: '© ২০২৬ Pawly। ঢাকায় তৈরি।', ftCare: 'Pawly যত্নের পরামর্শ দেয়, রোগ নির্ণয় করে না। আপনার পোষা প্রাণী বিপদে থাকলে এখনই নিকটস্থ ভেটের কাছে যান।',
+        ckTitle: 'pawly.app-এ কুকি', ckBody: 'সাইট চালাতে আমরা প্রয়োজনীয় কুকি ব্যবহার করি। আপনি সম্মতি দিলে সাইট উন্নত করতে ভিজিটও গুনি। আমরা কখনো আপনার তথ্য বিক্রি করি না।',
+        ckOnly: 'শুধু প্রয়োজনীয়', ckAll: 'সব মেনে নিন', ckSave: 'পছন্দ সংরক্ষণ করুন', ckMore: 'সেটিংস', ckLess: 'সেটিংস লুকান', ckEssential: 'প্রয়োজনীয়: সাইন ইন, ভাষা, এই পছন্দ', ckAlwaysOn: 'সবসময় চালু', ckAnalytics: 'অ্যানালিটিক্স: নামহীন ভিজিট গণনা',
+        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly সহকারী খুলুন', chatClose: 'সহকারী বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
+        chatInput: 'প্রশ্ন লিখুন', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
+        chatHello: 'হ্যালো! প্ল্যান, ভেট, শপ, কিংবা ভেট বা বিক্রেতা হিসেবে যোগ দেওয়া নিয়ে সাহায্য করতে পারি। কী জানতে চান?',
+        q_plus: 'Pet Plus-এর দাম কত?', a_plus: 'Pet Plus মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০। এতে মাসে ২টি ভেট চ্যাট, Sense-এর পরামর্শ, যত খুশি পোষা প্রাণী আর ১০% সদস্য-মূল্য আছে। প্রতিটি নতুন অ্যাকাউন্ট ১৫ দিন ফ্রি দিয়ে শুরু হয়।',
+        q_chat: 'ভেট চ্যাট কীভাবে কাজ করে?', a_chat: 'একজন BVC-যাচাইকৃত ভেট আর তাঁর খালি একটি সময় বেছে নিন। সেই সময়ে চ্যাট খুলবে, সাথে থাকবে আপনার পোষা প্রাণীর রেকর্ড। কাছ থেকে দেখতে ভেট ভিডিওতে যেতে পারেন।',
+        q_vet: 'আমি ভেট বা ক্লিনিক', a_vet: 'Pawly Vet যাচাইকৃত ভেট ও ক্লিনিক কর্মীদের জন্য আলাদা অ্যাপ। ভেটদের পাতায় আপনার তথ্য দিন, আমাদের পার্টনার টিম আপনাকে ফোন করবে।',
+        q_person: 'একজন মানুষের সাথে কথা বলুন', a_person: 'আমাদের টিম হোয়াটসঅ্যাপে উত্তর দেয় শনি–বৃহস্পতি ০৯:০০–২১:০০ আর শুক্রবার ১৫:০০–২১:০০। যোগাযোগ ফর্মও ব্যবহার করতে পারেন।'
+      }
+    };
+
+    // ---- Page strings: every visible word, in both languages ----
+    const P = {
+      en: {
+        crumbLabel: 'Breadcrumb', crumbBlog: 'Blog', crumbCats: 'Cats',
+        title: 'Winter care for cats', dek: 'Cold floors and dry air: five small habits that keep cats comfortable this winter.',
+        byTeam: 'By the Pawly team', byRev: 'Reviewed by Dr. Farhana Rahman, DVM, feline medicine', date: 'Tue 1 Dec 2026', read: '4 min read',
+        heroAlt: 'A woman in a yellow jacket holding a tabby kitten close',
+        tocTitle: 'On this page',
+        toc1: '1. A warm bed off the cold floor', toc2: '2. Fresh, tempting water', toc3: '3. Gentle play every day', toc4: '4. Brush dry skin and coat', toc5: '5. Heaters and blankets, safely', toc6: 'When to call a vet',
+        shareTitle: 'Share this guide', shareFb: 'Share on Facebook', shareWa: 'Share on WhatsApp', shareCopy: 'Copy link', shareCopied: 'Link copied', copiedStatus: 'Link copied to your clipboard.',
+        n1: '1', n2: '2', n3: '3', n4: '4', n5: '5',
+        intro1: 'Winter in Dhaka is mild next to many places, but cats still feel it. Tiled floors stay cold all day, the air turns dry, and many cats drink less and move less.',
+        intro2: 'None of this is an emergency. A few small habits keep most cats comfortable until the weather warms up again. Kittens, older cats and short-coated cats need them most.',
+        h1: 'A warm bed off the cold floor',
+        p1a: 'Tile and concrete pull heat out of a sleeping cat. Raise the bed a little: a cardboard box with a folded blanket, a cushion on a chair, or a soft bed with a raised rim all work.',
+        p1b: 'Put it away from doors, windows and the draught under them. Older cats and cats with stiff joints feel the cold most, so choose a spot they can reach without a big jump.',
+        shopEb: 'From the Pawly shop', shopName: 'Calming Donut Bed, 60 cm', shopBody: 'A soft, raised rim to curl up in, off the cold floor.', shopPrice: '৳2,800', shopMember: 'Pet Plus members pay ৳2,520 (10% off)',
+        shopDeliv: 'Pawly Express delivery in Dhaka', shopCta: 'See it in the app', shopAlt: 'A ginger cat asleep in a fluffy white donut bed',
+        h2: 'Fresh, tempting water',
+        p2a: 'Cats often drink less in winter, and a cat on dry food gets most of its water from the bowl. Too little water, week after week, puts a strain on the kidneys and bladder.',
+        p2b: 'Change the water at least twice a day and keep it at room temperature, not icy. A wide, shallow bowl stops whiskers brushing the sides. A second bowl in another room helps, and so does a spoon of warm water stirred into wet food.',
+        senseEb: 'Sense tip',
+        senseBody: 'If Mishti drinks clearly less than usual for three days in a row, Sense points it out and explains why it matters: in cats, too little water can lead to bladder trouble. It suggests small things to try, like a second bowl, and tells you when it’s time to ask a vet. Sense explains; it never diagnoses.',
+        h3: 'Gentle play every day',
+        p3a: 'Short days and cool rooms mean more sleep and less movement. Over a whole season, that can add up to extra weight and stiffer joints.',
+        p3b: 'Two or three short sessions a day, 5 to 10 minutes each, with a wand toy or a scrunched-up paper ball are enough. Let your cat catch the toy at the end, then offer a meal or a treat: hunt, catch, eat, rest.',
+        h4: 'Brush dry skin and coat',
+        p4a: 'Dry air and heaters can leave skin flaky and fur full of static. A few minutes of brushing two or three times a week spreads the coat’s natural oils and lifts loose hair, which also means fewer hairballs.',
+        p4b: 'Skip extra baths in winter: a damp cat gets cold fast. Flakes with redness, scabs or bald patches are worth showing to a vet.',
+        h5: 'Heaters and blankets, safely',
+        p5a: 'Choose a heater with a guard and a tip-over switch, keep it at least a metre from the bed, and tuck cords away from curious teeth. Never warm a closed room with a gas cooker or a coal stove: the fumes harm pets and people.',
+        p5b: 'Wrap a hot-water bottle in a towel and check it’s warm, not hot. Always leave a blanket your cat can move off, because cats need a way to cool down too. And on cold mornings, knock on the car bonnet before you start the engine: cats sometimes curl up near a warm engine.',
+        vetTitle: 'When to call a vet',
+        vetLead: 'Winter habits help, but some signs need a vet the same day. Call or book one if your cat:',
+        vet1: 'Hasn’t eaten for 24 hours (sooner for kittens)',
+        vet2: 'Isn’t peeing, or strains in the litter tray. A male cat straining with nothing coming out needs a vet now.',
+        vet3: 'Breathes with effort, or breathes with an open mouth: go now',
+        vet4: 'Has thick discharge from the eyes or nose, or eyes that are stuck shut',
+        vet5: 'Is shivering, feels cold to the touch, or is unusually sleepy',
+        vet6: 'Hides and isn’t themselves for more than a day',
+        vetEmerg: 'In an emergency, go to the nearest vet now. Pawly vet chats are for questions that can wait until a booked time.',
+        vetCta: 'Find a BVC-verified vet',
+        trackEb: 'In the Pawly app', trackTitle: 'Track Mishti’s water in Pawly',
+        trackBody: 'Log fresh water with one tap, get a gentle reminder at 10:00, and see the whole week at a glance. If her drinking drops, Sense tells you why it matters.',
+        trackCta: 'Get the app', trackDemo: 'See Mishti’s day',
+        miniTitle: 'Mishti · Today', mi1: 'Breakfast', mi1t: '07:30', mi2: 'Fresh water', mi2t: '10:00', miDone: 'Done', miWeek: 'Water this week', miWeekN: '6 of 7 days',
+        revEb: 'Medically reviewed', revName: 'Dr. Farhana Rahman, DVM', revRole: 'Feline medicine · 11 years · BVC-04217', revAlt: 'Dr. Farhana Rahman',
+        revNote: 'This guide is general care advice, not a diagnosis. Last reviewed Tue 1 Dec 2026.', revLink: 'See Dr. Farhana’s profile',
+        relEb: 'Keep reading', relTitle: 'More for cat parents', relAll: 'All articles',
+        ctaTitle: 'Gentle care, every day.', ctaLead: 'Routines, health records and BVC-verified vets in one calm app. Free on Android and iPhone.'
+      },
+      bn: {
+        crumbLabel: 'আপনি এখানে', crumbBlog: 'ব্লগ', crumbCats: 'বিড়াল',
+        title: 'শীতে বিড়ালের যত্ন', dek: 'ঠান্ডা মেঝে আর শুকনো বাতাস: পাঁচটি ছোট অভ্যাস, যা এই শীতে বিড়ালকে আরামে রাখে।',
+        byTeam: 'লিখেছে Pawly টিম', byRev: 'পর্যালোচনা: ডা. ফারহানা রহমান, DVM, বিড়ালের চিকিৎসা', date: 'মঙ্গল ১ ডিসেম্বর ২০২৬', read: 'পড়তে ৪ মিনিট',
+        heroAlt: 'হলুদ জ্যাকেট পরা এক নারী একটি ডোরাকাটা বিড়ালছানাকে বুকে জড়িয়ে আছেন',
+        tocTitle: 'এই পাতায়',
+        toc1: '১. ঠান্ডা মেঝে থেকে উঁচুতে উষ্ণ বিছানা', toc2: '২. তাজা, লোভনীয় পানি', toc3: '৩. প্রতিদিন হালকা খেলা', toc4: '৪. শুকনো ত্বক ও লোম আঁচড়ে দিন', toc5: '৫. হিটার ও কম্বল, নিরাপদে', toc6: 'কখন ভেটকে ফোন করবেন',
+        shareTitle: 'গাইডটি শেয়ার করুন', shareFb: 'Facebook-এ শেয়ার করুন', shareWa: 'WhatsApp-এ শেয়ার করুন', shareCopy: 'লিংক কপি করুন', shareCopied: 'লিংক কপি হয়েছে', copiedStatus: 'লিংকটি কপি হয়েছে।',
+        n1: '১', n2: '২', n3: '৩', n4: '৪', n5: '৫',
+        intro1: 'অনেক জায়গার তুলনায় ঢাকার শীত হালকা, তবু বিড়াল ঠিকই টের পায়। টাইলসের মেঝে সারাদিন ঠান্ডা থাকে, বাতাস শুকিয়ে যায়, আর অনেক বিড়াল কম পানি খায়, কম নড়াচড়া করে।',
+        intro2: 'এর কোনোটিই জরুরি অবস্থা নয়। কয়েকটি ছোট অভ্যাসে আবহাওয়া আবার গরম হওয়া পর্যন্ত বেশিরভাগ বিড়াল আরামে থাকে। বিড়ালছানা, বয়স্ক বিড়াল আর ছোট লোমের বিড়ালের জন্য এগুলো সবচেয়ে দরকারি।',
+        h1: 'ঠান্ডা মেঝে থেকে উঁচুতে উষ্ণ বিছানা',
+        p1a: 'টাইলস আর সিমেন্টের মেঝে ঘুমন্ত বিড়ালের শরীরের তাপ টেনে নেয়। বিছানাটা একটু উঁচুতে রাখুন: ভাঁজ করা কম্বলসহ একটি কার্টনের বাক্স, চেয়ারের ওপর একটি কুশন, বা উঁচু কিনারার নরম বিছানা, যেকোনোটাই চলবে।',
+        p1b: 'দরজা, জানালা আর তার নিচ দিয়ে আসা ঠান্ডা বাতাস থেকে দূরে রাখুন। বয়স্ক বিড়াল আর যাদের জোড়ায় ব্যথা, তারা ঠান্ডা সবচেয়ে বেশি টের পায়; তাই এমন জায়গা বাছুন, যেখানে বড় লাফ ছাড়াই ওঠা যায়।',
+        shopEb: 'Pawly শপ থেকে', shopName: 'ক্যালমিং ডোনাট বেড, ৬০ সেমি', shopBody: 'ঠান্ডা মেঝে থেকে দূরে গুটিসুটি মেরে শোয়ার জন্য নরম, উঁচু কিনারা।', shopPrice: '৳২,৮০০', shopMember: 'Pet Plus সদস্যরা দেন ৳২,৫২০ (১০% ছাড়)',
+        shopDeliv: 'ঢাকায় Pawly Express ডেলিভারি', shopCta: 'অ্যাপে দেখুন', shopAlt: 'তুলতুলে সাদা ডোনাট বেডে ঘুমিয়ে থাকা একটি কমলা রঙের বিড়াল',
+        h2: 'তাজা, লোভনীয় পানি',
+        p2a: 'শীতে বিড়াল প্রায়ই কম পানি খায়, আর শুকনো খাবার খাওয়া বিড়াল বেশিরভাগ পানি পায় বাটি থেকেই। সপ্তাহের পর সপ্তাহ কম পানি খেলে কিডনি আর মূত্রথলির ওপর চাপ পড়ে।',
+        p2b: 'দিনে অন্তত দুবার পানি বদলে দিন, আর পানি রাখুন ঘরের তাপমাত্রায়, বরফ-ঠান্ডা নয়। চওড়া, অগভীর বাটিতে গোঁফ কিনারায় লাগে না। অন্য ঘরে আরেকটি বাটি রাখলেও কাজ হয়, ভেজা খাবারে এক চামচ কুসুম গরম পানি মিশিয়ে দিলেও।',
+        senseEb: 'Sense-এর টিপস',
+        senseBody: 'মিষ্টি টানা তিন দিন স্বাভাবিকের চেয়ে স্পষ্টভাবে কম পানি খেলে Sense তা দেখিয়ে দেয়, আর বুঝিয়ে বলে কেন এটা জরুরি: বিড়ালের ক্ষেত্রে কম পানি থেকে মূত্রথলির সমস্যা হতে পারে। কী করে দেখতে পারেন, যেমন আরেকটি বাটি, তা জানায়, আর কখন ভেটকে জিজ্ঞেস করা উচিত, তাও বলে। Sense বুঝিয়ে বলে; কখনো রোগ নির্ণয় করে না।',
+        h3: 'প্রতিদিন হালকা খেলা',
+        p3a: 'ছোট দিন আর ঠান্ডা ঘর মানে বেশি ঘুম, কম নড়াচড়া। পুরো মৌসুম জুড়ে এতে ওজন বাড়তে পারে, জোড়াও শক্ত হয়ে যেতে পারে।',
+        p3b: 'দিনে দুই-তিনবার, প্রতিবার ৫ থেকে ১০ মিনিট, ছড়িওয়ালা খেলনা বা দলা পাকানো কাগজের বল দিয়ে খেলাই যথেষ্ট। শেষে খেলনাটা বিড়ালকে ধরতে দিন, তারপর খাবার বা ট্রিট দিন: শিকার, ধরা, খাওয়া, বিশ্রাম।',
+        h4: 'শুকনো ত্বক ও লোম আঁচড়ে দিন',
+        p4a: 'শুকনো বাতাস আর হিটারে ত্বকে খুশকির মতো আঁশ ওঠে, লোমে স্ট্যাটিক জমে। সপ্তাহে দুই-তিনবার কয়েক মিনিট ব্রাশ করলে লোমের স্বাভাবিক তেল ছড়িয়ে পড়ে আর ঝরা লোম উঠে আসে; এতে হেয়ারবলও কমে।',
+        p4b: 'শীতে বাড়তি গোসল করাবেন না: ভেজা বিড়াল দ্রুত ঠান্ডায় কাবু হয়। আঁশের সাথে লালচে ভাব, মামড়ি বা লোম উঠে যাওয়া জায়গা থাকলে ভেটকে দেখান।',
+        h5: 'হিটার ও কম্বল, নিরাপদে',
+        p5a: 'গার্ড আর উল্টে গেলে বন্ধ হওয়ার সুইচওয়ালা হিটার বেছে নিন, বিছানা থেকে অন্তত এক মিটার দূরে রাখুন, আর বৈদ্যুতিক তার গুছিয়ে রাখুন যেন কৌতূহলী দাঁতের নাগাল না পায়। বন্ধ ঘর গরম করতে কখনো গ্যাসের চুলা বা কয়লার চুলা জ্বালাবেন না: এর ধোঁয়া পোষা প্রাণী ও মানুষ দুজনেরই ক্ষতি করে।',
+        p5b: 'গরম পানির ব্যাগ তোয়ালেতে মুড়ে নিন, আর দেখে নিন সেটা উষ্ণ, গরম নয়। সবসময় এমন কম্বল দিন, যেখান থেকে বিড়াল সরে যেতে পারে, কারণ শরীর ঠান্ডা করার উপায়ও তার দরকার। আর শীতের সকালে গাড়ি চালু করার আগে বনেটে টোকা দিন: বিড়াল কখনো কখনো গরম ইঞ্জিনের কাছে গুটিসুটি মেরে থাকে।',
+        vetTitle: 'কখন ভেটকে ফোন করবেন',
+        vetLead: 'শীতের অভ্যাসগুলো কাজে দেয়, তবে কিছু লক্ষণে সেদিনই ভেট দেখানো দরকার। আপনার বিড়ালের এসব হলে ফোন করুন বা বুক করুন:',
+        vet1: '২৪ ঘণ্টা ধরে কিছু খায়নি (ছানার ক্ষেত্রে আরও আগে)',
+        vet2: 'প্রস্রাব করছে না, বা লিটার ট্রেতে কোঁত দিচ্ছে। পুরুষ বিড়াল কোঁত দিয়েও কিছু বের না হলে এখনই ভেট দেখাতে হবে।',
+        vet3: 'কষ্ট করে শ্বাস নিচ্ছে, বা মুখ খুলে শ্বাস নিচ্ছে: এখনই যান',
+        vet4: 'চোখ বা নাক দিয়ে ঘন পানি পড়ছে, বা চোখ আটকে বন্ধ হয়ে আছে',
+        vet5: 'কাঁপছে, ছুঁলে ঠান্ডা লাগছে, বা অস্বাভাবিক ঝিমিয়ে আছে',
+        vet6: 'এক দিনের বেশি লুকিয়ে আছে, স্বাভাবিক আচরণ করছে না',
+        vetEmerg: 'জরুরি অবস্থায় এখনই নিকটস্থ ভেটের কাছে যান। Pawly-র ভেট চ্যাট এমন প্রশ্নের জন্য, যা বুক করা সময় পর্যন্ত অপেক্ষা করতে পারে।',
+        vetCta: 'BVC-যাচাইকৃত ভেট খুঁজুন',
+        trackEb: 'Pawly অ্যাপে', trackTitle: 'Pawly-তে মিষ্টির পানি খাওয়ার হিসাব রাখুন',
+        trackBody: 'এক ট্যাপে তাজা পানি দেওয়ার কথা লিখে রাখুন, ১০:০০-এ একটি নরম রিমাইন্ডার পান, আর পুরো সপ্তাহ এক নজরে দেখুন। পানি খাওয়া কমে গেলে Sense জানায় কেন সেটা জরুরি।',
+        trackCta: 'অ্যাপ নিন', trackDemo: 'মিষ্টির দিন দেখুন',
+        miniTitle: 'মিষ্টি · আজ', mi1: 'সকালের খাবার', mi1t: '০৭:৩০', mi2: 'তাজা পানি', mi2t: '১০:০০', miDone: 'হয়েছে', miWeek: 'এই সপ্তাহের পানি', miWeekN: '৭ দিনের ৬ দিন',
+        revEb: 'চিকিৎসাগত পর্যালোচনা', revName: 'ডা. ফারহানা রহমান, DVM', revRole: 'বিড়ালের চিকিৎসা · ১১ বছর · BVC-04217', revAlt: 'ডা. ফারহানা রহমান',
+        revNote: 'এই গাইড যত্নের সাধারণ পরামর্শ, রোগ নির্ণয় নয়। সর্বশেষ পর্যালোচনা: মঙ্গল ১ ডিসেম্বর ২০২৬।', revLink: 'ডা. ফারহানার প্রোফাইল দেখুন',
+        relEb: 'আরও পড়ুন', relTitle: 'বিড়ালের অভিভাবকদের জন্য আরও', relAll: 'সব লেখা',
+        ctaTitle: 'প্রতিদিন, কোমল যত্ন।', ctaLead: 'রুটিন, স্বাস্থ্য রেকর্ড আর BVC-যাচাইকৃত ভেট, একটি শান্ত অ্যাপে। Android ও iPhone-এ ফ্রি।'
+      }
+    };
+    const t = Object.assign({}, C[lang], P[lang]);
+
+    // Related articles (same copy as the blog cards).
+    const REL = {
+      en: [
+        { tag: 'Cats', title: 'The first week with a rescue cat', sum: 'One quiet room, the same routine every day, and patience. What to expect, day by day.', rev: 'Reviewed by Dr. Sadia Karim', read: '6 min read', date: 'Wed 25 Nov 2026' },
+        { tag: 'Dogs and cats', title: 'Rabies boosters: when your dog or cat is due', sum: 'How often boosters are needed, what to bring to the clinic, and how Pawly reminds you.', rev: 'Reviewed by Dr. Farhana Rahman', read: '5 min read', date: 'Mon 7 Dec 2026' },
+        { tag: 'Dogs and cats', title: 'How to read a pet food label', sum: 'What the ingredient list, the analysis table and the feeding guide really tell you.', rev: 'Reviewed by Dr. Tanvir Hossain', read: '6 min read', date: 'Sun 15 Nov 2026' }
+      ],
+      bn: [
+        { tag: 'বিড়াল', title: 'উদ্ধার করা বিড়ালের সাথে প্রথম সপ্তাহ', sum: 'একটি নিরিবিলি ঘর, প্রতিদিন একই রুটিন আর ধৈর্য। দিনে দিনে কী আশা করবেন।', rev: 'পর্যালোচনা: ডা. সাদিয়া করিম', read: 'পড়তে ৬ মিনিট', date: 'বুধ ২৫ নভেম্বর ২০২৬' },
+        { tag: 'কুকুর ও বিড়াল', title: 'জলাতঙ্কের বুস্টার: আপনার কুকুর বা বিড়ালের পরের ডোজ কবে', sum: 'বুস্টার কত দিন পরপর লাগে, ক্লিনিকে কী নিয়ে যাবেন, আর Pawly কীভাবে মনে করিয়ে দেয়।', rev: 'পর্যালোচনা: ডা. ফারহানা রহমান', read: 'পড়তে ৫ মিনিট', date: 'সোম ৭ ডিসেম্বর ২০২৬' },
+        { tag: 'কুকুর ও বিড়াল', title: 'পোষা প্রাণীর খাবারের লেবেল কীভাবে পড়বেন', sum: 'উপাদানের তালিকা, পুষ্টির ছক আর খাওয়ানোর নির্দেশনা আসলে কী বলে।', rev: 'পর্যালোচনা: ডা. তানভীর হোসেন', read: 'পড়তে ৬ মিনিট', date: 'রবি ১৫ নভেম্বর ২০২৬' }
+      ]
+    };
+    const sec = st.sec || '';
+    const tc = {}, tca = {}, go = {}, goMb = {};
+    ['s1', 's2', 's3', 's4', 's5', 's6'].forEach((k) => {
+      tc[k] = k === sec ? 'tl on' : 'tl';
+      tca[k] = k === sec ? 'location' : undefined;
+      go[k] = () => this.setState({ sec: k });
+      goMb[k] = () => this.setState({ sec: k, toc: false });
+    });
+    const shareUrl = bn ? 'https://pawly.app/bn/blog/winter-care-for-cats' : 'https://pawly.app/blog/winter-care-for-cats';
+    const enc = encodeURIComponent(shareUrl);
+    const copied = !!st.copied;
+    const tocOpen = !!st.toc;
+
+    const page = {
+      tc, tca, go, goMb,
+      r1: REL[lang][0], r2: REL[lang][1], r3: REL[lang][2],
+      tocOpen, tocShut: !tocOpen, toggleToc: () => this.setState({ toc: !tocOpen }),
+      fbHref: 'https://www.facebook.com/sharer/sharer.php?u=' + enc,
+      waHref: 'https://wa.me/?text=' + enc,
+      copied, notCopied: !copied,
+      copyLabel: copied ? t.shareCopied : t.shareCopy,
+      copyStatus: copied ? t.copiedStatus : '',
+      copyIb: copied ? 'ib ok' : 'ib',
+      copyBtn: copied ? 'btn btn-o shb ok' : 'btn btn-o shb',
+      copyLink: () => {
+        try { if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(shareUrl).catch(() => {}); } catch (e) { /* prototype: the state change is what matters */ }
+        this.setState({ copied: true });
+      }
+    };
+
+    // ---- Shared chrome logic (copy unchanged) ----
+    const keys = ['features', 'pets', 'stories', 'vets', 'sellers', 'pricing', 'blog', 'app', 'help'];
+    const nc = {}, mc = {}, cur = {};
+    keys.forEach((k) => { nc[k] = k === here ? 'nl on' : 'nl'; mc[k] = k === here ? 'ml on' : 'ml'; cur[k] = k === here ? 'page' : undefined; });
+    const menuOpen = !!st.menu;
+    const chatOpen = !!st.chat;
+    const asked = st.asked || [];
+    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;line-height:1.5' };
+    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#10261F;color:#FFFFFF;font-size:14px;line-height:1.5' };
+    const chatMsgs = [Object.assign({ text: t.chatHello }, bot)];
+    asked.forEach((k) => { chatMsgs.push(Object.assign({ text: t['q_' + k] }, me)); chatMsgs.push(Object.assign({ text: t['a_' + k] }, bot)); });
+    const last = asked[asked.length - 1];
+    const cookieDone = st.cookie !== undefined ? st.cookie : !cookieFirst;
+    return {
+      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...page,
+      menuOpen, menuClosed: !menuOpen, menuLabel: menuOpen ? t.menuClose : t.menuOpen,
+      toggleMenu: () => this.setState({ menu: !menuOpen }),
+      toggleLang: () => { const nx = bn ? 'en' : 'bn'; if (this.props && this.props.onLang) { this.setState({ menu: false }); this.props.onLang(nx); } else this.setState({ lang: nx, menu: false }); },
+      showAppBanner: bannerFirst && !st.bannerClosed, closeBanner: () => this.setState({ bannerClosed: true }),
+      chatOpen: chatOpen && !menuOpen, chatClosed: !chatOpen && !menuOpen, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person',
+      quick: ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) })),
+      showCookie: !cookieDone && !menuOpen, cookieMore: !!st.ckMore, analytics: !!st.analytics,
+      cookieAllLabel: st.ckMore ? t.ckSave : t.ckAll, cookieMoreLabel: st.ckMore ? t.ckLess : t.ckMore,
+      toggleCookieMore: () => this.setState({ ckMore: !st.ckMore }), toggleAnalytics: () => this.setState({ analytics: !st.analytics }),
+      cookieEssential: () => this.setState({ cookie: true, analytics: false, ckMore: false }),
+      cookieAll: () => this.setState({ cookie: true, analytics: st.ckMore ? !!st.analytics : true, ckMore: false }),
+      openCookie: () => this.setState({ cookie: false, ckMore: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

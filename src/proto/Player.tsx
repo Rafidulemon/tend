@@ -5,8 +5,8 @@ import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { Logo } from '@/components/Logo';
 import { PhoneFrame } from '@/components/PhoneFrame';
-import { DEVICES, VARIANTS, VARIANT_LABEL, defaultFor, deviceVars, devicesFor, frameSize, type DeviceId, type DeviceKind, type Variant } from './devices';
-import { APPS, FLOWS, ORDER, SCREENS, TOUR, addressOf, bySlug, flowOf, isDesktopScreen, toSlug } from './registry';
+import { DEVICES, LANGS, LANG_LABEL, VARIANTS, VARIANT_LABEL, defaultFor, deviceVars, devicesFor, frameSize, type DeviceId, type DeviceKind, type Lang, type Variant } from './devices';
+import { APPS, FLOWS, ORDER, SCREENS, TOUR, addressOf, bySlug, flowOf, isDesktopScreen, isWebScreen, toSlug } from './registry';
 import { STATE_NOTES } from './states';
 import { ScreenView } from './ScreenView';
 import { InspectPanel, useInspector } from './Inspector';
@@ -21,9 +21,23 @@ const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
   </svg>
 );
 
-const DEVICE_KEY: Record<DeviceKind, string> = { phone: 'pawly.prototype.device', desktop: 'pawly.prototype.desktop' };
+const DEVICE_KEY: Record<DeviceKind, string> = { phone: 'pawly.prototype.device', desktop: 'pawly.prototype.desktop', web: 'pawly.prototype.web' };
+const LANG_KEY = 'pawly.prototype.lang';
 const isDevice = (v: string | null, kind: DeviceKind): v is DeviceId => !!v && v in DEVICES && DEVICES[v as DeviceId].kind === kind;
 const isVariant = (v: string | null): v is Variant => !!v && (VARIANTS as string[]).includes(v);
+const isLang = (v: string | null): v is Lang => !!v && (LANGS as string[]).includes(v);
+
+function readLang(q: URLSearchParams): Lang {
+  const fromUrl = q.get('lang');
+  if (isLang(fromUrl)) return fromUrl;
+  try {
+    const saved = window.localStorage.getItem(LANG_KEY);
+    if (isLang(saved)) return saved;
+  } catch {
+    /* storage blocked: English */
+  }
+  return 'en';
+}
 
 function readDevice(q: URLSearchParams, kind: DeviceKind): DeviceId {
   const fromUrl = q.get('device');
@@ -64,7 +78,7 @@ export function Player() {
   // player renders the same empty stage on the server and the client.
   const [startFlags] = useState(() => {
     if (typeof window === 'undefined')
-      return { tour: false, present: false, phone: defaultFor('phone'), desktop: defaultFor('desktop'), variant: 'default' as Variant };
+      return { tour: false, present: false, phone: defaultFor('phone'), desktop: defaultFor('desktop'), web: defaultFor('web'), lang: 'en' as Lang, variant: 'default' as Variant };
     const q = new URLSearchParams(window.location.search);
     const v = q.get('state');
     return {
@@ -72,12 +86,26 @@ export function Player() {
       present: q.has('present'),
       phone: readDevice(q, 'phone'),
       desktop: readDevice(q, 'desktop'),
+      web: readDevice(q, 'web'),
+      lang: readLang(q),
       variant: isVariant(v) ? v : ('default' as Variant),
     };
   });
-  // Phone apps and desktop web panels each remember their own device size.
-  const [devices, setDevices] = useState<Record<DeviceKind, DeviceId>>({ phone: startFlags.phone, desktop: startFlags.desktop });
-  const kind: DeviceKind = isDesktopScreen(name) ? 'desktop' : 'phone';
+  // Phone apps, desktop web panels and the website each remember their own device size.
+  const [devices, setDevices] = useState<Record<DeviceKind, DeviceId>>({ phone: startFlags.phone, desktop: startFlags.desktop, web: startFlags.web });
+  const web = isWebScreen(name);
+  const kind: DeviceKind = web ? 'web' : isDesktopScreen(name) ? 'desktop' : 'phone';
+  // The website's language (KAN-100) stays the same from page to page.
+  const [lang, setLangState] = useState<Lang>(startFlags.lang);
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    try {
+      window.localStorage.setItem(LANG_KEY, l);
+    } catch {
+      /* storage blocked: the choice lasts for this page only */
+    }
+  }, []);
+  const toggleLang = useCallback(() => setLang(lang === 'bn' ? 'en' : 'bn'), [lang, setLang]);
   const device = devices[kind];
   const deviceOrder = devicesFor(kind);
   const [variant, setVariant] = useState<Variant>(startFlags.variant);
@@ -226,7 +254,8 @@ export function Player() {
       else if (k === 't') (tour.active ? endTour : startTour)();
       else if (k === 'i') toggleInspect();
       else if (k === 'd') cycleDevice();
-      else if (k === 's') cycleVariant();
+      else if (k === 's' && !web) cycleVariant();
+      else if (k === 'l' && web) toggleLang();
       else if (e.key === 'Escape') {
         setPresenting(false);
         setDrawer(false);
@@ -235,7 +264,7 @@ export function Player() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, tour.active, startTour, endTour, toggleInspect, inspectClear, cycleDevice, cycleVariant]);
+  }, [next, prev, tour.active, startTour, endTour, toggleInspect, inspectClear, cycleDevice, cycleVariant, web, toggleLang]);
 
   // Tapping a non-interactive spot flashes everything that is clickable.
   const onCapture = (e: MouseEvent) => {
@@ -255,7 +284,7 @@ export function Player() {
       className={`${s.screenIn} ${!inspecting && (hotspots || flash) ? s.hot : ''} ${inspecting ? s.inspecting : ''}`}
       onClickCapture={inspecting ? undefined : onCapture}
     >
-      <ScreenView name={name} variant={variant} />
+      <ScreenView name={name} variant={variant} lang={lang} onLang={setLang} />
       {inspectOverlay}
     </div>
   );
@@ -367,7 +396,9 @@ export function Player() {
           <nav aria-label="Screens" className={s.navWrap}>
             {FLOWS.map((f, i) => (
               <div key={f.id} className={s.flow}>
-                {(i === 0 || (FLOWS[i - 1].app ?? 'parent') !== (f.app ?? 'parent')) && <p className={s.appTitle}>{APPS[f.app ?? 'parent'].title} app</p>}
+                {(i === 0 || (FLOWS[i - 1].app ?? 'parent') !== (f.app ?? 'parent')) && (
+                  <p className={s.appTitle}>{APPS[f.app ?? 'parent'].web ? APPS[f.app ?? 'parent'].title : `${APPS[f.app ?? 'parent'].title} app`}</p>
+                )}
                 <p className={s.flowTitle}>{f.title}</p>
                 <ul className={s.navList}>
                   {f.screens.map((n) => (
@@ -396,6 +427,7 @@ export function Player() {
             <div><dt>I</dt><dd>Inspect CSS</dd></div>
             <div><dt>D</dt><dd>Device size</dd></div>
             <div><dt>S</dt><dd>Screen state</dd></div>
+            <div><dt>L</dt><dd>Website language</dd></div>
           </dl>
         </aside>
       )}
@@ -435,7 +467,7 @@ export function Player() {
 
         <div className={s.device} style={{ width: frame.w * view.scale, height: frame.h * view.scale, visibility: view.ready ? 'visible' : 'hidden' }}>
           <div style={{ width: frame.w, height: frame.h, transform: `scale(${view.scale})`, transformOrigin: '0 0' }}>
-            <PhoneFrame bar={meta.bar} device={device} url={addressOf(name)}>
+            <PhoneFrame bar={meta.bar} device={device} url={addressOf(name, lang)}>
               {screen}
             </PhoneFrame>
           </div>
@@ -451,7 +483,8 @@ export function Player() {
             </span>
             <span className={s.capTitle}>
               {meta.title}
-              {variant !== 'default' && <span className={s.capState}> · {VARIANT_LABEL[variant]}</span>}
+              {!web && variant !== 'default' && <span className={s.capState}> · {VARIANT_LABEL[variant]}</span>}
+              {web && lang === 'bn' && <span className={s.capState}> · বাংলা</span>}
             </span>
           </div>
           <button type="button" className={s.round} onClick={next} aria-label={tour.active ? 'Next tour step' : 'Next screen'}>
@@ -475,13 +508,23 @@ export function Player() {
                 </button>
               ))}
             </div>
-            <div className={s.seg} role="group" aria-label="Screen state">
-              {VARIANTS.map((v) => (
-                <button key={v} type="button" className={v === variant ? s.segOn : s.segBtn} aria-pressed={v === variant} onClick={() => setVariant(v)}>
-                  {VARIANT_LABEL[v]}
-                </button>
-              ))}
-            </div>
+            {web ? (
+              <div className={s.seg} role="group" aria-label="Website language">
+                {LANGS.map((l) => (
+                  <button key={l} type="button" className={l === lang ? s.segOn : s.segBtn} aria-pressed={l === lang} onClick={() => setLang(l)} lang={l}>
+                    {LANG_LABEL[l]}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className={s.seg} role="group" aria-label="Screen state">
+                {VARIANTS.map((v) => (
+                  <button key={v} type="button" className={v === variant ? s.segOn : s.segBtn} aria-pressed={v === variant} onClick={() => setVariant(v)}>
+                    {VARIANT_LABEL[v]}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -519,20 +562,62 @@ export function Player() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p className={s.tryLabel}>Screen states</p>
-            <ul className={s.stateList}>
-              {VARIANTS.map((v) => (
-                <li key={v}>
-                  <button type="button" className={v === variant ? s.stateOn : s.stateBtn} aria-pressed={v === variant} onClick={() => setVariant(v)}>
-                    <strong>{VARIANT_LABEL[v]}</strong>
-                    <span>{v === 'default' ? 'The screen as designed, with Nusrat’s real data.' : (notes[v] ?? 'Not designed yet.')}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className={s.tip}>
-              Tap an empty spot on the phone to flash everything that’s clickable. Developers: press <kbd>I</kbd> to inspect the CSS of any element.
-            </p>
+            {web ? (
+              <>
+                <p className={s.tryLabel}>Language</p>
+                <ul className={s.stateList}>
+                  {LANGS.map((l) => (
+                    <li key={l}>
+                      <button type="button" className={l === lang ? s.stateOn : s.stateBtn} aria-pressed={l === lang} onClick={() => setLang(l)}>
+                        <strong lang={l}>{LANG_LABEL[l]}</strong>
+                        <span>
+                          {l === 'en'
+                            ? 'The page as written.'
+                            : 'A first Bangla draft, for checking text length and fonts. A native speaker reviews the copy in KAN-165.'}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className={s.tryLabel}>Layouts</p>
+                <ul className={s.stateList}>
+                  {devicesFor('web').map((id) => (
+                    <li key={id}>
+                      <button type="button" className={id === device ? s.stateOn : s.stateBtn} aria-pressed={id === device} onClick={() => pickDevice(id)}>
+                        <strong>{DEVICES[id].label}</strong>
+                        <span>
+                          {id === 'web-desktop'
+                            ? 'Desktop, 1024 px and up.'
+                            : id === 'web-tablet'
+                              ? 'Tablet, 640–1023 px: the menu folds into a button.'
+                              : 'Phone, under 640 px: one column and full-width buttons.'}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className={s.tip}>
+                  Press <kbd>D</kbd> for the next size and <kbd>L</kbd> for the other language. Developers: press <kbd>I</kbd> to inspect the CSS of any element.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className={s.tryLabel}>Screen states</p>
+                <ul className={s.stateList}>
+                  {VARIANTS.map((v) => (
+                    <li key={v}>
+                      <button type="button" className={v === variant ? s.stateOn : s.stateBtn} aria-pressed={v === variant} onClick={() => setVariant(v)}>
+                        <strong>{VARIANT_LABEL[v]}</strong>
+                        <span>{v === 'default' ? 'The screen as designed, with Nusrat’s real data.' : (notes[v] ?? 'Not designed yet.')}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className={s.tip}>
+                  Tap an empty spot on the phone to flash everything that’s clickable. Developers: press <kbd>I</kbd> to inspect the CSS of any element.
+                </p>
+              </>
+            )}
           </section>
           </>
           )}

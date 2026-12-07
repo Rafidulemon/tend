@@ -4,10 +4,20 @@
 
 import type { CSSProperties } from 'react';
 
-export type DeviceId = 'iphone-15' | 'iphone-se' | 'android-large' | 'laptop-1440' | 'laptop-1280' | 'tablet-1024';
+export type DeviceId =
+  | 'iphone-15'
+  | 'iphone-se'
+  | 'android-large'
+  | 'laptop-1440'
+  | 'laptop-1280'
+  | 'tablet-1024'
+  | 'web-desktop'
+  | 'web-tablet'
+  | 'web-phone';
 
-/** Phone apps use phone frames; the Admin Panel and the vet web panel use browser windows (KAN-99). */
-export type DeviceKind = 'phone' | 'desktop';
+/** Phone apps use phone frames; the Admin Panel and the vet web panel use browser windows (KAN-99);
+ * the public website (KAN-100) uses a desktop, tablet and phone browser. */
+export type DeviceKind = 'phone' | 'desktop' | 'web';
 
 export type Device = {
   id: DeviceId;
@@ -24,7 +34,7 @@ export type Device = {
   safeTop: number;
   /** Home indicator / gesture bar area at the bottom. */
   safeBottom: number;
-  cutout: 'island' | 'none' | 'punch' | 'browser';
+  cutout: 'island' | 'none' | 'punch' | 'browser' | 'mobile-browser';
   nav: 'home-indicator' | 'home-button' | 'gesture' | 'none';
 };
 
@@ -114,14 +124,60 @@ export const DEVICES: Record<DeviceId, Device> = {
     cutout: 'browser',
     nav: 'none',
   },
+  // The public website (KAN-100): the same page at desktop, tablet and phone widths.
+  'web-desktop': {
+    id: 'web-desktop',
+    kind: 'web',
+    label: 'Desktop 1440',
+    w: 1440,
+    h: 900,
+    bezel: { x: 1, top: 41, bottom: 1 },
+    frameRadius: 14,
+    screenRadius: 0,
+    safeTop: 0,
+    safeBottom: 0,
+    cutout: 'browser',
+    nav: 'none',
+  },
+  'web-tablet': {
+    id: 'web-tablet',
+    kind: 'web',
+    label: 'Tablet 834',
+    w: 834,
+    h: 1112,
+    bezel: { x: 1, top: 41, bottom: 1 },
+    frameRadius: 14,
+    screenRadius: 0,
+    safeTop: 0,
+    safeBottom: 0,
+    cutout: 'browser',
+    nav: 'none',
+  },
+  // A phone browser: status bar and address bar on top, the page below.
+  'web-phone': {
+    id: 'web-phone',
+    kind: 'web',
+    label: 'Phone 390',
+    w: 390,
+    h: 844,
+    bezel: { x: 12, top: 12, bottom: 12 },
+    frameRadius: 64,
+    screenRadius: 52,
+    safeTop: 54,
+    safeBottom: 34,
+    cutout: 'mobile-browser',
+    nav: 'home-indicator',
+  },
 };
 
 export const DEVICE_ORDER: DeviceId[] = ['iphone-15', 'iphone-se', 'android-large'];
 export const DEFAULT_DEVICE: DeviceId = 'iphone-15';
 export const DESKTOP_ORDER: DeviceId[] = ['laptop-1440', 'laptop-1280', 'tablet-1024'];
 export const DEFAULT_DESKTOP: DeviceId = 'laptop-1440';
-export const devicesFor = (kind: DeviceKind) => (kind === 'desktop' ? DESKTOP_ORDER : DEVICE_ORDER);
-export const defaultFor = (kind: DeviceKind) => (kind === 'desktop' ? DEFAULT_DESKTOP : DEFAULT_DEVICE);
+export const WEB_ORDER: DeviceId[] = ['web-desktop', 'web-tablet', 'web-phone'];
+export const DEFAULT_WEB: DeviceId = 'web-desktop';
+export const devicesFor = (kind: DeviceKind) => (kind === 'desktop' ? DESKTOP_ORDER : kind === 'web' ? WEB_ORDER : DEVICE_ORDER);
+export const defaultFor = (kind: DeviceKind) => (kind === 'desktop' ? DEFAULT_DESKTOP : kind === 'web' ? DEFAULT_WEB : DEFAULT_DEVICE);
 
 export const frameSize = (d: Device) => ({ w: d.w + d.bezel.x * 2, h: d.h + d.bezel.top + d.bezel.bottom });
 
@@ -138,3 +194,8 @@ export const deviceVars = (d: Device) =>
 export type Variant = 'default' | 'empty' | 'loading' | 'error';
 export const VARIANTS: Variant[] = ['default', 'empty', 'loading', 'error'];
 export const VARIANT_LABEL: Record<Variant, string> = { default: 'Default', empty: 'Empty', loading: 'Loading', error: 'Error' };
+
+/** The website's languages (KAN-100, KAN-165). The apps are English only. */
+export type Lang = 'en' | 'bn';
+export const LANGS: Lang[] = ['en', 'bn'];
+export const LANG_LABEL: Record<Lang, string> = { en: 'English', bn: 'বাংলা' };

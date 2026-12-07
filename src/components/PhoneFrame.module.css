@@ -198,3 +198,53 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+/* Phone browser (public website, KAN-100): status bar and address bar above the page. */
+.mobileTop {
+  position: relative;
+  flex: none;
+  background: #f1f4ee;
+  border-bottom: 1px solid #dce3d7;
+}
+.mobileTop .status {
+  position: relative;
+  inset: auto;
+}
+.mobileBar {
+  height: 44px;
+  padding: 0 14px 8px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+.mobileAddress {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #e1e7dd;
+  color: #10261f;
+  font: 500 13px var(--font-sans), system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mobileAddress span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mobilePage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.mobileBottom {
+  flex: none;
+  background: #f1f4ee;
+  border-top: 1px solid #dce3d7;
+}
