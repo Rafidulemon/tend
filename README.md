@@ -166,6 +166,21 @@ The kit for testing the three apps with real people before they are built. The b
 | `src/kit/research/data.ts` | Plan, screeners, scripts, survey and the Round 0 findings |
 | `src/kit/research/checks.ts` | The pre-test checks; saved runs in `audit-snapshots.json` |
 
+## Store assets (KAN-206, `/store`)
+
+App Store and Google Play assets for Pawly, Pawly Vet and Pawly Seller. The brief is `design/SPEC-store-assets.md`.
+
+- **Screenshots:** 6 per app, store and language (72 in all): the real prototype screen in its phone under an English or
+  Bangla caption. App Store 1320 × 2868, Google Play 1080 × 1920, exported as 24-bit PNG with no alpha.
+- **App icons:** one family on three grounds (pine; cream with a plus badge; marigold with a bag badge): App Store 1024,
+  iOS dark and tinted, Play 512, Android adaptive and themed layers at 432, and the SVG layers.
+- **Feature graphics:** 1024 × 500 per app and language, with the play-button zone kept clear.
+- **Preview videos:** a ~23 s storyboard per app that plays as an animatic and exports as MP4 (886 × 1920 for the App
+  Store, 1920 × 1080 for YouTube), H.264 at 30 fps with silent AAC. Apple needs the final cut captured from the release build.
+- **Download all** builds one zip per app with every file in both languages plus `listing.txt`. Exports need Chrome or Edge.
+- Decided: the screens stay English (Bangla is for the store listing), and the apps are phone only at launch, so there
+  are no iPad screenshots.
+
 ## Design system (`/design-system`)
 
 The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the admin panel and the website:
