@@ -196,6 +196,21 @@ Reusable marketing templates in English and Bangla. The brief is `design/SPEC-ma
 - Placeholders: store badges, QR codes, contact details, commissions and payout minimums. The files still need importing
   into the team's Figma or Canva.
 
+## Messages (KAN-208, `/messages`)
+
+Every message Pawly sends. The brief is `design/SPEC-messages.md`.
+
+- **16 transactional emails** for Pawly, Pawly Vet and Pawly Seller: sign-up code, password reset and security alerts,
+  receipts, refunds, bookings, Pet Plus, verification results and payouts. Email-safe HTML (tables, inline styles,
+  600 px, Outlook buttons, hidden preheader, light and dark) plus plain text, previewed on desktop and phone.
+- **SMS and push wording** in English and Bangla for 28 events, with the guidelines, quiet hours, caps and deep links.
+  Every message is counted with sample and longest values: GSM-7 / UCS-2 parts for SMS, character budgets for push.
+- **Character checker** marks the characters that force UCS-2 and swaps smart punctuation for safe characters.
+- **Inbox item styles:** one row for every app, 10 categories, every state, and the list's loading, error and empty states.
+- **Handoff:** one zip for the notification providers story with templates, variables, sample data, catalogues (JSON,
+  CSV), guidelines and email logos.
+- Emails are English only; the Bangla push and SMS copy is a first draft for KAN-165.
+
 ## Design system (`/design-system`)
 
 The Moss & Marigold foundations (Jira KAN-94), shared by the mobile app, the admin panel and the website:

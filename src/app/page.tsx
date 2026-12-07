@@ -135,6 +135,13 @@ const LIVE: { title: string; ticket: string; body: string; href: string; label: 
     label: 'Open the marketing kit',
   },
   {
+    title: 'Messages',
+    ticket: 'KAN-208',
+    body: 'Email templates, SMS and push wording in English and Bangla with live character checks, and inbox item styles, bundled for the notification providers.',
+    href: '/messages',
+    label: 'Open the messages',
+  },
+  {
     title: 'Screen states',
     ticket: 'KAN-96 – KAN-100',
     body: 'Every app and panel screen in all four states, and every website page on desktop, tablet and phone in English and Bangla, side by side.',
