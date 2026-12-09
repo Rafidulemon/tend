@@ -464,13 +464,12 @@ class VetsScreen extends React.Component {
                 </svg>
               </PLink>
               {" "}
-              <PLink to="Vets" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="Vets" aria-current={"page"} aria-label={"Vets"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <path d={"M4 3v5a5.5 5.5 0 0 0 11 0V3"}></path>
                   <path d={"M9.5 13.5V15a5 5 0 0 0 10 0v-2.2"}></path>
                   <circle cx={"19.5"} cy={"10.8"} r={"2"}></circle>
                 </svg>
-                {"Vets"}
               </PLink>
               {" "}
               <PLink to="Shop" aria-label={"Shop"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>

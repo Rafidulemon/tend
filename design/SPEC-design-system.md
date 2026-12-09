@@ -3,7 +3,7 @@
 Ticket KAN-94 "Design system and brand foundations". Published on the demo site at `/design-system`
 (the team's single place for final designs, per the Confluence UI/UX Design Plan). Brand: Moss & Marigold,
 calm and warm; tone gentle, practical, never alarming; WCAG 2.1 AA; large touch targets (≥44px);
-screen-reader labels; the app is English only (decided Dec 2026; no Bangla UI). Prices stay in Taka (৳), which renders in the system fallback font.
+screen-reader labels; the app is English only (decided Dec 2026; no Bangla UI). Prices stay in Taka (৳); the brand fonts lack the glyph, so web stacks fall back to Noto Sans Bengali (sized to match) and native apps use the platform font.
 
 Existing visual language to codify (read these for real values): `design/SPEC.md` (palette, people),
 `design/SPEC-v3-pawly.md` (brand, logo), `design/dc/Main.dc.html` (design-language board),

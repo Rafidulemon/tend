@@ -16,7 +16,7 @@ export interface BottomNavItem {
 
 export interface BottomNavProps {
   items: BottomNavItem[];
-  /** Key of the current section; it gets the marigold pill and its label. */
+  /** Key of the current section; it gets the marigold circle. */
   activeKey: string;
   onSelect?: (key: string, event: MouseEvent<HTMLElement>) => void;
   /** Accessible name of the navigation landmark. */
@@ -28,7 +28,11 @@ export interface BottomNavProps {
   className?: string;
 }
 
-/** Floating Pine Ink dock with five destinations. Only the active one shows its label. */
+/**
+ * Floating Pine Ink dock. Every destination is an icon-only 48 px circle with an accessible
+ * name (and a tooltip on desktop); the current one is filled Marigold. Icons only keeps the
+ * dock compact enough for a sixth destination later (KAN-101).
+ */
 export function BottomNav({
   items,
   activeKey,
@@ -50,8 +54,8 @@ export function BottomNav({
           const common = {
             className: s.dockItem,
             'aria-current': active ? ('page' as const) : undefined,
-            'aria-label': active && !hasBadge ? undefined : name,
-            title: active ? undefined : item.label,
+            'aria-label': name,
+            title: item.label,
             'data-state': forced?.key === item.key ? forced.state : undefined,
             onClick: onSelect ? (event: MouseEvent<HTMLElement>) => onSelect(item.key, event) : undefined,
           };
@@ -60,7 +64,6 @@ export function BottomNav({
               <span className={s.icon} aria-hidden="true">
                 <Icon name={item.icon} size={22} />
               </span>
-              {active && <span className={s.dockLabel}>{item.label}</span>}
               {hasBadge && (
                 <span className={s.dockBadge} data-count={count ? 'true' : undefined} aria-hidden="true">
                   {count}

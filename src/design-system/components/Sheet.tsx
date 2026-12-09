@@ -44,6 +44,8 @@ export function Sheet({
   const titleId = `${id}-title`;
   const descId = `${id}-desc`;
   const { ref, handlers } = useModalDialog(open, onClose, !inline);
+  // A static specimen sits in the page, so its title must not join the page outline.
+  const Title = inline ? 'p' : 'h2';
 
   const panel = (
     <div
@@ -56,9 +58,9 @@ export function Sheet({
       <div className={s.overlayHead}>
         <div className={s.overlayHeadText}>
           {kicker && <p className={s.label}>{kicker}</p>}
-          <h2 id={titleId} className={s.overlayTitle}>
+          <Title id={titleId} className={s.overlayTitle}>
             {title}
-          </h2>
+          </Title>
         </div>
         {onClose && (
           <button type="button" className={cx(s.closeBtn, s.hit)} aria-label={closeLabel} onClick={onClose}>

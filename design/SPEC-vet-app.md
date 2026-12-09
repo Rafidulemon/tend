@@ -54,7 +54,7 @@ screens — never edit them.)
   dark pill dock as the pet-parent app (Pine Ink, 66 px tall, 16 px side inset, docked with
   `max(12px, calc(var(--safe-bottom, 34px) - 12px))` bottom padding), five items: **Home**
   (→ VetHome), **Inbox** (→ VetInbox, badge 2), **Patients** (→ VetPatients), **Schedule**
-  (→ VetSchedule), **Me** (→ VetAccount). Active item: Marigold pill with Pine Ink text.
+  (→ VetSchedule), **Me** (→ VetAccount). Active item: Marigold circle behind the icon; every item is icon-only with an accessible name (KAN-101).
 - **Sub-screens** use the back-button header of the pet-parent app (44 px white circle + Bricolage
   title).
 - **Professional density:** vets scan; use the mono `m` class for times, IDs and doses; clear section

@@ -130,7 +130,7 @@ Values adjusted so that every enforced pair passes:
 - **Focus ring:** 2px `--pw-border-focus` with a 2px offset. On `bg-inverse` (the light-theme dock), draw the ring in `accent-care`.
 - `border-subtle` is decorative. Inputs and outline controls use `border-strong`.
 - Touch targets are at least 44px. Motion honours `prefers-reduced-motion`.
-- Prices are in Taka (৳). The brand fonts don't contain the ৳ glyph, so it renders in the platform's system fallback font.
+- Prices are in Taka (৳). The brand fonts don't contain the ৳ glyph, so on the web every stack falls back to Noto Sans Bengali (load its bengali subset from Google Fonts; it downloads only when ৳ appears). Native apps get ৳ from the platform font.
 
 ## Changing a token
 

@@ -546,7 +546,7 @@ export default function DesignSystemPage() {
             )}
           </Section>
 
-          <Section id="type" eyebrow="Foundations" title="Typography" lead="Bricolage Grotesque for names and numbers, Instrument Sans for reading, DM Mono for records. English only; the ৳ sign isn’t in the brand fonts, so it uses the system fallback.">
+          <Section id="type" eyebrow="Foundations" title="Typography" lead="Bricolage Grotesque for names and numbers, Instrument Sans for reading, DM Mono for records. English only; the ৳ sign isn’t in the brand fonts, so every stack falls back to Noto Sans Bengali (Anek Bangla for display), which draws it at a matching size.">
             <div className={s.families}>
               {families.map((f) => (
                 <div key={f.key} className={s.family}>

@@ -49,6 +49,8 @@ export function Dialog({
   const { ref, handlers } = useModalDialog(open, onClose, !inline);
   const danger = tone === 'danger';
   const role = danger ? 'alertdialog' : 'dialog';
+  // A static specimen sits in the page, so its title must not join the page outline.
+  const Title = inline ? 'p' : 'h2';
 
   const panel = (
     <div
@@ -63,9 +65,9 @@ export function Dialog({
           <Icon name={icon} size={24} />
         </span>
       )}
-      <h2 id={titleId} className={s.overlayTitle}>
+      <Title id={titleId} className={s.overlayTitle}>
         {title}
-      </h2>
+      </Title>
       {children && (
         <div id={bodyId} className={s.overlayBody}>
           {children}

@@ -613,15 +613,14 @@ class VetInboxScreen extends React.Component {
                 </svg>
               </PLink>
               {" "}
-              <PLink to="VetInbox" aria-current={"page"} aria-label={v.inboxAria} style={{ height: "48px", padding: "0 14px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="VetInbox" aria-current={"page"} aria-label={v.inboxAria} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <path d={"M4 13.5l2.2-8h11.6l2.2 8V19H4z"}></path>
                   <path d={"M4 13.5h4.5a3.5 3.5 0 0 0 7 0H20"}></path>
                 </svg>
-                {"Inbox"}
                 {(v.showList) ? (
                   <>
-                    <span className={"m"} aria-hidden={"true"} style={{ minWidth: "17px", height: "17px", padding: "0 4px", boxSizing: "border-box", borderRadius: "9px", background: "#C2441F", color: "#FFFFFF", fontSize: "10px", fontWeight: "500", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span className={"m"} aria-hidden={"true"} style={{ position: "absolute", top: "4px", right: "2px", minWidth: "17px", height: "17px", padding: "0 4px", boxSizing: "border-box", borderRadius: "9px", background: "#C2441F", color: "#FFFFFF", fontSize: "10px", fontWeight: "500", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 2px #F3B33D" }}>
                       {"2"}
                     </span>
                   </>

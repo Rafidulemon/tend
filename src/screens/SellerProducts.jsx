@@ -497,12 +497,11 @@ class SellerProductsScreen extends React.Component {
                 </span>
               </PLink>
               {" "}
-              <PLink to="SellerProducts" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="SellerProducts" aria-current={"page"} aria-label={"Products"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <path d={"M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"}></path>
                   <circle cx={"8"} cy={"8.5"} r={"1.4"}></circle>
                 </svg>
-                {"Products"}
               </PLink>
               {" "}
               <PLink to="SellerPayouts" aria-label={"Payouts"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>

@@ -56,7 +56,7 @@ Files are `design/dc/<Name>.dc.html`.
   SellerAccount): the same dark pill dock as the vet app (copy the markup from `VetHome.dc.html` and
   change the items): **Home** (→ SellerHome, house), **Orders** (→ SellerOrders, box, badge 3),
   **Products** (→ SellerProducts, tag), **Payouts** (→ SellerPayouts, wallet), **Me** (→ SellerAccount,
-  person). Active item: Marigold pill with Pine Ink text.
+  person). Active item: Marigold circle behind the icon; every item is icon-only with an accessible name (KAN-101).
 - **Sub-screens** use the back-button header (44 px white circle + Bricolage title).
 - **Order status chips** (one style everywhere): new = Marigold-20 `#FBE7BC`; accepted, packed and
   shipped = Moss-20 `#DBE8DF` with the step number (2, 3, 4 of 5); delivered = Moss `#2F5A47` with white

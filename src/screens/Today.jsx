@@ -796,12 +796,11 @@ class TodayScreen extends React.Component {
             </PLink>
             {" "}
             <nav aria-label={"Main"} style={{ marginTop: "15px", height: "66px", borderRadius: "33px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9px", boxSizing: "border-box", boxShadow: "0 14px 30px rgba(16,38,31,.25)" }}>
-              <PLink to="Today" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="Today" aria-current={"page"} aria-label={"Today"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
                   <path d={"M12 7.5V12l3 2"}></path>
                 </svg>
-                {"Today"}
               </PLink>
               {" "}
               <PLink to="Journal" aria-label={"Journal"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>

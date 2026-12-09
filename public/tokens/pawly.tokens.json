@@ -133,19 +133,19 @@
 
   "font": {
     "family": {
-      "$description": "Literal family stacks (--pw-font-*). The brand fonts don't contain the ৳ glyph, so it renders in the platform's system fallback font. The web app may map these to next/font.",
+      "$description": "Literal family stacks (--pw-font-*). The brand fonts don't contain the ৳ glyph, so each web stack falls back to Noto Sans Bengali (Google Fonts, bengali subset, loaded only when ৳ appears), which draws it at a matching size; the system fallback renders it tiny on Windows. Native apps get it from the platform (Noto on Android, Kohinoor Bangla on iOS). The web app may map these to next/font.",
       "display": {
-        "$type": "fontFamily", "$value": ["Bricolage Grotesque", "sans-serif"],
+        "$type": "fontFamily", "$value": ["Bricolage Grotesque", "Noto Sans Bengali", "sans-serif"],
         "$description": "Display: names, titles, big numbers.",
         "$extensions": { "app.pawly": { "googleFont": "Bricolage Grotesque", "expoPackage": "@expo-google-fonts/bricolage-grotesque", "expoPrefix": "BricolageGrotesque", "weights": [400, 500, 600, 700, 800] } }
       },
       "body": {
-        "$type": "fontFamily", "$value": ["Instrument Sans", "system-ui", "sans-serif"],
+        "$type": "fontFamily", "$value": ["Instrument Sans", "Noto Sans Bengali", "system-ui", "sans-serif"],
         "$description": "Interface and reading text.",
         "$extensions": { "app.pawly": { "googleFont": "Instrument Sans", "expoPackage": "@expo-google-fonts/instrument-sans", "expoPrefix": "InstrumentSans", "weights": [400, 500, 600, 700] } }
       },
       "mono": {
-        "$type": "fontFamily", "$value": ["DM Mono", "ui-monospace", "monospace"],
+        "$type": "fontFamily", "$value": ["DM Mono", "Noto Sans Bengali", "ui-monospace", "monospace"],
         "$description": "Records: times, doses, IDs, prices, labels.",
         "$extensions": { "app.pawly": { "googleFont": "DM Mono", "expoPackage": "@expo-google-fonts/dm-mono", "expoPrefix": "DMMono", "weights": [400, 500] } }
       }

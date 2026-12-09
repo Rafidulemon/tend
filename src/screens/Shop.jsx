@@ -381,12 +381,11 @@ class ShopScreen extends React.Component {
                 </svg>
               </PLink>
               {" "}
-              <PLink to="Shop" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="Shop" aria-current={"page"} aria-label={"Shop"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <path d={"M5 8h14l-1.2 12.5H6.2z"}></path>
                   <path d={"M9 8V6.5a3 3 0 0 1 6 0V8"}></path>
                 </svg>
-                {"Shop"}
               </PLink>
             </nav>
           </div>

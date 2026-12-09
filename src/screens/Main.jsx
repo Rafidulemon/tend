@@ -454,12 +454,11 @@ class MainScreen extends React.Component {
             </div>
             {" "}
             <div style={{ marginTop: "auto", height: "62px", borderRadius: "31px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", boxSizing: "border-box" }}>
-              <span style={{ height: "46px", padding: "0 14px 0 12px", borderRadius: "23px", background: "#F3B33D", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600", fontSize: "13.5px" }}>
+              <span style={{ width: "46px", height: "46px", borderRadius: "23px", background: "#F3B33D", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <circle cx={"12"} cy={"12"} r={"8.5"}></circle>
                   <path d={"M12 7.5V12l3 2"}></path>
                 </svg>
-                {"Today"}
               </span>
               {" "}
               <span style={{ width: "42px", height: "42px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>

@@ -1153,14 +1153,13 @@
   position: relative;
   box-sizing: border-box;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  gap: var(--pw-space-8);
-  min-width: 48px;
-  max-width: 100%;
+  width: 48px;
   height: 48px;
   margin: 0;
-  padding: 0 var(--pw-space-12);
+  padding: 0;
   border: 0;
   border-radius: 24px;
   background: transparent;
@@ -1181,7 +1180,6 @@
 }
 
 .dockItem[aria-current='page'] {
-  padding: 0 var(--pw-space-16) 0 13px;
   background: var(--pw-action-accent-bg);
   color: var(--pw-action-accent-fg);
 }
@@ -1206,14 +1204,6 @@
 :global([data-theme='dark']) .dockItem:focus-visible,
 :global([data-theme='dark']) .dockItem[data-state='focus'] {
   outline-color: var(--pw-text-inverse);
-}
-
-.dockLabel {
-  min-width: 0;
-  max-width: 9em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .dockBadge {

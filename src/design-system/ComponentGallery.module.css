@@ -31,10 +31,12 @@
 
 /* ---------------------------------------------------------------- toolbar */
 
-/* Sticks below the host page's own sticky header; override --gallery-sticky-top to match it. */
+/* Sticks below the host page's own sticky header: set --gallery-sticky-top to that header's
+   height. A solid band in the canvas colour (the second shadow) fills the --gallery-sticky-gap
+   strip above the bar, so specimens scrolling underneath never show through. */
 .toolbar {
   position: sticky;
-  top: var(--gallery-sticky-top, 76px);
+  top: calc(var(--gallery-sticky-top, 62px) + var(--gallery-sticky-gap, 14px));
   z-index: 21;
   display: flex;
   flex-wrap: wrap;
@@ -44,7 +46,9 @@
   padding: var(--pw-space-12) var(--pw-space-16);
   border-radius: var(--pw-radius-lg);
   background: var(--pw-bg-surface);
-  box-shadow: var(--pw-shadow-2);
+  box-shadow:
+    var(--pw-shadow-2),
+    0 calc(var(--gallery-sticky-gap, 14px) / -2) 0 calc(var(--gallery-sticky-gap, 14px) / 2) var(--pw-bg-canvas);
 }
 
 .toolbarText {

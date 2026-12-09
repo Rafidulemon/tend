@@ -1011,9 +1011,9 @@ class SellerOrdersScreen extends React.Component {
                 </svg>
               </PLink>
               {" "}
-              <PLink to="SellerOrders" aria-current={"page"} aria-label={v.ordersAria} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
+              <PLink to="SellerOrders" aria-current={"page"} aria-label={v.ordersAria} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <span style={{ position: "relative", display: "flex" }}>
-                  <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                  <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                     <path d={"M4 8l8-4 8 4v8l-8 4-8-4z"}></path>
                     <path d={"M4 8l8 4 8-4M12 12v8"}></path>
                   </svg>
@@ -1025,7 +1025,6 @@ class SellerOrdersScreen extends React.Component {
                     </>
                   ) : null}
                 </span>
-                {"Orders"}
               </PLink>
               {" "}
               <PLink to="SellerProducts" aria-label={"Products"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>

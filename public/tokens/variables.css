@@ -121,9 +121,9 @@
 
 :root {
   /* Fonts — literal stacks; the web app may point these at next/font variables */
-  --pw-font-display: 'Bricolage Grotesque', sans-serif;
-  --pw-font-body: 'Instrument Sans', system-ui, sans-serif;
-  --pw-font-mono: 'DM Mono', ui-monospace, monospace;
+  --pw-font-display: 'Bricolage Grotesque', 'Noto Sans Bengali', sans-serif;
+  --pw-font-body: 'Instrument Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+  --pw-font-mono: 'DM Mono', 'Noto Sans Bengali', ui-monospace, monospace;
 
   /* Type — mobile scale (size / line / weight / tracking / family) */
   --pw-type-display-xl-size: 40px;

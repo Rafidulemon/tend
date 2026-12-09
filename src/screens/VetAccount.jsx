@@ -698,12 +698,11 @@ class VetAccountScreen extends React.Component {
                 </svg>
               </PLink>
               {" "}
-              <PLink to="VetAccount" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="VetAccount" aria-current={"page"} aria-label={"Me"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <circle cx={"12"} cy={"8.5"} r={"3.8"}></circle>
                   <path d={"M4.5 20c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"}></path>
                 </svg>
-                {"Me"}
               </PLink>
             </nav>
           </div>

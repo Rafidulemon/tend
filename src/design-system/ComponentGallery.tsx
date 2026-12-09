@@ -1432,7 +1432,7 @@ export function ComponentGallery() {
         <Section
           id="bottom-nav"
           title="BottomNav"
-          intro="Floating Pine Ink dock with five destinations. The current one gets the Marigold pill and its label; the others are icon-only with an accessible name. Badges are Persimmon and spoken as part of the name."
+          intro="Floating Pine Ink dock with five destinations, all icon-only 48 px circles with an accessible name and a tooltip. The current one is filled Marigold. Badges are Persimmon and spoken as part of the name."
         >
           <Grid min={360}>
             <Specimen label="Today active · badges · try it">

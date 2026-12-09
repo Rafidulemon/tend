@@ -574,11 +574,10 @@ class VetHomeScreen extends React.Component {
           {" "}
           <div style={{ flex: "none", padding: "8px 16px max(12px, calc(var(--safe-bottom, 34px) - 12px))" }}>
             <nav aria-label={"Main"} style={{ height: "66px", borderRadius: "33px", background: "#10261F", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9px", boxSizing: "border-box", boxShadow: "0 14px 30px rgba(16,38,31,.25)" }}>
-              <PLink to="VetHome" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="VetHome" aria-current={"page"} aria-label={"Home"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <path d={"M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"}></path>
                 </svg>
-                {"Home"}
               </PLink>
               {" "}
               <PLink to="VetInbox" aria-label={v.inboxAria} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>

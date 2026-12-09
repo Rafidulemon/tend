@@ -408,15 +408,14 @@ class VetPatientsScreen extends React.Component {
                 ) : null}
               </PLink>
               {" "}
-              <PLink to="VetPatients" aria-current={"page"} style={{ height: "48px", padding: "0 16px 0 13px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "8px", fontWeight: "600", fontSize: "14px" }}>
-                <svg width={"21"} height={"21"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+              <PLink to="VetPatients" aria-current={"page"} aria-label={"Patients"} style={{ position: "relative", width: "48px", height: "48px", borderRadius: "24px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                   <ellipse cx={"7"} cy={"10.5"} rx={"1.8"} ry={"2.3"}></ellipse>
                   <ellipse cx={"10.5"} cy={"6.5"} rx={"1.8"} ry={"2.3"}></ellipse>
                   <ellipse cx={"14.5"} cy={"6.5"} rx={"1.8"} ry={"2.3"}></ellipse>
                   <ellipse cx={"18"} cy={"10.5"} rx={"1.8"} ry={"2.3"}></ellipse>
                   <path d={"M12.5 12c2.6 0 4.6 2.6 4.6 5a2.4 2.4 0 0 1-3.3 2.2c-.5-.2-.9-.3-1.3-.3s-.8.1-1.3.3A2.4 2.4 0 0 1 7.9 17c0-2.4 2-5 4.6-5z"}></path>
                 </svg>
-                {"Patients"}
               </PLink>
               {" "}
               <PLink to="VetSchedule" aria-label={"Schedule"} style={{ width: "48px", height: "48px", borderRadius: "24px", display: "flex", alignItems: "center", justifyContent: "center", color: "#A9BDB3" }}>
