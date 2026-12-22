@@ -21,28 +21,35 @@ img{max-width:100%}
 .bn .d,.bn .h1,.bn .h2{font-family:'Anek Bangla','Bricolage Grotesque',sans-serif;letter-spacing:0!important;line-height:1.3!important}
 .bn .m,.bn .eb{font-family:'Noto Sans Bengali',sans-serif;letter-spacing:.02em!important;text-transform:none!important}
 .bn p,.bn li{line-height:1.75!important}
+.bn .mnu-l{font-family:'Anek Bangla','Bricolage Grotesque',sans-serif;letter-spacing:0}
+.bn .ftr-h{letter-spacing:.02em;text-transform:none}
 .skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}
 .skip:focus{left:16px}
 .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}
 .sec{padding-top:96px;padding-bottom:96px}
-.eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#2F5A47}
-.h1{margin:0;font-weight:760;font-size:clamp(38px,5.4cqi,70px);line-height:1.02;letter-spacing:-.035em}
-.h2{margin:0;font-weight:720;font-size:clamp(28px,3.4cqi,46px);line-height:1.06;letter-spacing:-.03em}
+.hero-top{padding-top:calc(88px + clamp(36px,6cqi,84px))}
+.hdr-pad{padding-top:88px}
+.eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4F5E57}
+.eb::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F3B33D;margin-right:10px;vertical-align:.08em}
+.h1{margin:0;font-weight:800;font-size:clamp(40px,6.2cqi,88px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}
+.h2{margin:0;font-weight:800;font-size:clamp(32px,4.6cqi,60px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
-.lead{margin:18px 0 0;font-size:clamp(16px,1.5cqi,19px);line-height:1.6;color:#4F5E57}
+.lead{margin:18px 0 0;font-size:clamp(17px,1.45cqi,19px);line-height:1.6;color:#4F5E57}
 .tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}
 .g2,.g3,.g4{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
-.cd{box-sizing:border-box;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:26px}
+.cd{box-sizing:border-box;background:#FFFFFF;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(16,38,31,.06),0 1px 2px rgba(16,38,31,.05),0 6px 18px -8px rgba(16,38,31,.14);padding:26px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font-size:15px;font-weight:650;white-space:nowrap;box-sizing:border-box}
-.btn-a{background:#F3B33D;color:#10261F}.btn-a:hover{background:#F6C460}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;box-sizing:border-box;transition:background-color .2s ease,box-shadow .2s ease,color .2s ease}
+.btn:active{transform:translateY(1px)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14px}
+.btn-a{background:#F3B33D;color:#10261F}.btn-a:hover{background:#F6C15C}
 .btn-p{background:#10261F;color:#FFFFFF}.btn-p:hover{background:#1D3B30}
-.btn-o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}.btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F}
-.btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(241,244,238,.34)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #F1F4EE}
+.btn-o{background:transparent;color:#10261F;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.18)}.btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F;background:rgba(16,38,31,.06)}
+.btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(232,236,228,.24)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #E8ECE4;background:rgba(232,236,228,.06)}
 .nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}
 .nl:hover{color:#FFFFFF;background:#1D3B30}
 .nl.on{color:#FFFFFF;background:#24473A}
@@ -62,173 +69,232 @@ img{max-width:100%}
 .qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}
 .phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}
 .scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}
-.hd-mb,.ph-only{display:none}
-@container page (max-width:1180px){.hd-live{display:none!important}}
+.ph-only{display:none}
+.hdr{position:sticky;top:0;z-index:30;height:0}
+.hdr-in{box-sizing:border-box;padding:14px 40px 0;pointer-events:none}
+.hdr-bar{pointer-events:auto;box-sizing:border-box;max-width:1200px;height:62px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 8px 0 22px;border-radius:999px;color:#E8ECE4;background:rgba(16,38,31,.78);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),inset 0 1px 0 rgba(255,255,255,.06),0 18px 44px -22px rgba(4,12,9,.7)}
+.hdr-logo{display:flex;align-items:center;flex:none;min-height:44px}
+.hdr-logo img{height:34px;width:auto;display:block}
+.hdr-nav{display:flex;align-items:center;min-width:0;padding:4px;border-radius:999px;background:rgba(232,236,228,.06)}
+.hdr-l{padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:500;line-height:1.4;color:rgba(232,236,228,.78);white-space:nowrap;transition:background-color .25s ease,color .25s ease}
+.hdr-l:hover,.hdr-l.on{background:#F3B33D;color:#10261F}
+.hdr-nav:hover .hdr-l.on:not(:hover){background:transparent;color:rgba(232,236,228,.78)}
+.hdr-act{display:flex;align-items:center;gap:6px;flex:none}
+.hdr-lng{height:42px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap}
+.hdr-lng:hover,.hdr-demo:hover{background:rgba(232,236,228,.08)}
+.hdr-demo{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border-radius:999px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .2s ease}
+.hdr-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#10261F;background:#E8ECE4;box-shadow:0 0 0 4px rgba(232,236,228,.12);flex:none}
+.hdr-mb{display:none;width:44px;height:44px;border-radius:999px;align-items:center;justify-content:center;color:#E8ECE4;background:rgba(232,236,228,.06);flex:none}
+.hdr-mb:hover{color:#F3B33D}
+.mnu{pointer-events:auto;box-sizing:border-box;max-width:1200px;margin:8px auto 0;padding:10px 10px 16px;border-radius:28px;background:#10261F;color:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),0 30px 60px -24px rgba(4,12,9,.7)}
+.mnu-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 14px;border-radius:14px;font-family:'Bricolage Grotesque','Anek Bangla',sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;color:#E8ECE4}
+.mnu-l svg{color:#7F978B;flex:none}
+.mnu-l:hover{background:rgba(232,236,228,.06)}
+.mnu-l:hover svg{color:#F3B33D}
+.mnu-l.on{color:#F3B33D;background:rgba(232,236,228,.08)}
+.mnu-l.on svg{color:#F3B33D}
+.mnu-ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding:16px 4px 0;border-top:1px solid rgba(232,236,228,.12)}
+.ftr{background:#E8ECE4;color:#10261F;border-top:1px solid rgba(16,38,31,.1);padding-top:clamp(56px,7cqi,90px);overflow:hidden}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:40px}
+.ftr-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ftr-tag{margin:0;max-width:340px;font-size:16px;line-height:1.65;color:#4F5E57}
+.pets-row{display:flex}
+.pets-row span{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#1D3B30;background:#DDE3D8;box-shadow:inset 0 0 0 1px rgba(16,38,31,.18),0 0 0 4px #F1F3EE;margin-left:-12px}
+.pets-row span:first-child{margin-left:0}
+.ftr-h{margin:0 0 12px;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:#1D3B30}
+.ftr-l{display:block;padding:6px 0;font-size:15px;line-height:1.45;color:#4F5E57;text-align:left;transition:color .25s ease}
+.ftr-l:hover{color:#10261F}
+.ftr-word{margin-top:64px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(100px,22cqi,300px);line-height:.78;letter-spacing:-.04em;text-align:center;background:linear-gradient(180deg,rgba(15,118,110,.09),rgba(15,118,110,0));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-user-select:none;user-select:none}
+.ftr-bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:24px 0 32px;border-top:1px solid rgba(16,38,31,.1);font-size:13px;line-height:1.5;color:#4F5E57}
+.dock{position:sticky;bottom:0;z-index:40;height:0}
+.ck{position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:26px;padding:20px 20px 18px;box-shadow:0 40px 80px -30px rgba(4,12,9,.45),inset 0 0 0 1px rgba(16,38,31,.1)}
+.fab{position:absolute;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;color:#10261F;background:#F3B33D;box-shadow:0 0 0 6px rgba(243,179,61,.18),0 18px 36px -14px rgba(16,38,31,.55);transition:transform .25s ease,background-color .2s ease}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(243,179,61,.55);animation:pwChatPing 2.6s ease-out infinite;pointer-events:none}
+.fab:hover{transform:translateY(-2px) scale(1.03)}
+.fab.is-open{background:#10261F;color:#E8ECE4;box-shadow:0 18px 36px -14px rgba(16,38,31,.6)}
+.fab.is-open::after{display:none}
+.fab-i{position:absolute;inset:0;display:grid;place-items:center}
+.fab-paw{position:absolute;top:23px;left:25px}
+@keyframes pwChatPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35)}}
+.chat-pn{position:absolute;right:24px;bottom:100px;width:384px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;color:#10261F;background:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(16,38,31,.1),0 40px 80px -30px rgba(4,12,9,.55)}
+.chat-hd{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;color:#E8ECE4;background:#10261F}
+.chat-av{width:40px;height:40px;border-radius:14px;display:block;flex:none}
+.chat-who{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-tt{font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.3}
+.chat-st{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;color:#A9BDB3}
+.chat-dot{width:7px;height:7px;border-radius:50%;background:#5EE3A8;box-shadow:0 0 0 3px rgba(94,227,168,.18);flex:none}
+.chat-x{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;color:#E8ECE4;background:rgba(232,236,228,.08)}
+.chat-x:hover{background:rgba(232,236,228,.16)}
+.chat-log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:18px 16px 8px}
+.chat-lk{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#10261F;background:#F3B33D}
+.chat-lk:hover{background:#F6C15C}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chat-chip{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.16);font-size:13px;font-weight:500;line-height:1.4;text-align:left;transition:background-color .2s ease,box-shadow .2s ease}
+.chat-chip:hover{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #10261F}
+.chat-form{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:6px 6px 6px 16px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.08)}
+.chat-form:focus-within{box-shadow:0 0 0 2px #10261F}
+.chat-in{width:100%;min-width:0;border:0;outline:0;background:none;font-size:15px;color:#10261F}
+.chat-send{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:#10261F;background:#F3B33D}
+.chat-note{margin:0;padding:8px 16px 12px;font-size:11px;line-height:1.45;color:#4F5E57;text-align:center}
+@container page (max-width:1180px){
+.hdr-l{padding:8px 11px;font-size:13.5px}
+.hdr-demo{padding:0 6px}
+.hdr-demo-t,.hdr-lng-t{display:none}
+.ftr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ftr-brand{grid-column:1/-1}
+}
 @container page (max-width:1023px){
 .wrap{padding-left:32px;padding-right:32px}
 .sec{padding-top:72px;padding-bottom:72px}
-.hd-nav{display:none!important}
-.hd-mb{display:inline-flex!important}
+.hero-top{padding-top:calc(88px + clamp(32px,5cqi,56px))}
+.hdr-in{padding-left:32px;padding-right:32px}
+.hdr-nav,.hdr-demo{display:none}
+.hdr-lng-t{display:inline}
+.hdr-mb{display:inline-flex}
 .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .split{grid-template-columns:minmax(0,1fr);gap:40px}
-.ft-top{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
 }
 @container page (max-width:639px){
 .wrap{padding-left:20px;padding-right:20px}
 .sec{padding-top:56px;padding-bottom:56px}
+.hero-top{padding-top:calc(76px + 32px)}
+.hdr-pad{padding-top:76px}
 .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
-.hd-in{height:64px!important}
-.hd-cta,.hd-lng-t{display:none!important}
+.hdr-in{padding:10px 12px 0}
+.hdr-bar{height:56px;padding-left:18px}
+.hdr-logo img{height:30px}
+.hdr-cta,.hdr-lng-t{display:none}
+.mnu{margin-top:6px;border-radius:24px}
 .row-ph>.btn{flex:1 1 100%}
 .ph-only{display:flex!important}
-.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}
-.chat-pn{left:12px!important;right:12px!important;width:auto!important;bottom:12px!important}
-.ck{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}
-.fab{right:16px!important;bottom:16px!important}
+.ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.ftr-word{margin-top:44px}
+.chat-pn{left:8px;right:8px;bottom:8px;width:auto}
+.ck{left:12px;right:12px;bottom:84px;max-width:none}
+.fab{right:16px;bottom:16px;width:56px;height:56px}
+.fab-paw{top:20px;left:22px}
+.fab.is-open{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* ---- Page: WebStories ---- */
-.sk{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;gap:9px;padding:40px 14px 14px;box-sizing:border-box;font-size:12px;line-height:1.35;color:#10261F;text-align:left}
-.sk-isl{position:absolute;top:9px;left:35%;width:30%;height:18px;border-radius:10px;background:#0B1A15;z-index:2}
-.sk-k{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57}
-.sk-h{display:block;font-size:20px;font-weight:750;line-height:1.12;letter-spacing:-.03em}
-.sk-c{display:block;background:#FFFFFF;border-radius:16px;padding:10px 12px}
-.sk-c.dk{background:#10261F;color:#FFFFFF}
-.sk-s{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:#4F5E57}
-.sk-c.dk .sk-s{color:#A9BDB3}
-.sk-t{display:block;font-size:13px;font-weight:650;line-height:1.3}
-.sk-btn{display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:19px;background:#10261F;color:#FFFFFF;font-size:12.5px;font-weight:650;text-align:center}
-.sk-btn.a{background:#F3B33D;color:#10261F}
-.sk-pill{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 10px;border-radius:13px;background:#10261F;color:#FFFFFF;font-size:11px;font-weight:650;white-space:nowrap}
-.sk-pill.o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}
-.sk-pill.a{background:#F3B33D;color:#10261F}
-.sk-tag{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:10px;background:#F8E1D8;color:#B23D1B;font-size:10px;font-weight:650;white-space:nowrap}
-.sk-tag.g{background:#DBE8DF;color:#2F5A47}
-.sk-prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.sk-prog>span{height:4px;border-radius:2px;background:#C9D2C5}
-.sk-prog>.on{background:#10261F}
-.sk-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
-.sk-tile{display:flex;flex-direction:column;gap:16px;padding:11px 12px;border-radius:16px;background:#FFFFFF;font-size:13px;font-weight:650}
-.sk-tile.on{background:#10261F;color:#FFFFFF;box-shadow:0 0 0 2px #E8ECE4,0 0 0 4px #F3B33D}
-.sk-dot{display:block;width:22px;height:22px;border-radius:11px;background:#E8ECE4}
-.sk-tile.on .sk-dot{background:#F3B33D}
-.sk-al{box-shadow:inset 0 0 0 1.5px #C2441F}
-.sk-ring{position:relative;display:block;width:50%;margin:0 auto;aspect-ratio:1/1}
-.sk-ring svg{display:block;width:100%;height:100%}
-.sk-ring-in{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.sk-big{display:block;font-size:22px;font-weight:750;line-height:1.1}
-.sk-row{display:flex;align-items:center;gap:8px;min-height:30px;border-bottom:1px solid #EEF1EC;font-size:11.5px}
-.sk-row:last-child{border-bottom:0}
-.sk-tm{flex:none;font-size:10.5px;color:#4F5E57}
-.sk-ok,.sk-miss,.sk-due{flex:none;font-size:10.5px;font-weight:650}
-.sk-ok{color:#2F5A47}.sk-miss{color:#B23D1B}.sk-due{color:#4F5E57;font-weight:500}
-.sk-top{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #D5DDD3}
-.sk-av{width:30px;height:30px;border-radius:15px;object-fit:cover;display:block;flex:none}
-.sk-end{flex:none;display:flex;align-items:center;min-height:24px;padding:0 10px;border-radius:12px;background:#F8E1D8;color:#B23D1B;font-size:11px;font-weight:650}
-.sk-b{display:block;max-width:84%;padding:8px 10px;border-radius:14px 14px 14px 4px;background:#FFFFFF;font-size:11.5px;line-height:1.4}
-.sk-b.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:#10261F;color:#FFFFFF}
-.sk-photo{display:block;align-self:flex-end;width:56%;border-radius:14px 14px 4px 14px;overflow:hidden;background:#10261F;color:#FFFFFF}
-.sk-photo.in{align-self:flex-start;border-radius:14px 14px 14px 4px;background:#FFFFFF;color:#10261F}
-.sk-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.sk-photo span{display:block;padding:5px 9px;font-size:10.5px}
-.sk-plan{box-shadow:inset 0 0 0 1.5px #2F5A47}
-.sk-vid{display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 10px;border-radius:16px;background:#ECE7FC;font-size:11.5px;font-weight:650;text-align:center}
-.sk-vh{display:flex;align-items:center;gap:8px;margin:0 -14px;padding:40px 14px 10px;background:#10261F;color:#FFFFFF}
-.sk-alg{display:flex;align-items:center;gap:6px;margin:-9px -14px 0;padding:7px 14px;background:#F8E1D8;color:#B23D1B;font-size:11px;font-weight:650}
-.sk-acts{display:flex;gap:6px;flex-wrap:wrap}
-.sk-sp{flex:1 1 auto;min-height:0}
-.sk-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
-.sk-steps>span{height:5px;border-radius:3px;background:#C9D2C5}
-.sk-steps>.on{background:#2F5A47}
-.sk-steps>.now{background:#F3B33D}
-.sk-prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sk-prod>span{display:block;background:#FFFFFF;border-radius:14px;overflow:hidden;font-size:11px;font-weight:600}
-.sk-prod img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#F4F6F1}
-.sk-prod b{display:block;padding:6px 8px 0;font-weight:600}
-.sk-prod i{display:block;padding:2px 8px 8px;font-style:normal;color:#2F5A47;font-size:10px;font-weight:650}
-.sk-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.sk-slot{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:11px;font-weight:650;text-align:center}
-.sk-slot.on{background:#10261F;color:#FFFFFF;box-shadow:none}
-.sk-money{display:block;font-size:24px;font-weight:750;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
-.sk-bars{display:flex;align-items:flex-end;gap:5px;height:56px;margin-top:8px}
-.sk-bars>span{flex:1;border-radius:4px 4px 2px 2px;background:#C9D6CF}
-.sk-bars>.on{background:#2F5A47}
-.sk-hello{display:block;font-size:24px;font-weight:760;line-height:1.08;letter-spacing:-.035em}
-.sk-wel{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;box-sizing:border-box;background:#10261F;color:#FFFFFF;text-align:left}
-.sk-wel>img{display:block;width:100%;height:52%;object-fit:cover;flex:none}
-.sk-wel-in{flex:1;display:flex;flex-direction:column;gap:9px;padding:16px 16px 18px;box-sizing:border-box;min-height:0}
-.cap{margin:0;text-align:center;font-size:14px;font-weight:600;color:#4F5E57}
-.hero{padding-top:72px;padding-bottom:88px}
-.exn{margin-top:26px;display:flex;gap:12px;align-items:flex-start;max-width:560px;padding:14px 16px;border-radius:16px;background:#1D3B30;color:#C9D6CF;font-size:14px;line-height:1.55}
-.exn b{display:block;color:#F1F4EE;font-size:14.5px;font-weight:650}
-.hero-pic{position:relative}
-.hero-img{display:block;width:100%;aspect-ratio:4/4.1;object-fit:cover;object-position:50% 25%;border-radius:28px}
-.hero-tag{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 36px);box-sizing:border-box;padding:8px 16px 8px 8px;border-radius:30px;background:#FFFFFF;color:#10261F;font-size:14px;font-weight:650;box-shadow:0 10px 30px rgba(16,38,31,.22)}
-.hero-tag img{width:40px;height:40px;border-radius:20px;object-fit:cover;display:block;flex:none}
-.fbar{background:#FFFFFF;box-shadow:0 1px 0 #E3E8DF}
-.fbar-in{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
-.fbar-l{font-size:14px;font-weight:600;color:#4F5E57;white-space:nowrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.gh{max-width:760px;margin-bottom:64px}
-.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
-.st+.st{margin-top:88px;padding-top:88px;border-top:1px solid #DDE3D9}
-.st.rv>.st-v{order:-1}
-.st-v{display:flex;justify-content:center;min-width:0}
-.st-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4F5E57}
-.ex{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:12px;background:#FBE7BC;color:#10261F;font-size:12px;font-weight:650}
-.st-who{margin:14px 0 0;font-size:14.5px;font-weight:600;color:#2F5A47}
-.st-h{margin:8px 0 0;font-size:clamp(24px,2.6cqi,34px);font-weight:720;line-height:1.12;letter-spacing:-.025em}
-.st-b{margin:12px 0 0;font-size:16px;line-height:1.6;color:#4F5E57;max-width:600px}
-.tl{list-style:none;margin:26px 0 0;padding:0;max-width:600px}
-.tl li{position:relative;padding:0 0 18px 30px}
-.tl li::before{content:'';position:absolute;left:4px;top:5px;width:12px;height:12px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 3px #2F5A47}
-.tl li::after{content:'';position:absolute;left:9px;top:21px;bottom:2px;width:2px;border-radius:1px;background:#C9D6CF}
-.tl li:last-child{padding-bottom:0}
-.tl li:last-child::after{display:none}
-.tl-t{display:block;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:#2F5A47}
-.tl-x{display:block;margin-top:2px;font-size:15.5px;line-height:1.55;color:#10261F}
-.st-note{margin:20px 0 0;display:flex;gap:10px;align-items:flex-start;max-width:600px;padding:12px 14px;border-radius:14px;background:#ECE7FC;font-size:14px;line-height:1.5}
-.st-go{margin-top:28px}
-.st-start{font-size:13.5px;line-height:1.45;color:#4F5E57}
-.st-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.st-pic{position:relative;width:100%}
-.st-img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:28px}
-.st-ov{position:absolute;left:20px;bottom:20px;width:min(320px,calc(100% - 40px));box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 12px 32px rgba(16,38,31,.2)}
-.ov-k{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#2F5A47}
-.ov-h{display:block;margin-top:6px;font-size:22px;font-weight:720;line-height:1.15;letter-spacing:-.02em}
-.ov-s{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:#4F5E57}
-.ov-ok{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:14px;background:#DBE8DF;color:#2F5A47;font-size:13px;font-weight:650}
-.trio{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;aspect-ratio:1/1.05}
-.trio figure{position:relative;margin:0;border-radius:22px;overflow:hidden;min-height:0}
-.trio img{display:block;width:100%;height:100%;object-fit:cover}
-.tr-a{grid-row:1 / span 2}
-.tr-l{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:14px;background:#FFFFFF;font-size:13px;font-weight:650}
-.cta-s{padding-top:32px;padding-bottom:96px}
-.cta-b{border-radius:32px;background:#10261F;color:#F1F4EE;padding:clamp(32px,5cqi,64px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.fab::after{animation:none!important}}
+/* ===== END OF SHARED HELMET BASE (scripts/sync-web-chrome.mjs copies everything above this line): page classes go below ===== */
+/* ---- Page: WebStories (mirrors the live /stories page) ---- */
+.mk{font-style:normal;background:linear-gradient(transparent 60%,rgba(243,179,61,.7) 60%,rgba(243,179,61,.7) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk-u{font-style:normal;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.sh{padding-bottom:clamp(48px,6cqi,80px)}
+.sh-in{max-width:780px}
+.sh-in .lead{max-width:640px}
+.sto{border-top:1px solid rgba(16,38,31,.1);padding-top:96px;padding-bottom:96px;scroll-margin-top:80px}
+.sto-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6cqi,80px);align-items:center}
+.sto-g.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.sto-g.rev>.sto-c{order:2}
+.sto-c{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0}
+.sto-c .lead{margin:0}
+.sp{display:flex;align-items:center;gap:12px;width:100%}
+.mono{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#F3B33D;color:#10261F;font-size:18px;font-weight:800}
+.sp-n{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.sp-r{display:block;font-size:13px;line-height:1.4;color:#4F5E57}
+.stc{margin-left:auto;flex:none;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:rgba(16,38,31,.06);font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.sto-h{margin:0;font-size:clamp(24px,2.5cqi,32px);font-weight:750;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.ss{list-style:none;margin:0;padding:0;width:100%;display:grid}
+.ss li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid rgba(16,38,31,.1);font-size:16px;line-height:1.55}
+.ss-n{font-size:18px;font-weight:600;line-height:1.5;color:#E29A17}
+.go{display:inline-flex;align-items:center;gap:8px}
+.pt{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6cqi,20px);min-width:0}
+.tph{display:block;flex:1 1 0;width:auto;min-width:0;max-width:200px;border-radius:30px;padding:7px;box-shadow:0 24px 44px -18px rgba(4,12,9,.55),0 0 0 1px rgba(0,0,0,.4);transition:transform .25s ease}
+.tph:hover{transform:translateY(-4px)}
+.tph.mid{flex-grow:1.12;max-width:224px;margin-bottom:36px}
+.tph .scrn{display:block;border-radius:24px;container-type:inline-size}
+.q-isl{position:absolute;top:3.5cqi;left:36%;width:28%;height:7cqi;border-radius:4cqi;background:#0B1A15;z-index:2}
+.q{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;gap:3.4cqi;padding:16cqi 6cqi 6cqi;box-sizing:border-box;font-size:5.2cqi;line-height:1.3;color:#10261F;text-align:left;overflow:hidden}
+.q.dk{background:#10261F;color:#F1F4EE}
+.q-k{display:block;font-size:3.9cqi;letter-spacing:.1em;text-transform:uppercase;color:#4F5E57}
+.q.dk .q-k{color:#A9BDB3}
+.q-h{display:block;font-size:8.4cqi;font-weight:750;line-height:1.1;letter-spacing:-.03em}
+.q-c{display:block;background:#FFFFFF;border-radius:6cqi;padding:3.8cqi 4.4cqi}
+.q-c.dk{background:#10261F;color:#FFFFFF}
+.q-c.al{box-shadow:inset 0 0 0 .8cqi #C2441F}
+.q-t{display:block;font-size:5.4cqi;font-weight:650;line-height:1.25}
+.q-s{display:block;margin-top:.6cqi;font-size:4.3cqi;line-height:1.35;color:#4F5E57}
+.q-c.dk .q-s,.q.dk .q-s{color:#A9BDB3}
+.q-big{display:block;font-size:9.5cqi;font-weight:750;line-height:1.05;letter-spacing:-.02em}
+.q-btn{display:flex;align-items:center;justify-content:center;min-height:15cqi;padding:0 4cqi;border-radius:8cqi;background:#10261F;color:#FFFFFF;font-size:5cqi;font-weight:650;text-align:center}
+.q-btn.a{background:#F3B33D;color:#10261F}
+.q-btn.o{background:transparent;color:#10261F;box-shadow:inset 0 0 0 .6cqi #C9D2C5}
+.q-row{display:flex;align-items:center;gap:3cqi;min-height:11.5cqi;border-bottom:1px solid #EEF1EC;font-size:4.8cqi}
+.q-row:last-child{border-bottom:0}
+.q-tm{flex:none;font-size:4.2cqi;color:#4F5E57}
+.q-f{flex:1;min-width:0}
+.q-tag{flex:none;display:inline-flex;align-items:center;min-height:7cqi;padding:0 2.8cqi;border-radius:4cqi;font-size:3.8cqi;font-weight:650;white-space:nowrap;background:#E8ECE4;color:#10261F}
+.q-tag.r{background:#F8E1D8;color:#B23D1B}
+.q-tag.g{background:#DBE8DF;color:#2F5A47}
+.q-tag.a{background:#FBE7BC;color:#10261F}
+.q-prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqi}
+.q-prog>span{height:1.6cqi;border-radius:1cqi;background:#C9D2C5}
+.q-prog>.on{background:#10261F}
+.q-chips{display:flex;flex-wrap:wrap;gap:2cqi}
+.q-chip{display:inline-flex;align-items:center;gap:1.4cqi;min-height:9cqi;padding:0 3.4cqi;border-radius:5cqi;background:#FFFFFF;box-shadow:inset 0 0 0 .5cqi #C9D2C5;font-size:4.4cqi;font-weight:600;white-space:nowrap}
+.q-chip.on{background:#10261F;color:#FFFFFF;box-shadow:none}
+.q-fl{display:block;font-size:4cqi;font-weight:600;color:#4F5E57;margin-bottom:1cqi}
+.q-in{display:block;background:#FFFFFF;border-radius:4.5cqi;padding:3cqi 4cqi;font-size:5cqi;box-shadow:inset 0 0 0 .5cqi #C9D2C5}
+.q-sp{flex:1 1 auto;min-height:0}
+.q-tg{position:relative;flex:none;width:10cqi;height:6cqi;border-radius:3cqi;background:#C9D2C5}
+.q-tg::after{content:"";position:absolute;top:.8cqi;left:.8cqi;width:4.4cqi;height:4.4cqi;border-radius:50%;background:#FFFFFF}
+.q-tg.on{background:#2F5A47}
+.q-tg.on::after{left:4.8cqi}
+.q-ring{position:relative;display:block;width:52%;margin:1cqi auto;aspect-ratio:1/1}
+.q-ring svg{display:block;width:100%;height:100%}
+.q-ring-in{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.q-av{flex:none;width:10cqi;height:10cqi;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#F3B33D;color:#10261F;font-size:4.6cqi;font-weight:800}
+.q-av.lg{width:22cqi;height:22cqi;font-size:9cqi}
+.q-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqi}
+.q-slot{display:flex;align-items:center;justify-content:center;min-height:10cqi;border-radius:4cqi;background:#FFFFFF;box-shadow:inset 0 0 0 .5cqi #C9D2C5;font-size:4.4cqi;font-weight:650}
+.q-slot.on{background:#10261F;color:#FFFFFF;box-shadow:none}
+.q-ok{display:flex;align-items:center;justify-content:center;width:20cqi;height:20cqi;border-radius:50%;background:#DBE8DF;color:#2F5A47}
+.q-ok svg{width:10cqi;height:10cqi}
+.q-ck{display:flex;align-items:center;gap:2cqi;font-size:4.5cqi;color:#2F5A47;font-weight:600}
+.q-ck svg{flex:none;width:4.6cqi;height:4.6cqi}
+.q-b{display:block;max-width:84%;padding:3cqi 3.8cqi;border-radius:5cqi 5cqi 5cqi 1.5cqi;background:rgba(255,255,255,.12);font-size:4.4cqi;line-height:1.4}
+.q-vid{flex:1 1 auto;display:flex;align-items:center;justify-content:center;border-radius:6cqi;background:#1D3B30;min-height:0}
+.q-ctl{display:flex;justify-content:center;gap:3cqi}
+.q-ctl>span{width:11cqi;height:11cqi;border-radius:50%;background:rgba(232,236,228,.14)}
+.q-ctl>.end{background:#C2441F}
+.q-star{color:#E29A17;letter-spacing:.1em;font-size:5.4cqi}
+.vg{margin-top:48px}
+.vc{display:flex;flex-direction:column;gap:20px}
+.vc .sto-h{font-size:clamp(22px,2cqi,28px)}
+.vrow{margin-top:32px}
+.ctam{position:relative;overflow:hidden;border-radius:32px;background:#F3B33D;color:#10261F;padding:clamp(56px,8cqi,110px) clamp(24px,4cqi,56px);text-align:center}
+.ctam::before,.ctam::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(16,38,31,.14);pointer-events:none}
+.ctam::before{width:420px;height:420px;left:-140px;bottom:-220px}
+.ctam::after{width:300px;height:300px;right:-90px;top:-150px}
+.ctam-in{position:relative;max-width:780px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.ctam .lead{color:rgba(16,38,31,.78)}
+.ctam .row{justify-content:center;margin-top:28px}
+.ctam .btn-o{box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.3)}
+.cta-s{padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px)}
 @container page (max-width:1023px){
-.cta-s{padding-bottom:72px}
-.hero{padding-top:56px;padding-bottom:64px}
-.hero-img{aspect-ratio:16/10}
-.gh{margin-bottom:44px}
-.st{grid-template-columns:minmax(0,1fr);gap:40px}
-.st.rv>.st-v{order:0}
-.st+.st{margin-top:64px;padding-top:64px}
-.st-img{aspect-ratio:16/10}
-.trio{aspect-ratio:16/10}
+.sto{padding-top:72px;padding-bottom:72px}
+.sto-g,.sto-g.rev{grid-template-columns:minmax(0,1fr);gap:44px}
+.sto-g.rev>.sto-c{order:0}
+.pt{max-width:640px;margin:0 auto;width:100%}
+.vg{margin-top:40px}
 }
 @container page (max-width:639px){
-.cta-s{padding-top:8px;padding-bottom:56px}
-.hero{padding-top:40px;padding-bottom:48px}
-.hero-pic{display:none}
-.fbar-in{flex-direction:column;align-items:flex-start;gap:10px;padding-top:14px;padding-bottom:14px}
-.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -20px;padding:2px 20px;scrollbar-width:none}
-.gh{margin-bottom:32px}
-.st{gap:28px}
-.st+.st{margin-top:48px;padding-top:48px}
-.st-img{aspect-ratio:4/3.4}
-.st-ov{position:relative;left:auto;bottom:auto;width:auto;margin:-44px 12px 0}
-.trio{aspect-ratio:1/1.1}
-.tl-x{font-size:15px}
+.sto{padding-top:52px;padding-bottom:52px}
+.sto-c{gap:18px}
+.sp{flex-wrap:wrap}
+.ss li{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 0;font-size:15px}
+.ss-n{font-size:16px}
+.pt{gap:12px}
+.tph{max-width:172px;border-radius:26px;padding:6px}
+.tph.mid{max-width:180px;margin-bottom:24px}
+.tph.t3{display:none}
+.tph .scrn{border-radius:21px}
+.vc{padding:22px}
+.vrow{margin-top:24px}
+.ctam{border-radius:24px}
+.ctam::before{width:260px;height:260px;left:-120px;bottom:-150px}
+.ctam::after{width:180px;height:180px;right:-80px;top:-90px}
 }
 </style>
 </helmet>
@@ -236,389 +302,373 @@ img{max-width:100%}
   <a class="skip" href="#main">{{ t.skip }}</a>
 
   <!-- ===== SHARED CHROME: header (copy unchanged; only `here` in the script changes) ===== -->
-  <header style="position:sticky;top:0;z-index:30;background:#10261F;color:#F1F4EE;box-shadow:0 1px 0 #1D3B30">
-    <sc-if value="{{ showAppBanner }}" hint-placeholder-val="{{ false }}">
-      <div class="ph-only" style="align-items:center;gap:12px;padding:10px 14px 10px 12px;background:#F1F4EE;color:#10261F">
-        <button type="button" onClick="{{ closeBanner }}" aria-label="{{ t.bannerClose }}" style="width:32px;height:32px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:40px;height:40px;border-radius:10px;flex:none;display:block">
-        <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:650">{{ t.bannerTitle }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ t.bannerSub }}</span></span>
-        <a class="btn btn-p" href="WebDownload.dc.html" style="min-height:36px;padding:0 16px;font-size:14px">{{ t.bannerOpen }}</a>
-      </div>
-    </sc-if>
-    <div class="wrap hd-in" style="display:flex;align-items:center;gap:16px;height:72px">
-      <a href="WebHome.dc.html" aria-label="{{ t.homeLabel }}" style="display:flex;align-items:center;flex:none;min-height:44px">
-        <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
-      </a>
-      <nav class="hd-nav" aria-label="{{ t.navLabel }}" style="flex:1;min-width:0;display:flex;justify-content:center;gap:2px">
-        <a class="{{ nc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
-        <a class="{{ nc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
-        <a class="{{ nc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
-        <a class="{{ nc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVets }}</a>
-        <a class="{{ nc.sellers }}" aria-current="{{ cur.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
-        <a class="{{ nc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
-        <a class="{{ nc.blog }}" aria-current="{{ cur.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
-      </nav>
-      <span style="flex:1" class="hd-mb"></span>
-      <button type="button" onClick="{{ toggleLang }}" aria-label="{{ t.langLabel }}" style="height:40px;padding:0 10px;border-radius:20px;display:inline-flex;align-items:center;gap:7px;color:#C9D6CF;font-size:14px;font-weight:600;flex:none">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"></path></svg>
-        <span class="hd-lng-t">{{ t.langOther }}</span>
-      </button>
-      <a class="btn btn-g hd-live" href="WebAppScreens.dc.html" style="min-height:42px;padding:0 16px;font-size:14px;flex:none">{{ t.liveDemo }}</a>
-      <a class="btn btn-a hd-cta" href="WebDownload.dc.html" style="min-height:42px;padding:0 18px;font-size:14px;flex:none">{{ t.getApp }}</a>
-      <button type="button" class="hd-mb" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;border-radius:22px;align-items:center;justify-content:center;background:#1D3B30;color:#F1F4EE;flex:none">
-        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
-        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
-      </button>
+  <sc-if value="{{ showAppBanner }}" hint-placeholder-val="{{ false }}">
+    <div class="ph-only" style="align-items:center;gap:12px;padding:10px 14px 10px 12px;background:#F1F4EE;color:#10261F;box-shadow:inset 0 -1px 0 rgba(16,38,31,.1)">
+      <button type="button" onClick="{{ closeBanner }}" aria-label="{{ t.bannerClose }}" style="width:32px;height:32px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:40px;height:40px;border-radius:10px;flex:none;display:block">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:650">{{ t.bannerTitle }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ t.bannerSub }}</span></span>
+      <a class="btn btn-p" href="WebDownload.dc.html" style="min-height:36px;padding:0 16px;font-size:14px">{{ t.bannerOpen }}</a>
     </div>
-    <!-- Mobile menu (tablet and phone) -->
-    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div class="wrap" style="padding-top:4px;padding-bottom:24px;border-top:1px solid #1D3B30">
-        <nav aria-label="{{ t.navLabel }}" style="display:flex;flex-direction:column">
-          <a class="{{ mc.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
-          <a class="{{ mc.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
-          <a class="{{ mc.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
-          <a class="{{ mc.app }}" href="WebAppScreens.dc.html">{{ t.liveDemo }}</a>
-          <a class="{{ mc.vets }}" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
-          <a class="{{ mc.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
-          <a class="{{ mc.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
-          <a class="{{ mc.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
-          <a class="{{ mc.help }}" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+  </sc-if>
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="hdr-bar">
+        <a class="hdr-logo" href="WebHome.dc.html" aria-label="{{ t.homeLabel }}"><img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly"></a>
+        <nav class="hdr-nav" aria-label="{{ t.navLabel }}">
+          <a class="{{ nc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+          <a class="{{ nc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
+          <a class="{{ nc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
+          <a class="{{ nc.app }}" aria-current="{{ cur.app }}" href="WebAppScreens.dc.html">{{ t.navApp }}</a>
+          <a class="{{ nc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVets }}</a>
+          <a class="{{ nc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
         </nav>
-        <div class="row" style="margin-top:20px">
-          <a class="btn btn-a" href="WebDownload.dc.html" style="flex:1 1 200px">{{ t.getApp }}</a>
-          <button type="button" class="btn btn-g" onClick="{{ toggleLang }}" style="flex:1 1 140px">{{ t.langOther }}</button>
+        <div class="hdr-act">
+          <button type="button" class="hdr-lng" onClick="{{ toggleLang }}" aria-label="{{ t.langLabel }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"></path></svg>
+            <span class="hdr-lng-t">{{ t.langOther }}</span>
+          </button>
+          <a class="hdr-demo" href="WebAppScreens.dc.html" aria-label="{{ t.liveDemo }}">
+            <span class="hdr-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></span>
+            <span class="hdr-demo-t">{{ t.liveDemo }}</span>
+          </a>
+          <a class="btn btn-a btn-sm hdr-cta" href="WebDownload.dc.html">{{ t.getApp }}</a>
+          <button type="button" class="hdr-mb" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}">
+            <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+            <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+          </button>
         </div>
       </div>
-    </sc-if>
+      <!-- Mobile menu (tablet and phone): a panel under the floating bar -->
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="mnu">
+          <nav aria-label="{{ t.navLabel }}" style="display:flex;flex-direction:column">
+            <a class="{{ mc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.app }}" aria-current="{{ cur.app }}" href="WebAppScreens.dc.html">{{ t.navAppLong }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVetsLong }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.sellers }}" aria-current="{{ cur.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.blog }}" aria-current="{{ cur.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.help }}" aria-current="{{ cur.help }}" href="WebHelp.dc.html">{{ t.ftHelp }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          </nav>
+          <div class="mnu-ft">
+            <a class="btn btn-a" href="WebDownload.dc.html" style="flex:1 1 200px">{{ t.getApp }}</a>
+            <button type="button" class="btn btn-g" onClick="{{ toggleLang }}" style="flex:1 1 140px">{{ t.langOther }}</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
   </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
-    <section style="background:#10261F;color:#F1F4EE">
-      <div class="wrap split hero">
-        <div>
-          <p class="eb" style="color:#F3B33D">{{ t.heroEb }}</p>
-          <h1 class="h1">{{ t.heroTitle }} <span style="color:#F3B33D">{{ t.heroTitleEm }}</span></h1>
-          <p class="lead" style="color:#C9D6CF;max-width:560px">{{ t.heroLead }}</p>
-          <div class="exn" role="note">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F3B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.6v.01"></path></svg>
-            <span><b>{{ t.exNoteT }}</b>{{ t.exNote }}</span>
-          </div>
-          <div class="row row-ph" style="margin-top:30px">
-            <a class="btn btn-a" href="WebDownload.dc.html">{{ t.getApp }}</a>
-            <a class="btn btn-g" href="WebAppScreens.dc.html">{{ t.liveDemo }}</a>
-          </div>
-        </div>
-        <div class="hero-pic">
-          <img class="hero-img" src="/_blob/69aae2325839de1bbad6641b897d77c4" alt="{{ t.heroImgAlt }}">
-          <span class="hero-tag"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt=""><span>{{ t.heroTag }}</span></span>
+    <!-- ===== Page hero ===== -->
+    <section class="hero-top sh">
+      <div class="wrap">
+        <div class="sh-in">
+          <h1 class="h1">{{ t.heroTitle }} <em class="mk">{{ t.heroTitleEm }}</em></h1>
+          <p class="lead">{{ t.heroLead }}</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Filter chips (state: f = all | parents | vets | sellers) ===== -->
-    <section class="fbar" aria-label="{{ t.filterLabel }}">
-      <div class="wrap fbar-in">
-        <span class="fbar-l" id="flt-l">{{ t.filterLabel }}</span>
-        <div class="chips" role="group" aria-labelledby="flt-l">
-          <button type="button" class="{{ fc.all }}" aria-pressed="{{ fp.all }}" onClick="{{ setF.all }}">{{ t.fAll }}</button>
-          <button type="button" class="{{ fc.parents }}" aria-pressed="{{ fp.parents }}" onClick="{{ setF.parents }}">{{ t.fParents }}</button>
-          <button type="button" class="{{ fc.vets }}" aria-pressed="{{ fp.vets }}" onClick="{{ setF.vets }}">{{ t.fVets }}</button>
-          <button type="button" class="{{ fc.sellers }}" aria-pressed="{{ fp.sellers }}" onClick="{{ setF.sellers }}">{{ t.fSellers }}</button>
+    <!-- ===== Story 1: Sadia sets up Mimi (phones: pet basics, health basics, routine) ===== -->
+    <section class="sto" id="story-1" aria-labelledby="s1">
+      <div class="wrap sto-g">
+        <div class="sto-c">
+          <div class="sp">
+            <span class="d mono" aria-hidden="true">{{ t.s1m }}</span>
+            <span><span class="sp-n">{{ t.s1name }}</span><span class="sp-r">{{ t.s1role }}</span></span>
+            <span class="m stc">{{ t.s1n }}</span>
+          </div>
+          <h2 class="d sto-h" id="s1">{{ t.s1title }}</h2>
+          <p class="lead">{{ t.s1body }}</p>
+          <ol class="ss" aria-label="{{ t.stepsLabel }}">
+            <sc-for list="{{ steps.s1 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+          </ol>
+          <a class="btn btn-o go" href="OnboardBasics.dc.html" aria-describedby="s1">{{ t.play }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div class="pt">
+          <a class="phone tph" href="OnboardBasics.dc.html" aria-label="{{ ph.a1 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="q-prog"><span class="on"></span><span></span><span></span></span>
+            <span class="m q-k">{{ t.a1k }}</span>
+            <span class="d q-h">{{ t.a1h }}</span>
+            <span><span class="q-fl">{{ t.a1f1 }}</span><span class="q-in">{{ t.a1v1 }}</span></span>
+            <span><span class="q-fl">{{ t.a1f2 }}</span><span class="q-chips"><span class="q-chip on">{{ t.a1c1 }}</span><span class="q-chip">{{ t.a1c2 }}</span></span></span>
+            <span class="q-chips"><span class="q-chip on"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ t.a1c3 }}</span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn">{{ t.qNext }}</span>
+          </span></span></a>
+          <a class="phone tph mid" href="OnboardHealth.dc.html" aria-label="{{ ph.a2 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="q-prog"><span class="on"></span><span class="on"></span><span></span></span>
+            <span class="m q-k">{{ t.a2k }}</span>
+            <span class="d q-h">{{ t.a2h }}</span>
+            <span class="q-c"><span class="q-row"><span class="q-f"><span class="q-t">{{ t.a2t1 }}</span><span class="q-s">{{ t.a2s1 }}</span></span><span class="q-tag g">{{ t.a2g1 }}</span></span></span>
+            <span class="q-c al"><span class="q-row"><span class="q-f"><span class="q-t">{{ t.a2t2 }}</span><span class="q-s">{{ t.a2s2 }}</span></span><span class="q-tag r">{{ t.a2g2 }}</span></span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn">{{ t.qNext }}</span>
+          </span></span></a>
+          <a class="phone tph t3" href="OnboardRhythm.dc.html" aria-label="{{ ph.a3 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="q-prog"><span class="on"></span><span class="on"></span><span class="on"></span></span>
+            <span class="m q-k">{{ t.a3k }}</span>
+            <span class="d q-h">{{ t.a3h }}</span>
+            <span class="q-c" style="padding-top:1cqi;padding-bottom:1cqi">
+              <sc-for list="{{ a3Rows }}" as="r" hint-placeholder-count="4"><span class="q-row"><span class="m q-tm">{{ r.t }}</span><span class="q-f">{{ r.x }}</span><sc-if value="{{ r.moved }}" hint-placeholder-val="{{ false }}"><span class="q-tag a">{{ t.a3moved }}</span></sc-if></span></sc-for>
+            </span>
+            <span class="q-sp"></span>
+            <span class="q-btn a">{{ t.a3btn }}</span>
+          </span></span></a>
         </div>
       </div>
     </section>
 
-    <!-- ===== Pet-parent stories ===== -->
-    <sc-if value="{{ showP }}" hint-placeholder-val="{{ true }}">
-      <section class="sec" aria-labelledby="g-p">
-        <div class="wrap">
-          <div class="gh">
-            <p class="eb">{{ t.gpEb }}</p>
-            <h2 class="h2" id="g-p">{{ t.gpTitle }}</h2>
-            <p class="lead">{{ t.gpLead }}</p>
+    <!-- ===== Story 2: a normal morning (phones: Today, log a meal, reminders) ===== -->
+    <section class="sto" id="story-2" aria-labelledby="s2">
+      <div class="wrap sto-g rev">
+        <div class="sto-c">
+          <div class="sp">
+            <span class="d mono" aria-hidden="true">{{ t.s1m }}</span>
+            <span><span class="sp-n">{{ t.s1name }}</span><span class="sp-r">{{ t.s2role }}</span></span>
+            <span class="m stc">{{ t.s2n }}</span>
           </div>
+          <h2 class="d sto-h" id="s2">{{ t.s2title }}</h2>
+          <p class="lead">{{ t.s2body }}</p>
+          <ol class="ss" aria-label="{{ t.stepsLabel }}">
+            <sc-for list="{{ steps.s2 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+          </ol>
+          <a class="btn btn-o go" href="Today.dc.html" aria-describedby="s2">{{ t.play }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div class="pt">
+          <a class="phone tph" href="Today.dc.html" aria-label="{{ ph.b1 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.b1k }}</span>
+            <span class="d q-h">{{ t.b1h }}</span>
+            <span class="q-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#DBE8DF" stroke-width="12"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#2F5A47" stroke-width="12" stroke-linecap="round" stroke-dasharray="179 315" transform="rotate(-90 60 60)"></circle></svg>
+              <span class="q-ring-in"><span class="d q-big">{{ t.b1ring }}</span><span class="q-s">{{ t.b1ringS }}</span></span>
+            </span>
+            <span class="q-c" style="padding-top:1cqi;padding-bottom:1cqi">
+              <span class="q-row"><span class="m q-tm">{{ t.b1t1 }}</span><span class="q-f">{{ t.b1x1 }}</span><span class="q-tag g">{{ t.qDone }}</span></span>
+              <span class="q-row"><span class="m q-tm">{{ t.b1t2 }}</span><span class="q-f">{{ t.b1x2 }}</span><span class="q-tag r">{{ t.b1miss }}</span></span>
+            </span>
+          </span></span></a>
+          <a class="phone tph mid" href="LogMeal.dc.html" aria-label="{{ ph.b2 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.b2k }}</span>
+            <span class="d q-h">{{ t.b2h }}</span>
+            <span class="q-chips"><span class="q-chip on">{{ t.b2c1 }}</span><span class="q-chip">{{ t.b2c2 }}</span><span class="q-chip">{{ t.b2c3 }}</span></span>
+            <span><span class="q-fl">{{ t.b2f }}</span><span class="q-in">{{ t.b2v }}</span></span>
+            <span class="q-chips"><span class="q-chip on">{{ t.b2c4 }}</span><span class="q-chip">{{ t.b2c5 }}</span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn">{{ t.b2btn }}</span>
+          </span></span></a>
+          <a class="phone tph t3" href="Notifications.dc.html" aria-label="{{ ph.b3 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.b3k }}</span>
+            <span class="d q-h">{{ t.b3h }}</span>
+            <span class="q-c" style="padding-top:1cqi;padding-bottom:1cqi">
+              <sc-for list="{{ b3Rows }}" as="r" hint-placeholder-count="5"><span class="q-row"><span class="q-f">{{ r.x }}</span><span class="{{ r.cls }}"></span></span></sc-for>
+            </span>
+            <span class="q-c"><span class="q-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ t.b3ok }}</span></span>
+          </span></span></a>
+        </div>
+      </div>
+    </section>
 
-          <!-- Story 1: setting up Mishti -->
-          <article class="st" aria-labelledby="s1">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s1n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s1who }}</p>
-              <h3 class="d st-h" id="s1">{{ t.s1title }}</h3>
-              <p class="st-b">{{ t.s1body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s1 }}" as="s" hint-placeholder-count="5"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="Onboarding.dc.html" aria-describedby="s1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.play }}</a>
-                <span class="st-start">{{ t.s1start }}</span>
-              </div>
+    <!-- ===== Story 3: four pets (phones: My pets, Pet Plus, Health) ===== -->
+    <section class="sto" id="story-3" aria-labelledby="s3">
+      <div class="wrap sto-g">
+        <div class="sto-c">
+          <div class="sp">
+            <span class="d mono" aria-hidden="true">{{ t.s3m }}</span>
+            <span><span class="sp-n">{{ t.s3name }}</span><span class="sp-r">{{ t.s3role }}</span></span>
+            <span class="m stc">{{ t.s3n }}</span>
+          </div>
+          <h2 class="d sto-h" id="s3">{{ t.s3title }}</h2>
+          <p class="lead">{{ t.s3body }}</p>
+          <ol class="ss" aria-label="{{ t.stepsLabel }}">
+            <sc-for list="{{ steps.s3 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+          </ol>
+          <a class="btn btn-o go" href="MyPets.dc.html" aria-describedby="s3">{{ t.play }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div class="pt">
+          <a class="phone tph" href="MyPets.dc.html" aria-label="{{ ph.c1 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.c1k }}</span>
+            <span class="d q-h">{{ t.c1h }}</span>
+            <span class="q-c" style="padding-top:1cqi;padding-bottom:1cqi">
+              <span class="q-row"><img class="q-av" src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt=""><span class="q-f"><span class="q-t">{{ t.c1n1 }}</span><span class="q-s">{{ t.c1x1 }}</span></span></span>
+              <span class="q-row"><img class="q-av" src="/_blob/2649ccc4bfbed6ebcaac91a4d5b01dbd" alt=""><span class="q-f"><span class="q-t">{{ t.c1n2 }}</span><span class="q-s">{{ t.c1x2 }}</span></span></span>
+              <span class="q-row"><img class="q-av" src="/_blob/b71b24622559f378a0442c2419918355" alt=""><span class="q-f"><span class="q-t">{{ t.c1n3 }}</span><span class="q-s">{{ t.c1x3 }}</span></span></span>
+              <span class="q-row"><img class="q-av" src="/_blob/901f229963bcfa7a62f1bb5196f672f3" alt=""><span class="q-f"><span class="q-t">{{ t.c1n4 }}</span><span class="q-s">{{ t.c1x4 }}</span></span></span>
+            </span>
+          </span></span></a>
+          <a class="phone tph mid" href="Membership.dc.html" aria-label="{{ ph.c2 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.c2k }}</span>
+            <span class="d q-h">Pet Plus</span>
+            <span class="q-c dk"><span class="d q-big">{{ t.c2price }}</span><span class="q-s">{{ t.c2year }}</span></span>
+            <span class="q-c">
+              <sc-for list="{{ c2Rows }}" as="r" hint-placeholder-count="3"><span class="q-ck" style="min-height:8cqi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ r.x }}</span></sc-for>
+            </span>
+            <span class="q-tag r" style="align-self:flex-start">{{ t.c2limit }}</span>
+            <span class="q-sp"></span>
+            <span class="q-btn a">{{ t.c2btn }}</span>
+          </span></span></a>
+          <a class="phone tph t3" href="Health.dc.html" aria-label="{{ ph.c3 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.c3k }}</span>
+            <span class="d q-h">{{ t.c3h }}</span>
+            <span class="q-c" style="padding-top:1cqi;padding-bottom:1cqi">
+              <span class="q-row"><span class="q-f">{{ t.c3v1 }}</span><span class="q-tag a">{{ t.c3d1 }}</span></span>
+              <span class="q-row"><span class="q-f">{{ t.c3v2 }}</span><span class="q-tag g">{{ t.qDone }}</span></span>
+            </span>
+            <span class="q-c"><span class="q-row"><span class="q-f">{{ t.c3rem }}</span><span class="q-tg on"></span></span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn">{{ t.c3btn }}</span>
+          </span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Story 4: Coco stops eating (phones: health log, vet profile, booked) ===== -->
+    <section class="sto" id="story-4" aria-labelledby="s4">
+      <div class="wrap sto-g rev">
+        <div class="sto-c">
+          <div class="sp">
+            <span class="d mono" aria-hidden="true">{{ t.s4m }}</span>
+            <span><span class="sp-n">{{ t.s4name }}</span><span class="sp-r">{{ t.s4role }}</span></span>
+            <span class="m stc">{{ t.s4n }}</span>
+          </div>
+          <h2 class="d sto-h" id="s4">{{ t.s4title }}</h2>
+          <p class="lead">{{ t.s4body }}</p>
+          <ol class="ss" aria-label="{{ t.stepsLabel }}">
+            <sc-for list="{{ steps.s4 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+          </ol>
+          <a class="btn btn-o go" href="Journal.dc.html" aria-describedby="s4">{{ t.play }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div class="pt">
+          <a class="phone tph" href="Journal.dc.html" aria-label="{{ ph.d1 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.d1k }}</span>
+            <span class="d q-h">{{ t.d1h }}</span>
+            <span class="q-c al"><span class="q-row"><span class="q-f"><span class="q-t">{{ t.d1t1 }}</span><span class="q-s">{{ t.d1s1 }}</span></span><span class="q-tag r">{{ t.d1g1 }}</span></span></span>
+            <span class="q-c"><span class="q-row"><span class="q-f"><span class="q-t">{{ t.d1t2 }}</span><span class="q-s">{{ t.d1s2 }}</span></span><span class="q-tag r">{{ t.d1g2 }}</span></span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn">{{ t.d1btn }}</span>
+          </span></span></a>
+          <a class="phone tph mid" href="BookingPay.dc.html" aria-label="{{ ph.d2 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="q-row" style="border-bottom:0"><span class="d q-av">{{ t.d2m }}</span><span class="q-f"><span class="q-t">{{ t.d2vet }}</span><span class="q-s">{{ t.d2sub }}</span></span></span>
+            <span class="q-tag g" style="align-self:flex-start">{{ t.d2bvc }}</span>
+            <span class="m q-k">{{ t.d2k }}</span>
+            <span class="q-slots"><span class="q-slot">{{ t.d2t1 }}</span><span class="q-slot">{{ t.d2t2 }}</span><span class="q-slot on">{{ t.d2t3 }}</span><span class="q-slot">{{ t.d2t4 }}</span></span>
+            <span class="q-c"><span class="q-row"><span class="q-f">{{ t.d2fee }}</span><span class="d q-t">{{ t.d2amt }}</span></span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn a">{{ t.d2btn }}</span>
+          </span></span></a>
+          <a class="phone tph t3" href="Booked.dc.html" aria-label="{{ ph.d3 }}"><span class="scrn"><span class="q-isl"></span><span class="q" style="align-items:center;text-align:center">
+            <span class="q-sp"></span>
+            <span class="q-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <span class="d q-h">{{ t.d3h }}</span>
+            <span class="q-s">{{ t.d3when }}</span>
+            <span class="q-c" style="align-self:stretch;text-align:left"><span class="q-t">{{ t.d2vet }}</span><span class="q-s">{{ t.d3where }}</span></span>
+            <span class="q-tag g">{{ t.d3paid }}</span>
+            <span class="q-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ t.d3rec }}</span>
+            <span class="q-sp"></span>
+          </span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Story 5: after the consult (phones: waiting room, live consult, summary) ===== -->
+    <section class="sto" id="story-5" aria-labelledby="s5">
+      <div class="wrap sto-g">
+        <div class="sto-c">
+          <div class="sp">
+            <span class="d mono" aria-hidden="true">{{ t.s5m }}</span>
+            <span><span class="sp-n">{{ t.s5name }}</span><span class="sp-r">{{ t.s5role }}</span></span>
+            <span class="m stc">{{ t.s5n }}</span>
+          </div>
+          <h2 class="d sto-h" id="s5">{{ t.s5title }}</h2>
+          <p class="lead">{{ t.s5body }}</p>
+          <ol class="ss" aria-label="{{ t.stepsLabel }}">
+            <sc-for list="{{ steps.s5 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+          </ol>
+          <a class="btn btn-o go" href="WaitingRoom.dc.html" aria-describedby="s5">{{ t.play }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div class="pt">
+          <a class="phone tph" href="WaitingRoom.dc.html" aria-label="{{ ph.e1 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.e1k }}</span>
+            <span class="d q-h">{{ t.e1h }}</span>
+            <span class="q-c">
+              <sc-for list="{{ e1Rows }}" as="r" hint-placeholder-count="3"><span class="q-ck" style="min-height:8cqi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ r.x }}</span></sc-for>
+            </span>
+            <span class="q-s">{{ t.e1soon }}</span>
+            <span class="q-sp"></span>
+            <span class="q-btn o">{{ t.e1btn }}</span>
+          </span></span></a>
+          <a class="phone tph mid" href="Live.dc.html" aria-label="{{ ph.e2 }}"><span class="scrn"><span class="q-isl"></span><span class="q dk">
+            <span class="q-row" style="border-bottom:0"><span class="d q-av">{{ t.e2m }}</span><span class="q-f"><span class="q-t">{{ t.e2vet }}</span><span class="q-s">{{ t.e2live }}</span></span></span>
+            <span class="q-vid"><span class="d q-av lg">{{ t.e2pet }}</span></span>
+            <span class="q-b">{{ t.e2msg }}</span>
+            <span class="q-ctl" aria-hidden="true"><span></span><span></span><span class="end"></span></span>
+          </span></span></a>
+          <a class="phone tph t3" href="ConsultSummary.dc.html" aria-label="{{ ph.e3 }}"><span class="scrn"><span class="q-isl"></span><span class="q">
+            <span class="m q-k">{{ t.e3k }}</span>
+            <span class="d q-h">{{ t.e3h }}</span>
+            <span class="q-c"><span class="q-row" style="border-bottom:0"><span class="q-f"><span class="q-t">{{ t.e3rx }}</span><span class="q-s">{{ t.e3rxs }}</span></span><span class="q-tag">PDF</span></span></span>
+            <span class="q-c"><span class="q-row" style="border-bottom:0"><span class="q-f"><span class="q-t">{{ t.e3fu }}</span><span class="q-s">{{ t.e3fus }}</span></span><span class="q-tag a">{{ t.e3book }}</span></span></span>
+            <span class="q-c"><span class="q-s" style="margin:0">{{ t.e3rate }}</span><span class="q-star" aria-hidden="true">★★★★★</span></span>
+            <span class="q-sp"></span>
+            <span class="q-btn">{{ t.e3btn }}</span>
+          </span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Two stories from Pawly Vet (the separate app for vets and clinics) ===== -->
+    <section class="sto" id="vet-side" aria-labelledby="vs-h" style="background:#E8ECE4">
+      <div class="wrap">
+        <div class="sh-in">
+          <h2 class="h2" id="vs-h">{{ t.vsTitle }} <em class="mk">{{ t.vsTitleEm }}</em></h2>
+          <p class="lead">{{ t.vsLead }}</p>
+        </div>
+        <div class="g2 vg">
+          <article class="cd vc" aria-labelledby="v1">
+            <div class="sp">
+              <span class="d mono" aria-hidden="true">{{ t.v1m }}</span>
+              <span><span class="sp-n">{{ t.v1name }}</span><span class="sp-r">{{ t.v1role }}</span></span>
+              <span class="m stc">{{ t.v1tag }}</span>
             </div>
-            <div class="st-v">
-              <div class="phone" role="img" aria-label="{{ t.sk1Aria }}">
-                <div class="scrn">
-                  <span class="sk-isl"></span>
-                  <div class="sk">
-                    <span class="sk-prog"><span class="on"></span><span></span><span></span><span></span></span>
-                    <span class="m sk-k">{{ t.sk1Step }}</span>
-                    <span class="d sk-h">{{ t.sk1Title }}</span>
-                    <span class="sk-tiles">
-                      <sc-for list="{{ sk1Tiles }}" as="k" hint-placeholder-count="6"><span class="{{ k.cls }}"><span class="sk-dot"></span>{{ k.label }}</span></sc-for>
-                    </span>
-                    <span class="sk-sp"></span>
-                    <span class="sk-btn">{{ t.sk1Btn }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <h3 class="d sto-h" id="v1">{{ t.v1title }}</h3>
+            <ol class="ss" aria-label="{{ t.stepsLabel }}">
+              <sc-for list="{{ steps.v1 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+            </ol>
           </article>
-
-          <!-- Story 2: a normal day -->
-          <article class="st rv" aria-labelledby="s2">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s2n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s2who }}</p>
-              <h3 class="d st-h" id="s2">{{ t.s2title }}</h3>
-              <p class="st-b">{{ t.s2body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s2 }}" as="s" hint-placeholder-count="5"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="Today.dc.html" aria-describedby="s2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.play }}</a>
-                <span class="st-start">{{ t.s2start }}</span>
-              </div>
+          <article class="cd vc" aria-labelledby="v2">
+            <div class="sp">
+              <span class="d mono" aria-hidden="true">{{ t.v2m }}</span>
+              <span><span class="sp-n">{{ t.v2name }}</span><span class="sp-r">{{ t.v2role }}</span></span>
+              <span class="m stc">{{ t.v2tag }}</span>
             </div>
-            <div class="st-v">
-              <div class="phone" role="img" aria-label="{{ t.sk2Aria }}">
-                <div class="scrn">
-                  <span class="sk-isl"></span>
-                  <div class="sk">
-                    <span><span class="m sk-k">{{ t.sk2Kick }}</span><span class="d sk-h" style="margin-top:4px">{{ t.sk2Title }}</span></span>
-                    <span class="sk-c sk-al">
-                      <span class="m sk-k" style="color:#B23D1B">{{ t.sk2AlertK }}</span>
-                      <span class="sk-t" style="margin-top:4px">{{ t.sk2Alert }}</span>
-                      <span class="sk-s">{{ t.sk2AlertSub }}</span>
-                      <span class="sk-pill" style="margin-top:8px">{{ t.sk2Log }}</span>
-                    </span>
-                    <span class="sk-ring">
-                      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#DBE8DF" stroke-width="11"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#2F5A47" stroke-width="11" stroke-linecap="round" stroke-dasharray="63 315" transform="rotate(-90 60 60)"></circle></svg>
-                      <span class="sk-ring-in"><span class="d sk-big">{{ t.sk2Ring }}</span><span class="sk-s">{{ t.sk2RingSub }}</span></span>
-                    </span>
-                    <span class="sk-c" style="padding:2px 12px">
-                      <sc-for list="{{ sk2Rows }}" as="r" hint-placeholder-count="4"><span class="sk-row"><span class="m sk-tm">{{ r.t }}</span><span style="flex:1;min-width:0">{{ r.label }}</span><span class="{{ r.cls }}">{{ r.st }}</span></span></sc-for>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Story 3: red gums, chat and video with Dr. Farhana -->
-          <article class="st" aria-labelledby="s3">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s3n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s3who }}</p>
-              <h3 class="d st-h" id="s3">{{ t.s3title }}</h3>
-              <p class="st-b">{{ t.s3body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s3 }}" as="s" hint-placeholder-count="5"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <p class="st-note">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 21v-9"></path><path d="M12 12c0-4.4 3.1-7.5 7.5-7.5 0 4.4-3.1 7.5-7.5 7.5z"></path><path d="M12 14c0-3.3-2.4-5.6-5.6-5.6 0 3.3 2.4 5.6 5.6 5.6z"></path></svg>
-                <span>{{ t.s3note }}</span>
-              </p>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="Live.dc.html" aria-describedby="s3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.play }}</a>
-                <span class="st-start">{{ t.s3start }}</span>
-              </div>
-            </div>
-            <div class="st-v">
-              <div class="phone" role="img" aria-label="{{ t.sk3Aria }}">
-                <div class="scrn">
-                  <span class="sk-isl"></span>
-                  <div class="sk">
-                    <span class="sk-top">
-                      <img class="sk-av" src="/_blob/968e68712d535fe573d33b47946767bb" alt="">
-                      <span style="flex:1;min-width:0"><span class="sk-t" style="font-size:12.5px">{{ t.vetName }}</span><span class="sk-s" style="color:#2F5A47">{{ t.sk3Live }}</span></span>
-                      <span class="sk-end">{{ t.skEnd }}</span>
-                    </span>
-                    <span class="sk-b">{{ t.sk3m1 }}</span>
-                    <span class="sk-photo"><img src="/_blob/58ed3bab44046e8185493339753e09f2" alt=""><span>{{ t.skPhoto }}</span></span>
-                    <span class="sk-b">{{ t.skDx }}</span>
-                    <span class="sk-c sk-plan">
-                      <span class="m sk-k" style="color:#2F5A47">{{ t.sk3PlanK }}</span>
-                      <span class="sk-t" style="margin-top:4px;font-size:12px">{{ t.skPlan }}</span>
-                      <span class="sk-pill" style="margin-top:8px">{{ t.sk3PlanBtn }}</span>
-                    </span>
-                    <span class="sk-vid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"></rect><path d="M15.5 10.5l5-3v9l-5-3"></path></svg>{{ t.sk3Video }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Story 4: rabies booster booked and paid with bKash -->
-          <article class="st rv" aria-labelledby="s4">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s4n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s4who }}</p>
-              <h3 class="d st-h" id="s4">{{ t.s4title }}</h3>
-              <p class="st-b">{{ t.s4body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s4 }}" as="s" hint-placeholder-count="5"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="Today.dc.html" aria-describedby="s4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.play }}</a>
-                <span class="st-start">{{ t.s4start }}</span>
-              </div>
-            </div>
-            <div class="st-v">
-              <div class="st-pic">
-                <img class="st-img" src="/_blob/e6799ae1e13003df6a030deef12490dd" alt="{{ t.s4alt }}">
-                <div class="st-ov">
-                  <span class="m ov-k">{{ t.s4ovK }}</span>
-                  <span class="d ov-h">{{ t.s4ovWhen }}</span>
-                  <span class="ov-s">{{ t.s4ovWho }}</span>
-                  <span class="ov-ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ t.s4ovPaid }}</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Story 5: three pets, one schedule -->
-          <article class="st" aria-labelledby="s5">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s5n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s5who }}</p>
-              <h3 class="d st-h" id="s5">{{ t.s5title }}</h3>
-              <p class="st-b">{{ t.s5body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s5 }}" as="s" hint-placeholder-count="5"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="Today.dc.html" aria-describedby="s5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.play }}</a>
-                <span class="st-start">{{ t.s5start }}</span>
-              </div>
-            </div>
-            <div class="st-v">
-              <div class="trio">
-                <figure class="tr-a"><img src="/_blob/18129d8f276174583fc863f2ba7eac9f" alt="{{ t.s5a1 }}" style="object-position:50% 35%"><figcaption class="tr-l">{{ t.s5l1 }}</figcaption></figure>
-                <figure><img src="/_blob/2649ccc4bfbed6ebcaac91a4d5b01dbd" alt="{{ t.s5a2 }}"><figcaption class="tr-l">{{ t.s5l2 }}</figcaption></figure>
-                <figure><img src="/_blob/b71b24622559f378a0442c2419918355" alt="{{ t.s5a3 }}"><figcaption class="tr-l">{{ t.s5l3 }}</figcaption></figure>
-              </div>
-            </div>
+            <h3 class="d sto-h" id="v2">{{ t.v2title }}</h3>
+            <ol class="ss" aria-label="{{ t.stepsLabel }}">
+              <sc-for list="{{ steps.v2 }}" as="s" hint-placeholder-count="5"><li><span class="d ss-n" aria-hidden="true">{{ s.n }}</span><span>{{ s.x }}</span></li></sc-for>
+            </ol>
           </article>
         </div>
-      </section>
-    </sc-if>
-
-    <!-- ===== Vet stories ===== -->
-    <sc-if value="{{ showV }}" hint-placeholder-val="{{ true }}">
-      <section class="sec" style="background:#E8ECE4" aria-labelledby="g-v">
-        <div class="wrap">
-          <div class="gh">
-            <p class="eb">{{ t.gvEb }}</p>
-            <h2 class="h2" id="g-v">{{ t.gvTitle }}</h2>
-            <p class="lead">{{ t.gvLead }}</p>
-          </div>
-
-          <!-- Story 6: Dr. Farhana's evening of chat consults -->
-          <article class="st" aria-labelledby="s6">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s6n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s6who }}</p>
-              <h3 class="d st-h" id="s6">{{ t.s6title }}</h3>
-              <p class="st-b">{{ t.s6body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s6 }}" as="s" hint-placeholder-count="6"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="VetConsult.dc.html" aria-describedby="s6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.s6play }}</a>
-                <a class="btn btn-o" href="VetWebOverview.dc.html">{{ t.s6web }}</a>
-              </div>
-              <p class="st-start" style="margin:12px 0 0">{{ t.s6start }}</p>
-              <a class="st-more" href="WebVets.dc.html">{{ t.navVetsLong }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-            </div>
-            <div class="st-v">
-              <div class="phone" role="img" aria-label="{{ t.sk6Aria }}">
-                <div class="scrn" style="background:#F4F6F1">
-                  <span class="sk-isl"></span>
-                  <div class="sk" style="padding-top:0">
-                    <span class="sk-vh">
-                      <span style="flex:1;min-width:0"><span class="sk-t" style="font-size:12.5px">{{ t.sk6Who }}</span><span class="sk-s" style="color:#A9BDB3">{{ t.sk6Sub }}</span></span>
-                      <span class="sk-end">{{ t.skEnd }}</span>
-                    </span>
-                    <span class="sk-alg"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"></path><path d="M12 10v4.5M12 17.4v.01"></path></svg>{{ t.sk6Alg }}</span>
-                    <span class="sk-photo in"><img src="/_blob/58ed3bab44046e8185493339753e09f2" alt=""><span>{{ t.skPhoto }}</span></span>
-                    <span class="sk-b me">{{ t.skDx }}</span>
-                    <span class="sk-c sk-plan">
-                      <span class="m sk-k" style="color:#2F5A47">{{ t.sk6PlanK }}</span>
-                      <span class="sk-t" style="margin-top:4px;font-size:12px">{{ t.skPlan }}</span>
-                    </span>
-                    <span class="sk-sp"></span>
-                    <span class="sk-acts"><span class="sk-pill">{{ t.sk6Rx }}</span><span class="sk-pill o">{{ t.sk6Video }}</span></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="row row-ph vrow">
+          <a class="btn btn-p" href="VetHome.dc.html">{{ t.vsApp }}</a>
+          <a class="btn btn-o" href="VetWebOverview.dc.html">{{ t.vsWeb }}</a>
+          <a class="btn btn-o go" href="WebVets.dc.html">{{ t.navVetsLong }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         </div>
-      </section>
-    </sc-if>
+      </div>
+    </section>
 
-    <!-- ===== Seller stories ===== -->
-    <sc-if value="{{ showS }}" hint-placeholder-val="{{ true }}">
-      <section class="sec" aria-labelledby="g-s">
-        <div class="wrap">
-          <div class="gh">
-            <p class="eb">{{ t.gsEb }}</p>
-            <h2 class="h2" id="g-s">{{ t.gsTitle }}</h2>
-            <p class="lead">{{ t.gsLead }}</p>
-          </div>
-
-          <!-- Story 7: Kamrul accepts an order and books a Pawly Express pickup -->
-          <article class="st rv" aria-labelledby="s7">
-            <div>
-              <div class="row" style="gap:10px"><span class="m st-n">{{ t.s7n }}</span><span class="ex">{{ t.exTag }}</span></div>
-              <p class="st-who">{{ t.s7who }}</p>
-              <h3 class="d st-h" id="s7">{{ t.s7title }}</h3>
-              <p class="st-b">{{ t.s7body }}</p>
-              <ol class="tl" aria-label="{{ t.tlLabel }}">
-                <sc-for list="{{ tl.s7 }}" as="s" hint-placeholder-count="5"><li><span class="m tl-t">{{ s.t }}</span><span class="tl-x">{{ s.x }}</span></li></sc-for>
-              </ol>
-              <div class="row row-ph st-go">
-                <a class="btn btn-p" href="SellerOrder.dc.html" aria-describedby="s7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"></path></svg>{{ t.s7play }}</a>
-                <span class="st-start">{{ t.s7start }}</span>
-              </div>
-              <a class="st-more" href="WebSellers.dc.html">{{ t.navSellers }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-            </div>
-            <div class="st-v">
-              <div class="st-pic">
-                <img class="st-img" src="/_blob/cf5514dfd25bcf943f8e0ab11a7df8f1" alt="{{ t.s7alt }}">
-                <div class="st-ov">
-                  <span class="m ov-k">{{ t.s7ovK }}</span>
-                  <span class="d ov-h">{{ t.s7ovWhen }}</span>
-                  <span class="ov-s">{{ t.s7ovWho }}</span>
-                  <span class="ov-ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ t.s7ovOk }}</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </sc-if>
-
-    <!-- ===== Closing call to action ===== -->
+    <!-- ===== Closing call to action (marigold band, as on live) ===== -->
     <section class="cta-s">
       <div class="wrap">
-        <div class="cta-b">
-          <div style="flex:1 1 420px;min-width:0">
-            <h2 class="h2">{{ t.ctaTitle }}</h2>
-            <p class="lead" style="color:#C9D6CF">{{ t.ctaLead }}</p>
-          </div>
-          <div class="row row-ph">
-            <a class="btn btn-a" href="WebAppScreens.dc.html">{{ t.ctaDemo }}</a>
-            <a class="btn btn-g" href="WebDownload.dc.html">{{ t.getApp }}</a>
+        <div class="ctam">
+          <div class="ctam-in">
+            <h2 class="h2">{{ t.ctaTitle }} <em class="mk-u">{{ t.ctaTitleEm }}</em></h2>
+            <p class="lead">{{ t.ctaLead }}</p>
+            <div class="row row-ph">
+              <a class="btn btn-p go" href="Welcome.dc.html">{{ t.ctaDemo }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+              <a class="btn btn-o" href="WebAppScreens.dc.html">{{ t.ctaScreens }}</a>
+            </div>
           </div>
         </div>
       </div>
@@ -626,113 +676,124 @@ img{max-width:100%}
   </main>
 
   <!-- ===== SHARED CHROME: footer (copy unchanged) ===== -->
-  <footer style="background:#0B1A15;color:#F1F4EE">
-    <div class="wrap" style="padding-top:64px;padding-bottom:32px">
-      <div class="ft-top" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:48px">
-        <div>
-          <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
-          <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#C9D6CF;max-width:320px">{{ t.ftTagline }}</p>
-          <div class="row" style="margin-top:20px;gap:8px">
-            <a href="https://facebook.com" aria-label="Facebook" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"></path></svg></a>
-            <a href="https://instagram.com" aria-label="Instagram" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-            <a href="https://youtube.com" aria-label="YouTube" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"></path></svg></a>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-grid">
+        <div class="ftr-brand">
+          <a href="WebHome.dc.html" aria-label="{{ t.homeLabel }}" style="display:flex"><img src="/_blob/180b32e0b5bada090ec0c557bd1e85a3" alt="Pawly" style="height:34px;width:auto;display:block"></a>
+          <p class="ftr-tag">{{ t.ftTagline }}</p>
+          <div class="pets-row" aria-hidden="true">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 16.25h1.5L12 17z"></path><path d="M16 14v.5"></path><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"></path><path d="M8 14v.5"></path><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"></path><path d="M8 14v.5"></path><path d="M16 14v.5"></path><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"></path><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"></path><path d="m20 7 2 .5-2 .5"></path><path d="M10 18v3"></path><path d="M14 17.75V21"></path><path d="M7 18a6 6 0 0 0 3.84-10.61"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16a3 3 0 0 1 2.24 5"></path><path d="M18 12h.01"></path><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"></path><path d="M20 8.54V4a2 2 0 1 0-4 0v3"></path><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"></path><path d="M18 12v.5"></path><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"></path><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"></path><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"></path><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z"></path><path d="M4.82 7.9 8 10"></path><path d="M15.18 7.9 12 10"></path><path d="M16.93 10H20a2 2 0 0 1 0 4H2"></path></svg></span>
           </div>
         </div>
-        <div class="ft-cols" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftProduct }}</p>
-            <a class="fl" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
-            <a class="fl" href="WebPets.dc.html">{{ t.ftPets }}</a>
-            <a class="fl" href="WebStories.dc.html">{{ t.navStories }}</a>
-            <a class="fl" href="WebAppScreens.dc.html">{{ t.ftScreens }}</a>
-            <a class="fl" href="WebPricing.dc.html">{{ t.navPricing }}</a>
-            <a class="fl" href="WebDownload.dc.html">{{ t.ftDownload }}</a>
-          </div>
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftPartners }}</p>
-            <a class="fl" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
-            <a class="fl" href="WebSellers.dc.html">{{ t.navSellers }}</a>
-            <a class="fl" href="WebVetDirectory.dc.html">{{ t.ftFindVet }}</a>
-            <a class="fl" href="VetWebOverview.dc.html">{{ t.ftVetWeb }}</a>
-          </div>
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftCompany }}</p>
-            <a class="fl" href="WebAbout.dc.html">{{ t.ftAbout }}</a>
-            <a class="fl" href="WebBlog.dc.html">{{ t.navBlog }}</a>
-            <a class="fl" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
-            <a class="fl" href="WebContact.dc.html">{{ t.ftContact }}</a>
-          </div>
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftLegal }}</p>
-            <a class="fl" href="WebPrivacy.dc.html">{{ t.ftPrivacy }}</a>
-            <a class="fl" href="WebTerms.dc.html">{{ t.ftTerms }}</a>
-            <a class="fl" href="WebRefund.dc.html">{{ t.ftRefund }}</a>
-            <button type="button" class="fl" onClick="{{ openCookie }}" style="text-align:left">{{ t.ftCookies }}</button>
-          </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftProduct }}</h2>
+          <a class="ftr-l" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+          <a class="ftr-l" href="WebPets.dc.html">{{ t.ftPets }}</a>
+          <a class="ftr-l" href="WebStories.dc.html">{{ t.ftStories }}</a>
+          <a class="ftr-l" href="WebAppScreens.dc.html">{{ t.ftScreens }}</a>
+          <a class="ftr-l" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+          <a class="ftr-l" href="WebDownload.dc.html">{{ t.getApp }}</a>
+        </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftPartners }}</h2>
+          <a class="ftr-l" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
+          <a class="ftr-l" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+          <a class="ftr-l" href="WebVetDirectory.dc.html">{{ t.ftFindVet }}</a>
+          <a class="ftr-l" href="VetWebOverview.dc.html">{{ t.ftVetWeb }}</a>
+        </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftCompany }}</h2>
+          <a class="ftr-l" href="WebAbout.dc.html">{{ t.ftAbout }}</a>
+          <a class="ftr-l" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+          <a class="ftr-l" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+          <a class="ftr-l" href="WebContact.dc.html">{{ t.ftContact }}</a>
+        </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftLegal }}</h2>
+          <a class="ftr-l" href="WebPrivacy.dc.html">{{ t.ftPrivacy }}</a>
+          <a class="ftr-l" href="WebTerms.dc.html">{{ t.ftTerms }}</a>
+          <a class="ftr-l" href="WebRefund.dc.html">{{ t.ftRefund }}</a>
+          <button type="button" class="ftr-l" onClick="{{ openCookie }}">{{ t.ftCookies }}</button>
         </div>
       </div>
-      <div style="margin-top:48px;padding-top:24px;border-top:1px solid #1D3B30;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:13px;color:#A9BDB3">
+      <div class="ftr-word" aria-hidden="true">Pawly</div>
+      <div class="ftr-bt">
         <span>{{ t.ftCopy }}</span>
-        <span style="max-width:620px;line-height:1.5">{{ t.ftCare }}</span>
+        <span style="max-width:640px">{{ t.ftCare }}</span>
       </div>
     </div>
   </footer>
 
   <!-- ===== SHARED CHROME: cookie notice and chat assistant (copy unchanged) ===== -->
-  <div style="position:sticky;bottom:0;z-index:40;height:0">
+  <div class="dock">
     <sc-if value="{{ showCookie }}" hint-placeholder-val="{{ false }}">
-      <div class="ck" role="dialog" aria-label="{{ t.ckTitle }}" style="position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(16,38,31,.22),inset 0 0 0 1px #E3E8DF">
-        <p style="margin:0;font-size:15px;font-weight:650">{{ t.ckTitle }}</p>
+      <div class="ck" role="dialog" aria-label="{{ t.ckTitle }}">
+        <p class="d" style="margin:0;font-size:17px;font-weight:750;letter-spacing:-.02em">{{ t.ckTitle }}</p>
         <p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4F5E57">{{ t.ckBody }}</p>
         <sc-if value="{{ cookieMore }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px">
-            <span style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1"><span>{{ t.ckEssential }}</span><span class="m" style="font-size:12px;color:#2F5A47">{{ t.ckAlwaysOn }}</span></span>
-            <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1;cursor:pointer"><span>{{ t.ckAnalytics }}</span><input type="checkbox" onChange="{{ toggleAnalytics }}" checked="{{ analytics }}" style="width:20px;height:20px;accent-color:#10261F"></label>
+            <span style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:#E8ECE4"><span>{{ t.ckEssential }}</span><span class="m" style="font-size:12px;color:#2F5A47">{{ t.ckAlwaysOn }}</span></span>
+            <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#E8ECE4;cursor:pointer"><span>{{ t.ckAnalytics }}</span><input type="checkbox" onChange="{{ toggleAnalytics }}" checked="{{ analytics }}" style="width:20px;height:20px;accent-color:#10261F"></label>
           </div>
         </sc-if>
         <div class="row" style="margin-top:14px;gap:8px">
-          <button type="button" class="btn btn-o" onClick="{{ cookieEssential }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ t.ckOnly }}</button>
-          <button type="button" class="btn btn-p" onClick="{{ cookieAll }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ cookieAllLabel }}</button>
-          <button type="button" onClick="{{ toggleCookieMore }}" style="min-height:42px;padding:0 6px;font-size:13.5px;font-weight:600;text-decoration:underline">{{ cookieMoreLabel }}</button>
+          <button type="button" class="btn btn-o btn-sm" onClick="{{ cookieEssential }}" style="flex:1 1 140px">{{ t.ckOnly }}</button>
+          <button type="button" class="btn btn-p btn-sm" onClick="{{ cookieAll }}" style="flex:1 1 140px">{{ cookieAllLabel }}</button>
+          <button type="button" onClick="{{ toggleCookieMore }}" style="min-height:42px;padding:0 6px;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px">{{ cookieMoreLabel }}</button>
         </div>
       </div>
     </sc-if>
-    <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}">
-      <button type="button" class="fab" onClick="{{ openChat }}" aria-label="{{ t.chatOpen }}" style="position:absolute;right:24px;bottom:24px;height:56px;padding:0 20px 0 16px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;box-shadow:0 10px 30px rgba(16,38,31,.28)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg>
-        <span>{{ t.chatFab }}</span>
-      </button>
-    </sc-if>
     <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
-      <div class="chat-pn" role="dialog" aria-label="{{ t.chatTitle }}" style="position:absolute;right:24px;bottom:24px;width:380px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(16,38,31,.3),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column">
-        <div style="padding:16px 16px 14px 18px;background:#10261F;color:#F1F4EE;display:flex;align-items:center;gap:12px">
-          <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:36px;height:36px;border-radius:10px;display:block;flex:none">
-          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:650">{{ t.chatTitle }}</span><span style="display:block;font-size:12.5px;color:#A9BDB3">{{ t.chatSub }}</span></span>
-          <button type="button" onClick="{{ closeChat }}" aria-label="{{ t.chatClose }}" style="width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#1D3B30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <div class="chat-pn" role="dialog" aria-label="{{ t.chatTitle }}">
+        <div class="chat-hd">
+          <img class="chat-av" src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="">
+          <span class="chat-who"><span class="d chat-tt">{{ t.chatTitle }}</span><span class="chat-st"><span class="chat-dot" aria-hidden="true"></span>{{ t.chatSub }}</span></span>
+          <button type="button" class="chat-x" onClick="{{ closeChat }}" aria-label="{{ t.chatClose }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
         </div>
-        <div data-scroll aria-live="polite" style="max-height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F4F6F1">
+        <div class="chat-log" data-scroll aria-live="polite">
           <sc-for list="{{ chatMsgs }}" as="msg" hint-placeholder-count="1">
             <div style="{{ msg.wrap }}"><p style="{{ msg.bubble }}">{{ msg.text }}</p></div>
           </sc-for>
-          <sc-if value="{{ chatVetLink }}" hint-placeholder-val="{{ false }}"><a href="WebVets.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.navVetsLong }} →</a></sc-if>
-          <sc-if value="{{ chatPersonLink }}" hint-placeholder-val="{{ false }}"><a href="WebContact.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.ftContact }} →</a></sc-if>
+          <sc-if value="{{ chatVetLink }}" hint-placeholder-val="{{ false }}"><a class="chat-lk" href="WebVets.dc.html">{{ t.navVetsLong }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></sc-if>
+          <sc-if value="{{ chatPersonLink }}" hint-placeholder-val="{{ false }}"><a class="chat-lk" href="WebContact.dc.html">{{ t.ftContact }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></sc-if>
+          <sc-if value="{{ hasQuick }}" hint-placeholder-val="{{ true }}">
+            <div class="chat-chips">
+              <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+                <button type="button" class="chat-chip" onClick="{{ q.ask }}">{{ q.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
-        <div style="padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:8px">
-          <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
-            <button type="button" onClick="{{ q.ask }}" style="min-height:36px;padding:6px 12px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:13px;font-weight:600;text-align:left">{{ q.label }}</button>
-          </sc-for>
+        <div class="chat-form">
+          <label style="flex:1;min-width:0;display:flex"><span style="position:absolute;left:-9999px">{{ t.chatInput }}</span><input class="chat-in" type="text" placeholder="{{ t.chatInput }}"></label>
+          <button type="button" class="chat-send" aria-label="{{ t.chatSend }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
         </div>
-        <div style="padding:12px 16px 14px;display:flex;gap:8px;align-items:center">
-          <label style="flex:1;min-width:0"><span style="position:absolute;left:-9999px">{{ t.chatInput }}</span><input type="text" placeholder="{{ t.chatInput }}" style="width:100%;box-sizing:border-box;height:44px;border:0;outline:0;border-radius:22px;background:#F4F6F1;padding:0 16px;font-size:14px"></label>
-          <button type="button" aria-label="{{ t.chatSend }}" style="width:44px;height:44px;flex:none;border-radius:22px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"></path></svg></button>
-        </div>
-        <p style="margin:0;padding:0 16px 14px;font-size:12px;line-height:1.45;color:#4F5E57">{{ t.chatNote }}</p>
+        <p class="chat-note">{{ t.chatNote }}</p>
       </div>
+    </sc-if>
+    <sc-if value="{{ showFab }}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="{{ fabCls }}" onClick="{{ toggleChat }}" aria-expanded="{{ chatOpen }}" aria-label="{{ fabLabel }}">
+        <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}">
+          <span class="fab-i" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+            <svg class="fab-paw" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+          </span>
+        </sc-if>
+        <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+          <span class="fab-i" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+        </sc-if>
+      </button>
     </sc-if>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","bn"],"default":"en"},"$preview":{"width":1440,"height":8400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","bn"],"default":"en"},"$preview":{"width":1440,"height":6900}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
@@ -744,24 +805,24 @@ class Component extends DCLogic {
     const cookieFirst = false;
     const bannerFirst = false;
 
-    // ---- Shared chrome strings (copy unchanged) ----
+    // ---- Shared chrome strings (copy unchanged; scripts/sync-web-chrome.mjs keeps every page in step) ----
     const C = {
       en: {
         skip: 'Skip to content', homeLabel: 'Pawly home', navLabel: 'Main', langLabel: 'বাংলায় দেখুন (Bangla)', langOther: 'বাংলা',
-        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
+        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navApp: 'App', navAppLong: 'App and live demo', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
         liveDemo: 'Live demo', getApp: 'Get the app', menuOpen: 'Open menu', menuClose: 'Close menu',
         bannerTitle: 'Pawly: pet care', bannerSub: 'Free on Android and iPhone', bannerOpen: 'Get', bannerClose: 'Close the app banner',
         badgeIosSmall: 'Download on the', badgePlaySmall: 'Get it on', badgeIosLabel: 'Download Pawly on the App Store', badgePlayLabel: 'Get Pawly on Google Play',
         ftTagline: 'Gentle care for every pet: routines, health records, verified vets and a pet shop in one calm app.',
-        ftProduct: 'Product', ftPets: 'Pets we support', ftScreens: 'App screens and demo', ftDownload: 'Download',
+        ftProduct: 'Product', ftPets: 'Pets we support', ftStories: 'User stories', ftScreens: 'App screens and demo', ftDownload: 'Download',
         ftPartners: 'Partners', ftFindVet: 'Find a vet', ftVetWeb: 'Vet web panel sign-in',
         ftCompany: 'Company', ftAbout: 'About', ftHelp: 'Help centre', ftContact: 'Contact',
         ftLegal: 'Legal', ftPrivacy: 'Privacy policy', ftTerms: 'Terms of use', ftRefund: 'Refund policy', ftCookies: 'Cookie settings',
         ftCopy: '© 2026 Pawly. Made in Dhaka.', ftCare: 'Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now.',
         ckTitle: 'Cookies on pawly.app', ckBody: 'We use essential cookies to run the site. With your OK we also count visits to improve it. We never sell your data.',
         ckOnly: 'Only essential', ckAll: 'Accept all', ckSave: 'Save choices', ckMore: 'Settings', ckLess: 'Hide settings', ckEssential: 'Essential: sign-in, language, this choice', ckAlwaysOn: 'Always on', ckAnalytics: 'Analytics: anonymous visit counts',
-        chatFab: 'Ask Pawly', chatOpen: 'Open the Pawly assistant', chatClose: 'Close the assistant', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
-        chatInput: 'Type a question', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
+        chatFab: 'Ask Pawly', chatOpen: 'Chat with Pawly', chatClose: 'Close chat', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
+        chatInput: 'Ask about Pawly…', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
         chatHello: 'Hi! I can help with plans, vets, the shop, or joining as a vet or seller. What would you like to know?',
         q_plus: 'How much is Pet Plus?', a_plus: 'Pet Plus is ৳499 a month or ৳4,990 a year. It adds 2 vet chats a month, Sense guidance, unlimited pets and 10% member prices. Every new account starts with 15 days free.',
         q_chat: 'How do vet chats work?', a_chat: 'Pick a BVC-verified vet and one of their open times. The chat opens then, with your pet’s records attached. The vet can switch to video for a closer look.',
@@ -770,20 +831,20 @@ class Component extends DCLogic {
       },
       bn: {
         skip: 'মূল অংশে যান', homeLabel: 'Pawly হোম', navLabel: 'প্রধান', langLabel: 'View in English', langOther: 'English',
-        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
+        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navApp: 'অ্যাপ', navAppLong: 'অ্যাপ ও লাইভ ডেমো', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
         liveDemo: 'লাইভ ডেমো', getApp: 'অ্যাপ নিন', menuOpen: 'মেনু খুলুন', menuClose: 'মেনু বন্ধ করুন',
         bannerTitle: 'Pawly: পোষা প্রাণীর যত্ন', bannerSub: 'Android ও iPhone-এ ফ্রি', bannerOpen: 'নিন', bannerClose: 'অ্যাপ ব্যানার বন্ধ করুন',
         badgeIosSmall: 'ডাউনলোড করুন', badgePlaySmall: 'ডাউনলোড করুন', badgeIosLabel: 'App Store থেকে Pawly ডাউনলোড করুন', badgePlayLabel: 'Google Play থেকে Pawly ডাউনলোড করুন',
         ftTagline: 'প্রতিটি পোষা প্রাণীর জন্য কোমল যত্ন: রুটিন, স্বাস্থ্য রেকর্ড, যাচাইকৃত ভেট আর পেট শপ, একটি শান্ত অ্যাপে।',
-        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
+        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftStories: 'ব্যবহারকারীদের গল্প', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
         ftPartners: 'পার্টনার', ftFindVet: 'ভেট খুঁজুন', ftVetWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন',
         ftCompany: 'প্রতিষ্ঠান', ftAbout: 'আমাদের কথা', ftHelp: 'সহায়তা কেন্দ্র', ftContact: 'যোগাযোগ',
         ftLegal: 'আইনি তথ্য', ftPrivacy: 'গোপনীয়তা নীতি', ftTerms: 'ব্যবহারের শর্তাবলি', ftRefund: 'রিফান্ড নীতি', ftCookies: 'কুকি সেটিংস',
         ftCopy: '© ২০২৬ Pawly। ঢাকায় তৈরি।', ftCare: 'Pawly যত্নের পরামর্শ দেয়, রোগ নির্ণয় করে না। আপনার পোষা প্রাণী বিপদে থাকলে এখনই নিকটস্থ ভেটের কাছে যান।',
         ckTitle: 'pawly.app-এ কুকি', ckBody: 'সাইট চালাতে আমরা প্রয়োজনীয় কুকি ব্যবহার করি। আপনি সম্মতি দিলে সাইট উন্নত করতে ভিজিটও গুনি। আমরা কখনো আপনার তথ্য বিক্রি করি না।',
         ckOnly: 'শুধু প্রয়োজনীয়', ckAll: 'সব মেনে নিন', ckSave: 'পছন্দ সংরক্ষণ করুন', ckMore: 'সেটিংস', ckLess: 'সেটিংস লুকান', ckEssential: 'প্রয়োজনীয়: সাইন ইন, ভাষা, এই পছন্দ', ckAlwaysOn: 'সবসময় চালু', ckAnalytics: 'অ্যানালিটিক্স: নামহীন ভিজিট গণনা',
-        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly সহকারী খুলুন', chatClose: 'সহকারী বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
-        chatInput: 'প্রশ্ন লিখুন', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
+        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly-র সাথে চ্যাট করুন', chatClose: 'চ্যাট বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
+        chatInput: 'Pawly নিয়ে জিজ্ঞেস করুন…', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
         chatHello: 'হ্যালো! প্ল্যান, ভেট, শপ, কিংবা ভেট বা বিক্রেতা হিসেবে যোগ দেওয়া নিয়ে সাহায্য করতে পারি। কী জানতে চান?',
         q_plus: 'Pet Plus-এর দাম কত?', a_plus: 'Pet Plus মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০। এতে মাসে ২টি ভেট চ্যাট, Sense-এর পরামর্শ, যত খুশি পোষা প্রাণী আর ১০% সদস্য-মূল্য আছে। প্রতিটি নতুন অ্যাকাউন্ট ১৫ দিন ফ্রি দিয়ে শুরু হয়।',
         q_chat: 'ভেট চ্যাট কীভাবে কাজ করে?', a_chat: 'একজন BVC-যাচাইকৃত ভেট আর তাঁর খালি একটি সময় বেছে নিন। সেই সময়ে চ্যাট খুলবে, সাথে থাকবে আপনার পোষা প্রাণীর রেকর্ড। কাছ থেকে দেখতে ভেট ভিডিওতে যেতে পারেন।',
@@ -793,283 +854,191 @@ class Component extends DCLogic {
     };
 
     // ---- Page strings: every visible word, in both languages ----
-    // The people and pets are example characters (see the brief), never presented as customers or quotes.
+    // Mirrors the live /stories page. The people and pets are example characters, never customers or quotes.
     const P = {
       en: {
-        heroEb: 'User stories', heroTitle: 'How people use Pawly,', heroTitleEm: 'day by day.',
-        heroLead: 'Seven example days: five with pet parents, one with a vet and one with a pet shop. Each one plays in the live demo, screen by screen.',
-        exNoteT: 'These are examples',
-        exNote: 'Nusrat, Arif, Dr. Farhana, Kamrul and their pets are example characters we use to show how Pawly works. They aren’t customers, and nothing here is a quote.',
-        heroImgAlt: 'Nusrat, an example pet parent', heroTag: 'Example: Nusrat and Mishti',
-        filterLabel: 'Show stories for', fAll: 'All stories', fParents: 'Pet parents', fVets: 'Vets', fSellers: 'Sellers',
-        exTag: 'Example', play: 'Play this in the demo', tlLabel: 'Timeline',
-        gpEb: 'Pet parents', gpTitle: 'Five days with Nusrat, Arif and their pets.',
-        gpLead: 'Nusrat Jahan lives in Dhanmondi with Mishti the cat, Lalu the beagle and Tia the budgie. Arif Hasan shares the care from his own phone.',
-        gvEb: 'Vets', gvTitle: 'An evening with Dr. Farhana.',
-        gvLead: 'Pawly Vet is a separate app for BVC-verified vets and clinic staff. The vet web panel gives the same account a bigger screen at the desk.',
-        gsEb: 'Sellers', gsTitle: 'A busy evening at Paws & Claws.',
-        gsLead: 'Pawly Seller is the app for pet shops, pharmacies and brands that sell in the Pawly shop.',
+        heroTitle: 'How people use Pawly,', heroTitleEm: 'day by day.',
+        heroLead: 'Five days with pet parents, then two with vets in Pawly Vet. Each one plays in the live demo. The names are examples.',
+        stepsLabel: 'Steps', play: 'Play this flow', openIn: 'Open in the demo',
+        qNext: 'Continue', qDone: 'Done',
 
-        s1n: 'Story 01', s1who: 'Nusrat Jahan · Dhanmondi', s1title: 'Nusrat sets up Mishti in five minutes.',
-        s1body: 'Mishti is a British Shorthair, 3 years 8 months old, with a chicken allergy. Nusrat wants meals, vaccines and that allergy in one place, not in scattered notes.',
-        s1start: 'Starts at: Add a pet',
-        sk1Aria: 'App screen: choosing Cat as the kind of pet', sk1Step: 'Step 1 of 4', sk1Title: 'What kind of pet is joining?', sk1Btn: 'Continue with Cat',
+        s1m: 'S', s1name: 'Sadia', s1role: 'Cat parent, Dhanmondi', s1n: 'Story 01',
+        s1title: 'Sadia sets up Mimi in five minutes.',
+        s1body: 'Sadia adopted Mimi, a two-year-old Persian cat. She wants meals, litter and vet history in one place instead of scattered notes.',
+        a1k: 'Step 1 of 3', a1h: 'About Mimi', a1f1: 'Breed', a1v1: 'Persian', a1f2: 'Sex', a1c1: 'Female', a1c2: 'Male', a1c3: 'Spayed',
+        a2k: 'Step 2 of 3', a2h: 'Health basics', a2t1: 'Rabies', a2s1: 'Given 12 Mar', a2g1: 'Done', a2t2: 'Allergies', a2s2: 'Avoid in food and treats', a2g2: 'Chicken',
+        a3k: 'Step 3 of 3', a3h: 'Mimi’s day', a3moved: 'Moved', a3btn: 'Looks good',
 
-        s2n: 'Story 02', s2who: 'Nusrat and Arif · a weekday', s2title: 'A normal day: Pawly asks for almost nothing.',
-        s2body: 'Most days the routine runs quietly. When something is missed, Pawly says so once, kindly, and the alert clears when it’s done.',
-        s2start: 'Starts at: Today',
-        sk2Aria: 'App screen: Mishti’s day with a missed fresh water alert', sk2Kick: 'Today · 10:45', sk2Title: 'Mishti’s day',
-        sk2AlertK: 'Record alert', sk2Alert: 'Fresh water not logged yet', sk2AlertSub: 'Usually refreshed by 10:00', sk2Log: 'Log now',
-        sk2Ring: '1 of 5', sk2RingSub: 'done today',
+        s2role: 'Cat parent', s2n: 'Story 02',
+        s2title: 'A normal morning with Mimi.',
+        s2body: 'Most days, Pawly asks for almost nothing. When something is missing, it says so, kindly.',
+        b1k: 'Today · 09:40', b1h: 'Good morning, Sadia', b1ring: '4 of 7', b1ringS: 'done today',
+        b1t1: '08:00', b1x1: 'Breakfast', b1t2: '09:00', b1x2: 'Litter box', b1miss: 'Not logged',
+        b2k: 'Quick log', b2h: 'Log a meal', b2c1: 'Dry food', b2c2: 'Wet food', b2c3: 'Treat', b2f: 'Amount', b2v: '40 g', b2c4: 'Ate it all', b2c5: 'Left some', b2btn: 'Save',
+        b3k: 'Reminders', b3h: 'What you hear about', b3ok: 'Litter box logged',
 
-        s3n: 'Story 03', s3who: 'Nusrat and Dr. Farhana Rahman', s3title: 'Mishti’s gums look red. Nusrat talks to a vet the same evening.',
-        s3body: 'Nusrat notices redness along Mishti’s gum line. Instead of waiting for a clinic slot, she books a chat consult with Dr. Farhana Rahman, a BVC-verified vet in feline medicine.',
-        s3note: 'Sense explains and reminds, but it never diagnoses. The diagnosis here comes from Dr. Farhana.',
-        s3start: 'Starts at: Live consult',
-        sk3Aria: 'App screen: chat consult with Dr. Farhana, with a care plan and a video offer', vetName: 'Dr. Farhana Rahman', sk3Live: 'Live · chat', skEnd: 'End',
-        sk3m1: 'Could you send a photo of her upper gums?', skPhoto: 'Upper gums, lip lifted', skDx: 'Thanks, that’s clear. It looks like early gingivitis.',
-        sk3PlanK: 'Care plan', skPlan: 'Dental gel · every night at 21:00', sk3PlanBtn: 'Add to routine', sk3Video: 'Switch to video for a closer look?',
+        s3m: 'T', s3name: 'Tanvir', s3role: 'Parent of a cat, a dog, a budgie and a goldfish', s3n: 'Story 03',
+        s3title: 'Four pets, one calm schedule.',
+        s3body: 'Tanvir’s household has Mimi the cat, Bruno the dog, Kiwi the budgie and Bubbles the goldfish. A walk, a cage clean and a water change are very different jobs.',
+        c1k: 'My pets', c1h: 'Four pets, one day',
+        c1n1: 'Mimi', c1x1: 'Dinner · 20:00', c1n2: 'Bruno', c1x2: 'Walk · 18:00', c1n3: 'Kiwi', c1x3: 'Cage clean · Fri', c1n4: 'Bubbles', c1x4: 'Water change · Sun',
+        c2k: 'Membership', c2price: '৳499 / month', c2year: 'or ৳4,990 a year · 15 days free', c2limit: 'Free plan: 1 pet', c2btn: 'Upgrade to Pet Plus',
+        c3k: 'Bruno · Health', c3h: 'Vaccines', c3v1: 'Rabies booster', c3d1: 'Due 14 Jan', c3v2: 'DHPP', c3rem: 'Reminders for Bruno', c3btn: 'Share with his vet',
 
-        s4n: 'Story 04', s4who: 'Nusrat · booking ahead', s4title: 'The rabies booster, booked and paid in a minute.',
-        s4body: 'Mishti’s rabies booster is due on Mon 7 Dec. Sense spots it nine days early and finds a time that suits Nusrat and the vet.',
-        s4start: 'Starts at: Today, then the Sense alert',
-        s4alt: 'A vet examining a pet at a clinic', s4ovK: 'Booked · clinic visit', s4ovWhen: 'Sat 5 Dec · 10:30', s4ovWho: 'Dr. Farhana Rahman · Pawly Partner Clinic', s4ovPaid: '৳1,200 paid with bKash',
+        s4m: 'A', s4name: 'Anika', s4role: 'Rabbit parent', s4n: 'Story 04',
+        s4title: 'Coco stops eating. Anika sees a vet tonight.',
+        s4body: 'A rabbit that stops eating needs attention fast. Anika doesn’t want to wait for the weekend clinic queue.',
+        d1k: 'Health log · Coco', d1h: 'Today', d1t1: 'Appetite', d1s1: 'Only a few leaves', d1g1: 'Low', d1t2: 'Weight', d1s2: '1.6 kg', d1g2: '−0.2 kg', d1btn: 'Ask a vet about this',
+        d2m: 'I', d2vet: 'Dr. Imran Chowdhury', d2sub: 'Surgery and dental', d2bvc: 'BVC verified', d2k: 'Clinic visit · today',
+        d2t1: '16:00', d2t2: '17:30', d2t3: '19:00', d2t4: '20:00', d2fee: 'Visit fee', d2amt: '৳500', d2btn: 'Book 19:00',
+        d3h: 'Booked', d3when: 'Today · 19:00 · clinic visit', d3where: 'Pawly Partner Clinic, Dhanmondi', d3paid: '৳500 paid with bKash', d3rec: 'Coco’s records shared',
 
-        s5n: 'Story 05', s5who: 'Nusrat, Arif and three pets', s5title: 'Three pets, one calm schedule.',
-        s5body: 'Mishti the cat, Lalu the beagle (5) and Tia the budgie (2) need very different things. Pawly keeps one schedule for the house, with each pet’s own routine and record.',
-        s5start: 'Starts at: Today, with the pet switcher on top',
-        s5a1: 'Mishti, a British Shorthair cat', s5a2: 'Lalu, a beagle', s5a3: 'Tia, a budgie',
-        s5l1: 'Mishti · cat', s5l2: 'Lalu · beagle', s5l3: 'Tia · budgie',
+        s5m: 'R', s5name: 'Rafi', s5role: 'Dog parent', s5n: 'Story 05',
+        s5title: 'After the consult: prescription, follow-up, timeline.',
+        s5body: 'The visit isn’t the end. Everything the vet said ends up where Rafi can find it.',
+        e1k: 'Waiting room', e1h: 'Dr. Nabila joins at 19:00', e1soon: 'The chat opens at the booked time.', e1btn: 'Check camera and mic',
+        e2m: 'N', e2vet: 'Dr. Nabila', e2live: 'Live · video', e2pet: 'B', e2msg: 'Tilt his head a little so I can see the ear.',
+        e3k: 'Consult summary', e3h: 'Bruno · today', e3rx: 'Prescription', e3rxs: 'Ear drops · twice a day · 7 days', e3fu: 'Follow-up', e3fus: 'In 2 weeks', e3book: 'Book', e3rate: 'Rate this consult', e3btn: 'See Bruno’s timeline',
 
-        s6n: 'Story 06', s6who: 'Dr. Farhana Rahman · feline medicine, Dhanmondi', s6title: 'Dr. Farhana’s evening of chat consults.',
-        s6body: 'Dr. Farhana sees patients in her chamber in the morning and takes chat consults from 18:00 to 21:00. Every chat opens with the pet’s record, and the allergy stays pinned on top.',
-        s6play: 'Play this in Pawly Vet', s6web: 'Open the vet web panel', s6start: 'Starts at: the live consult in Pawly Vet',
-        sk6Aria: 'Pawly Vet screen: live consult with Mishti’s chicken allergy pinned on top', sk6Who: 'Mishti · Nusrat Jahan', sk6Sub: 'Chat · started 18:40',
-        sk6Alg: 'Allergy: chicken protein', sk6PlanK: 'Care plan · sent', sk6Rx: 'Prescribe', sk6Video: 'Offer video',
+        vsTitle: 'Two stories from', vsTitleEm: 'Pawly Vet.',
+        vsLead: 'Vets and clinic staff use Pawly Vet, a separate app for BVC-verified vets, with the vet web panel for a bigger view at the desk.',
+        v1m: 'N', v1name: 'Dr. Nabila', v1role: 'Independent vet', v1tag: 'Pawly Vet app', v1title: 'Dr. Nabila prepares before a consult.',
+        v2m: 'M', v2name: 'Mahmud', v2role: 'Clinic owner', v2tag: 'Vet web panel', v2title: 'Mahmud runs a three-vet clinic.',
+        vsApp: 'Play this in Pawly Vet', vsWeb: 'Open the vet web panel',
 
-        s7n: 'Story 07', s7who: 'Kamrul Hasan · Paws & Claws Pet Shop, Dhanmondi', s7title: 'Kamrul accepts an order and books a pickup before 18:00.',
-        s7body: 'New orders ring on Kamrul’s phone with a 30-minute timer. He accepts, packs and hands the parcel to Pawly Express without leaving the counter.',
-        s7play: 'Play this in Pawly Seller', s7start: 'Starts at: the order in Pawly Seller',
-        s7alt: 'A Pawly Express delivery rider', s7ovK: 'Pickup booked', s7ovWhen: 'Today · 18:00–19:00', s7ovWho: 'Pawly Express · order PWL-20517', s7ovOk: 'Accepted with 14 min to spare',
-
-        ctaTitle: 'Walk through it yourself.', ctaLead: 'Every story above plays in the live demo, with the same example people. Nothing to install.', ctaDemo: 'Open the live demo'
+        ctaTitle: 'Walk through it', ctaTitleEm: 'yourself.', ctaLead: 'Every story above plays in the live demo.',
+        ctaDemo: 'Try the live demo', ctaScreens: 'See all screens'
       },
       bn: {
-        heroEb: 'ব্যবহারের গল্প', heroTitle: 'মানুষ কীভাবে Pawly ব্যবহার করেন,', heroTitleEm: 'দিনে দিনে।',
-        heroLead: 'সাতটি উদাহরণ দিন: পাঁচটি পোষা প্রাণীর অভিভাবকদের, একটি একজন ভেটের আর একটি একটি পেট শপের। প্রতিটি গল্প লাইভ ডেমোতে স্ক্রিন ধরে ধরে চালিয়ে দেখা যায়।',
-        exNoteT: 'এগুলো উদাহরণ',
-        exNote: 'নুসরাত, আরিফ, ডা. ফারহানা, কামরুল আর তাদের পোষা প্রাণীরা উদাহরণ চরিত্র; Pawly কীভাবে কাজ করে, তা দেখাতে আমরা তাদের ব্যবহার করি। তারা গ্রাহক নন, আর এখানে কোনো কথাই কারও উদ্ধৃতি নয়।',
-        heroImgAlt: 'নুসরাত, একজন উদাহরণ অভিভাবক', heroTag: 'উদাহরণ: নুসরাত আর মিষ্টি',
-        filterLabel: 'যাদের গল্প দেখবেন', fAll: 'সব গল্প', fParents: 'পোষা প্রাণীর অভিভাবক', fVets: 'ভেট', fSellers: 'বিক্রেতা',
-        exTag: 'উদাহরণ', play: 'ডেমোতে চালিয়ে দেখুন', tlLabel: 'সময়রেখা',
-        gpEb: 'পোষা প্রাণীর অভিভাবক', gpTitle: 'নুসরাত, আরিফ আর তাদের পোষা প্রাণীদের পাঁচটি দিন।',
-        gpLead: 'নুসরাত জাহান ধানমন্ডিতে থাকেন, সাথে বিড়াল মিষ্টি, বিগল লালু আর বাজরিগার টিয়া। আরিফ হাসান নিজের ফোন থেকে যত্নের কাজ ভাগ করে নেন।',
-        gvEb: 'ভেট', gvTitle: 'ডা. ফারহানার একটি সন্ধ্যা।',
-        gvLead: 'Pawly Vet হলো BVC-যাচাইকৃত ভেট ও ক্লিনিক কর্মীদের জন্য আলাদা একটি অ্যাপ। ডেস্কে বসে একই অ্যাকাউন্ট বড় স্ক্রিনে ব্যবহারের জন্য আছে ভেট ওয়েব প্যানেল।',
-        gsEb: 'বিক্রেতা', gsTitle: 'Paws & Claws-এ একটি ব্যস্ত সন্ধ্যা।',
-        gsLead: 'Pawly Seller হলো পেট শপ, ফার্মেসি আর ব্র্যান্ডের অ্যাপ, যারা Pawly শপে বিক্রি করে।',
+        heroTitle: 'মানুষ কীভাবে Pawly ব্যবহার করেন,', heroTitleEm: 'দিনে দিনে।',
+        heroLead: 'পোষা প্রাণীর অভিভাবকদের পাঁচটি দিন, তারপর Pawly Vet-এ ভেটদের দুটি গল্প। প্রতিটি লাইভ ডেমোতে চালিয়ে দেখা যায়। নামগুলো উদাহরণ।',
+        stepsLabel: 'ধাপগুলো', play: 'এই ফ্লো চালিয়ে দেখুন', openIn: 'ডেমোতে খুলুন',
+        qNext: 'এগোন', qDone: 'হয়েছে',
 
-        s1n: 'গল্প ০১', s1who: 'নুসরাত জাহান · ধানমন্ডি', s1title: 'পাঁচ মিনিটে মিষ্টিকে Pawly-তে যোগ করেন নুসরাত।',
-        s1body: 'মিষ্টি একটি ব্রিটিশ শর্টহেয়ার বিড়াল, বয়স ৩ বছর ৮ মাস, মুরগিতে অ্যালার্জি আছে। নুসরাত চান খাবার, টিকা আর এই অ্যালার্জির কথা এক জায়গায় থাকুক, ছড়ানো নোটে নয়।',
-        s1start: 'শুরু: পোষা প্রাণী যোগ করা',
-        sk1Aria: 'অ্যাপের স্ক্রিন: পোষা প্রাণীর ধরন হিসেবে বিড়াল বেছে নেওয়া', sk1Step: 'ধাপ ১/৪', sk1Title: 'কোন পোষা প্রাণী যোগ হচ্ছে?', sk1Btn: 'বিড়াল নিয়ে এগোন',
+        s1m: 'স', s1name: 'সাদিয়া', s1role: 'বিড়ালের অভিভাবক, ধানমন্ডি', s1n: 'গল্প ০১',
+        s1title: 'পাঁচ মিনিটে মিমিকে Pawly-তে যোগ করেন সাদিয়া।',
+        s1body: 'সাদিয়া দুই বছরের পার্সিয়ান বিড়াল মিমিকে দত্তক নিয়েছেন। তিনি চান খাবার, লিটার আর ভেটের ইতিহাস এক জায়গায় থাকুক, ছড়ানো নোটে নয়।',
+        a1k: 'ধাপ ১/৩', a1h: 'মিমির কথা', a1f1: 'জাত', a1v1: 'পার্সিয়ান', a1f2: 'লিঙ্গ', a1c1: 'মেয়ে', a1c2: 'ছেলে', a1c3: 'বন্ধ্যাকরণ করা',
+        a2k: 'ধাপ ২/৩', a2h: 'স্বাস্থ্যের তথ্য', a2t1: 'র‍্যাবিস', a2s1: 'দেওয়া হয়েছে ১২ মার্চ', a2g1: 'হয়েছে', a2t2: 'অ্যালার্জি', a2s2: 'খাবার আর ট্রিটে বাদ দিন', a2g2: 'মুরগি',
+        a3k: 'ধাপ ৩/৩', a3h: 'মিমির দিন', a3moved: 'সরানো', a3btn: 'ঠিক আছে',
 
-        s2n: 'গল্প ০২', s2who: 'নুসরাত আর আরিফ · একটি সাধারণ দিন', s2title: 'সাধারণ একটি দিন: Pawly প্রায় কিছুই চায় না।',
-        s2body: 'বেশির ভাগ দিন রুটিন চুপচাপ চলে। কিছু বাদ পড়লে Pawly একবার, নরমভাবে জানায়, আর কাজটি হয়ে গেলে অ্যালার্টটি সরে যায়।',
-        s2start: 'শুরু: আজকের ড্যাশবোর্ড',
-        sk2Aria: 'অ্যাপের স্ক্রিন: মিষ্টির দিন, সাথে পানি বদলানো বাদ পড়ার অ্যালার্ট', sk2Kick: 'আজ · ১০:৪৫', sk2Title: 'মিষ্টির দিন',
-        sk2AlertK: 'রেকর্ড অ্যালার্ট', sk2Alert: 'পানি বদলানো এখনো লগ হয়নি', sk2AlertSub: 'সাধারণত ১০:০০-র মধ্যে বদলানো হয়', sk2Log: 'এখনই লগ করুন',
-        sk2Ring: '৫টির ১টি', sk2RingSub: 'আজ হয়েছে',
+        s2role: 'বিড়ালের অভিভাবক', s2n: 'গল্প ০২',
+        s2title: 'মিমির সাথে একটি সাধারণ সকাল।',
+        s2body: 'বেশির ভাগ দিন Pawly প্রায় কিছুই চায় না। কিছু বাদ পড়লে নরমভাবে জানিয়ে দেয়।',
+        b1k: 'আজ · ০৯:৪০', b1h: 'শুভ সকাল, সাদিয়া', b1ring: '৭টির ৪টি', b1ringS: 'আজ হয়েছে',
+        b1t1: '০৮:০০', b1x1: 'সকালের খাবার', b1t2: '০৯:০০', b1x2: 'লিটার বক্স', b1miss: 'লগ হয়নি',
+        b2k: 'দ্রুত লগ', b2h: 'খাবার লগ করুন', b2c1: 'শুকনো খাবার', b2c2: 'ভেজা খাবার', b2c3: 'ট্রিট', b2f: 'পরিমাণ', b2v: '৪০ গ্রাম', b2c4: 'সবটা খেয়েছে', b2c5: 'কিছু রেখেছে', b2btn: 'সেভ করুন',
+        b3k: 'রিমাইন্ডার', b3h: 'কোন খবর পাবেন', b3ok: 'লিটার বক্স লগ হয়েছে',
 
-        s3n: 'গল্প ০৩', s3who: 'নুসরাত আর ডা. ফারহানা রহমান', s3title: 'মিষ্টির মাড়ি লাল দেখাচ্ছে। সেই সন্ধ্যাতেই নুসরাত ভেটের সাথে কথা বলেন।',
-        s3body: 'নুসরাত মিষ্টির মাড়ির কিনারে লালচে ভাব দেখেন। ক্লিনিকের সিরিয়ালের অপেক্ষা না করে তিনি ডা. ফারহানা রহমানের সাথে চ্যাট কনসাল্ট বুক করেন। ডা. ফারহানা বিড়ালের চিকিৎসায় অভিজ্ঞ, BVC-যাচাইকৃত ভেট।',
-        s3note: 'Sense বুঝিয়ে বলে আর মনে করিয়ে দেয়, কিন্তু কখনো রোগ নির্ণয় করে না। এখানে রোগ নির্ণয় করেছেন ডা. ফারহানা।',
-        s3start: 'শুরু: লাইভ কনসাল্ট',
-        sk3Aria: 'অ্যাপের স্ক্রিন: ডা. ফারহানার সাথে চ্যাট কনসাল্ট, কেয়ার প্ল্যান আর ভিডিওর প্রস্তাবসহ', vetName: 'ডা. ফারহানা রহমান', sk3Live: 'লাইভ · চ্যাট', skEnd: 'শেষ',
-        sk3m1: 'মিষ্টির ওপরের মাড়ির একটা ছবি পাঠাবেন?', skPhoto: 'ওপরের মাড়ি, ঠোঁট তুলে', skDx: 'ধন্যবাদ, ছবিটা পরিষ্কার। দেখে শুরুর দিকের জিঞ্জিভাইটিস মনে হচ্ছে।',
-        sk3PlanK: 'কেয়ার প্ল্যান', skPlan: 'ডেন্টাল জেল · প্রতি রাতে ২১:০০', sk3PlanBtn: 'রুটিনে যোগ করুন', sk3Video: 'কাছ থেকে দেখতে ভিডিওতে যাবেন?',
+        s3m: 'ত', s3name: 'তানভীর', s3role: 'একটি বিড়াল, একটি কুকুর, একটি বাজরিগার আর একটি গোল্ডফিশের অভিভাবক', s3n: 'গল্প ০৩',
+        s3title: 'চারটি পোষা প্রাণী, একটি শান্ত সময়সূচি।',
+        s3body: 'তানভীরের বাড়িতে আছে বিড়াল মিমি, কুকুর ব্রুনো, বাজরিগার কিউই আর গোল্ডফিশ বাবলস। হাঁটানো, খাঁচা পরিষ্কার আর পানি বদলানো একদম আলাদা কাজ।',
+        c1k: 'আমার পোষা প্রাণী', c1h: 'চারজন, একটি দিন',
+        c1n1: 'মিমি', c1x1: 'রাতের খাবার · ২০:০০', c1n2: 'ব্রুনো', c1x2: 'হাঁটা · ১৮:০০', c1n3: 'কিউই', c1x3: 'খাঁচা পরিষ্কার · শুক্র', c1n4: 'বাবলস', c1x4: 'পানি বদল · রবি',
+        c2k: 'মেম্বারশিপ', c2price: '৳৪৯৯ / মাস', c2year: 'বা বছরে ৳৪,৯৯০ · ১৫ দিন ফ্রি', c2limit: 'ফ্রি প্ল্যান: ১টি পোষা প্রাণী', c2btn: 'Pet Plus নিন',
+        c3k: 'ব্রুনো · স্বাস্থ্য', c3h: 'টিকা', c3v1: 'র‍্যাবিস বুস্টার', c3d1: 'বাকি ১৪ জানু.', c3v2: 'DHPP', c3rem: 'ব্রুনোর রিমাইন্ডার', c3btn: 'ভেটের সাথে শেয়ার করুন',
 
-        s4n: 'গল্প ০৪', s4who: 'নুসরাত · আগে থেকে বুকিং', s4title: 'র‍্যাবিস বুস্টার: এক মিনিটে বুকিং আর পেমেন্ট।',
-        s4body: 'মিষ্টির র‍্যাবিস বুস্টারের তারিখ সোম ৭ ডিসেম্বর। Sense নয় দিন আগেই তা ধরে ফেলে, আর এমন একটি সময় খুঁজে দেয় যা নুসরাত আর ভেট, দুজনেরই সুবিধামতো।',
-        s4start: 'শুরু: আজকের ড্যাশবোর্ড, তারপর Sense-এর অ্যালার্ট',
-        s4alt: 'ক্লিনিকে একজন ভেট একটি পোষা প্রাণী পরীক্ষা করছেন', s4ovK: 'বুক হয়েছে · ক্লিনিক ভিজিট', s4ovWhen: 'শনি ৫ ডিসেম্বর · ১০:৩০', s4ovWho: 'ডা. ফারহানা রহমান · Pawly Partner Clinic', s4ovPaid: 'bKash-এ ৳১,২০০ পরিশোধিত',
+        s4m: 'আ', s4name: 'আনিকা', s4role: 'খরগোশের অভিভাবক', s4n: 'গল্প ০৪',
+        s4title: 'কোকো খাওয়া বন্ধ করেছে। আনিকা আজ রাতেই ভেট দেখান।',
+        s4body: 'খরগোশ খাওয়া বন্ধ করলে দ্রুত নজর দিতে হয়। আনিকা সপ্তাহান্তের ক্লিনিকের লাইনের অপেক্ষা করতে চান না।',
+        d1k: 'স্বাস্থ্য লগ · কোকো', d1h: 'আজ', d1t1: 'খিদে', d1s1: 'শুধু কয়েকটা পাতা খেয়েছে', d1g1: 'কম', d1t2: 'ওজন', d1s2: '১.৬ কেজি', d1g2: '−০.২ কেজি', d1btn: 'এ নিয়ে ভেটকে জিজ্ঞেস করুন',
+        d2m: 'ই', d2vet: 'ডা. ইমরান চৌধুরী', d2sub: 'সার্জারি ও দাঁত', d2bvc: 'BVC-যাচাইকৃত', d2k: 'ক্লিনিক ভিজিট · আজ',
+        d2t1: '১৬:০০', d2t2: '১৭:৩০', d2t3: '১৯:০০', d2t4: '২০:০০', d2fee: 'ভিজিট ফি', d2amt: '৳৫০০', d2btn: '১৯:০০ বুক করুন',
+        d3h: 'বুক হয়েছে', d3when: 'আজ · ১৯:০০ · ক্লিনিক ভিজিট', d3where: 'Pawly Partner Clinic, ধানমন্ডি', d3paid: 'bKash-এ ৳৫০০ পরিশোধিত', d3rec: 'কোকোর রেকর্ড শেয়ার হয়েছে',
 
-        s5n: 'গল্প ০৫', s5who: 'নুসরাত, আরিফ আর তিনটি পোষা প্রাণী', s5title: 'তিনটি পোষা প্রাণী, একটি শান্ত সময়সূচি।',
-        s5body: 'বিড়াল মিষ্টি, বিগল লালু (৫ বছর) আর বাজরিগার টিয়ার (২ বছর) দরকার একদম আলাদা। Pawly পুরো বাড়ির জন্য একটি সময়সূচি রাখে, যেখানে প্রত্যেকের নিজের রুটিন আর রেকর্ড আছে।',
-        s5start: 'শুরু: আজকের ড্যাশবোর্ড, ওপরে পোষা প্রাণী বদলে দেখুন',
-        s5a1: 'মিষ্টি, একটি ব্রিটিশ শর্টহেয়ার বিড়াল', s5a2: 'লালু, একটি বিগল কুকুর', s5a3: 'টিয়া, একটি বাজরিগার পাখি',
-        s5l1: 'মিষ্টি · বিড়াল', s5l2: 'লালু · বিগল', s5l3: 'টিয়া · বাজরিগার',
+        s5m: 'রা', s5name: 'রাফি', s5role: 'কুকুরের অভিভাবক', s5n: 'গল্প ০৫',
+        s5title: 'কনসাল্টের পরে: প্রেসক্রিপশন, ফলো-আপ, টাইমলাইন।',
+        s5body: 'ভিজিটেই সব শেষ নয়। ভেট যা বলেছেন, সবই এমন জায়গায় থাকে যেখানে রাফি খুঁজে পান।',
+        e1k: 'ওয়েটিং রুম', e1h: 'ডা. নাবিলা ১৯:০০-এ যোগ দেবেন', e1soon: 'বুক করা সময়েই চ্যাট খুলবে।', e1btn: 'ক্যামেরা আর মাইক দেখে নিন',
+        e2m: 'না', e2vet: 'ডা. নাবিলা', e2live: 'লাইভ · ভিডিও', e2pet: 'ব্রু', e2msg: 'মাথাটা একটু কাত করুন, কানটা দেখি।',
+        e3k: 'কনসাল্টের সারাংশ', e3h: 'ব্রুনো · আজ', e3rx: 'প্রেসক্রিপশন', e3rxs: 'কানের ড্রপ · দিনে দুবার · ৭ দিন', e3fu: 'ফলো-আপ', e3fus: '২ সপ্তাহ পরে', e3book: 'বুক করুন', e3rate: 'কনসাল্টটি রেট করুন', e3btn: 'ব্রুনোর টাইমলাইন দেখুন',
 
-        s6n: 'গল্প ০৬', s6who: 'ডা. ফারহানা রহমান · বিড়ালের চিকিৎসা, ধানমন্ডি', s6title: 'চ্যাট কনসাল্টে ডা. ফারহানার একটি সন্ধ্যা।',
-        s6body: 'সকালে ডা. ফারহানা চেম্বারে রোগী দেখেন, আর ১৮:০০ থেকে ২১:০০ চ্যাট কনসাল্ট নেন। প্রতিটি চ্যাট খোলে পোষা প্রাণীর রেকর্ডসহ, আর অ্যালার্জির তথ্য সবসময় ওপরে আটকানো থাকে।',
-        s6play: 'Pawly Vet-এ চালিয়ে দেখুন', s6web: 'ভেট ওয়েব প্যানেল খুলুন', s6start: 'শুরু: Pawly Vet-এ লাইভ কনসাল্ট',
-        sk6Aria: 'Pawly Vet-এর স্ক্রিন: লাইভ কনসাল্ট, ওপরে মিষ্টির মুরগিতে অ্যালার্জির তথ্য আটকানো', sk6Who: 'মিষ্টি · নুসরাত জাহান', sk6Sub: 'চ্যাট · শুরু ১৮:৪০',
-        sk6Alg: 'অ্যালার্জি: মুরগির প্রোটিন', sk6PlanK: 'কেয়ার প্ল্যান · পাঠানো হয়েছে', sk6Rx: 'প্রেসক্রিপশন', sk6Video: 'ভিডিওর প্রস্তাব',
+        vsTitle: 'Pawly Vet থেকে', vsTitleEm: 'দুটি গল্প।',
+        vsLead: 'ভেট আর ক্লিনিক কর্মীরা ব্যবহার করেন Pawly Vet, BVC-যাচাইকৃত ভেটদের জন্য আলাদা একটি অ্যাপ। ডেস্কে বসে বড় স্ক্রিনে দেখার জন্য আছে ভেট ওয়েব প্যানেল।',
+        v1m: 'না', v1name: 'ডা. নাবিলা', v1role: 'স্বাধীন ভেট', v1tag: 'Pawly Vet অ্যাপ', v1title: 'কনসাল্টের আগে ডা. নাবিলা প্রস্তুতি নেন।',
+        v2m: 'মা', v2name: 'মাহমুদ', v2role: 'ক্লিনিকের মালিক', v2tag: 'ভেট ওয়েব প্যানেল', v2title: 'তিন ভেটের একটি ক্লিনিক চালান মাহমুদ।',
+        vsApp: 'Pawly Vet-এ চালিয়ে দেখুন', vsWeb: 'ভেট ওয়েব প্যানেল খুলুন',
 
-        s7n: 'গল্প ০৭', s7who: 'কামরুল হাসান · Paws & Claws Pet Shop, ধানমন্ডি', s7title: '১৮:০০-র আগেই কামরুল অর্ডার গ্রহণ করে পিকআপ বুক করেন।',
-        s7body: 'নতুন অর্ডার এলে কামরুলের ফোন ৩০ মিনিটের টাইমারসহ বেজে ওঠে। কাউন্টার ছেড়ে না উঠেই তিনি অর্ডার গ্রহণ করেন, প্যাক করেন আর পার্সেল Pawly Express-কে বুঝিয়ে দেন।',
-        s7play: 'Pawly Seller-এ চালিয়ে দেখুন', s7start: 'শুরু: Pawly Seller-এ অর্ডারের পাতা',
-        s7alt: 'Pawly Express-এর একজন ডেলিভারি রাইডার', s7ovK: 'পিকআপ বুক হয়েছে', s7ovWhen: 'আজ · ১৮:০০–১৯:০০', s7ovWho: 'Pawly Express · অর্ডার PWL-20517', s7ovOk: '১৪ মিনিট হাতে রেখে গ্রহণ',
-
-        ctaTitle: 'নিজেই একবার ঘুরে দেখুন।', ctaLead: 'ওপরের প্রতিটি গল্প লাইভ ডেমোতে চলে, একই উদাহরণ চরিত্রদের নিয়ে। কিছু ইনস্টল করতে হবে না।', ctaDemo: 'লাইভ ডেমো খুলুন'
+        ctaTitle: 'নিজেই একবার', ctaTitleEm: 'ঘুরে দেখুন।', ctaLead: 'ওপরের প্রতিটি গল্প লাইভ ডেমোতে চালিয়ে দেখা যায়।',
+        ctaDemo: 'লাইভ ডেমো চালু করুন', ctaScreens: 'সব স্ক্রিন দেখুন'
       }
     };
     const t = Object.assign({}, C[lang], P[lang]);
 
-    // Story timelines: [time, what happens].
-    const T = (rows) => rows.map((r) => ({ t: r[0], x: r[1] }));
-    const tl = bn ? {
-      s1: T([
-        ['২০:০০', 'ওয়েলকাম স্ক্রিন থেকে Pet Plus-এর ১৫ দিনের ফ্রি ট্রায়াল শুরু করেন। কোনো কার্ড লাগে না।'],
-        ['২০:০১', 'বিড়াল বেছে নিয়ে মিষ্টির নাম, জাত আর বয়স দেন।'],
-        ['২০:০২', 'মুরগিতে অ্যালার্জির কথা যোগ করেন। টিকা কার্ড থেকে র‍্যাবিসের তারিখ পড়ে নেয় Sense।'],
-        ['২০:০৪', 'Sense প্রথম রুটিন সাজিয়ে দেয়: সকালের খাবার ০৭:৩০, পানি বদলানো ১০:০০, খেলা ১২:০০, রাতের খাবার ১৮:৩০, লিটার ২২:৩০।'],
-        ['২০:০৫', 'রাতের খাবারের দায়িত্ব আরিফকে দিয়ে মিষ্টিকে সেভ করেন। তার পেট পাসপোর্ট তৈরি।']
-      ]),
-      s2: T([
-        ['০৭:৩০', 'নুসরাত দুই ট্যাপে সকালের খাবার লগ করেন। দিনের রিং দেখায় ৫টির মধ্যে ১টি।'],
-        ['১০:৪৫', 'রেকর্ড অ্যালার্ট: পানি বদলানো এখনো লগ হয়নি, অথচ মিষ্টির পানি সাধারণত ১০:০০-র মধ্যে বদলানো হয়।'],
-        ['১০:৫২', 'নুসরাত বাটির পানি বদলে লগ করেন। অ্যালার্টটি সরে যায়।'],
-        ['১৮:৩০', 'আরিফ নিজের ফোন থেকে রাতের খাবার লগ করেন। নুসরাত জিজ্ঞেস না করেই তা দেখতে পান।'],
-        ['২২:৩০', 'লিটার পরিষ্কার হয়। রিং পূর্ণ: ৫টির মধ্যে ৫টি।']
-      ]),
-      s3: T([
-        ['১৮:২৫', 'মাড়ির দুটি ছবি তুলে ডা. ফারহানার ১৮:৪০-এর চ্যাট বুক করেন। Pet Plus-এ মাসে ২টি চ্যাট কনসাল্ট থাকে।'],
-        ['১৮:৪০', 'চ্যাট খোলে, সাথে থাকে মিষ্টির পাসপোর্ট, ৭ দিনের জার্নাল আর ছবিগুলো।'],
-        ['১৮:৪৬', 'কাছ থেকে দেখতে ডা. ফারহানা ভিডিওতে যান, মিষ্টি কীভাবে চিবায় তা খেয়াল করেন।'],
-        ['১৮:৫২', 'তাঁর মত: শুরুর দিকের জিঞ্জিভাইটিস (মাড়ির প্রদাহ)। প্রতি রাতে ২১:০০-এ ডেন্টাল জেল, এক ট্যাপে মিষ্টির রুটিনে যোগ হয়।'],
-        ['১৮:৫৮', 'স্বাক্ষর করা PDF হিসেবে প্রেসক্রিপশন আসে, আর রবি ৩ জানুয়ারি আবার দেখানোর তারিখ ঠিক হয়।']
-      ]),
-      s4: T([
-        ['শনি ২৮ নভেম্বর · ০৯:১০', 'Sense জানায়: বুস্টার সোম ৭ ডিসেম্বর, আর ডা. ফারহানা শনি ৫ ডিসেম্বর ফাঁকা আছেন। কেন জানাচ্ছে, তাও বলে দেয়।'],
-        ['০৯:১১', 'নুসরাত শনি ৫ ডিসেম্বর ১০:৩০-এ ক্লিনিক ভিজিট বেছে নেন। এগোনোর আগেই ফি দেখায়: ৳১,২০০।'],
-        ['০৯:১২', 'bKash দিয়ে ৳১,২০০ পরিশোধ করেন। ভিজিটের ১২ ঘণ্টা আগে পর্যন্ত ফ্রিতে বাতিল করা যায়।'],
-        ['শুক্র ৪ ডিসেম্বর', 'একটি রিমাইন্ডার আর ভিজিটের জন্য ছোট একটি চেকলিস্ট আসে।'],
-        ['শনি ৫ ডিসেম্বর · ১০:৩০', 'রোড ২৭, ধানমন্ডির Pawly Partner Clinic-এ বুস্টার দেওয়া হয়, আর তা মিষ্টির পাসপোর্টে উঠে যায়। টিকার দাম ক্লিনিকে দিতে হয়।']
-      ]),
-      s5: T([
-        ['০৭:০০', 'লালুর সকালের হাঁটা। কাজটি আরিফের, তাই রিমাইন্ডার যায় আরিফের কাছে।'],
-        ['০৭:৩০', 'মিষ্টির সকালের খাবার, লগ করেন নুসরাত।'],
-        ['০৮:০০', 'টিয়ার জন্য নতুন দানা আর পানি। খাঁচা পরিষ্কারের কাজ আসে প্রতি শুক্রবার।'],
-        ['১৩:০০', 'দুপুরে নুসরাত “আপনার পোষা প্রাণী” পাতাটি খোলেন: কার পরের কাজ কী, এক তালিকায়।'],
-        ['ট্রায়ালের পরে', 'ফ্রি প্ল্যানে একটি পোষা প্রাণী রাখা যায়। মাসে ৳৪৯৯-এর Pet Plus-এ তিনজনই থাকে, আর আরিফের সাথে শেয়ারও করা যায়।']
-      ]),
-      s6: T([
-        ['১৮:০০', 'Pawly Vet-এ তাঁর চ্যাটের সময় শুরু হয়। অভিভাবকেরা শুধু তাঁর ঠিক করা সময়েই বুক করতে পারেন।'],
-        ['১৮:৩৮', 'হোমে দেখায় মিষ্টির সাথে ১৮:৪০-এর চ্যাট, পাশে লেখা “অ্যালার্জি: মুরগির প্রোটিন”।'],
-        ['১৮:৪০', 'কনসাল্ট খোলে মিষ্টির পাসপোর্ট, জার্নাল আর ছবিসহ। অ্যালার্জির ব্যান্ড কখনো স্ক্রল হয়ে সরে যায় না।'],
-        ['১৮:৫৫', 'তিনি প্রেসক্রিপশন লেখেন। তাঁর BVC নম্বর দিয়ে সই হওয়ার আগে Pawly জেলটি মিষ্টির অ্যালার্জির সাথে মিলিয়ে দেখে।'],
-        ['১৯:২০', 'পরের কনসাল্টগুলোর জন্য ডেস্কে ভেট ওয়েব প্যানেল খোলেন: মাঝে চ্যাট, পাশে পুরো রেকর্ড।'],
-        ['২১:০০', 'চ্যাটের সময় শেষ। Pawly-র কমিশন বাদ দিয়ে তাঁর ফি রবিবারে পেআউট হয়।']
-      ]),
-      s7: T([
-        ['১৭:২৯', 'তাহমিনা বিড়ালের খাবার আর কুকুরের ট্রিট অর্ডার করেন, ক্যাশ অন ডেলিভারিতে। ৩০ মিনিটের টাইমার শুরু হয়।'],
-        ['১৭:৪৫', 'কামরুল স্টক দেখে অর্ডারটি গ্রহণ করেন, তখনো ১৪ মিনিট বাকি। তাহমিনার ফোন নম্বর আর ঠিকানা দেখা যায়।'],
-        ['১৭:৫২', 'প্রতিটি পণ্য টিক দিয়ে বাক্সে ভরেন, তারপর অর্ডারটি প্যাক হয়েছে বলে চিহ্নিত করেন।'],
-        ['১৭:৫৫', '১৮:০০–১৯:০০-এর জন্য Pawly Express পিকআপ বুক করেন। রাইডার একটি পিকআপ কোড পান।'],
-        ['২০:০০–২২:০০', 'তাহমিনার ডেলিভারির সময়। Pawly-র কমিশন বাদ দিয়ে কামরুলের আয় মঙ্গলবারে পেআউট হয়।']
-      ])
+    // Numbered steps for each story: written out per language (Bangla digits in Bangla).
+    const N = bn ? ['০১', '০২', '০৩', '০৪', '০৫'] : ['01', '02', '03', '04', '05'];
+    const S = (rows) => rows.map((x, i) => ({ n: N[i], x }));
+    const steps = bn ? {
+      s1: S(['ফোন নম্বর আর এককালীন কোড দিয়ে সাইন ইন করেন।', 'বিড়াল বেছে নিয়ে মিমির জাত, লিঙ্গ আর বন্ধ্যাকরণের তথ্য দেন।', 'মিমির র‍্যাবিস টিকা আর মুরগিতে অ্যালার্জির কথা লিখে রাখেন।', 'বিড়ালের একটি সাধারণ রুটিন মেনে নিয়ে রাতের খাবার ২০:০০-এ সরিয়ে দেন।', 'হোম স্ক্রিনে এসে দেখেন, আজকের পরিকল্পনা আগেই সাজানো।']),
+      s2: S(['আজকের পাতা খুলে দেখেন, দিনের রিং ৭টির মধ্যে ৪টিতে।', 'দ্রুত লগ থেকে দুই ট্যাপে একটি খাবার লগ করেন।', 'একটি নোট দেখেন: লিটার বক্স সাধারণ সময়ে লগ হয়নি।', 'মিমিকে দেখে এসে লগ করেন, অ্যালার্টটি সরে যায়।', 'পরে রিমাইন্ডারের তালিকা পড়ে ঠিক করেন কোন খবর পেতে চান।']),
+      s3: S(['আমার পোষা প্রাণী খুলে চারজনকেই তাদের পরের কাজসহ দেখেন।', 'ফ্রি প্ল্যানের একটি পোষা প্রাণীর সীমায় পৌঁছে যান।', 'ফ্রি আর Pet Plus মিলিয়ে দেখে মাসে ৳৪৯৯-এর Pet Plus নেন।', 'শুধু ব্রুনোর জন্য টিকার রিমাইন্ডার চালু করেন।', 'বুস্টার ভিজিটের জন্য ব্রুনোর রেকর্ড তার ভেটের সাথে শেয়ার করেন।']),
+      s4: S(['স্বাস্থ্য লগে কম খিদে আর ওজন লিখে রাখেন।', '“এ নিয়ে ভেটকে জিজ্ঞেস করুন” ট্যাপ করেন।', 'একজন যাচাইকৃত ভেটের প্রোফাইল খুলে আজ ১৯:০০-এ ক্লিনিক ভিজিট বেছে নেন।', 'bKash দিয়ে ৳৫০০ পরিশোধ করেন।', 'কনফার্মেশন পান। কোকোর রেকর্ড আগেই শেয়ার হয়ে গেছে।']),
+      s5: S(['ওয়েটিং রুমে অপেক্ষা করেন; বুক করা সময়ে চ্যাট খোলে।', 'ভেট ব্রুনোর লগ পড়েন, আর কাছ থেকে দেখতে ভিডিওতে যান।', 'ডিজিটাল প্রেসক্রিপশন আর ফলো-আপের পরামর্শ পান।', 'ফলো-আপ বুক করে একটি রিভিউ দেন।', 'ব্রুনোর টাইমলাইনে ভিজিটটি দেখতে পান।']),
+      v1: S(['অ্যাপয়েন্টমেন্ট ক্যালেন্ডার খুলে নতুন একটি অনুরোধ গ্রহণ করেন।', 'পোষা প্রাণীর প্রোফাইল খোলেন: বয়স, জাত, অ্যালার্জি, টিকা আর সাম্প্রতিক লগ।', 'হ্যালো বলার আগেই ওজনের ধারা আর বাদ পড়া খাবারগুলো দেখে নেন।', 'কনসাল্টের মধ্যেই ডিজিটাল প্রেসক্রিপশন লেখেন।', 'ফলো-আপ ঠিক করেন, আর আয়ের হিসাবে ফি দেখতে পান।']),
+      v2: S(['ক্লিনিক অ্যাকাউন্টে তিনজন ভেট আর একজন রিসেপশনিস্ট যোগ করেন।', 'প্রত্যেক ভেটের কাজের সময় আর ছুটি ঠিক করেন।', 'একটি ক্যালেন্ডার থেকে দিনের সব অ্যাপয়েন্টমেন্ট দেখেন।', 'আবার আসা একটি পোষা প্রাণীর রেকর্ড খোলেন।', 'সপ্তাহ শেষে আয় আর রিপোর্ট দেখেন।'])
     } : {
-      s1: T([
-        ['20:00', 'Starts the 15-day Pet Plus trial from the welcome screen. No card needed.'],
-        ['20:01', 'Picks Cat, then adds Mishti’s name, breed and age.'],
-        ['20:02', 'Adds her chicken allergy. Sense reads the rabies date from her vaccine card.'],
-        ['20:04', 'Sense suggests a first routine: breakfast 07:30, fresh water 10:00, play 12:00, dinner 18:30, litter 22:30.'],
-        ['20:05', 'Gives dinner to Arif and saves Mishti. Her pet passport is ready.']
-      ]),
-      s2: T([
-        ['07:30', 'Nusrat logs breakfast in two taps. The day ring shows 1 of 5.'],
-        ['10:45', 'Record alert: fresh water isn’t logged yet, and Mishti’s water is usually refreshed by 10:00.'],
-        ['10:52', 'Nusrat refreshes the bowl and logs it. The alert clears.'],
-        ['18:30', 'Arif logs dinner from his own phone. Nusrat sees it without having to ask.'],
-        ['22:30', 'Litter done. The ring is full: 5 of 5.']
-      ]),
-      s3: T([
-        ['18:25', 'Takes two photos of her gums and books Dr. Farhana’s 18:40 chat. Pet Plus includes 2 chat consults a month.'],
-        ['18:40', 'The chat opens with Mishti’s passport, 7 days of journal and the photos attached.'],
-        ['18:46', 'Dr. Farhana switches to video for a closer look and watches her chew.'],
-        ['18:52', 'Her view: early gingivitis. A dental gel every night at 21:00 goes into Mishti’s routine with one tap.'],
-        ['18:58', 'The prescription arrives as a signed PDF, and a re-check is set for Sun 3 Jan.']
-      ]),
-      s4: T([
-        ['Sat 28 Nov · 09:10', 'Sense: the booster is due Mon 7 Dec, and Dr. Farhana is free Sat 5 Dec. It also says why it’s asking.'],
-        ['09:11', 'Nusrat picks a clinic visit on Sat 5 Dec at 10:30. The fee, ৳1,200, shows before she continues.'],
-        ['09:12', 'Pays ৳1,200 with bKash. Cancelling is free up to 12 hours before the visit.'],
-        ['Fri 4 Dec', 'A reminder and a short checklist for the visit.'],
-        ['Sat 5 Dec · 10:30', 'The booster is given at Pawly Partner Clinic, Road 27, Dhanmondi, and lands in Mishti’s passport. The vaccine itself is paid at the clinic.']
-      ]),
-      s5: T([
-        ['07:00', 'Lalu’s morning walk. It’s Arif’s task, so the reminder goes to Arif.'],
-        ['07:30', 'Mishti’s breakfast, logged by Nusrat.'],
-        ['08:00', 'Fresh seed and water for Tia. Her cage clean comes up every Friday.'],
-        ['13:00', 'At lunch Nusrat opens Your pets: what’s next for each of them, in one list.'],
-        ['After the trial', 'The Free plan covers one pet. Pet Plus keeps all three, and household sharing with Arif, for ৳499 a month.']
-      ]),
-      s6: T([
-        ['18:00', 'Her chat hours open in Pawly Vet. Pet parents can only book the times she has set.'],
-        ['18:38', 'Home shows the 18:40 chat with Mishti, flagged “Allergy: chicken protein”.'],
-        ['18:40', 'The consult opens with Mishti’s passport, journal and photos. The allergy band never scrolls away.'],
-        ['18:55', 'She writes the prescription. Pawly checks the gel against Mishti’s allergy before it’s signed with her BVC number.'],
-        ['19:20', 'For the next consults she moves to the vet web panel at her desk: chat in the middle, the full record beside it.'],
-        ['21:00', 'Chat hours close. Her fees, after Pawly’s commission, are paid out on Sunday.']
-      ]),
-      s7: T([
-        ['17:29', 'Tahmina orders cat food and dog treats, cash on delivery. The 30-minute accept timer starts.'],
-        ['17:45', 'Kamrul checks his stock and accepts with 14 minutes to spare. Tahmina’s phone and address unlock.'],
-        ['17:52', 'He ticks each item into the box and marks the order packed.'],
-        ['17:55', 'Books a Pawly Express pickup for 18:00–19:00. The rider gets a pickup code.'],
-        ['20:00–22:00', 'Tahmina’s delivery slot. Kamrul’s earnings, after Pawly’s commission, are paid out on Tuesday.']
-      ])
+      s1: S(['Signs in with her phone number and a one-time code.', 'Picks Cat and adds Mimi’s breed, sex and spayed status.', 'Records Mimi’s rabies vaccination and a chicken allergy.', 'Accepts a typical cat routine and moves dinner to 20:00.', 'Lands on a home screen that already shows today’s plan.']),
+      s2: S(['Opens Today and sees the day ring at 4 of 7.', 'Logs a meal in two taps from the quick log.', 'Sees a note that the litter box isn’t logged at the usual time.', 'Checks on Mimi, logs it, and the alert clears.', 'Later reads her reminders and picks what she wants to hear about.']),
+      s3: S(['Opens My pets and sees all four with their next task.', 'Hits the one-pet limit on the Free plan.', 'Compares Free and Pet Plus, and upgrades for ৳499 a month.', 'Turns on vaccination reminders for Bruno only.', 'Shares Bruno’s records with his vet for the booster visit.']),
+      s4: S(['Logs low appetite and weight in the health log.', 'Taps “Ask a vet about this”.', 'Opens a verified vet’s profile and picks a clinic visit at 19:00 today.', 'Pays ৳500 with bKash.', 'Gets a confirmation. Coco’s records are already shared.']),
+      s5: S(['Waits in the waiting room; the chat opens at the booked time.', 'The vet reads Bruno’s logs and switches to video for a closer look.', 'Receives a digital prescription and a follow-up suggestion.', 'Books the follow-up and leaves a review.', 'Sees the visit on Bruno’s timeline.']),
+      v1: S(['Opens her appointment calendar and accepts a new request.', 'Opens the pet’s profile: age, breed, allergies, vaccines and recent logs.', 'Reads the weight trend and the missed meals before saying hello.', 'Writes a digital prescription during the consultation.', 'Schedules a follow-up and sees the fee in her earnings.']),
+      v2: S(['Adds three vets and a receptionist to the clinic account.', 'Sets each vet’s working hours and leave.', 'Watches the day’s appointments from one calendar.', 'Opens patient records for a returning pet.', 'Checks revenue and reports at the end of the week.'])
     };
 
-    // Phone sketches.
-    const tile = (label, on) => ({ label, cls: on ? 'sk-tile on' : 'sk-tile' });
-    const sk1Tiles = bn
-      ? [tile('বিড়াল', true), tile('কুকুর'), tile('পাখি'), tile('খরগোশ'), tile('মাছ'), tile('অন্যান্য')]
-      : [tile('Cat', true), tile('Dog'), tile('Bird'), tile('Rabbit'), tile('Fish'), tile('Other')];
-    const sk2Rows = bn
-      ? [{ t: '০৭:৩০', label: 'সকালের খাবার', st: 'হয়েছে', cls: 'sk-ok' }, { t: '১০:০০', label: 'পানি বদলানো', st: 'বাদ পড়েছে', cls: 'sk-miss' }, { t: '১২:০০', label: 'খেলা', st: 'পরে', cls: 'sk-due' }, { t: '১৮:৩০', label: 'রাতের খাবার · আরিফ', st: 'পরে', cls: 'sk-due' }]
-      : [{ t: '07:30', label: 'Breakfast', st: 'Done', cls: 'sk-ok' }, { t: '10:00', label: 'Fresh water', st: 'Missed', cls: 'sk-miss' }, { t: '12:00', label: 'Play', st: 'Later', cls: 'sk-due' }, { t: '18:30', label: 'Dinner · Arif', st: 'Later', cls: 'sk-due' }];
+    // Phone sketches: rows and accessible names ("Open in the demo: <screen>").
+    const a3Rows = bn
+      ? [{ t: '০৮:০০', x: 'সকালের খাবার' }, { t: '১০:০০', x: 'লিটার' }, { t: '১৭:০০', x: 'খেলা' }, { t: '২০:০০', x: 'রাতের খাবার', moved: true }]
+      : [{ t: '08:00', x: 'Breakfast' }, { t: '10:00', x: 'Litter' }, { t: '17:00', x: 'Play' }, { t: '20:00', x: 'Dinner', moved: true }];
+    const tg = (x, on) => ({ x, cls: on ? 'q-tg on' : 'q-tg' });
+    const b3Rows = bn
+      ? [tg('খাবার', true), tg('লিটার', true), tg('টিকা', true), tg('দেরি হলে মনে করানো', true), tg('যত্নের টিপস', false)]
+      : [tg('Meals', true), tg('Litter', true), tg('Vaccines', true), tg('Nudge when late', true), tg('Care tips', false)];
+    const c2Rows = bn
+      ? [{ x: 'যত খুশি পোষা প্রাণী' }, { x: 'মাসে ২টি ভেট চ্যাট' }, { x: 'Sense-এর পরামর্শ' }]
+      : [{ x: 'Unlimited pets' }, { x: '2 vet chats a month' }, { x: 'Sense guidance' }];
+    const e1Rows = bn
+      ? [{ x: 'ব্রুনোর রেকর্ড শেয়ার হয়েছে' }, { x: '৭ দিনের লগ' }, { x: 'কানের ২টি ছবি' }]
+      : [{ x: 'Bruno’s records shared' }, { x: '7 days of logs' }, { x: '2 photos of his ear' }];
+    const screens = bn
+      ? { a1: 'পোষা প্রাণীর তথ্য', a2: 'স্বাস্থ্যের তথ্য', a3: 'দৈনিক রুটিন', b1: 'আজ', b2: 'খাবার লগ', b3: 'রিমাইন্ডার', c1: 'আমার পোষা প্রাণী', c2: 'Pet Plus', c3: 'স্বাস্থ্য', d1: 'স্বাস্থ্য লগ', d2: 'ভেটের প্রোফাইল ও বুকিং', d3: 'বুক হয়েছে', e1: 'ওয়েটিং রুম', e2: 'লাইভ কনসাল্ট', e3: 'কনসাল্টের সারাংশ' }
+      : { a1: 'Pet basics', a2: 'Health basics', a3: 'Daily routine', b1: 'Today', b2: 'Log a meal', b3: 'Reminders', c1: 'My pets', c2: 'Pet Plus', c3: 'Health', d1: 'Health log', d2: 'Vet profile and booking', d3: 'Booked', e1: 'Waiting room', e2: 'Live consult', e3: 'Consult summary' };
+    const ph = {};
+    Object.keys(screens).forEach((k) => { ph[k] = t.openIn + ': ' + screens[k]; });
+    const pg = { steps, a3Rows, b3Rows, c2Rows, e1Rows, ph };
 
-    // Filter chips (state).
-    const f = st.f || 'all';
-    const fc = {}, fp = {}, setF = {};
-    ['all', 'parents', 'vets', 'sellers'].forEach((k) => { fc[k] = f === k ? 'chp on' : 'chp'; fp[k] = f === k; setF[k] = () => this.setState({ f: k }); });
-    const pg = {
-      tl, sk1Tiles, sk2Rows, fc, fp, setF,
-      showP: f === 'all' || f === 'parents',
-      showV: f === 'all' || f === 'vets',
-      showS: f === 'all' || f === 'sellers'
-    };
-
-    // ---- Shared chrome logic (copy unchanged) ----
-    const keys = ['features', 'pets', 'stories', 'vets', 'sellers', 'pricing', 'blog', 'app', 'help'];
+    // ---- Shared chrome logic (copy unchanged; returned as `...chrome`) ----
+    const keys = ['features', 'pets', 'stories', 'app', 'vets', 'sellers', 'pricing', 'blog', 'help'];
     const nc = {}, mc = {}, cur = {};
-    keys.forEach((k) => { nc[k] = k === here ? 'nl on' : 'nl'; mc[k] = k === here ? 'ml on' : 'ml'; cur[k] = k === here ? 'page' : undefined; });
+    keys.forEach((k) => { nc[k] = k === here ? 'hdr-l on' : 'hdr-l'; mc[k] = k === here ? 'mnu-l on' : 'mnu-l'; cur[k] = k === here ? 'page' : undefined; });
     const menuOpen = !!st.menu;
-    const chatOpen = !!st.chat;
+    const chatOpen = !!st.chat && !menuOpen;
     const asked = st.asked || [];
-    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;line-height:1.5' };
-    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#10261F;color:#FFFFFF;font-size:14px;line-height:1.5' };
+    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.06);font-size:14.5px;line-height:1.5' };
+    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 6px 18px;background:#10261F;color:#E8ECE4;font-size:14.5px;line-height:1.5' };
     const chatMsgs = [Object.assign({ text: t.chatHello }, bot)];
     asked.forEach((k) => { chatMsgs.push(Object.assign({ text: t['q_' + k] }, me)); chatMsgs.push(Object.assign({ text: t['a_' + k] }, bot)); });
     const last = asked[asked.length - 1];
+    const quick = ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) }));
     const cookieDone = st.cookie !== undefined ? st.cookie : !cookieFirst;
-    return {
-      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+    const chrome = {
       menuOpen, menuClosed: !menuOpen, menuLabel: menuOpen ? t.menuClose : t.menuOpen,
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       toggleLang: () => { const nx = bn ? 'en' : 'bn'; if (this.props && this.props.onLang) { this.setState({ menu: false }); this.props.onLang(nx); } else this.setState({ lang: nx, menu: false }); },
       showAppBanner: bannerFirst && !st.bannerClosed, closeBanner: () => this.setState({ bannerClosed: true }),
-      chatOpen: chatOpen && !menuOpen, chatClosed: !chatOpen && !menuOpen, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
-      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person',
-      quick: ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) })),
+      showFab: !menuOpen, fabCls: chatOpen ? 'fab is-open' : 'fab', fabLabel: chatOpen ? t.chatClose : t.chatOpen,
+      chatOpen, chatClosed: !chatOpen, toggleChat: () => this.setState({ chat: !chatOpen }), openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person', quick, hasQuick: quick.length > 0,
       showCookie: !cookieDone && !menuOpen, cookieMore: !!st.ckMore, analytics: !!st.analytics,
       cookieAllLabel: st.ckMore ? t.ckSave : t.ckAll, cookieMoreLabel: st.ckMore ? t.ckLess : t.ckMore,
       toggleCookieMore: () => this.setState({ ckMore: !st.ckMore }), toggleAnalytics: () => this.setState({ analytics: !st.analytics }),
       cookieEssential: () => this.setState({ cookie: true, analytics: false, ckMore: false }),
       cookieAll: () => this.setState({ cookie: true, analytics: st.ckMore ? !!st.analytics : true, ckMore: false }),
       openCookie: () => this.setState({ cookie: false, ckMore: true })
+    };
+    return {
+      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+      ...chrome
     };
   }
 }

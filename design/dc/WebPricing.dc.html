@@ -21,28 +21,35 @@ img{max-width:100%}
 .bn .d,.bn .h1,.bn .h2{font-family:'Anek Bangla','Bricolage Grotesque',sans-serif;letter-spacing:0!important;line-height:1.3!important}
 .bn .m,.bn .eb{font-family:'Noto Sans Bengali',sans-serif;letter-spacing:.02em!important;text-transform:none!important}
 .bn p,.bn li{line-height:1.75!important}
+.bn .mnu-l{font-family:'Anek Bangla','Bricolage Grotesque',sans-serif;letter-spacing:0}
+.bn .ftr-h{letter-spacing:.02em;text-transform:none}
 .skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}
 .skip:focus{left:16px}
 .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}
 .sec{padding-top:96px;padding-bottom:96px}
-.eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#2F5A47}
-.h1{margin:0;font-weight:760;font-size:clamp(38px,5.4cqi,70px);line-height:1.02;letter-spacing:-.035em}
-.h2{margin:0;font-weight:720;font-size:clamp(28px,3.4cqi,46px);line-height:1.06;letter-spacing:-.03em}
+.hero-top{padding-top:calc(88px + clamp(36px,6cqi,84px))}
+.hdr-pad{padding-top:88px}
+.eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4F5E57}
+.eb::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F3B33D;margin-right:10px;vertical-align:.08em}
+.h1{margin:0;font-weight:800;font-size:clamp(40px,6.2cqi,88px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}
+.h2{margin:0;font-weight:800;font-size:clamp(32px,4.6cqi,60px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
-.lead{margin:18px 0 0;font-size:clamp(16px,1.5cqi,19px);line-height:1.6;color:#4F5E57}
+.lead{margin:18px 0 0;font-size:clamp(17px,1.45cqi,19px);line-height:1.6;color:#4F5E57}
 .tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}
 .g2,.g3,.g4{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
-.cd{box-sizing:border-box;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:26px}
+.cd{box-sizing:border-box;background:#FFFFFF;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(16,38,31,.06),0 1px 2px rgba(16,38,31,.05),0 6px 18px -8px rgba(16,38,31,.14);padding:26px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font-size:15px;font-weight:650;white-space:nowrap;box-sizing:border-box}
-.btn-a{background:#F3B33D;color:#10261F}.btn-a:hover{background:#F6C460}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;box-sizing:border-box;transition:background-color .2s ease,box-shadow .2s ease,color .2s ease}
+.btn:active{transform:translateY(1px)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14px}
+.btn-a{background:#F3B33D;color:#10261F}.btn-a:hover{background:#F6C15C}
 .btn-p{background:#10261F;color:#FFFFFF}.btn-p:hover{background:#1D3B30}
-.btn-o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}.btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F}
-.btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(241,244,238,.34)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #F1F4EE}
+.btn-o{background:transparent;color:#10261F;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.18)}.btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F;background:rgba(16,38,31,.06)}
+.btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(232,236,228,.24)}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #E8ECE4;background:rgba(232,236,228,.06)}
 .nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}
 .nl:hover{color:#FFFFFF;background:#1D3B30}
 .nl.on{color:#FFFFFF;background:#24473A}
@@ -62,173 +69,178 @@ img{max-width:100%}
 .qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}
 .phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}
 .scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}
-.hd-mb,.ph-only{display:none}
-@container page (max-width:1180px){.hd-live{display:none!important}}
+.ph-only{display:none}
+.hdr{position:sticky;top:0;z-index:30;height:0}
+.hdr-in{box-sizing:border-box;padding:14px 40px 0;pointer-events:none}
+.hdr-bar{pointer-events:auto;box-sizing:border-box;max-width:1200px;height:62px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 8px 0 22px;border-radius:999px;color:#E8ECE4;background:rgba(16,38,31,.78);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),inset 0 1px 0 rgba(255,255,255,.06),0 18px 44px -22px rgba(4,12,9,.7)}
+.hdr-logo{display:flex;align-items:center;flex:none;min-height:44px}
+.hdr-logo img{height:34px;width:auto;display:block}
+.hdr-nav{display:flex;align-items:center;min-width:0;padding:4px;border-radius:999px;background:rgba(232,236,228,.06)}
+.hdr-l{padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:500;line-height:1.4;color:rgba(232,236,228,.78);white-space:nowrap;transition:background-color .25s ease,color .25s ease}
+.hdr-l:hover,.hdr-l.on{background:#F3B33D;color:#10261F}
+.hdr-nav:hover .hdr-l.on:not(:hover){background:transparent;color:rgba(232,236,228,.78)}
+.hdr-act{display:flex;align-items:center;gap:6px;flex:none}
+.hdr-lng{height:42px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap}
+.hdr-lng:hover,.hdr-demo:hover{background:rgba(232,236,228,.08)}
+.hdr-demo{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border-radius:999px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .2s ease}
+.hdr-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#10261F;background:#E8ECE4;box-shadow:0 0 0 4px rgba(232,236,228,.12);flex:none}
+.hdr-mb{display:none;width:44px;height:44px;border-radius:999px;align-items:center;justify-content:center;color:#E8ECE4;background:rgba(232,236,228,.06);flex:none}
+.hdr-mb:hover{color:#F3B33D}
+.mnu{pointer-events:auto;box-sizing:border-box;max-width:1200px;margin:8px auto 0;padding:10px 10px 16px;border-radius:28px;background:#10261F;color:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),0 30px 60px -24px rgba(4,12,9,.7)}
+.mnu-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 14px;border-radius:14px;font-family:'Bricolage Grotesque','Anek Bangla',sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;color:#E8ECE4}
+.mnu-l svg{color:#7F978B;flex:none}
+.mnu-l:hover{background:rgba(232,236,228,.06)}
+.mnu-l:hover svg{color:#F3B33D}
+.mnu-l.on{color:#F3B33D;background:rgba(232,236,228,.08)}
+.mnu-l.on svg{color:#F3B33D}
+.mnu-ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding:16px 4px 0;border-top:1px solid rgba(232,236,228,.12)}
+.ftr{background:#E8ECE4;color:#10261F;border-top:1px solid rgba(16,38,31,.1);padding-top:clamp(56px,7cqi,90px);overflow:hidden}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:40px}
+.ftr-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ftr-tag{margin:0;max-width:340px;font-size:16px;line-height:1.65;color:#4F5E57}
+.pets-row{display:flex}
+.pets-row span{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#1D3B30;background:#DDE3D8;box-shadow:inset 0 0 0 1px rgba(16,38,31,.18),0 0 0 4px #F1F3EE;margin-left:-12px}
+.pets-row span:first-child{margin-left:0}
+.ftr-h{margin:0 0 12px;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:#1D3B30}
+.ftr-l{display:block;padding:6px 0;font-size:15px;line-height:1.45;color:#4F5E57;text-align:left;transition:color .25s ease}
+.ftr-l:hover{color:#10261F}
+.ftr-word{margin-top:64px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(100px,22cqi,300px);line-height:.78;letter-spacing:-.04em;text-align:center;background:linear-gradient(180deg,rgba(15,118,110,.09),rgba(15,118,110,0));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-user-select:none;user-select:none}
+.ftr-bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:24px 0 32px;border-top:1px solid rgba(16,38,31,.1);font-size:13px;line-height:1.5;color:#4F5E57}
+.dock{position:sticky;bottom:0;z-index:40;height:0}
+.ck{position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:26px;padding:20px 20px 18px;box-shadow:0 40px 80px -30px rgba(4,12,9,.45),inset 0 0 0 1px rgba(16,38,31,.1)}
+.fab{position:absolute;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;color:#10261F;background:#F3B33D;box-shadow:0 0 0 6px rgba(243,179,61,.18),0 18px 36px -14px rgba(16,38,31,.55);transition:transform .25s ease,background-color .2s ease}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(243,179,61,.55);animation:pwChatPing 2.6s ease-out infinite;pointer-events:none}
+.fab:hover{transform:translateY(-2px) scale(1.03)}
+.fab.is-open{background:#10261F;color:#E8ECE4;box-shadow:0 18px 36px -14px rgba(16,38,31,.6)}
+.fab.is-open::after{display:none}
+.fab-i{position:absolute;inset:0;display:grid;place-items:center}
+.fab-paw{position:absolute;top:23px;left:25px}
+@keyframes pwChatPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35)}}
+.chat-pn{position:absolute;right:24px;bottom:100px;width:384px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;color:#10261F;background:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(16,38,31,.1),0 40px 80px -30px rgba(4,12,9,.55)}
+.chat-hd{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;color:#E8ECE4;background:#10261F}
+.chat-av{width:40px;height:40px;border-radius:14px;display:block;flex:none}
+.chat-who{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-tt{font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.3}
+.chat-st{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;color:#A9BDB3}
+.chat-dot{width:7px;height:7px;border-radius:50%;background:#5EE3A8;box-shadow:0 0 0 3px rgba(94,227,168,.18);flex:none}
+.chat-x{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;color:#E8ECE4;background:rgba(232,236,228,.08)}
+.chat-x:hover{background:rgba(232,236,228,.16)}
+.chat-log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:18px 16px 8px}
+.chat-lk{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#10261F;background:#F3B33D}
+.chat-lk:hover{background:#F6C15C}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chat-chip{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.16);font-size:13px;font-weight:500;line-height:1.4;text-align:left;transition:background-color .2s ease,box-shadow .2s ease}
+.chat-chip:hover{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #10261F}
+.chat-form{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:6px 6px 6px 16px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.08)}
+.chat-form:focus-within{box-shadow:0 0 0 2px #10261F}
+.chat-in{width:100%;min-width:0;border:0;outline:0;background:none;font-size:15px;color:#10261F}
+.chat-send{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:#10261F;background:#F3B33D}
+.chat-note{margin:0;padding:8px 16px 12px;font-size:11px;line-height:1.45;color:#4F5E57;text-align:center}
+@container page (max-width:1180px){
+.hdr-l{padding:8px 11px;font-size:13.5px}
+.hdr-demo{padding:0 6px}
+.hdr-demo-t,.hdr-lng-t{display:none}
+.ftr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ftr-brand{grid-column:1/-1}
+}
 @container page (max-width:1023px){
 .wrap{padding-left:32px;padding-right:32px}
 .sec{padding-top:72px;padding-bottom:72px}
-.hd-nav{display:none!important}
-.hd-mb{display:inline-flex!important}
+.hero-top{padding-top:calc(88px + clamp(32px,5cqi,56px))}
+.hdr-in{padding-left:32px;padding-right:32px}
+.hdr-nav,.hdr-demo{display:none}
+.hdr-lng-t{display:inline}
+.hdr-mb{display:inline-flex}
 .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .split{grid-template-columns:minmax(0,1fr);gap:40px}
-.ft-top{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
 }
 @container page (max-width:639px){
 .wrap{padding-left:20px;padding-right:20px}
 .sec{padding-top:56px;padding-bottom:56px}
+.hero-top{padding-top:calc(76px + 32px)}
+.hdr-pad{padding-top:76px}
 .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
-.hd-in{height:64px!important}
-.hd-cta,.hd-lng-t{display:none!important}
+.hdr-in{padding:10px 12px 0}
+.hdr-bar{height:56px;padding-left:18px}
+.hdr-logo img{height:30px}
+.hdr-cta,.hdr-lng-t{display:none}
+.mnu{margin-top:6px;border-radius:24px}
 .row-ph>.btn{flex:1 1 100%}
 .ph-only{display:flex!important}
-.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}
-.chat-pn{left:12px!important;right:12px!important;width:auto!important;bottom:12px!important}
-.ck{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}
-.fab{right:16px!important;bottom:16px!important}
+.ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.ftr-word{margin-top:44px}
+.chat-pn{left:8px;right:8px;bottom:8px;width:auto}
+.ck{left:12px;right:12px;bottom:84px;max-width:none}
+.fab{right:16px;bottom:16px;width:56px;height:56px}
+.fab-paw{top:20px;left:22px}
+.fab.is-open{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* ---- Page classes (KAN-100 group C) ---- */
-.hero{padding-top:72px;padding-bottom:88px}
-.cta-s{padding-top:96px;padding-bottom:96px}
-.alt{background:#E8ECE4}
-.himg{width:100%;aspect-ratio:4/3.6;object-fit:cover;border-radius:28px;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.fab::after{animation:none!important}}
+/* ===== END OF SHARED HELMET BASE (scripts/sync-web-chrome.mjs copies everything above this line): page classes go below ===== */
+/* ---- Page classes: WebPricing (matches the live /pricing page) ---- */
 .sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
-.wr{white-space:normal!important;text-align:center;line-height:1.3;padding-top:10px;padding-bottom:10px}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:15px;font-size:13px;font-weight:600;line-height:1.3;box-sizing:border-box}
-.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
-.hchips li{background:#1D3B30;color:#C9D6CF}
 .lnk{font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.ic{width:44px;height:44px;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;flex:none}
-.num{width:36px;height:36px;border-radius:11px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
-.cap{margin:14px 0 0;font-size:13.5px;font-weight:600;color:#4F5E57;text-align:center}
-.st{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:650;white-space:nowrap;flex:none}
-.st-done{background:#DBE8DF;color:#2F5A47}.st-now{background:#F3B33D;color:#10261F}.st-next{background:#E3E8DF;color:#4F5E57}.st-new{background:#FBE7BC;color:#10261F}.st-low{background:#F8E1D8;color:#B23D1B}
-.ticks{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.ticks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
-.ticks svg{flex:none;margin-top:3px;color:#2F5A47}
-.dk .ticks svg{color:#F3B33D}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:40px 0 0;padding:0;list-style:none}
-.plan{display:flex;flex-direction:column}
-.plan.hl{box-shadow:inset 0 0 0 2px #10261F}
-.price{margin:18px 0 0;font-size:24px;font-weight:720;letter-spacing:-.02em;line-height:1.2}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.fact{box-sizing:border-box;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;padding:20px 22px}
-.fact-k{display:block;font-size:28px;font-weight:740;letter-spacing:-.02em;line-height:1.15}
-.fact-l{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#4F5E57}
-.ph-note{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;padding:14px 16px;border-radius:16px;background:#FBE7BC;font-size:14px;line-height:1.55;color:#10261F}
-.ph-note svg{flex:none;margin-top:2px}
-.fsplit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;grid-template-areas:"intro form" "ver form";gap:28px 56px;align-items:start}
-.fs-i{grid-area:intro}.fs-f{grid-area:form}.fs-v{grid-area:ver}
-.frm{padding:32px;position:relative}
-.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
-.fsp{grid-column:1/-1}
-.req{color:#B23D1B;font-weight:700}
-.pre{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;background:#E8ECE4;font-size:15px;font-weight:650;box-sizing:border-box}
-.chp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}
-.esum{margin:0 0 24px;padding:16px 18px;border-radius:16px;background:#F8E1D8;color:#10261F}
-.esum ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.6;color:#B23D1B;font-weight:550}
-.cons{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#F4F6F1;font-size:14px;line-height:1.55;cursor:pointer}
-.cons.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}
-.cons input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#10261F}
-.hand{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}
-.sbm{min-width:220px}
-.okic{width:56px;height:56px;border-radius:28px;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center}
-.refbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:22px;padding:16px 18px;border-radius:16px;background:#F4F6F1;box-shadow:inset 0 0 0 1px #E3E8DF}
-.oknext{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.oknext li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}
-.vcard{box-sizing:border-box;border-radius:22px;background:#10261F;color:#F1F4EE;padding:24px}
-.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
-.qi{border-bottom:1px solid #C9D2C5}
-.qi .qa{border-bottom:0}
-.qx{width:32px;height:32px;border-radius:16px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px #E3E8DF}
-.qp{margin:0;padding:0 48px 20px 0;max-width:640px}
-.sk{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}
-.sk-ph{margin:0;display:flex;flex-direction:column;align-items:center}
-.dock{position:absolute;left:10px;right:10px;bottom:10px;height:48px;border-radius:24px;background:#10261F;color:#A9BDB3;display:flex;align-items:center;justify-content:space-around;padding:0 6px}
-.dock span{width:40px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}
-.dock .on{background:#F3B33D;color:#10261F}
+.pg-hero{padding-bottom:clamp(56px,7cqi,96px)}
+.pg-head{max-width:920px}
+.pg-head .lead{max-width:680px}
+.mk{background:linear-gradient(transparent 60%,rgba(243,179,61,.7) 60%,rgba(243,179,61,.7) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.psec{padding-top:clamp(56px,7cqi,96px);padding-bottom:clamp(56px,7cqi,96px)}
+.psec0{padding-top:0}
+.plans{display:grid;gap:20px}
+.plans-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+.plans-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan{display:flex;flex-direction:column;gap:22px;padding:34px;min-width:0}
+.plan-f{box-shadow:inset 0 0 0 1.5px rgba(47,90,71,.5),0 1px 2px rgba(16,38,31,.05),0 6px 18px -8px rgba(16,38,31,.14)}
+.plan-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;min-height:28px}
+.plan-n{margin:0;font-size:20px;font-weight:750;letter-spacing:-.03em;line-height:1.25}
+.badge{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3;color:#FFFFFF;background:#1D3B30;white-space:nowrap}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0}
+.price-b{font-weight:600;font-size:64px;line-height:1.05;letter-spacing:-.03em}
+.price-t{font-weight:650;font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.price-p{font-size:14px;color:#7B8A83}
+.pnote{margin:-12px 0 0;font-size:14px;line-height:1.5;color:#4F5E57}
+.rule{display:block;height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent,rgba(16,38,31,.18),transparent)}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.55}
+.checks svg{margin-top:3px;color:#E29A17}
+.plan .btn{margin-top:auto;white-space:normal;text-align:center;line-height:1.3}
+.plan-fine{margin:-10px 0 0;font-size:13px;line-height:1.5;color:#4F5E57;text-align:center}
+.pfoot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:28px 0 0;font-size:14px;line-height:1.6;color:#4F5E57}
+.pfoot p{margin:0;max-width:720px}
+.fq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6cqi,96px);align-items:start}
+.fq{border-bottom:1px solid rgba(16,38,31,.18)}
+.fq:first-child{border-top:1px solid rgba(16,38,31,.18)}
+.fq-b{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;text-align:left;font-size:19px;font-weight:750;letter-spacing:-.025em;line-height:1.3;transition:color .25s ease}
+.fq-b:hover{color:#2F5A48}
+.fq-x{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(16,38,31,.18);display:grid;place-items:center;color:#E29A17;transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .3s ease}
+.fq-x.on{transform:rotate(45deg);background:rgba(16,38,31,.05)}
+.fq-a{margin:0;padding:0 52px 26px 0;font-size:16px;line-height:1.7;color:#4F5E57}
+.cta-b{position:relative;overflow:hidden;border-radius:32px;background:#F3B33D;color:#10261F;padding:clamp(56px,8cqi,110px) clamp(20px,4cqi,40px);text-align:center}
+.cta-b::before,.cta-b::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(16,38,31,.14);pointer-events:none}
+.cta-b::before{width:420px;height:420px;left:-140px;bottom:-220px}
+.cta-b::after{width:300px;height:300px;right:-90px;top:-150px}
+.cta-in{position:relative;z-index:1;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.cta-u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.cta-b .lead{color:rgba(16,38,31,.78)}
+.cta-st{justify-content:center;margin-top:28px}
+.cta-b .sb{height:58px;padding:0 22px 0 18px;border-radius:18px;background:#10261F;color:#E8ECE4;box-shadow:none}
 @container page (max-width:1023px){
-.hero{padding-top:56px;padding-bottom:64px}
-.cta-s{padding-top:72px;padding-bottom:72px}
-.himg{aspect-ratio:16/10}
-.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fsplit{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "form" "ver";gap:28px}
-.faqg{grid-template-columns:minmax(0,1fr);gap:28px}
-.sk{grid-template-columns:minmax(0,1fr);gap:40px}
+.plans-3{grid-template-columns:minmax(0,1fr);max-width:640px}
+.price-b{font-size:56px}
+.fq-g{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 @container page (max-width:639px){
-.hero{padding-top:36px;padding-bottom:48px}
-.cta-s{padding-top:56px;padding-bottom:56px}
-.himg{aspect-ratio:16/10;border-radius:22px}
-.steps{grid-template-columns:minmax(0,1fr)}
-.fg{grid-template-columns:minmax(0,1fr)}
-.frm{padding:22px 18px}
-.sbm{width:100%;min-width:0}
-.qp{padding-right:0}
-.sk{grid-template-columns:minmax(0,1fr)}
-.fact-k{font-size:24px}
-.facts{grid-template-columns:minmax(0,1fr)}
-}
-.aud{display:inline-flex;gap:4px;margin-top:34px;padding:5px;border-radius:28px;background:#1D3B30;box-sizing:border-box;max-width:100%}
-.aud-b{min-height:46px;padding:0 20px;border-radius:23px;font-size:15px;font-weight:650;color:#C9D6CF;white-space:nowrap}
-.aud-b:hover{color:#FFFFFF}
-.aud-b.on{background:#F3B33D;color:#10261F}
-.ptop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;max-width:1000px}
-.bill{display:inline-flex;gap:4px;padding:5px;border-radius:26px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;box-sizing:border-box}
-.bill-b{min-height:42px;padding:0 18px;border-radius:21px;font-size:14.5px;font-weight:650;color:#4F5E57;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
-.bill-b.on{background:#10261F;color:#FFFFFF}
-.save{padding:2px 8px;border-radius:10px;background:#FBE7BC;color:#10261F;font-size:12px;font-weight:700;white-space:nowrap}
-.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1000px}
-.dk{background:#10261F;color:#F1F4EE;box-shadow:none}
-.dk .tx{color:#C9D6CF}
-.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:18px 0 0}
-.big{font-size:48px;font-weight:760;letter-spacing:-.03em;line-height:1.05}
-.per{font-size:15px;font-weight:550;color:#4F5E57}
-.dk .per{color:#C9D6CF}
-.pnote{margin:8px 0 0;font-size:14px;line-height:1.5;color:#4F5E57;min-height:21px}
-.dk .pnote{color:#F3B33D}
-.cmp{max-width:1000px;border-radius:22px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;overflow:hidden}
-.cr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);align-items:center;border-top:1px solid #EEF1EB}
-.cr>div{box-sizing:border-box;padding:14px 22px;font-size:15px;line-height:1.45;min-width:0}
-.ch{background:#10261F;color:#F1F4EE;border-top:0}
-.ch>div{font-weight:650;padding-top:18px;padding-bottom:18px}
-.ch .chp-p{color:#F3B33D}
-.cgr{display:block;border-top:1px solid #EEF1EB;background:#F4F6F1}
-.cg{padding:12px 22px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2F5A47}
-.rh{font-weight:550}
-.cc{display:flex;align-items:center;gap:8px}
-.cc-k{display:none}
-.cc-v{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cc-v svg{flex:none}
-.yes{color:#2F5A47}.no{color:#A9B5AE}
-.dayp{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:14px;background:#FBE7BC;color:#10261F;font-size:13px;font-weight:600}
-.vx{display:flex;gap:14px;align-items:center;margin-top:22px;padding:16px;border-radius:18px;background:#F4F6F1}
-.frow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E3E8DF;font-size:15px}
-.payg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.payi{box-sizing:border-box;border-radius:16px;background:#F4F6F1;padding:14px 16px;min-width:0}
-.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@container page (max-width:1023px){
-.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.big{font-size:42px}
-.payg{grid-template-columns:minmax(0,1fr)}
-}
-@container page (max-width:639px){
-.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:22px}
-.aud-b{white-space:normal;padding:6px 8px;line-height:1.25;font-size:14px;text-align:center;border-radius:18px}
-.ptop{align-items:stretch}
-.bill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-radius:22px}
-.bill-b{white-space:normal;flex-wrap:wrap;gap:4px 6px;padding:6px 10px;line-height:1.2;text-align:center;border-radius:18px}
-.pp{grid-template-columns:minmax(0,1fr)}
-.big{font-size:40px}
-.ch{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
-.cmp{position:relative}
-.cr{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cr>.rh{grid-column:1/-1;padding:14px 18px 2px;font-weight:650}
-.cr>.cc{padding:6px 18px 14px;flex-direction:column;align-items:flex-start;gap:2px}
-.cc-k{display:block;font-size:12px;font-weight:600;color:#4F5E57}
-.cg{padding:12px 18px}
-.payg{grid-template-columns:minmax(0,1fr)}
-.facts4{grid-template-columns:minmax(0,1fr)}
+.plans-2{grid-template-columns:minmax(0,1fr)}
+.plan{padding:24px;gap:18px}
+.price-b{font-size:48px}
+.price-t{font-size:28px}
+.fq-b{font-size:17px;padding:20px 0}
+.fq-a{padding-right:0;font-size:15px}
+.cta-b{border-radius:24px}
+.cta-b::before{width:260px;height:260px;left:-120px;bottom:-150px}
+.cta-b::after{width:200px;height:200px;right:-80px;top:-110px}
+.cta-st{flex-direction:column;align-items:stretch;width:100%}
+.cta-st .sb{justify-content:center}
 }
 </style>
 </helmet>
@@ -236,339 +248,180 @@ img{max-width:100%}
   <a class="skip" href="#main">{{ t.skip }}</a>
 
   <!-- ===== SHARED CHROME: header (copy unchanged; only `here` in the script changes) ===== -->
-  <header style="position:sticky;top:0;z-index:30;background:#10261F;color:#F1F4EE;box-shadow:0 1px 0 #1D3B30">
-    <sc-if value="{{ showAppBanner }}" hint-placeholder-val="{{ false }}">
-      <div class="ph-only" style="align-items:center;gap:12px;padding:10px 14px 10px 12px;background:#F1F4EE;color:#10261F">
-        <button type="button" onClick="{{ closeBanner }}" aria-label="{{ t.bannerClose }}" style="width:32px;height:32px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-        <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:40px;height:40px;border-radius:10px;flex:none;display:block">
-        <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:650">{{ t.bannerTitle }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ t.bannerSub }}</span></span>
-        <a class="btn btn-p" href="WebDownload.dc.html" style="min-height:36px;padding:0 16px;font-size:14px">{{ t.bannerOpen }}</a>
-      </div>
-    </sc-if>
-    <div class="wrap hd-in" style="display:flex;align-items:center;gap:16px;height:72px">
-      <a href="WebHome.dc.html" aria-label="{{ t.homeLabel }}" style="display:flex;align-items:center;flex:none;min-height:44px">
-        <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
-      </a>
-      <nav class="hd-nav" aria-label="{{ t.navLabel }}" style="flex:1;min-width:0;display:flex;justify-content:center;gap:2px">
-        <a class="{{ nc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
-        <a class="{{ nc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
-        <a class="{{ nc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
-        <a class="{{ nc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVets }}</a>
-        <a class="{{ nc.sellers }}" aria-current="{{ cur.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
-        <a class="{{ nc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
-        <a class="{{ nc.blog }}" aria-current="{{ cur.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
-      </nav>
-      <span style="flex:1" class="hd-mb"></span>
-      <button type="button" onClick="{{ toggleLang }}" aria-label="{{ t.langLabel }}" style="height:40px;padding:0 10px;border-radius:20px;display:inline-flex;align-items:center;gap:7px;color:#C9D6CF;font-size:14px;font-weight:600;flex:none">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"></path></svg>
-        <span class="hd-lng-t">{{ t.langOther }}</span>
-      </button>
-      <a class="btn btn-g hd-live" href="WebAppScreens.dc.html" style="min-height:42px;padding:0 16px;font-size:14px;flex:none">{{ t.liveDemo }}</a>
-      <a class="btn btn-a hd-cta" href="WebDownload.dc.html" style="min-height:42px;padding:0 18px;font-size:14px;flex:none">{{ t.getApp }}</a>
-      <button type="button" class="hd-mb" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="width:44px;height:44px;border-radius:22px;align-items:center;justify-content:center;background:#1D3B30;color:#F1F4EE;flex:none">
-        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
-        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
-      </button>
+  <sc-if value="{{ showAppBanner }}" hint-placeholder-val="{{ false }}">
+    <div class="ph-only" style="align-items:center;gap:12px;padding:10px 14px 10px 12px;background:#F1F4EE;color:#10261F;box-shadow:inset 0 -1px 0 rgba(16,38,31,.1)">
+      <button type="button" onClick="{{ closeBanner }}" aria-label="{{ t.bannerClose }}" style="width:32px;height:32px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F5E57"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:40px;height:40px;border-radius:10px;flex:none;display:block">
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:650">{{ t.bannerTitle }}</span><span style="display:block;font-size:12.5px;color:#4F5E57">{{ t.bannerSub }}</span></span>
+      <a class="btn btn-p" href="WebDownload.dc.html" style="min-height:36px;padding:0 16px;font-size:14px">{{ t.bannerOpen }}</a>
     </div>
-    <!-- Mobile menu (tablet and phone) -->
-    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div class="wrap" style="padding-top:4px;padding-bottom:24px;border-top:1px solid #1D3B30">
-        <nav aria-label="{{ t.navLabel }}" style="display:flex;flex-direction:column">
-          <a class="{{ mc.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
-          <a class="{{ mc.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
-          <a class="{{ mc.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
-          <a class="{{ mc.app }}" href="WebAppScreens.dc.html">{{ t.liveDemo }}</a>
-          <a class="{{ mc.vets }}" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
-          <a class="{{ mc.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}</a>
-          <a class="{{ mc.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
-          <a class="{{ mc.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}</a>
-          <a class="{{ mc.help }}" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+  </sc-if>
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="hdr-bar">
+        <a class="hdr-logo" href="WebHome.dc.html" aria-label="{{ t.homeLabel }}"><img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly"></a>
+        <nav class="hdr-nav" aria-label="{{ t.navLabel }}">
+          <a class="{{ nc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+          <a class="{{ nc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}</a>
+          <a class="{{ nc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}</a>
+          <a class="{{ nc.app }}" aria-current="{{ cur.app }}" href="WebAppScreens.dc.html">{{ t.navApp }}</a>
+          <a class="{{ nc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVets }}</a>
+          <a class="{{ nc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}</a>
         </nav>
-        <div class="row" style="margin-top:20px">
-          <a class="btn btn-a" href="WebDownload.dc.html" style="flex:1 1 200px">{{ t.getApp }}</a>
-          <button type="button" class="btn btn-g" onClick="{{ toggleLang }}" style="flex:1 1 140px">{{ t.langOther }}</button>
+        <div class="hdr-act">
+          <button type="button" class="hdr-lng" onClick="{{ toggleLang }}" aria-label="{{ t.langLabel }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"></path></svg>
+            <span class="hdr-lng-t">{{ t.langOther }}</span>
+          </button>
+          <a class="hdr-demo" href="WebAppScreens.dc.html" aria-label="{{ t.liveDemo }}">
+            <span class="hdr-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></span>
+            <span class="hdr-demo-t">{{ t.liveDemo }}</span>
+          </a>
+          <a class="btn btn-a btn-sm hdr-cta" href="WebDownload.dc.html">{{ t.getApp }}</a>
+          <button type="button" class="hdr-mb" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}">
+            <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+            <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+          </button>
         </div>
       </div>
-    </sc-if>
+      <!-- Mobile menu (tablet and phone): a panel under the floating bar -->
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="mnu">
+          <nav aria-label="{{ t.navLabel }}" style="display:flex;flex-direction:column">
+            <a class="{{ mc.features }}" aria-current="{{ cur.features }}" href="WebFeatures.dc.html">{{ t.navFeatures }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.pets }}" aria-current="{{ cur.pets }}" href="WebPets.dc.html">{{ t.navPets }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.stories }}" aria-current="{{ cur.stories }}" href="WebStories.dc.html">{{ t.navStories }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.app }}" aria-current="{{ cur.app }}" href="WebAppScreens.dc.html">{{ t.navAppLong }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.vets }}" aria-current="{{ cur.vets }}" href="WebVets.dc.html">{{ t.navVetsLong }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.pricing }}" aria-current="{{ cur.pricing }}" href="WebPricing.dc.html">{{ t.navPricing }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.sellers }}" aria-current="{{ cur.sellers }}" href="WebSellers.dc.html">{{ t.navSellers }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.blog }}" aria-current="{{ cur.blog }}" href="WebBlog.dc.html">{{ t.navBlog }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a class="{{ mc.help }}" aria-current="{{ cur.help }}" href="WebHelp.dc.html">{{ t.ftHelp }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          </nav>
+          <div class="mnu-ft">
+            <a class="btn btn-a" href="WebDownload.dc.html" style="flex:1 1 200px">{{ t.getApp }}</a>
+            <button type="button" class="btn btn-g" onClick="{{ toggleLang }}" style="flex:1 1 140px">{{ t.langOther }}</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
   </header>
 
   <main id="main">
-    <!-- ===== Hero with the audience switch ===== -->
-    <section style="background:#10261F;color:#F1F4EE" aria-labelledby="ph-title">
-      <div class="wrap hero">
-        <p class="eb" style="color:#F3B33D">{{ t.heroEb }}</p>
-        <h1 class="h1" id="ph-title" style="max-width:900px">{{ t.heroTitle }} <span style="color:#F3B33D">{{ t.heroTitleEm }}</span></h1>
-        <p class="lead" style="color:#C9D6CF;max-width:660px">{{ t.heroLead }}</p>
-        <div class="aud" role="tablist" aria-label="{{ t.audLabel }}">
-          <sc-for list="{{ auds }}" as="a" hint-placeholder-count="3">
-            <button type="button" role="tab" id="{{ a.id }}" class="{{ a.cls }}" aria-selected="{{ a.sel }}" aria-controls="{{ a.panel }}" tabindex="{{ a.tab }}" onClick="{{ a.pick }}" onKeyDown="{{ a.key }}">{{ a.label }}</button>
-          </sc-for>
+    <!-- ===== Page hero (live: PageHero on the light page) ===== -->
+    <section class="hero-top pg-hero" aria-labelledby="pg-title">
+      <div class="wrap">
+        <div class="pg-head">
+          <h1 class="h1" id="pg-title">{{ t.heroTitle }} <span class="mk">{{ t.heroTitleEm }}</span></h1>
+          <p class="lead">{{ t.heroLead }}</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Panel: pet parents ===== -->
-    <sc-if value="{{ isParents }}" hint-placeholder-val="{{ true }}">
-      <div role="tabpanel" id="pp-parents" aria-labelledby="pt-parents">
-        <section class="sec" aria-labelledby="pp-plans">
-          <div class="wrap">
-            <div class="ptop">
-              <div style="max-width:640px">
-                <p class="eb">{{ t.ppEb }}</p>
-                <h2 class="h2" id="pp-plans">{{ t.ppTitle }}</h2>
-              </div>
-              <div class="bill" role="group" aria-label="{{ t.billLabel }}">
-                <button type="button" class="{{ billM }}" aria-pressed="{{ billMOn }}" onClick="{{ pickMonthly }}">{{ t.billMonthly }}</button>
-                <button type="button" class="{{ billY }}" aria-pressed="{{ billYOn }}" onClick="{{ pickYearly }}">{{ t.billYearly }} <span class="save">{{ t.billSave }}</span></button>
-              </div>
-            </div>
-            <div class="pp" style="margin-top:36px">
-              <div class="cd plan">
-                <h3 class="h3 d" style="font-size:24px;font-weight:720">{{ t.freeName }}</h3>
-                <p class="tx">{{ t.freeWho }}</p>
-                <p class="pr"><span class="d big">{{ t.freePrice }}</span><span class="per">{{ t.freePer }}</span></p>
-                <p class="pnote">{{ t.freeNote }}</p>
-                <ul class="ticks" style="margin-top:20px">
-                  <sc-for list="{{ t.freeFeats }}" as="f" hint-placeholder-count="4">
-                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ f }}</span></li>
-                  </sc-for>
-                </ul>
-                <div style="flex:1;min-height:24px"></div>
-                <div class="row row-ph"><a class="btn btn-o" href="WebDownload.dc.html">{{ t.freeCta }}</a></div>
-              </div>
-              <div class="cd plan dk">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-                  <h3 class="h3 d" style="font-size:24px;font-weight:720">Pet Plus</h3>
-                  <span class="pill" style="background:#F3B33D;color:#10261F;min-height:26px;font-size:12px">{{ t.plusBadge }}</span>
-                </div>
-                <p class="tx">{{ t.plusWho }}</p>
-                <p class="pr"><span class="d big">{{ plusPrice }}</span><span class="per">{{ plusPer }}</span></p>
-                <p class="pnote">{{ plusNote }}</p>
-                <p class="m" style="margin:20px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#A9BDB3">{{ t.plusIntro }}</p>
-                <ul class="ticks">
-                  <sc-for list="{{ t.plusFeats }}" as="f" hint-placeholder-count="7">
-                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ f }}</span></li>
-                  </sc-for>
-                </ul>
-                <div style="flex:1;min-height:24px"></div>
-                <div class="row row-ph"><a class="btn btn-a" href="WebDownload.dc.html">{{ t.plusCta }}</a></div>
-                <p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#A9BDB3">{{ t.plusFine }}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="sec alt" aria-labelledby="pp-cmp">
-          <div class="wrap">
-            <p class="eb">{{ t.cmpEb }}</p>
-            <h2 class="h2" id="pp-cmp" style="max-width:760px">{{ t.cmpTitle }}</h2>
-            <div class="cmp" role="table" aria-labelledby="pp-cmp" style="margin-top:36px">
-              <div role="rowgroup">
-                <div class="cr ch" role="row">
-                  <div role="columnheader">{{ t.cmpFeature }}</div>
-                  <div role="columnheader">{{ t.freeName }}</div>
-                  <div role="columnheader" class="chp-p">Pet Plus</div>
-                </div>
-              </div>
-              <sc-for list="{{ cmp }}" as="g" hint-placeholder-count="4">
-                <div role="rowgroup">
-                  <div class="cgr" role="row"><div class="cg" role="cell" aria-colspan="3">{{ g.name }}</div></div>
-                  <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
-                    <div class="cr" role="row">
-                      <div class="rh" role="rowheader">{{ r.name }}</div>
-                      <div class="cc" role="cell">
-                        <span class="cc-k" aria-hidden="true">{{ t.freeName }}</span>
-                        <span class="cc-v">
-                          <sc-if value="{{ r.f.yes }}" hint-placeholder-val="{{ true }}"><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
-                          <sc-if value="{{ r.f.no }}" hint-placeholder-val="{{ false }}"><svg class="no" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 12h10"></path></svg></sc-if>
-                          <span>{{ r.f.txt }}</span><span class="sr">{{ r.f.sr }}</span>
-                        </span>
-                      </div>
-                      <div class="cc" role="cell">
-                        <span class="cc-k" aria-hidden="true">Pet Plus</span>
-                        <span class="cc-v">
-                          <sc-if value="{{ r.p.yes }}" hint-placeholder-val="{{ true }}"><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
-                          <sc-if value="{{ r.p.no }}" hint-placeholder-val="{{ false }}"><svg class="no" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 12h10"></path></svg></sc-if>
-                          <span style="font-weight:600">{{ r.p.txt }}</span><span class="sr">{{ r.p.sr }}</span>
-                        </span>
-                      </div>
-                    </div>
-                  </sc-for>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-        </section>
-
-        <section class="sec" aria-labelledby="pp-trial">
-          <div class="wrap">
-            <div style="max-width:760px">
-              <p class="eb">{{ t.trialEb }}</p>
-              <h2 class="h2" id="pp-trial">{{ t.trialTitle }}</h2>
-              <p class="lead">{{ t.trialLead }}</p>
-            </div>
-            <ol class="g3" style="margin:40px 0 0;padding:0;list-style:none">
-              <sc-for list="{{ t.trialSteps }}" as="s" hint-placeholder-count="3">
-                <li class="cd">
-                  <span class="dayp">{{ s.day }}</span>
-                  <h3 class="h3" style="margin-top:16px">{{ s.title }}</h3>
-                  <p class="tx">{{ s.body }}</p>
-                </li>
-              </sc-for>
-            </ol>
-          </div>
-        </section>
-
-        <section class="sec alt" aria-labelledby="pp-fees">
-          <div class="wrap">
-            <div style="max-width:760px">
-              <p class="eb">{{ t.feesEb }}</p>
-              <h2 class="h2" id="pp-fees">{{ t.feesTitle }}</h2>
-              <p class="lead">{{ t.feesLead }}</p>
-            </div>
-            <div class="g2" style="margin-top:40px">
-              <div class="cd">
-                <h3 class="h3">{{ t.feesCardTitle }}</h3>
-                <div class="vx">
-                  <img src="/_blob/968e68712d535fe573d33b47946767bb" alt="" style="width:56px;height:56px;border-radius:16px;object-fit:cover;display:block;flex:none">
-                  <div style="min-width:0">
-                    <span class="m" style="display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4F5E57">{{ t.feesEx }}</span>
-                    <span style="display:block;margin-top:2px;font-size:16px;font-weight:650">{{ t.feesVet }}</span>
-                    <span style="display:block;font-size:13px;line-height:1.45;color:#4F5E57">{{ t.feesVetMeta }}</span>
-                  </div>
-                </div>
-                <div style="margin-top:8px">
-                  <sc-for list="{{ t.feeRows }}" as="r" hint-placeholder-count="2">
-                    <div class="frow"><span>{{ r.k }}</span><span class="d" style="font-size:20px;font-weight:720">{{ r.v }}</span></div>
-                  </sc-for>
-                </div>
-                <ul class="ticks" style="margin-top:18px">
-                  <sc-for list="{{ t.feesPts }}" as="f" hint-placeholder-count="3">
-                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ f }}</span></li>
-                  </sc-for>
-                </ul>
-                <div class="row row-ph" style="margin-top:22px"><a class="btn btn-o" href="WebVetDirectory.dc.html">{{ t.feesLink }}</a></div>
-              </div>
-              <div class="cd">
-                <h3 class="h3">{{ t.payTitle }}</h3>
-                <p class="tx">{{ t.payBody }}</p>
-                <div class="payg">
-                  <sc-for list="{{ t.pays }}" as="p" hint-placeholder-count="4">
-                    <div class="payi"><span style="display:block;font-size:16px;font-weight:700">{{ p.n }}</span><span style="display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:#4F5E57">{{ p.s }}</span></div>
-                  </sc-for>
-                </div>
-                <p class="tx" style="margin-top:18px">{{ t.payNote }}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </sc-if>
-
-    <!-- ===== Panel: vets and clinics ===== -->
-    <sc-if value="{{ isVets }}" hint-placeholder-val="{{ false }}">
-      <div role="tabpanel" id="pp-vets" aria-labelledby="pt-vets">
-        <section class="sec alt" aria-labelledby="pv-title">
-          <div class="wrap">
-            <div style="max-width:760px">
-              <p class="eb">{{ t.vEb }}</p>
-              <h2 class="h2" id="pv-title">{{ t.vTitle }}</h2>
-              <p class="lead">{{ t.vLead }}</p>
-            </div>
-            <div class="g3" style="margin-top:40px">
-              <sc-for list="{{ vPlans }}" as="p" hint-placeholder-count="3">
-                <div class="{{ p.cls }}">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-                    <h3 class="h3 d" style="font-size:22px;font-weight:720">{{ p.name }}</h3>
-                    <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background:#FBE7BC;color:#10261F;min-height:26px;font-size:12px">{{ p.badge }}</span></sc-if>
-                  </div>
-                  <p class="tx">{{ p.who }}</p>
-                  <p class="d price">{{ t.priceTbd }}</p>
-                  <p class="m" style="margin:20px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4F5E57">{{ p.intro }}</p>
-                  <ul class="ticks">
-                    <sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="4">
-                      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ f }}</span></li>
-                    </sc-for>
-                  </ul>
-                </div>
-              </sc-for>
-            </div>
-            <div class="facts" style="margin-top:20px">
-              <sc-for list="{{ t.vFacts }}" as="f" hint-placeholder-count="3">
-                <div class="fact"><span class="d fact-k">{{ f.k }}</span><span class="fact-l">{{ f.l }}</span></div>
-              </sc-for>
-            </div>
-            <p class="ph-note">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.6v.1"></path></svg>
-              <span>{{ t.vNote }}</span>
-            </p>
-            <div class="row row-ph" style="margin-top:28px">
-              <a class="btn btn-p" href="WebVets.dc.html">{{ t.vCta1 }}</a>
-              <a class="btn btn-o" href="WebVets.dc.html">{{ t.vCta2 }}</a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </sc-if>
-
-    <!-- ===== Panel: sellers ===== -->
-    <sc-if value="{{ isSellers }}" hint-placeholder-val="{{ false }}">
-      <div role="tabpanel" id="pp-sellers" aria-labelledby="pt-sellers">
-        <section class="sec alt" aria-labelledby="ps-title">
-          <div class="wrap">
-            <div style="max-width:760px">
-              <p class="eb">{{ t.sEb }}</p>
-              <h2 class="h2" id="ps-title">{{ t.sTitle }}</h2>
-              <p class="lead">{{ t.sLead }}</p>
-            </div>
-            <div class="facts4" style="margin-top:40px">
-              <sc-for list="{{ t.sFees }}" as="f" hint-placeholder-count="4">
-                <div class="fact"><span class="d fact-k">{{ f.k }}</span><span class="fact-l">{{ f.l }}</span></div>
-              </sc-for>
-            </div>
-            <ul class="ticks" style="margin-top:24px">
-              <sc-for list="{{ t.sPts }}" as="f" hint-placeholder-count="3">
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{ f }}</span></li>
+    <!-- ===== Plans for pet parents ===== -->
+    <section class="psec psec0" aria-labelledby="pp-label">
+      <div class="wrap">
+        <p class="eb" id="pp-label">{{ t.ppLabel }}</p>
+        <div class="plans plans-2" style="margin-top:22px">
+          <article class="cd plan">
+            <div class="plan-top"><h2 class="d plan-n">{{ t.freeName }}</h2></div>
+            <p class="price"><span class="d price-b">{{ t.freePrice }}</span><span class="price-p">{{ t.freePer }}</span></p>
+            <p class="pnote">{{ t.freeNote }}</p>
+            <hr class="rule">
+            <ul class="checks">
+              <sc-for list="{{ t.freeFeats }}" as="f" hint-placeholder-count="4">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ f }}</span></li>
               </sc-for>
             </ul>
-            <p class="ph-note">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.6v.1"></path></svg>
-              <span>{{ t.sNote }}</span>
-            </p>
-            <div class="row row-ph" style="margin-top:28px">
-              <a class="btn btn-p" href="WebSellers.dc.html">{{ t.sCta1 }}</a>
-              <a class="btn btn-o" href="WebSellers.dc.html">{{ t.sCta2 }}</a>
-            </div>
-          </div>
-        </section>
+            <a class="btn btn-o" href="WebDownload.dc.html">{{ t.freeCta }}</a>
+          </article>
+          <article class="cd plan plan-f">
+            <div class="plan-top"><h2 class="d plan-n">Pet Plus</h2><span class="badge">{{ t.plusBadge }}</span></div>
+            <p class="price"><span class="d price-b">{{ t.plusPrice }}</span><span class="price-p">{{ t.plusPer }}</span></p>
+            <p class="pnote">{{ t.plusNote }}</p>
+            <hr class="rule">
+            <ul class="checks">
+              <sc-for list="{{ t.plusFeats }}" as="f" hint-placeholder-count="7">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ f }}</span></li>
+              </sc-for>
+            </ul>
+            <a class="btn btn-a" href="Welcome.dc.html">{{ t.plusCta }}</a>
+            <p class="plan-fine">{{ t.plusFine }}</p>
+          </article>
+        </div>
       </div>
-    </sc-if>
+    </section>
 
-    <!-- ===== Pricing FAQ ===== -->
-    <section class="sec" aria-labelledby="pq-title">
-      <div class="wrap faqg">
+    <!-- ===== Plans for vets and clinics (the separate Pawly Vet app) ===== -->
+    <section class="psec" style="padding-top:0" aria-labelledby="pv-label">
+      <div class="wrap">
+        <p class="eb" id="pv-label">{{ t.vLabel }}</p>
+        <div class="plans plans-3" style="margin-top:22px">
+          <article class="cd plan">
+            <div class="plan-top"><h2 class="d plan-n">Independent Vet</h2></div>
+            <p class="price"><span class="d price-t">{{ t.priceTbd }}</span><span class="price-p">{{ t.vPer }}</span></p>
+            <hr class="rule">
+            <ul class="checks">
+              <sc-for list="{{ t.v1 }}" as="f" hint-placeholder-count="4">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ f }}</span></li>
+              </sc-for>
+            </ul>
+            <a class="btn btn-o" href="VetSignUp.dc.html">{{ t.v1Cta }}</a>
+          </article>
+          <article class="cd plan plan-f">
+            <div class="plan-top"><h2 class="d plan-n">Clinic Basic</h2><span class="badge">{{ t.vBadge }}</span></div>
+            <p class="price"><span class="d price-t">{{ t.priceTbd }}</span><span class="price-p">{{ t.vPer }}</span></p>
+            <hr class="rule">
+            <ul class="checks">
+              <sc-for list="{{ t.v2 }}" as="f" hint-placeholder-count="4">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ f }}</span></li>
+              </sc-for>
+            </ul>
+            <a class="btn btn-a" href="VetSignUp.dc.html">{{ t.v2Cta }}</a>
+          </article>
+          <article class="cd plan">
+            <div class="plan-top"><h2 class="d plan-n">Clinic Pro</h2></div>
+            <p class="price"><span class="d price-t">{{ t.priceTbd }}</span><span class="price-p">{{ t.vPer }}</span></p>
+            <hr class="rule">
+            <ul class="checks">
+              <sc-for list="{{ t.v3 }}" as="f" hint-placeholder-count="4">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ f }}</span></li>
+              </sc-for>
+            </ul>
+            <a class="btn btn-o" href="VetSignUp.dc.html">{{ t.v3Cta }}</a>
+          </article>
+        </div>
+        <div class="pfoot">
+          <p>{{ t.vNote }}</p>
+          <a class="lnk" href="WebVets.dc.html" style="color:#10261F">{{ t.vLink }}</a>
+          <a class="lnk" href="WebSellers.dc.html" style="color:#10261F">{{ t.sLink }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ: Good to know ===== -->
+    <section class="psec" aria-labelledby="pq-title">
+      <div class="wrap fq-g">
         <div>
-          <p class="eb">{{ t.faqEb }}</p>
           <h2 class="h2" id="pq-title">{{ t.faqTitle }}</h2>
           <p class="lead">{{ t.faqLead }}</p>
         </div>
         <div>
-          <sc-for list="{{ faq }}" as="f" hint-placeholder-count="8">
-            <div class="qi">
-              <h3 style="margin:0;font-size:inherit;font-weight:inherit">
-                <button type="button" class="qa" id="{{ f.id }}" aria-expanded="{{ f.exp }}" aria-controls="{{ f.aid }}" onClick="{{ f.toggle }}">
-                  <span>{{ f.q }}</span>
-                  <span class="qx">
-                    <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>
-                    <sc-if value="{{ f.closed }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
-                  </span>
-                </button>
-              </h3>
-              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
-                <div id="{{ f.aid }}" role="region" aria-labelledby="{{ f.id }}"><p class="tx qp">{{ f.a }}</p></div>
-              </sc-if>
-            </div>
-          </sc-for>
+          <div>
+            <sc-for list="{{ faq }}" as="f" hint-placeholder-count="8">
+              <div class="fq">
+                <h3 style="margin:0;font-size:inherit;font-weight:inherit">
+                  <button type="button" class="d fq-b" id="{{ f.id }}" aria-expanded="{{ f.exp }}" aria-controls="{{ f.aid }}" onClick="{{ f.toggle }}">
+                    <span>{{ f.q }}</span>
+                    <span class="{{ f.xc }}" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+                  </button>
+                </h3>
+                <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                  <div id="{{ f.aid }}" role="region" aria-labelledby="{{ f.id }}"><p class="fq-a">{{ f.a }}</p></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
           <div class="row" style="margin-top:24px;gap:10px 22px;font-size:15px">
             <a class="lnk" href="WebRefund.dc.html">{{ t.faqRefund }}</a>
             <a class="lnk" href="WebHelp.dc.html">{{ t.faqHelp }}</a>
@@ -577,23 +430,23 @@ img{max-width:100%}
       </div>
     </section>
 
-    <!-- ===== Closing call to action with store badges ===== -->
-    <section class="cta-s" style="padding-top:0">
+    <!-- ===== Closing call to action (live: marigold band with store buttons) ===== -->
+    <section class="psec" style="padding-top:0" aria-labelledby="pc-title">
       <div class="wrap">
-        <div style="border-radius:32px;background:#10261F;color:#F1F4EE;padding:clamp(32px,5cqi,64px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
-          <div style="flex:1 1 420px;min-width:0">
-            <h2 class="h2">{{ t.ctaTitle }}</h2>
-            <p class="lead" style="color:#C9D6CF">{{ t.ctaLead }}</p>
-          </div>
-          <div class="row">
-            <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgeIosLabel }}">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 18.5h3"></path></svg>
-              <span><span class="sb-s">{{ t.badgeIosSmall }}</span><span class="sb-b">App Store</span></span>
-            </a>
-            <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgePlayLabel }}">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C5.9 2.3 5 2.8 5 3.6z"></path></svg>
-              <span><span class="sb-s">{{ t.badgePlaySmall }}</span><span class="sb-b">Google Play</span></span>
-            </a>
+        <div class="cta-b">
+          <div class="cta-in">
+            <h2 class="h2" id="pc-title">{{ t.ctaTitle }} <span class="cta-u">{{ t.ctaTitleEm }}</span></h2>
+            <p class="lead">{{ t.ctaLead }}</p>
+            <div class="row cta-st">
+              <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgeIosLabel }}">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 18.5h3"></path></svg>
+                <span><span class="sb-s">{{ t.badgeIosSmall }}</span><span class="sb-b">App Store</span></span>
+              </a>
+              <a class="sb" href="WebDownload.dc.html" aria-label="{{ t.badgePlayLabel }}">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C5.9 2.3 5 2.8 5 3.6z"></path></svg>
+                <span><span class="sb-s">{{ t.badgePlaySmall }}</span><span class="sb-b">Google Play</span></span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -601,113 +454,124 @@ img{max-width:100%}
   </main>
 
   <!-- ===== SHARED CHROME: footer (copy unchanged) ===== -->
-  <footer style="background:#0B1A15;color:#F1F4EE">
-    <div class="wrap" style="padding-top:64px;padding-bottom:32px">
-      <div class="ft-top" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:48px">
-        <div>
-          <img src="/_blob/e1c3445b2e099767c52ff6dfd9cc645b" alt="Pawly" style="height:30px;width:auto;display:block">
-          <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#C9D6CF;max-width:320px">{{ t.ftTagline }}</p>
-          <div class="row" style="margin-top:20px;gap:8px">
-            <a href="https://facebook.com" aria-label="Facebook" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"></path></svg></a>
-            <a href="https://instagram.com" aria-label="Instagram" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-            <a href="https://youtube.com" aria-label="YouTube" style="width:44px;height:44px;border-radius:22px;background:#1D3B30;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"></path></svg></a>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-grid">
+        <div class="ftr-brand">
+          <a href="WebHome.dc.html" aria-label="{{ t.homeLabel }}" style="display:flex"><img src="/_blob/180b32e0b5bada090ec0c557bd1e85a3" alt="Pawly" style="height:34px;width:auto;display:block"></a>
+          <p class="ftr-tag">{{ t.ftTagline }}</p>
+          <div class="pets-row" aria-hidden="true">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 16.25h1.5L12 17z"></path><path d="M16 14v.5"></path><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"></path><path d="M8 14v.5"></path><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"></path><path d="M8 14v.5"></path><path d="M16 14v.5"></path><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"></path><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"></path><path d="m20 7 2 .5-2 .5"></path><path d="M10 18v3"></path><path d="M14 17.75V21"></path><path d="M7 18a6 6 0 0 0 3.84-10.61"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16a3 3 0 0 1 2.24 5"></path><path d="M18 12h.01"></path><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"></path><path d="M20 8.54V4a2 2 0 1 0-4 0v3"></path><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"></path><path d="M18 12v.5"></path><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"></path><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"></path><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"></path><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"></path></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z"></path><path d="M4.82 7.9 8 10"></path><path d="M15.18 7.9 12 10"></path><path d="M16.93 10H20a2 2 0 0 1 0 4H2"></path></svg></span>
           </div>
         </div>
-        <div class="ft-cols" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftProduct }}</p>
-            <a class="fl" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
-            <a class="fl" href="WebPets.dc.html">{{ t.ftPets }}</a>
-            <a class="fl" href="WebStories.dc.html">{{ t.navStories }}</a>
-            <a class="fl" href="WebAppScreens.dc.html">{{ t.ftScreens }}</a>
-            <a class="fl" href="WebPricing.dc.html">{{ t.navPricing }}</a>
-            <a class="fl" href="WebDownload.dc.html">{{ t.ftDownload }}</a>
-          </div>
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftPartners }}</p>
-            <a class="fl" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
-            <a class="fl" href="WebSellers.dc.html">{{ t.navSellers }}</a>
-            <a class="fl" href="WebVetDirectory.dc.html">{{ t.ftFindVet }}</a>
-            <a class="fl" href="VetWebOverview.dc.html">{{ t.ftVetWeb }}</a>
-          </div>
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftCompany }}</p>
-            <a class="fl" href="WebAbout.dc.html">{{ t.ftAbout }}</a>
-            <a class="fl" href="WebBlog.dc.html">{{ t.navBlog }}</a>
-            <a class="fl" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
-            <a class="fl" href="WebContact.dc.html">{{ t.ftContact }}</a>
-          </div>
-          <div>
-            <p class="eb" style="color:#7F968B;margin-bottom:10px">{{ t.ftLegal }}</p>
-            <a class="fl" href="WebPrivacy.dc.html">{{ t.ftPrivacy }}</a>
-            <a class="fl" href="WebTerms.dc.html">{{ t.ftTerms }}</a>
-            <a class="fl" href="WebRefund.dc.html">{{ t.ftRefund }}</a>
-            <button type="button" class="fl" onClick="{{ openCookie }}" style="text-align:left">{{ t.ftCookies }}</button>
-          </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftProduct }}</h2>
+          <a class="ftr-l" href="WebFeatures.dc.html">{{ t.navFeatures }}</a>
+          <a class="ftr-l" href="WebPets.dc.html">{{ t.ftPets }}</a>
+          <a class="ftr-l" href="WebStories.dc.html">{{ t.ftStories }}</a>
+          <a class="ftr-l" href="WebAppScreens.dc.html">{{ t.ftScreens }}</a>
+          <a class="ftr-l" href="WebPricing.dc.html">{{ t.navPricing }}</a>
+          <a class="ftr-l" href="WebDownload.dc.html">{{ t.getApp }}</a>
+        </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftPartners }}</h2>
+          <a class="ftr-l" href="WebVets.dc.html">{{ t.navVetsLong }}</a>
+          <a class="ftr-l" href="WebSellers.dc.html">{{ t.navSellers }}</a>
+          <a class="ftr-l" href="WebVetDirectory.dc.html">{{ t.ftFindVet }}</a>
+          <a class="ftr-l" href="VetWebOverview.dc.html">{{ t.ftVetWeb }}</a>
+        </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftCompany }}</h2>
+          <a class="ftr-l" href="WebAbout.dc.html">{{ t.ftAbout }}</a>
+          <a class="ftr-l" href="WebBlog.dc.html">{{ t.navBlog }}</a>
+          <a class="ftr-l" href="WebHelp.dc.html">{{ t.ftHelp }}</a>
+          <a class="ftr-l" href="WebContact.dc.html">{{ t.ftContact }}</a>
+        </div>
+        <div>
+          <h2 class="ftr-h">{{ t.ftLegal }}</h2>
+          <a class="ftr-l" href="WebPrivacy.dc.html">{{ t.ftPrivacy }}</a>
+          <a class="ftr-l" href="WebTerms.dc.html">{{ t.ftTerms }}</a>
+          <a class="ftr-l" href="WebRefund.dc.html">{{ t.ftRefund }}</a>
+          <button type="button" class="ftr-l" onClick="{{ openCookie }}">{{ t.ftCookies }}</button>
         </div>
       </div>
-      <div style="margin-top:48px;padding-top:24px;border-top:1px solid #1D3B30;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:13px;color:#A9BDB3">
+      <div class="ftr-word" aria-hidden="true">Pawly</div>
+      <div class="ftr-bt">
         <span>{{ t.ftCopy }}</span>
-        <span style="max-width:620px;line-height:1.5">{{ t.ftCare }}</span>
+        <span style="max-width:640px">{{ t.ftCare }}</span>
       </div>
     </div>
   </footer>
 
   <!-- ===== SHARED CHROME: cookie notice and chat assistant (copy unchanged) ===== -->
-  <div style="position:sticky;bottom:0;z-index:40;height:0">
+  <div class="dock">
     <sc-if value="{{ showCookie }}" hint-placeholder-val="{{ false }}">
-      <div class="ck" role="dialog" aria-label="{{ t.ckTitle }}" style="position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(16,38,31,.22),inset 0 0 0 1px #E3E8DF">
-        <p style="margin:0;font-size:15px;font-weight:650">{{ t.ckTitle }}</p>
+      <div class="ck" role="dialog" aria-label="{{ t.ckTitle }}">
+        <p class="d" style="margin:0;font-size:17px;font-weight:750;letter-spacing:-.02em">{{ t.ckTitle }}</p>
         <p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4F5E57">{{ t.ckBody }}</p>
         <sc-if value="{{ cookieMore }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px">
-            <span style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1"><span>{{ t.ckEssential }}</span><span class="m" style="font-size:12px;color:#2F5A47">{{ t.ckAlwaysOn }}</span></span>
-            <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#F4F6F1;cursor:pointer"><span>{{ t.ckAnalytics }}</span><input type="checkbox" onChange="{{ toggleAnalytics }}" checked="{{ analytics }}" style="width:20px;height:20px;accent-color:#10261F"></label>
+            <span style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:#E8ECE4"><span>{{ t.ckEssential }}</span><span class="m" style="font-size:12px;color:#2F5A47">{{ t.ckAlwaysOn }}</span></span>
+            <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#E8ECE4;cursor:pointer"><span>{{ t.ckAnalytics }}</span><input type="checkbox" onChange="{{ toggleAnalytics }}" checked="{{ analytics }}" style="width:20px;height:20px;accent-color:#10261F"></label>
           </div>
         </sc-if>
         <div class="row" style="margin-top:14px;gap:8px">
-          <button type="button" class="btn btn-o" onClick="{{ cookieEssential }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ t.ckOnly }}</button>
-          <button type="button" class="btn btn-p" onClick="{{ cookieAll }}" style="min-height:42px;flex:1 1 140px;font-size:14px">{{ cookieAllLabel }}</button>
-          <button type="button" onClick="{{ toggleCookieMore }}" style="min-height:42px;padding:0 6px;font-size:13.5px;font-weight:600;text-decoration:underline">{{ cookieMoreLabel }}</button>
+          <button type="button" class="btn btn-o btn-sm" onClick="{{ cookieEssential }}" style="flex:1 1 140px">{{ t.ckOnly }}</button>
+          <button type="button" class="btn btn-p btn-sm" onClick="{{ cookieAll }}" style="flex:1 1 140px">{{ cookieAllLabel }}</button>
+          <button type="button" onClick="{{ toggleCookieMore }}" style="min-height:42px;padding:0 6px;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px">{{ cookieMoreLabel }}</button>
         </div>
       </div>
     </sc-if>
-    <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}">
-      <button type="button" class="fab" onClick="{{ openChat }}" aria-label="{{ t.chatOpen }}" style="position:absolute;right:24px;bottom:24px;height:56px;padding:0 20px 0 16px;border-radius:28px;background:#F3B33D;color:#10261F;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;box-shadow:0 10px 30px rgba(16,38,31,.28)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg>
-        <span>{{ t.chatFab }}</span>
-      </button>
-    </sc-if>
     <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
-      <div class="chat-pn" role="dialog" aria-label="{{ t.chatTitle }}" style="position:absolute;right:24px;bottom:24px;width:380px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(16,38,31,.3),inset 0 0 0 1px #E3E8DF;display:flex;flex-direction:column">
-        <div style="padding:16px 16px 14px 18px;background:#10261F;color:#F1F4EE;display:flex;align-items:center;gap:12px">
-          <img src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="" style="width:36px;height:36px;border-radius:10px;display:block;flex:none">
-          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:650">{{ t.chatTitle }}</span><span style="display:block;font-size:12.5px;color:#A9BDB3">{{ t.chatSub }}</span></span>
-          <button type="button" onClick="{{ closeChat }}" aria-label="{{ t.chatClose }}" style="width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#1D3B30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <div class="chat-pn" role="dialog" aria-label="{{ t.chatTitle }}">
+        <div class="chat-hd">
+          <img class="chat-av" src="/_blob/2581d023454be54f54f08ea7a405a14e" alt="">
+          <span class="chat-who"><span class="d chat-tt">{{ t.chatTitle }}</span><span class="chat-st"><span class="chat-dot" aria-hidden="true"></span>{{ t.chatSub }}</span></span>
+          <button type="button" class="chat-x" onClick="{{ closeChat }}" aria-label="{{ t.chatClose }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
         </div>
-        <div data-scroll aria-live="polite" style="max-height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F4F6F1">
+        <div class="chat-log" data-scroll aria-live="polite">
           <sc-for list="{{ chatMsgs }}" as="msg" hint-placeholder-count="1">
             <div style="{{ msg.wrap }}"><p style="{{ msg.bubble }}">{{ msg.text }}</p></div>
           </sc-for>
-          <sc-if value="{{ chatVetLink }}" hint-placeholder-val="{{ false }}"><a href="WebVets.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.navVetsLong }} →</a></sc-if>
-          <sc-if value="{{ chatPersonLink }}" hint-placeholder-val="{{ false }}"><a href="WebContact.dc.html" style="align-self:flex-start;font-size:14px;font-weight:650;text-decoration:underline">{{ t.ftContact }} →</a></sc-if>
+          <sc-if value="{{ chatVetLink }}" hint-placeholder-val="{{ false }}"><a class="chat-lk" href="WebVets.dc.html">{{ t.navVetsLong }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></sc-if>
+          <sc-if value="{{ chatPersonLink }}" hint-placeholder-val="{{ false }}"><a class="chat-lk" href="WebContact.dc.html">{{ t.ftContact }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></sc-if>
+          <sc-if value="{{ hasQuick }}" hint-placeholder-val="{{ true }}">
+            <div class="chat-chips">
+              <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+                <button type="button" class="chat-chip" onClick="{{ q.ask }}">{{ q.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
-        <div style="padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:8px">
-          <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
-            <button type="button" onClick="{{ q.ask }}" style="min-height:36px;padding:6px 12px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;font-size:13px;font-weight:600;text-align:left">{{ q.label }}</button>
-          </sc-for>
+        <div class="chat-form">
+          <label style="flex:1;min-width:0;display:flex"><span style="position:absolute;left:-9999px">{{ t.chatInput }}</span><input class="chat-in" type="text" placeholder="{{ t.chatInput }}"></label>
+          <button type="button" class="chat-send" aria-label="{{ t.chatSend }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
         </div>
-        <div style="padding:12px 16px 14px;display:flex;gap:8px;align-items:center">
-          <label style="flex:1;min-width:0"><span style="position:absolute;left:-9999px">{{ t.chatInput }}</span><input type="text" placeholder="{{ t.chatInput }}" style="width:100%;box-sizing:border-box;height:44px;border:0;outline:0;border-radius:22px;background:#F4F6F1;padding:0 16px;font-size:14px"></label>
-          <button type="button" aria-label="{{ t.chatSend }}" style="width:44px;height:44px;flex:none;border-radius:22px;background:#10261F;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"></path></svg></button>
-        </div>
-        <p style="margin:0;padding:0 16px 14px;font-size:12px;line-height:1.45;color:#4F5E57">{{ t.chatNote }}</p>
+        <p class="chat-note">{{ t.chatNote }}</p>
       </div>
+    </sc-if>
+    <sc-if value="{{ showFab }}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="{{ fabCls }}" onClick="{{ toggleChat }}" aria-expanded="{{ chatOpen }}" aria-label="{{ fabLabel }}">
+        <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}">
+          <span class="fab-i" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+            <svg class="fab-paw" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg>
+          </span>
+        </sc-if>
+        <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+          <span class="fab-i" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+        </sc-if>
+      </button>
     </sc-if>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","bn"],"default":"en"},"$preview":{"width":1440,"height":5600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","bn"],"default":"en"},"$preview":{"width":1440,"height":4300}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
@@ -719,24 +583,24 @@ class Component extends DCLogic {
     const cookieFirst = false;
     const bannerFirst = false;
 
-    // ---- Shared chrome strings (copy unchanged) ----
+    // ---- Shared chrome strings (copy unchanged; scripts/sync-web-chrome.mjs keeps every page in step) ----
     const C = {
       en: {
         skip: 'Skip to content', homeLabel: 'Pawly home', navLabel: 'Main', langLabel: 'বাংলায় দেখুন (Bangla)', langOther: 'বাংলা',
-        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
+        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navApp: 'App', navAppLong: 'App and live demo', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
         liveDemo: 'Live demo', getApp: 'Get the app', menuOpen: 'Open menu', menuClose: 'Close menu',
         bannerTitle: 'Pawly: pet care', bannerSub: 'Free on Android and iPhone', bannerOpen: 'Get', bannerClose: 'Close the app banner',
         badgeIosSmall: 'Download on the', badgePlaySmall: 'Get it on', badgeIosLabel: 'Download Pawly on the App Store', badgePlayLabel: 'Get Pawly on Google Play',
         ftTagline: 'Gentle care for every pet: routines, health records, verified vets and a pet shop in one calm app.',
-        ftProduct: 'Product', ftPets: 'Pets we support', ftScreens: 'App screens and demo', ftDownload: 'Download',
+        ftProduct: 'Product', ftPets: 'Pets we support', ftStories: 'User stories', ftScreens: 'App screens and demo', ftDownload: 'Download',
         ftPartners: 'Partners', ftFindVet: 'Find a vet', ftVetWeb: 'Vet web panel sign-in',
         ftCompany: 'Company', ftAbout: 'About', ftHelp: 'Help centre', ftContact: 'Contact',
         ftLegal: 'Legal', ftPrivacy: 'Privacy policy', ftTerms: 'Terms of use', ftRefund: 'Refund policy', ftCookies: 'Cookie settings',
         ftCopy: '© 2026 Pawly. Made in Dhaka.', ftCare: 'Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now.',
         ckTitle: 'Cookies on pawly.app', ckBody: 'We use essential cookies to run the site. With your OK we also count visits to improve it. We never sell your data.',
         ckOnly: 'Only essential', ckAll: 'Accept all', ckSave: 'Save choices', ckMore: 'Settings', ckLess: 'Hide settings', ckEssential: 'Essential: sign-in, language, this choice', ckAlwaysOn: 'Always on', ckAnalytics: 'Analytics: anonymous visit counts',
-        chatFab: 'Ask Pawly', chatOpen: 'Open the Pawly assistant', chatClose: 'Close the assistant', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
-        chatInput: 'Type a question', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
+        chatFab: 'Ask Pawly', chatOpen: 'Chat with Pawly', chatClose: 'Close chat', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
+        chatInput: 'Ask about Pawly…', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
         chatHello: 'Hi! I can help with plans, vets, the shop, or joining as a vet or seller. What would you like to know?',
         q_plus: 'How much is Pet Plus?', a_plus: 'Pet Plus is ৳499 a month or ৳4,990 a year. It adds 2 vet chats a month, Sense guidance, unlimited pets and 10% member prices. Every new account starts with 15 days free.',
         q_chat: 'How do vet chats work?', a_chat: 'Pick a BVC-verified vet and one of their open times. The chat opens then, with your pet’s records attached. The vet can switch to video for a closer look.',
@@ -745,20 +609,20 @@ class Component extends DCLogic {
       },
       bn: {
         skip: 'মূল অংশে যান', homeLabel: 'Pawly হোম', navLabel: 'প্রধান', langLabel: 'View in English', langOther: 'English',
-        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
+        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navApp: 'অ্যাপ', navAppLong: 'অ্যাপ ও লাইভ ডেমো', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
         liveDemo: 'লাইভ ডেমো', getApp: 'অ্যাপ নিন', menuOpen: 'মেনু খুলুন', menuClose: 'মেনু বন্ধ করুন',
         bannerTitle: 'Pawly: পোষা প্রাণীর যত্ন', bannerSub: 'Android ও iPhone-এ ফ্রি', bannerOpen: 'নিন', bannerClose: 'অ্যাপ ব্যানার বন্ধ করুন',
         badgeIosSmall: 'ডাউনলোড করুন', badgePlaySmall: 'ডাউনলোড করুন', badgeIosLabel: 'App Store থেকে Pawly ডাউনলোড করুন', badgePlayLabel: 'Google Play থেকে Pawly ডাউনলোড করুন',
         ftTagline: 'প্রতিটি পোষা প্রাণীর জন্য কোমল যত্ন: রুটিন, স্বাস্থ্য রেকর্ড, যাচাইকৃত ভেট আর পেট শপ, একটি শান্ত অ্যাপে।',
-        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
+        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftStories: 'ব্যবহারকারীদের গল্প', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
         ftPartners: 'পার্টনার', ftFindVet: 'ভেট খুঁজুন', ftVetWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন',
         ftCompany: 'প্রতিষ্ঠান', ftAbout: 'আমাদের কথা', ftHelp: 'সহায়তা কেন্দ্র', ftContact: 'যোগাযোগ',
         ftLegal: 'আইনি তথ্য', ftPrivacy: 'গোপনীয়তা নীতি', ftTerms: 'ব্যবহারের শর্তাবলি', ftRefund: 'রিফান্ড নীতি', ftCookies: 'কুকি সেটিংস',
         ftCopy: '© ২০২৬ Pawly। ঢাকায় তৈরি।', ftCare: 'Pawly যত্নের পরামর্শ দেয়, রোগ নির্ণয় করে না। আপনার পোষা প্রাণী বিপদে থাকলে এখনই নিকটস্থ ভেটের কাছে যান।',
         ckTitle: 'pawly.app-এ কুকি', ckBody: 'সাইট চালাতে আমরা প্রয়োজনীয় কুকি ব্যবহার করি। আপনি সম্মতি দিলে সাইট উন্নত করতে ভিজিটও গুনি। আমরা কখনো আপনার তথ্য বিক্রি করি না।',
         ckOnly: 'শুধু প্রয়োজনীয়', ckAll: 'সব মেনে নিন', ckSave: 'পছন্দ সংরক্ষণ করুন', ckMore: 'সেটিংস', ckLess: 'সেটিংস লুকান', ckEssential: 'প্রয়োজনীয়: সাইন ইন, ভাষা, এই পছন্দ', ckAlwaysOn: 'সবসময় চালু', ckAnalytics: 'অ্যানালিটিক্স: নামহীন ভিজিট গণনা',
-        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly সহকারী খুলুন', chatClose: 'সহকারী বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
-        chatInput: 'প্রশ্ন লিখুন', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
+        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly-র সাথে চ্যাট করুন', chatClose: 'চ্যাট বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
+        chatInput: 'Pawly নিয়ে জিজ্ঞেস করুন…', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
         chatHello: 'হ্যালো! প্ল্যান, ভেট, শপ, কিংবা ভেট বা বিক্রেতা হিসেবে যোগ দেওয়া নিয়ে সাহায্য করতে পারি। কী জানতে চান?',
         q_plus: 'Pet Plus-এর দাম কত?', a_plus: 'Pet Plus মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০। এতে মাসে ২টি ভেট চ্যাট, Sense-এর পরামর্শ, যত খুশি পোষা প্রাণী আর ১০% সদস্য-মূল্য আছে। প্রতিটি নতুন অ্যাকাউন্ট ১৫ দিন ফ্রি দিয়ে শুরু হয়।',
         q_chat: 'ভেট চ্যাট কীভাবে কাজ করে?', a_chat: 'একজন BVC-যাচাইকৃত ভেট আর তাঁর খালি একটি সময় বেছে নিন। সেই সময়ে চ্যাট খুলবে, সাথে থাকবে আপনার পোষা প্রাণীর রেকর্ড। কাছ থেকে দেখতে ভেট ভিডিওতে যেতে পারেন।',
@@ -768,307 +632,124 @@ class Component extends DCLogic {
     };
 
     // ---- Page strings: every visible word, in both languages ----
-    // Comparison cells: 'y' included, 'n' not included, 'y:text' included with a note, 't:text' a value.
     const P = {
       en: {
-        heroEb: 'Pricing', heroTitle: 'Start free.', heroTitleEm: 'Pay only for what helps.',
-        heroLead: 'Pawly is free for one pet, and every new account starts with 15 days of Pet Plus. Vets, clinics and sellers have their own plans and rates.',
-        audLabel: 'Show prices for', auds: ['Pet parents', 'Vets and clinics', 'Sellers'],
+        heroTitle: 'Start free.', heroTitleEm: 'Upgrade when you need more.',
+        heroLead: 'Pawly is free for one pet, and every new account starts with 15 days of Pet Plus. Vet consultations are paid separately, at the fee each vet sets.',
 
-        ppEb: 'For pet parents', ppTitle: 'Two plans. Switch anytime.',
-        billLabel: 'Billing period', billMonthly: 'Monthly', billYearly: 'Yearly', billSave: '2 months free',
-        freeName: 'Free', freeWho: 'For one pet and the everyday basics.', freePrice: '৳0', freePer: 'free forever', freeNote: 'No trial, no time limit.',
+        ppLabel: 'For pet parents',
+        freeName: 'Free', freePrice: '৳0', freePer: 'forever', freeNote: 'No trial, no time limit.',
         freeFeats: ['1 active pet', 'Routines and push reminders', 'Health records and pet passport', 'The Pawly shop'],
-        freeCta: 'Get the app',
-        plusBadge: '15 days free', plusWho: 'For every pet you have, with a vet in your pocket.',
-        plusM: '৳499', plusMPer: 'a month', plusMNote: 'Or ৳4,990 a year: 2 months free.',
-        plusY: '৳4,990', plusYPer: 'a year', plusYNote: 'About ৳416 a month: 2 months free.',
-        plusIntro: 'Everything in Free, plus',
-        plusFeats: ['Unlimited pets', 'Sense AI guidance', '2 chat consults a month', '10% member prices', 'Household sharing', 'SMS reminders', 'Auto-replenish'],
-        plusCta: 'Start 15 days free', plusFine: 'No payment method needed for the trial. Change billing or cancel anytime in the app.',
+        freeCta: 'Choose Free',
+        plusBadge: '15 days free', plusPrice: '৳499', plusPer: 'per month', plusNote: 'Or ৳4,990 a year: 2 months free.',
+        plusFeats: ['Everything in Free, for unlimited pets', 'Sense AI guidance', '2 chat consults a month', '10% member prices in the shop', 'Household sharing', 'SMS reminders', 'Auto-replenish'],
+        plusCta: 'Choose Pet Plus', plusFine: 'Try it 15 days free. No payment method needed.',
 
-        cmpEb: 'Compare', cmpTitle: 'Free and Pet Plus, side by side.', cmpFeature: 'What you get', cmpYes: 'Included', cmpNo: 'Not included',
-        cmp: [
-          { g: 'Pets and daily care', rows: [
-            { n: 'Active pets', f: 't:1', p: 't:Unlimited' },
-            { n: 'Routines and push reminders', f: 'y', p: 'y' },
-            { n: 'SMS reminders', f: 'n', p: 'y' },
-            { n: 'Health records and pet passport', f: 'y', p: 'y' },
-            { n: 'Household sharing', f: 'n', p: 'y' }
-          ] },
-          { g: 'Guidance and vets', rows: [
-            { n: 'Sense AI guidance', f: 'n', p: 'y' },
-            { n: 'Book BVC-verified vets', f: 'y:Pay per consult', p: 'y:Pay per consult' },
-            { n: 'Chat consults included', f: 'n', p: 't:2 a month' }
-          ] },
-          { g: 'Shop', rows: [
-            { n: 'Pawly shop, Pawly Express delivery in Dhaka', f: 'y', p: 'y' },
-            { n: 'Member prices', f: 'n', p: 't:10% off' },
-            { n: 'Auto-replenish', f: 'n', p: 'y' }
-          ] },
-          { g: 'Price', rows: [
-            { n: 'Monthly', f: 't:৳0', p: 't:৳499' },
-            { n: 'Yearly', f: 't:৳0', p: 't:৳4,990 (2 months free)' },
-            { n: 'Free trial', f: 'n', p: 't:15 days, no payment method' }
-          ] }
-        ],
+        vLabel: 'For vets and clinics',
+        priceTbd: '[Price to be set]', vPer: 'per month', vBadge: 'For clinics',
+        v1: ['Pawly Vet app and vet web panel', 'Public profile with the BVC badge', 'Your own hours, fees and leave', 'Chat and video consults, prescriptions'],
+        v2: ['Several vets under one clinic', 'Clinic dashboard', 'One clinic calendar', 'Patient records and reports'],
+        v3: ['Advanced analytics', 'Staff roles and permissions', 'Billing for the clinic', 'Custom workflows'],
+        v1Cta: 'Choose Independent Vet', v2Cta: 'Choose Clinic Basic', v3Cta: 'Choose Clinic Pro',
+        vNote: 'Vet and clinic plans use Pawly Vet, our separate app for verified vets, plus the vet web panel. Plan prices and the 15% commission on consults are placeholders, not final.',
+        vLink: 'Pawly for vets and clinics', sLink: 'Seller fees',
 
-        trialEb: 'The free trial', trialTitle: 'How the 15-day trial works.',
-        trialLead: 'Every new account starts on Pet Plus with everything unlocked. You never add a payment method to try it.',
-        trialSteps: [
-          { day: 'Day 1', title: 'Everything unlocked', body: 'Add all your pets, ask Sense, book a chat consult. No card, no bKash, no Nagad needed.' },
-          { day: 'Day 13', title: 'A reminder from us', body: 'We remind you 2 days before the trial ends, so nothing comes as a surprise.' },
-          { day: 'Day 16', title: 'You choose', body: 'Pick Pet Plus to keep everything. Do nothing and you move to Free with 1 active pet. Nothing is charged.' }
-        ],
-
-        feesEb: 'Vet consults', feesTitle: 'Each vet sets their own fee.',
-        feesLead: 'Fees run from ৳300 to ৳5,000 per consult. You see the fee before you book, and pay in the app.',
-        feesCardTitle: 'What a consult costs', feesEx: 'Example', feesVet: 'Dr. Farhana Rahman', feesVetMeta: 'Feline medicine · BVC verified · Dhanmondi',
-        feeRows: [{ k: 'Chat consult', v: '৳800' }, { k: 'Clinic visit', v: '৳1,200' }],
-        feesPts: ['Pet Plus includes 2 chat consults a month.', 'For a clinic visit, the visit fee is paid in the app; vaccines and medicines are paid at the clinic.', 'Free cancellation up to 12 hours before a visit.'],
-        feesLink: 'Find a vet',
-        payTitle: 'Ways to pay', payBody: 'Pet Plus, consults and shop orders are all paid in the app.',
-        pays: [
-          { n: 'bKash', s: 'Mobile wallet' },
-          { n: 'Nagad', s: 'Mobile wallet' },
-          { n: 'Cards', s: 'Debit and credit cards, through SSLCommerz' },
-          { n: 'Cash on delivery', s: 'For shop orders only' }
-        ],
-        payNote: 'Change billing or cancel Pet Plus anytime from Membership in the app.',
-
-        vEb: 'For vets and clinics', vTitle: 'Plans for vets and clinics.',
-        vLead: 'Every plan includes the Pawly Vet app and the vet web panel. Plan prices are still being set.',
-        priceTbd: '[Price to be set]',
-        vPlans: [
-          { name: 'Independent Vet', badge: '', who: 'For a vet who practises on their own.', intro: 'Includes', feats: ['Pawly Vet app and web panel', 'Public profile with the BVC badge', 'Your own hours, fees and leave', 'Chat and video consults, prescriptions'] },
-          { name: 'Clinic Basic', badge: 'For clinics', who: 'For a clinic with a small team.', intro: 'Adds to Independent Vet', feats: ['Several vets under one clinic', 'Front desk and technician roles', 'One clinic calendar', 'Clinic dashboard and reports'] },
-          { name: 'Clinic Pro', badge: '', who: 'For busy clinics with many vets.', intro: 'Adds to Clinic Basic', feats: ['Advanced analytics', 'Staff roles and permissions', 'Billing for the clinic', 'Custom workflows'] }
-        ],
-        vFacts: [
-          { k: '15%', l: 'Commission on consult fees booked through Pawly (placeholder).' },
-          { k: 'Sunday', l: 'Weekly payouts to bKash or bank, ৳1,000 minimum (placeholder).' },
-          { k: '৳300–৳5,000', l: 'Your fee per consult. You set it, separately for chat and clinic visits.' }
-        ],
-        vNote: 'Plan prices, the 15% commission and the ৳1,000 payout minimum are placeholders. What each plan includes may change before launch.',
-        vCta1: 'See Pawly for vets and clinics', vCta2: 'Apply to join',
-
-        sEb: 'For sellers', sTitle: 'Commission only. No monthly fee.',
-        sLead: 'Pet shops, pharmacies and brands pay a commission on what they sell through Pawly, and nothing when they don’t.',
-        sFees: [
-          { k: '10%', l: 'Commission on most products (placeholder)' },
-          { k: '12%', l: 'Commission on toys and accessories (placeholder)' },
-          { k: 'Tuesday', l: 'Automatic weekly payouts to bKash, Nagad or bank' },
-          { k: '৳500', l: 'Minimum balance for a payout (placeholder)' }
-        ],
-        sPts: ['Commission is on the item price paid. Delivery is not included.', 'Payment gateway fees are paid by Pawly.', 'Money from an order is ready 7 days after delivery.'],
-        sNote: 'The 10% and 12% commission and the ৳500 minimum are placeholders while we finalise rates.',
-        sCta1: 'See how selling works', sCta2: 'Apply to sell',
-
-        faqEb: 'Questions', faqTitle: 'Pricing, in plain words.', faqLead: 'What people ask before they choose a plan.',
+        faqTitle: 'Good to know.', faqLead: 'Short answers to what pet parents ask first.',
         faq: [
-          { q: 'Is Pawly really free?', a: 'Yes. The Free plan has no time limit: one active pet, routines and push reminders, health records and the pet passport, and the shop.' },
-          { q: 'What happens when the 15-day trial ends?', a: 'We remind you 2 days before. If you choose Pet Plus, it starts then. If you do nothing, you move to Free with 1 active pet, and nothing is charged.' },
-          { q: 'Do I need a card for the trial?', a: 'No. The trial needs no payment method at all: no card, no bKash, no Nagad.' },
-          { q: 'Monthly or yearly: what’s the difference?', a: 'It’s the same Pet Plus. Monthly is ৳499 a month; yearly is ৳4,990 a year, which works out to 2 months free. You can change billing or cancel anytime in the app.' },
-          { q: 'Are vet consults included?', a: 'Pet Plus includes 2 chat consults a month. Other consults are paid at the fee each vet sets, from ৳300 to ৳5,000.' },
-          { q: 'How can I pay?', a: 'With bKash, Nagad or a card (through SSLCommerz). Shop orders can also be paid in cash on delivery.' },
-          { q: 'What do vets and sellers pay?', a: 'Vet and clinic plan prices are still being set, with a 15% commission on consults (placeholder). Sellers pay only a commission: 10%, or 12% on toys and accessories (placeholder).' },
-          { q: 'Can I get a refund?', a: 'Refunds for orders, consults and Pet Plus follow our Refund policy, linked below.' }
+          { q: 'Does Pawly replace my vet?', a: 'No. Pawly helps you track and prepare. Diagnosis and emergency care stay with a vet.' },
+          { q: 'Which pets are supported?', a: 'Dogs, cats, birds, rabbits, fish and others, with routines that differ by species and age.' },
+          { q: 'Who can see my pet’s records?', a: 'You decide. A vet sees records only for a consult you book or a clinic you choose.' },
+          { q: 'Does Sense diagnose?', a: 'No. Sense explains why it suggests something and asks you to check. It never diagnoses.' },
+          { q: 'How do I pay a vet?', a: 'Inside the app with bKash, Nagad or card. Each vet sets their own fee, from ৳300 to ৳5,000.' },
+          { q: 'Can I use it for several pets?', a: 'The Free plan covers one active pet. Pet Plus adds unlimited pets on one account.' },
+          { q: 'What happens when the 15-day trial ends?', a: 'We remind you 2 days before. Choose Pet Plus to keep everything, or do nothing and move to Free. Nothing is charged, because the trial needs no payment method.' },
+          { q: 'Monthly or yearly?', a: 'It is the same Pet Plus: ৳499 a month, or ৳4,990 a year, which is 2 months free. Change billing or cancel anytime in the app.' }
         ],
         faqRefund: 'Refund policy', faqHelp: 'Help centre',
-        ctaTitle: 'Start with 15 days of Pet Plus.', ctaLead: 'Free on Android and iPhone. No payment method needed for the trial.'
+
+        ctaTitle: 'Try Pawly', ctaTitleEm: 'with your pet.', ctaLead: 'Free to start. Upgrade only if you need to.'
       },
       bn: {
-        heroEb: 'মূল্য', heroTitle: 'ফ্রিতে শুরু করুন।', heroTitleEm: 'টাকা দিন শুধু যা কাজে লাগে তার জন্য।',
-        heroLead: 'একটি পোষা প্রাণীর জন্য Pawly ফ্রি, আর প্রতিটি নতুন অ্যাকাউন্ট শুরু হয় ১৫ দিনের Pet Plus দিয়ে। ভেট, ক্লিনিক আর বিক্রেতাদের জন্য আছে আলাদা প্ল্যান ও হার।',
-        audLabel: 'কাদের জন্য দাম দেখবেন', auds: ['পোষা প্রাণীর অভিভাবক', 'ভেট ও ক্লিনিক', 'বিক্রেতা'],
+        heroTitle: 'ফ্রিতে শুরু করুন।', heroTitleEm: 'দরকার হলে আপগ্রেড করুন।',
+        heroLead: 'একটি পোষা প্রাণীর জন্য Pawly ফ্রি, আর প্রতিটি নতুন অ্যাকাউন্ট শুরু হয় ১৫ দিনের Pet Plus দিয়ে। ভেট কনসাল্টের টাকা আলাদা, প্রতিটি ভেট নিজের ফি নিজেই ঠিক করেন।',
 
-        ppEb: 'পোষা প্রাণীর অভিভাবকদের জন্য', ppTitle: 'দুটি প্ল্যান। যখন খুশি বদলান।',
-        billLabel: 'বিলিংয়ের মেয়াদ', billMonthly: 'মাসিক', billYearly: 'বার্ষিক', billSave: '২ মাস ফ্রি',
-        freeName: 'ফ্রি', freeWho: 'একটি পোষা প্রাণী আর প্রতিদিনের মূল যত্নের জন্য।', freePrice: '৳০', freePer: 'সবসময় ফ্রি', freeNote: 'কোনো ট্রায়াল নেই, কোনো সময়সীমাও নেই।',
+        ppLabel: 'পোষা প্রাণীর অভিভাবকদের জন্য',
+        freeName: 'ফ্রি', freePrice: '৳০', freePer: 'সবসময়', freeNote: 'কোনো ট্রায়াল নেই, কোনো সময়সীমাও নেই।',
         freeFeats: ['একটি সক্রিয় পোষা প্রাণী', 'রুটিন ও পুশ রিমাইন্ডার', 'স্বাস্থ্য রেকর্ড ও পেট পাসপোর্ট', 'Pawly শপ'],
-        freeCta: 'অ্যাপ নিন',
-        plusBadge: '১৫ দিন ফ্রি', plusWho: 'আপনার সব পোষা প্রাণীর জন্য, সাথে পকেটেই একজন ভেট।',
-        plusM: '৳৪৯৯', plusMPer: 'প্রতি মাসে', plusMNote: 'অথবা বছরে ৳৪,৯৯০: ২ মাস ফ্রি।',
-        plusY: '৳৪,৯৯০', plusYPer: 'প্রতি বছরে', plusYNote: 'মাসে প্রায় ৳৪১৬: ২ মাস ফ্রি।',
-        plusIntro: 'ফ্রি প্ল্যানের সবকিছু, সাথে',
-        plusFeats: ['যত খুশি পোষা প্রাণী', 'Sense-এর AI পরামর্শ', 'মাসে ২টি চ্যাট কনসাল্ট', '১০% সদস্য-মূল্য', 'পরিবারের সাথে শেয়ার', 'SMS রিমাইন্ডার', 'অটো-রিপ্লেনিশ'],
-        plusCta: '১৫ দিন ফ্রি শুরু করুন', plusFine: 'ট্রায়ালের জন্য কোনো পেমেন্ট মেথড লাগবে না। অ্যাপ থেকে যেকোনো সময় বিলিং বদলান বা বাতিল করুন।',
+        freeCta: 'ফ্রি বেছে নিন',
+        plusBadge: '১৫ দিন ফ্রি', plusPrice: '৳৪৯৯', plusPer: 'প্রতি মাসে', plusNote: 'অথবা বছরে ৳৪,৯৯০: ২ মাস ফ্রি।',
+        plusFeats: ['ফ্রি প্ল্যানের সবকিছু, যত খুশি পোষা প্রাণীর জন্য', 'Sense-এর AI পরামর্শ', 'মাসে ২টি চ্যাট কনসাল্ট', 'শপে ১০% সদস্য-মূল্য', 'পরিবারের সাথে শেয়ার', 'SMS রিমাইন্ডার', 'অটো-রিপ্লেনিশ'],
+        plusCta: 'Pet Plus বেছে নিন', plusFine: '১৫ দিন ফ্রি চালিয়ে দেখুন। কোনো পেমেন্ট মেথড লাগবে না।',
 
-        cmpEb: 'তুলনা', cmpTitle: 'ফ্রি আর Pet Plus, পাশাপাশি।', cmpFeature: 'যা পাবেন', cmpYes: 'আছে', cmpNo: 'নেই',
-        cmp: [
-          { g: 'পোষা প্রাণী ও প্রতিদিনের যত্ন', rows: [
-            { n: 'সক্রিয় পোষা প্রাণী', f: 't:১টি', p: 't:যত খুশি' },
-            { n: 'রুটিন ও পুশ রিমাইন্ডার', f: 'y', p: 'y' },
-            { n: 'SMS রিমাইন্ডার', f: 'n', p: 'y' },
-            { n: 'স্বাস্থ্য রেকর্ড ও পেট পাসপোর্ট', f: 'y', p: 'y' },
-            { n: 'পরিবারের সাথে শেয়ার', f: 'n', p: 'y' }
-          ] },
-          { g: 'পরামর্শ ও ভেট', rows: [
-            { n: 'Sense-এর AI পরামর্শ', f: 'n', p: 'y' },
-            { n: 'BVC-যাচাইকৃত ভেট বুক করা', f: 'y:প্রতি কনসাল্টে ফি', p: 'y:প্রতি কনসাল্টে ফি' },
-            { n: 'যে চ্যাট কনসাল্ট ধরা আছে', f: 'n', p: 't:মাসে ২টি' }
-          ] },
-          { g: 'শপ', rows: [
-            { n: 'Pawly শপ, ঢাকায় Pawly Express ডেলিভারি', f: 'y', p: 'y' },
-            { n: 'সদস্য-মূল্য', f: 'n', p: 't:১০% ছাড়' },
-            { n: 'অটো-রিপ্লেনিশ', f: 'n', p: 'y' }
-          ] },
-          { g: 'দাম', rows: [
-            { n: 'মাসিক', f: 't:৳০', p: 't:৳৪৯৯' },
-            { n: 'বার্ষিক', f: 't:৳০', p: 't:৳৪,৯৯০ (২ মাস ফ্রি)' },
-            { n: 'ফ্রি ট্রায়াল', f: 'n', p: 't:১৫ দিন, পেমেন্ট মেথড ছাড়া' }
-          ] }
-        ],
+        vLabel: 'ভেট ও ক্লিনিকের জন্য',
+        priceTbd: '[দাম ঠিক হবে]', vPer: 'প্রতি মাসে', vBadge: 'ক্লিনিকের জন্য',
+        v1: ['Pawly Vet অ্যাপ ও ভেট ওয়েব প্যানেল', 'BVC ব্যাজসহ পাবলিক প্রোফাইল', 'নিজের সময়, ফি ও ছুটি', 'চ্যাট ও ভিডিও কনসাল্ট, প্রেসক্রিপশন'],
+        v2: ['এক ক্লিনিকে একাধিক ভেট', 'ক্লিনিক ড্যাশবোর্ড', 'পুরো ক্লিনিকের একটি ক্যালেন্ডার', 'রোগীর রেকর্ড ও রিপোর্ট'],
+        v3: ['বিস্তারিত অ্যানালিটিক্স', 'কর্মীদের ভূমিকা ও অনুমতি', 'ক্লিনিকের বিলিং', 'নিজের মতো ওয়ার্কফ্লো'],
+        v1Cta: 'Independent Vet বেছে নিন', v2Cta: 'Clinic Basic বেছে নিন', v3Cta: 'Clinic Pro বেছে নিন',
+        vNote: 'ভেট ও ক্লিনিকের প্ল্যান চলে Pawly Vet-এ, যাচাইকৃত ভেটদের জন্য আমাদের আলাদা অ্যাপ, সাথে ভেট ওয়েব প্যানেল। প্ল্যানের দাম আর কনসাল্টে ১৫% কমিশন এখনো প্লেসহোল্ডার, চূড়ান্ত নয়।',
+        vLink: 'ভেট ও ক্লিনিকের জন্য Pawly', sLink: 'বিক্রেতাদের ফি',
 
-        trialEb: 'ফ্রি ট্রায়াল', trialTitle: '১৫ দিনের ট্রায়াল যেভাবে কাজ করে।',
-        trialLead: 'প্রতিটি নতুন অ্যাকাউন্ট শুরু হয় Pet Plus দিয়ে, সব ফিচার খোলা। চেষ্টা করে দেখতে কখনো পেমেন্ট মেথড যোগ করতে হয় না।',
-        trialSteps: [
-          { day: '১ম দিন', title: 'সব ফিচার খোলা', body: 'সব পোষা প্রাণী যোগ করুন, Sense-কে জিজ্ঞেস করুন, চ্যাট কনসাল্ট বুক করুন। কার্ড, bKash বা Nagad কিছুই লাগবে না।' },
-          { day: '১৩তম দিন', title: 'আমাদের রিমাইন্ডার', body: 'ট্রায়াল শেষ হওয়ার ২ দিন আগে আমরা মনে করিয়ে দিই, যাতে কিছুই হঠাৎ না হয়।' },
-          { day: '১৬তম দিন', title: 'সিদ্ধান্ত আপনার', body: 'সব রাখতে Pet Plus বেছে নিন। কিছু না করলে আপনি একটি সক্রিয় পোষা প্রাণী নিয়ে ফ্রি প্ল্যানে চলে যাবেন। কোনো টাকা কাটা হবে না।' }
-        ],
-
-        feesEb: 'ভেট কনসাল্ট', feesTitle: 'প্রতিটি ভেট নিজের ফি নিজেই ঠিক করেন।',
-        feesLead: 'প্রতি কনসাল্টে ফি ৳৩০০ থেকে ৳৫,০০০। বুক করার আগেই ফি দেখতে পাবেন, আর টাকা দেবেন অ্যাপে।',
-        feesCardTitle: 'একটি কনসাল্টের খরচ', feesEx: 'উদাহরণ', feesVet: 'ডা. ফারহানা রহমান', feesVetMeta: 'বিড়ালের চিকিৎসা · BVC যাচাইকৃত · ধানমন্ডি',
-        feeRows: [{ k: 'চ্যাট কনসাল্ট', v: '৳৮০০' }, { k: 'ক্লিনিক ভিজিট', v: '৳১,২০০' }],
-        feesPts: ['Pet Plus-এ মাসে ২টি চ্যাট কনসাল্ট থাকে।', 'ক্লিনিক ভিজিটের ফি দেওয়া হয় অ্যাপে; টিকা আর ওষুধের দাম দেওয়া হয় ক্লিনিকে।', 'ভিজিটের ১২ ঘণ্টা আগে পর্যন্ত বিনা খরচে বাতিল করা যায়।'],
-        feesLink: 'ভেট খুঁজুন',
-        payTitle: 'পেমেন্টের উপায়', payBody: 'Pet Plus, কনসাল্ট আর শপের অর্ডার, সবকিছুর টাকা দেওয়া হয় অ্যাপে।',
-        pays: [
-          { n: 'bKash', s: 'মোবাইল ওয়ালেট' },
-          { n: 'Nagad', s: 'মোবাইল ওয়ালেট' },
-          { n: 'কার্ড', s: 'ডেবিট ও ক্রেডিট কার্ড, SSLCommerz-এর মাধ্যমে' },
-          { n: 'ক্যাশ অন ডেলিভারি', s: 'শুধু শপের অর্ডারে' }
-        ],
-        payNote: 'অ্যাপের মেম্বারশিপ থেকে যেকোনো সময় Pet Plus-এর বিলিং বদলান বা বাতিল করুন।',
-
-        vEb: 'ভেট ও ক্লিনিকের জন্য', vTitle: 'ভেট ও ক্লিনিকের প্ল্যান।',
-        vLead: 'প্রতিটি প্ল্যানে আছে Pawly Vet অ্যাপ আর ভেট ওয়েব প্যানেল। প্ল্যানের দাম এখনো ঠিক হচ্ছে।',
-        priceTbd: '[দাম ঠিক হবে]',
-        vPlans: [
-          { name: 'Independent Vet', badge: '', who: 'নিজে প্র্যাকটিস করেন এমন ভেটের জন্য।', intro: 'যা থাকছে', feats: ['Pawly Vet অ্যাপ ও ওয়েব প্যানেল', 'BVC ব্যাজসহ পাবলিক প্রোফাইল', 'নিজের সময়, ফি ও ছুটি', 'চ্যাট ও ভিডিও কনসাল্ট, প্রেসক্রিপশন'] },
-          { name: 'Clinic Basic', badge: 'ক্লিনিকের জন্য', who: 'ছোট টিমের ক্লিনিকের জন্য।', intro: 'Independent Vet-এর সাথে যোগ হয়', feats: ['এক ক্লিনিকে একাধিক ভেট', 'ফ্রন্ট ডেস্ক ও টেকনিশিয়ানের ভূমিকা', 'পুরো ক্লিনিকের একটি ক্যালেন্ডার', 'ক্লিনিক ড্যাশবোর্ড ও রিপোর্ট'] },
-          { name: 'Clinic Pro', badge: '', who: 'অনেক ভেটের ব্যস্ত ক্লিনিকের জন্য।', intro: 'Clinic Basic-এর সাথে যোগ হয়', feats: ['বিস্তারিত অ্যানালিটিক্স', 'কর্মীদের ভূমিকা ও অনুমতি', 'ক্লিনিকের বিলিং', 'নিজের মতো ওয়ার্কফ্লো'] }
-        ],
-        vFacts: [
-          { k: '১৫%', l: 'Pawly-তে বুক হওয়া কনসাল্ট ফি-র ওপর কমিশন (প্লেসহোল্ডার)।' },
-          { k: 'রবিবার', l: 'প্রতি সপ্তাহে bKash বা ব্যাংকে পেমেন্ট, ন্যূনতম ৳১,০০০ (প্লেসহোল্ডার)।' },
-          { k: '৳৩০০–৳৫,০০০', l: 'প্রতি কনসাল্টে আপনার ফি। চ্যাট আর ক্লিনিক ভিজিটের জন্য আলাদা করে আপনিই ঠিক করেন।' }
-        ],
-        vNote: 'প্ল্যানের দাম, ১৫% কমিশন আর ৳১,০০০ ন্যূনতম পেমেন্ট এখনো প্লেসহোল্ডার। কোন প্ল্যানে কী থাকবে, চালুর আগে তা বদলাতে পারে।',
-        vCta1: 'ভেট ও ক্লিনিকের পাতা দেখুন', vCta2: 'যোগ দিতে আবেদন করুন',
-
-        sEb: 'বিক্রেতাদের জন্য', sTitle: 'শুধু কমিশন। কোনো মাসিক ফি নেই।',
-        sLead: 'পেট শপ, ফার্মেসি আর ব্র্যান্ড Pawly-তে যা বিক্রি করে, শুধু তার ওপর কমিশন দেয়; বিক্রি না হলে কিছুই না।',
-        sFees: [
-          { k: '১০%', l: 'বেশিরভাগ পণ্যে কমিশন (প্লেসহোল্ডার)' },
-          { k: '১২%', l: 'খেলনা ও অ্যাক্সেসরিজে কমিশন (প্লেসহোল্ডার)' },
-          { k: 'মঙ্গলবার', l: 'প্রতি সপ্তাহে bKash, Nagad বা ব্যাংকে নিজে থেকেই পেমেন্ট' },
-          { k: '৳৫০০', l: 'পেমেন্টের জন্য ন্যূনতম ব্যালান্স (প্লেসহোল্ডার)' }
-        ],
-        sPts: ['কমিশন হয় পণ্যের পরিশোধিত দামের ওপর। ডেলিভারি চার্জ এর মধ্যে ধরা হয় না।', 'পেমেন্ট গেটওয়ের ফি দেয় Pawly।', 'একটি অর্ডারের টাকা ডেলিভারির ৭ দিন পর তোলা যায়।'],
-        sNote: '১০% ও ১২% কমিশন আর ৳৫০০ ন্যূনতম ব্যালান্স এখনো প্লেসহোল্ডার, হার চূড়ান্ত হচ্ছে।',
-        sCta1: 'বিক্রি কীভাবে হয়, দেখুন', sCta2: 'বিক্রি করতে আবেদন করুন',
-
-        faqEb: 'প্রশ্ন', faqTitle: 'মূল্য নিয়ে সহজ কথা।', faqLead: 'প্ল্যান বেছে নেওয়ার আগে মানুষ যা জানতে চান।',
+        faqTitle: 'জেনে রাখুন।', faqLead: 'পোষা প্রাণীর অভিভাবকেরা প্রথমে যা জানতে চান, তার ছোট উত্তর।',
         faq: [
-          { q: 'Pawly কি সত্যিই ফ্রি?', a: 'হ্যাঁ। ফ্রি প্ল্যানের কোনো সময়সীমা নেই: একটি সক্রিয় পোষা প্রাণী, রুটিন ও পুশ রিমাইন্ডার, স্বাস্থ্য রেকর্ড ও পেট পাসপোর্ট, আর শপ।' },
-          { q: '১৫ দিনের ট্রায়াল শেষ হলে কী হয়?', a: 'শেষ হওয়ার ২ দিন আগে আমরা মনে করিয়ে দিই। Pet Plus বেছে নিলে তখন থেকে সেটি শুরু হবে। কিছু না করলে আপনি একটি সক্রিয় পোষা প্রাণী নিয়ে ফ্রি প্ল্যানে চলে যাবেন, কোনো টাকা কাটা হবে না।' },
-          { q: 'ট্রায়ালের জন্য কি কার্ড লাগবে?', a: 'না। ট্রায়ালে কোনো পেমেন্ট মেথডই লাগে না: কার্ড, bKash বা Nagad কিছুই না।' },
-          { q: 'মাসিক না বার্ষিক: পার্থক্য কী?', a: 'Pet Plus একই। মাসিক হলে মাসে ৳৪৯৯; বার্ষিক হলে বছরে ৳৪,৯৯০, অর্থাৎ ২ মাস ফ্রি। অ্যাপ থেকে যেকোনো সময় বিলিং বদলাতে বা বাতিল করতে পারেন।' },
-          { q: 'ভেট কনসাল্ট কি এতে ধরা আছে?', a: 'Pet Plus-এ মাসে ২টি চ্যাট কনসাল্ট থাকে। অন্য কনসাল্টের জন্য দিতে হয় প্রতিটি ভেটের নিজের ঠিক করা ফি, ৳৩০০ থেকে ৳৫,০০০।' },
-          { q: 'কীভাবে টাকা দেব?', a: 'bKash, Nagad বা কার্ডে (SSLCommerz-এর মাধ্যমে)। শপের অর্ডারে ক্যাশ অন ডেলিভারিও আছে।' },
-          { q: 'ভেট আর বিক্রেতারা কত দেন?', a: 'ভেট ও ক্লিনিকের প্ল্যানের দাম এখনো ঠিক হচ্ছে, সাথে কনসাল্টে ১৫% কমিশন (প্লেসহোল্ডার)। বিক্রেতারা দেন শুধু কমিশন: ১০%, খেলনা ও অ্যাক্সেসরিজে ১২% (প্লেসহোল্ডার)।' },
-          { q: 'টাকা ফেরত পাওয়া যায়?', a: 'অর্ডার, কনসাল্ট আর Pet Plus-এর রিফান্ড হয় আমাদের রিফান্ড নীতি অনুযায়ী, লিংক নিচে দেওয়া আছে।' }
+          { q: 'Pawly কি আমার ভেটের জায়গা নেয়?', a: 'না। Pawly আপনাকে খেয়াল রাখতে আর প্রস্তুত থাকতে সাহায্য করে। রোগ নির্ণয় আর জরুরি চিকিৎসা ভেটের কাছেই থাকে।' },
+          { q: 'কোন কোন পোষা প্রাণীর জন্য?', a: 'কুকুর, বিড়াল, পাখি, খরগোশ, মাছ আর আরও কিছু, প্রজাতি ও বয়স অনুযায়ী আলাদা রুটিনসহ।' },
+          { q: 'আমার পোষা প্রাণীর রেকর্ড কে দেখতে পারে?', a: 'আপনিই ঠিক করেন। ভেট রেকর্ড দেখেন শুধু আপনার বুক করা কনসাল্টে বা আপনার বেছে নেওয়া ক্লিনিকে।' },
+          { q: 'Sense কি রোগ নির্ণয় করে?', a: 'না। Sense কেন কিছু পরামর্শ দিচ্ছে তা বুঝিয়ে বলে, আর আপনাকে খেয়াল করতে বলে। এটি কখনো রোগ নির্ণয় করে না।' },
+          { q: 'ভেটকে টাকা দেব কীভাবে?', a: 'অ্যাপেই, bKash, Nagad বা কার্ডে। প্রতিটি ভেট নিজের ফি ঠিক করেন, ৳৩০০ থেকে ৳৫,০০০।' },
+          { q: 'একাধিক পোষা প্রাণীর জন্য ব্যবহার করা যায়?', a: 'ফ্রি প্ল্যানে একটি সক্রিয় পোষা প্রাণী। Pet Plus-এ এক অ্যাকাউন্টে যত খুশি পোষা প্রাণী রাখা যায়।' },
+          { q: '১৫ দিনের ট্রায়াল শেষ হলে কী হয়?', a: 'শেষ হওয়ার ২ দিন আগে আমরা মনে করিয়ে দিই। সব রাখতে Pet Plus বেছে নিন, কিছু না করলে ফ্রি প্ল্যানে চলে যাবেন। ট্রায়ালে পেমেন্ট মেথড লাগে না, তাই কোনো টাকা কাটা হয় না।' },
+          { q: 'মাসিক না বার্ষিক?', a: 'Pet Plus একই: মাসে ৳৪৯৯, অথবা বছরে ৳৪,৯৯০, অর্থাৎ ২ মাস ফ্রি। অ্যাপ থেকে যেকোনো সময় বিলিং বদলান বা বাতিল করুন।' }
         ],
         faqRefund: 'রিফান্ড নীতি', faqHelp: 'সহায়তা কেন্দ্র',
-        ctaTitle: '১৫ দিনের Pet Plus দিয়ে শুরু করুন।', ctaLead: 'Android ও iPhone-এ ফ্রি। ট্রায়ালের জন্য কোনো পেমেন্ট মেথড লাগে না।'
+
+        ctaTitle: 'আপনার পোষা প্রাণীর সাথে', ctaTitleEm: 'Pawly চালিয়ে দেখুন।', ctaLead: 'শুরু করতে কোনো খরচ নেই। দরকার হলেই শুধু আপগ্রেড করুন।'
       }
     };
     const t = Object.assign({}, C[lang], P[lang]);
     // ---- Page logic: WebPricing ----
-    // Audience switch (tabs with arrow-key support): pet parents | vets and clinics | sellers.
-    const AUD_KEYS = ['parents', 'vets', 'sellers'];
-    const aud = AUD_KEYS.indexOf(st.aud) >= 0 ? st.aud : 'parents';
-    const auds = t.auds.map((label, i) => {
-      const k = AUD_KEYS[i];
-      const sel = aud === k;
-      return {
-        label, id: 'pt-' + k, panel: 'pp-' + k, sel: sel ? 'true' : 'false', tab: sel ? '0' : '-1', cls: sel ? 'aud-b on' : 'aud-b',
-        pick: () => this.setState({ aud: k }),
-        key: (e) => {
-          const step = e && (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0);
-          const jump = e && (e.key === 'Home' ? 0 : e.key === 'End' ? AUD_KEYS.length - 1 : -1);
-          if (!step && jump < 0) return;
-          if (e.preventDefault) e.preventDefault();
-          const next = jump >= 0 ? jump : (i + step + AUD_KEYS.length) % AUD_KEYS.length;
-          this.setState({ aud: AUD_KEYS[next] });
-          const el = typeof document !== 'undefined' ? document.getElementById('pt-' + AUD_KEYS[next]) : null;
-          if (el && el.focus) el.focus();
-        }
-      };
-    });
-
-    // Monthly / yearly switch for Pet Plus.
-    const yearly = st.bill === 'y';
-
-    // Comparison grid: decode the compact cell notation from P.
-    const cell = (code) => {
-      const c = String(code);
-      if (c === 'y') return { yes: true, no: false, txt: '', sr: t.cmpYes };
-      if (c === 'n') return { yes: false, no: true, txt: '', sr: t.cmpNo };
-      if (c.indexOf('y:') === 0) return { yes: true, no: false, txt: c.slice(2), sr: '' };
-      return { yes: false, no: false, txt: c.replace(/^t:/, ''), sr: '' };
-    };
-    const cmp = t.cmp.map((g) => ({ name: g.g, rows: g.rows.map((r) => ({ name: r.n, f: cell(r.f), p: cell(r.p) })) }));
-
-    const vPlans = t.vPlans.map((p, i) => Object.assign({}, p, { cls: i === 1 ? 'cd plan hl' : 'cd plan', hasBadge: !!p.badge }));
-
-    // FAQ accordion: the first answer starts open.
+    // FAQ accordion: the first answer starts open (as on the live site).
     const fo = st.faq === undefined ? 0 : st.faq;
     const faq = t.faq.map((f, i) => ({
-      q: f.q, a: f.a, open: fo === i, closed: fo !== i, exp: fo === i ? 'true' : 'false', id: 'pq-' + i, aid: 'pqa-' + i,
+      q: f.q, a: f.a, open: fo === i, exp: fo === i ? 'true' : 'false', id: 'pq-' + i, aid: 'pqa-' + i,
+      xc: fo === i ? 'fq-x on' : 'fq-x',
       toggle: () => this.setState({ faq: fo === i ? -1 : i })
     }));
 
-    const pg = {
-      auds, isParents: aud === 'parents', isVets: aud === 'vets', isSellers: aud === 'sellers',
-      billM: yearly ? 'bill-b' : 'bill-b on', billY: yearly ? 'bill-b on' : 'bill-b', billMOn: yearly ? 'false' : 'true', billYOn: yearly ? 'true' : 'false',
-      pickMonthly: () => this.setState({ bill: 'm' }), pickYearly: () => this.setState({ bill: 'y' }),
-      plusPrice: yearly ? t.plusY : t.plusM, plusPer: yearly ? t.plusYPer : t.plusMPer, plusNote: yearly ? t.plusYNote : t.plusMNote,
-      cmp, vPlans, faq
-    };
+    const pg = { faq };
 
-    // ---- Shared chrome logic (copy unchanged) ----
-    const keys = ['features', 'pets', 'stories', 'vets', 'sellers', 'pricing', 'blog', 'app', 'help'];
+    // ---- Shared chrome logic (copy unchanged; returned as `...chrome`) ----
+    const keys = ['features', 'pets', 'stories', 'app', 'vets', 'sellers', 'pricing', 'blog', 'help'];
     const nc = {}, mc = {}, cur = {};
-    keys.forEach((k) => { nc[k] = k === here ? 'nl on' : 'nl'; mc[k] = k === here ? 'ml on' : 'ml'; cur[k] = k === here ? 'page' : undefined; });
+    keys.forEach((k) => { nc[k] = k === here ? 'hdr-l on' : 'hdr-l'; mc[k] = k === here ? 'mnu-l on' : 'mnu-l'; cur[k] = k === here ? 'page' : undefined; });
     const menuOpen = !!st.menu;
-    const chatOpen = !!st.chat;
+    const chatOpen = !!st.chat && !menuOpen;
     const asked = st.asked || [];
-    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;line-height:1.5' };
-    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#10261F;color:#FFFFFF;font-size:14px;line-height:1.5' };
+    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.06);font-size:14.5px;line-height:1.5' };
+    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 6px 18px;background:#10261F;color:#E8ECE4;font-size:14.5px;line-height:1.5' };
     const chatMsgs = [Object.assign({ text: t.chatHello }, bot)];
     asked.forEach((k) => { chatMsgs.push(Object.assign({ text: t['q_' + k] }, me)); chatMsgs.push(Object.assign({ text: t['a_' + k] }, bot)); });
     const last = asked[asked.length - 1];
+    const quick = ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) }));
     const cookieDone = st.cookie !== undefined ? st.cookie : !cookieFirst;
-    return {
-      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+    const chrome = {
       menuOpen, menuClosed: !menuOpen, menuLabel: menuOpen ? t.menuClose : t.menuOpen,
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       toggleLang: () => { const nx = bn ? 'en' : 'bn'; if (this.props && this.props.onLang) { this.setState({ menu: false }); this.props.onLang(nx); } else this.setState({ lang: nx, menu: false }); },
       showAppBanner: bannerFirst && !st.bannerClosed, closeBanner: () => this.setState({ bannerClosed: true }),
-      chatOpen: chatOpen && !menuOpen, chatClosed: !chatOpen && !menuOpen, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
-      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person',
-      quick: ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) })),
+      showFab: !menuOpen, fabCls: chatOpen ? 'fab is-open' : 'fab', fabLabel: chatOpen ? t.chatClose : t.chatOpen,
+      chatOpen, chatClosed: !chatOpen, toggleChat: () => this.setState({ chat: !chatOpen }), openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person', quick, hasQuick: quick.length > 0,
       showCookie: !cookieDone && !menuOpen, cookieMore: !!st.ckMore, analytics: !!st.analytics,
       cookieAllLabel: st.ckMore ? t.ckSave : t.ckAll, cookieMoreLabel: st.ckMore ? t.ckLess : t.ckMore,
       toggleCookieMore: () => this.setState({ ckMore: !st.ckMore }), toggleAnalytics: () => this.setState({ analytics: !st.analytics }),
       cookieEssential: () => this.setState({ cookie: true, analytics: false, ckMore: false }),
       cookieAll: () => this.setState({ cookie: true, analytics: st.ckMore ? !!st.analytics : true, ckMore: false }),
       openCookie: () => this.setState({ cookie: false, ckMore: true })
+    };
+    return {
+      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+      ...chrome
     };
   }
 }

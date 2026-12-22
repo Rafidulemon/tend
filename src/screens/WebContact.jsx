@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-WebContact{margin:0;font-family:var(--font-sans),var(--font-bn-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-WebContact a{color:inherit;text-decoration:none}\n.scr-WebContact button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-WebContact input,.scr-WebContact select,.scr-WebContact textarea{font:inherit;color:inherit}\n.scr-WebContact img{max-width:100%}\n.scr-WebContact .d,.scr-WebContact .h1,.scr-WebContact .h2{font-family:var(--font-display),var(--font-bn-display),sans-serif}\n.scr-WebContact .m,.scr-WebContact .eb{font-family:var(--font-mono),var(--font-bn-sans),ui-monospace,monospace}\n.scr-WebContact .bn{font-family:var(--font-bn-sans),var(--font-sans),sans-serif}\n.scr-WebContact .bn .d,.scr-WebContact .bn .h1,.scr-WebContact .bn .h2{font-family:var(--font-bn-display),var(--font-display),sans-serif;letter-spacing:0!important;line-height:1.3!important}\n.scr-WebContact .bn .m,.scr-WebContact .bn .eb{font-family:var(--font-bn-sans),sans-serif;letter-spacing:.02em!important;text-transform:none!important}\n.scr-WebContact .bn p,.scr-WebContact .bn li{line-height:1.75!important}\n.scr-WebContact .skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}\n.scr-WebContact .skip:focus{left:16px}\n.scr-WebContact .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}\n.scr-WebContact .sec{padding-top:96px;padding-bottom:96px}\n.scr-WebContact .eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#2F5A47}\n.scr-WebContact .h1{margin:0;font-weight:760;font-size:clamp(38px,5.4cqi,70px);line-height:1.02;letter-spacing:-.035em}\n.scr-WebContact .h2{margin:0;font-weight:720;font-size:clamp(28px,3.4cqi,46px);line-height:1.06;letter-spacing:-.03em}\n.scr-WebContact .h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}\n.scr-WebContact .lead{margin:18px 0 0;font-size:clamp(16px,1.5cqi,19px);line-height:1.6;color:#4F5E57}\n.scr-WebContact .tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}\n.scr-WebContact .g2,.scr-WebContact .g3,.scr-WebContact .g4{display:grid;gap:20px}\n.scr-WebContact .g2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebContact .g3{grid-template-columns:repeat(3,minmax(0,1fr))}\n.scr-WebContact .g4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.scr-WebContact .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}\n.scr-WebContact .cd{box-sizing:border-box;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:26px}\n.scr-WebContact .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}\n.scr-WebContact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font-size:15px;font-weight:650;white-space:nowrap;box-sizing:border-box}\n.scr-WebContact .btn-a{background:#F3B33D;color:#10261F}\n.scr-WebContact .btn-a:hover{background:#F6C460}\n.scr-WebContact .btn-p{background:#10261F;color:#FFFFFF}\n.scr-WebContact .btn-p:hover{background:#1D3B30}\n.scr-WebContact .btn-o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}\n.scr-WebContact .btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F}\n.scr-WebContact .btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(241,244,238,.34)}\n.scr-WebContact .btn-g:hover{box-shadow:inset 0 0 0 1.5px #F1F4EE}\n.scr-WebContact .nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}\n.scr-WebContact .nl:hover{color:#FFFFFF;background:#1D3B30}\n.scr-WebContact .nl.on{color:#FFFFFF;background:#24473A}\n.scr-WebContact .ml{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:#F1F4EE;border-bottom:1px solid #24473A}\n.scr-WebContact .ml.on{color:#F3B33D}\n.scr-WebContact .fl{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#A9BDB3}\n.scr-WebContact .fl:hover{color:#FFFFFF}\n.scr-WebContact .sb{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:14px;background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4F5E57;box-sizing:border-box}\n.scr-WebContact .sb-s{display:block;font-size:10.5px;line-height:1.1;opacity:.85}\n.scr-WebContact .sb-b{display:block;font-size:17px;font-weight:650;line-height:1.15}\n.scr-WebContact .lbl{display:block;margin:0 0 6px;font-size:14px;font-weight:600}\n.scr-WebContact .inp{display:block;width:100%;box-sizing:border-box;min-height:48px;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:12px 14px;font-size:15px;line-height:1.4}\n.scr-WebContact .inp:focus{box-shadow:inset 0 0 0 2px #10261F}\n.scr-WebContact .inp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebContact .hint{margin:6px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}\n.scr-WebContact .errt{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:550;color:#B23D1B}\n.scr-WebContact .chp{min-height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5}\n.scr-WebContact .chp.on{background:#10261F;color:#FFFFFF;box-shadow:none}\n.scr-WebContact .qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}\n.scr-WebContact .phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}\n.scr-WebContact .scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}\n.scr-WebContact .hd-mb,.scr-WebContact .ph-only{display:none}\n@container page (max-width:1180px){.scr-WebContact .hd-live{display:none!important}}\n@container page (max-width:1023px){.scr-WebContact .wrap{padding-left:32px;padding-right:32px}\n.scr-WebContact .sec{padding-top:72px;padding-bottom:72px}\n.scr-WebContact .hd-nav{display:none!important}\n.scr-WebContact .hd-mb{display:inline-flex!important}\n.scr-WebContact .g3,.scr-WebContact .g4{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebContact .split{grid-template-columns:minmax(0,1fr);gap:40px}\n.scr-WebContact .ft-top{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}}\n@container page (max-width:639px){.scr-WebContact .wrap{padding-left:20px;padding-right:20px}\n.scr-WebContact .sec{padding-top:56px;padding-bottom:56px}\n.scr-WebContact .g2,.scr-WebContact .g3,.scr-WebContact .g4{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .hd-in{height:64px!important}\n.scr-WebContact .hd-cta,.scr-WebContact .hd-lng-t{display:none!important}\n.scr-WebContact .row-ph>.btn{flex:1 1 100%}\n.scr-WebContact .ph-only{display:flex!important}\n.scr-WebContact .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}\n.scr-WebContact .chat-pn{left:12px!important;right:12px!important;width:auto!important;bottom:12px!important}\n.scr-WebContact .ck{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}\n.scr-WebContact .fab{right:16px!important;bottom:16px!important}}\n@media (prefers-reduced-motion:reduce){.scr-WebContact *{transition:none!important;scroll-behavior:auto!important}}\n.scr-WebContact .ct-hero{padding-top:72px;padding-bottom:84px}\n.scr-WebContact .ct-hours{box-sizing:border-box;background:#1D3B30;border-radius:28px;padding:32px}\n.scr-WebContact .ct-hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:14px 0;border-bottom:1px solid #2C5244;font-size:16px;font-weight:600}\n.scr-WebContact .ct-em{background:#F8E1D8}\n.scr-WebContact .ct-em-in{display:flex;align-items:center;gap:20px;padding-top:24px;padding-bottom:24px}\n.scr-WebContact .ct-em-ic{flex:none;width:48px;height:48px;border-radius:24px;background:#C2441F;color:#FFFFFF;display:flex;align-items:center;justify-content:center}\n.scr-WebContact .ct-em-tx{flex:1;min-width:0}\n.scr-WebContact .ct-card{display:flex;flex-direction:column}\n.scr-WebContact .ct-ci{width:44px;height:44px;flex:none;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center}\n.scr-WebContact .ct-val{margin:6px 0 0;font-size:16px;font-weight:500;overflow-wrap:anywhere}\n.scr-WebContact .ct-hrs{margin:10px 0 0;font-size:13.5px;line-height:1.45;font-weight:600;color:#2F5A47}\n.scr-WebContact .ct-lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:auto;padding-top:12px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}\n.scr-WebContact .ct-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr);gap:28px;align-items:start}\n.scr-WebContact .ct-form{padding:36px}\n.scr-WebContact .ct-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}\n.scr-WebContact .ct-f{margin-top:22px}\n.scr-WebContact .ct-fs{border:0;margin:0;padding:0;min-width:0}\n.scr-WebContact .ct-sum{margin-top:20px;padding:16px 18px;border-radius:16px;background:#F8E1D8;color:#10261F}\n.scr-WebContact .ct-sum ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6}\n.scr-WebContact .ct-note{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.55}\n.scr-WebContact .ct-note-em{background:#F8E1D8;color:#B23D1B;font-weight:550}\n.scr-WebContact .ct-note-in{background:#F4F6F1;color:#10261F}\n.scr-WebContact .ct-note a{font-weight:650;text-decoration:underline}\n.scr-WebContact .ct-pre{display:flex;gap:8px}\n.scr-WebContact .ct-pfx{flex:none;width:auto;display:flex;align-items:center;justify-content:center;padding:12px;background:#F4F6F1;color:#4F5E57}\n.scr-WebContact .ct-mrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}\n.scr-WebContact .ct-count{flex:none;margin:6px 0 0;font-size:13px;color:#4F5E57}\n.scr-WebContact .ct-chk{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55;cursor:pointer}\n.scr-WebContact .ct-chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#10261F}\n.scr-WebContact .ct-chk a{font-weight:650;text-decoration:underline}\n.scr-WebContact .ct-send{justify-content:space-between;gap:14px 20px}\n.scr-WebContact .ct-hand{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;color:#4F5E57}\n.scr-WebContact .ct-ok-ic{width:56px;height:56px;border-radius:28px;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center}\n.scr-WebContact .ct-ref{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:22px;padding:16px 20px;border-radius:18px;background:#F4F6F1}\n.scr-WebContact .ct-steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}\n.scr-WebContact .ct-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.55}\n.scr-WebContact .ct-sn{flex:none;width:28px;height:28px;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:12.5px}\n.scr-WebContact .ct-urg{margin-top:24px;padding:18px 20px;border-radius:18px;background:#F8E1D8}\n.scr-WebContact .ct-side{display:flex;flex-direction:column;gap:20px}\n.scr-WebContact .ct-tag{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:15px;background:#E8ECE4;font-size:13px;font-weight:600;box-sizing:border-box}\n.scr-WebContact .ct-tips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}\n.scr-WebContact .ct-tips li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#10261F}\n.scr-WebContact .ct-tips svg{flex:none;margin-top:2px;color:#2F5A47}\n@container page (max-width:1023px){.scr-WebContact .ct-hero{padding-top:56px;padding-bottom:64px}\n.scr-WebContact .ct-grid{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .ct-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}\n@container page (max-width:639px){.scr-WebContact .ct-hero{padding-top:40px;padding-bottom:48px}\n.scr-WebContact .ct-hours{padding:22px;border-radius:22px}\n.scr-WebContact .ct-em-in{flex-direction:column;align-items:flex-start;gap:14px}\n.scr-WebContact .ct-em-in>.btn{width:100%}\n.scr-WebContact .ct-form{padding:22px 18px}\n.scr-WebContact .ct-2{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .ct-mrow{flex-direction:column;gap:0}\n.scr-WebContact .ct-side{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .ct-ref{padding:14px 16px}}";
+const css = ".scr-WebContact{margin:0;font-family:var(--font-sans),var(--font-bn-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-WebContact a{color:inherit;text-decoration:none}\n.scr-WebContact button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-WebContact input,.scr-WebContact select,.scr-WebContact textarea{font:inherit;color:inherit}\n.scr-WebContact img{max-width:100%}\n.scr-WebContact .d,.scr-WebContact .h1,.scr-WebContact .h2{font-family:var(--font-display),var(--font-bn-display),sans-serif}\n.scr-WebContact .m,.scr-WebContact .eb{font-family:var(--font-mono),var(--font-bn-sans),ui-monospace,monospace}\n.scr-WebContact .bn{font-family:var(--font-bn-sans),var(--font-sans),sans-serif}\n.scr-WebContact .bn .d,.scr-WebContact .bn .h1,.scr-WebContact .bn .h2{font-family:var(--font-bn-display),var(--font-display),sans-serif;letter-spacing:0!important;line-height:1.3!important}\n.scr-WebContact .bn .m,.scr-WebContact .bn .eb{font-family:var(--font-bn-sans),sans-serif;letter-spacing:.02em!important;text-transform:none!important}\n.scr-WebContact .bn p,.scr-WebContact .bn li{line-height:1.75!important}\n.scr-WebContact .bn .mnu-l{font-family:var(--font-bn-display),var(--font-display),sans-serif;letter-spacing:0}\n.scr-WebContact .bn .ftr-h{letter-spacing:.02em;text-transform:none}\n.scr-WebContact .skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}\n.scr-WebContact .skip:focus{left:16px}\n.scr-WebContact .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}\n.scr-WebContact .sec{padding-top:96px;padding-bottom:96px}\n.scr-WebContact .hero-top{padding-top:calc(88px + clamp(36px,6cqi,84px))}\n.scr-WebContact .hdr-pad{padding-top:88px}\n.scr-WebContact .eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4F5E57}\n.scr-WebContact .eb::before{content:\"\";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F3B33D;margin-right:10px;vertical-align:.08em}\n.scr-WebContact .h1{margin:0;font-weight:800;font-size:clamp(40px,6.2cqi,88px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}\n.scr-WebContact .h2{margin:0;font-weight:800;font-size:clamp(32px,4.6cqi,60px);line-height:1;letter-spacing:-.045em;text-wrap:balance}\n.scr-WebContact .h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}\n.scr-WebContact .lead{margin:18px 0 0;font-size:clamp(17px,1.45cqi,19px);line-height:1.6;color:#4F5E57}\n.scr-WebContact .tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}\n.scr-WebContact .g2,.scr-WebContact .g3,.scr-WebContact .g4{display:grid;gap:20px}\n.scr-WebContact .g2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebContact .g3{grid-template-columns:repeat(3,minmax(0,1fr))}\n.scr-WebContact .g4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.scr-WebContact .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}\n.scr-WebContact .cd{box-sizing:border-box;background:#FFFFFF;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(16,38,31,.06),0 1px 2px rgba(16,38,31,.05),0 6px 18px -8px rgba(16,38,31,.14);padding:26px}\n.scr-WebContact .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}\n.scr-WebContact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;box-sizing:border-box;transition:background-color .2s ease,box-shadow .2s ease,color .2s ease}\n.scr-WebContact .btn:active{transform:translateY(1px)}\n.scr-WebContact .btn-sm{min-height:42px;padding:0 18px;font-size:14px}\n.scr-WebContact .btn-a{background:#F3B33D;color:#10261F}\n.scr-WebContact .btn-a:hover{background:#F6C15C}\n.scr-WebContact .btn-p{background:#10261F;color:#FFFFFF}\n.scr-WebContact .btn-p:hover{background:#1D3B30}\n.scr-WebContact .btn-o{background:transparent;color:#10261F;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.18)}\n.scr-WebContact .btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F;background:rgba(16,38,31,.06)}\n.scr-WebContact .btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(232,236,228,.24)}\n.scr-WebContact .btn-g:hover{box-shadow:inset 0 0 0 1.5px #E8ECE4;background:rgba(232,236,228,.06)}\n.scr-WebContact .nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}\n.scr-WebContact .nl:hover{color:#FFFFFF;background:#1D3B30}\n.scr-WebContact .nl.on{color:#FFFFFF;background:#24473A}\n.scr-WebContact .ml{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:#F1F4EE;border-bottom:1px solid #24473A}\n.scr-WebContact .ml.on{color:#F3B33D}\n.scr-WebContact .fl{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#A9BDB3}\n.scr-WebContact .fl:hover{color:#FFFFFF}\n.scr-WebContact .sb{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:14px;background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4F5E57;box-sizing:border-box}\n.scr-WebContact .sb-s{display:block;font-size:10.5px;line-height:1.1;opacity:.85}\n.scr-WebContact .sb-b{display:block;font-size:17px;font-weight:650;line-height:1.15}\n.scr-WebContact .lbl{display:block;margin:0 0 6px;font-size:14px;font-weight:600}\n.scr-WebContact .inp{display:block;width:100%;box-sizing:border-box;min-height:48px;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:12px 14px;font-size:15px;line-height:1.4}\n.scr-WebContact .inp:focus{box-shadow:inset 0 0 0 2px #10261F}\n.scr-WebContact .inp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebContact .hint{margin:6px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}\n.scr-WebContact .errt{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:550;color:#B23D1B}\n.scr-WebContact .chp{min-height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5}\n.scr-WebContact .chp.on{background:#10261F;color:#FFFFFF;box-shadow:none}\n.scr-WebContact .qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}\n.scr-WebContact .phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}\n.scr-WebContact .scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}\n.scr-WebContact .ph-only{display:none}\n.scr-WebContact .hdr{position:sticky;top:0;z-index:30;height:0}\n.scr-WebContact .hdr-in{box-sizing:border-box;padding:14px 40px 0;pointer-events:none}\n.scr-WebContact .hdr-bar{pointer-events:auto;box-sizing:border-box;max-width:1200px;height:62px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 8px 0 22px;border-radius:999px;color:#E8ECE4;background:rgba(16,38,31,.78);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),inset 0 1px 0 rgba(255,255,255,.06),0 18px 44px -22px rgba(4,12,9,.7)}\n.scr-WebContact .hdr-logo{display:flex;align-items:center;flex:none;min-height:44px}\n.scr-WebContact .hdr-logo img{height:34px;width:auto;display:block}\n.scr-WebContact .hdr-nav{display:flex;align-items:center;min-width:0;padding:4px;border-radius:999px;background:rgba(232,236,228,.06)}\n.scr-WebContact .hdr-l{padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:500;line-height:1.4;color:rgba(232,236,228,.78);white-space:nowrap;transition:background-color .25s ease,color .25s ease}\n.scr-WebContact .hdr-l:hover,.scr-WebContact .hdr-l.on{background:#F3B33D;color:#10261F}\n.scr-WebContact .hdr-nav:hover .hdr-l.on:not(:hover){background:transparent;color:rgba(232,236,228,.78)}\n.scr-WebContact .hdr-act{display:flex;align-items:center;gap:6px;flex:none}\n.scr-WebContact .hdr-lng{height:42px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap}\n.scr-WebContact .hdr-lng:hover,.scr-WebContact .hdr-demo:hover{background:rgba(232,236,228,.08)}\n.scr-WebContact .hdr-demo{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border-radius:999px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .2s ease}\n.scr-WebContact .hdr-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#10261F;background:#E8ECE4;box-shadow:0 0 0 4px rgba(232,236,228,.12);flex:none}\n.scr-WebContact .hdr-mb{display:none;width:44px;height:44px;border-radius:999px;align-items:center;justify-content:center;color:#E8ECE4;background:rgba(232,236,228,.06);flex:none}\n.scr-WebContact .hdr-mb:hover{color:#F3B33D}\n.scr-WebContact .mnu{pointer-events:auto;box-sizing:border-box;max-width:1200px;margin:8px auto 0;padding:10px 10px 16px;border-radius:28px;background:#10261F;color:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),0 30px 60px -24px rgba(4,12,9,.7)}\n.scr-WebContact .mnu-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 14px;border-radius:14px;font-family:var(--font-display),var(--font-bn-display),sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;color:#E8ECE4}\n.scr-WebContact .mnu-l svg{color:#7F978B;flex:none}\n.scr-WebContact .mnu-l:hover{background:rgba(232,236,228,.06)}\n.scr-WebContact .mnu-l:hover svg{color:#F3B33D}\n.scr-WebContact .mnu-l.on{color:#F3B33D;background:rgba(232,236,228,.08)}\n.scr-WebContact .mnu-l.on svg{color:#F3B33D}\n.scr-WebContact .mnu-ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding:16px 4px 0;border-top:1px solid rgba(232,236,228,.12)}\n.scr-WebContact .ftr{background:#E8ECE4;color:#10261F;border-top:1px solid rgba(16,38,31,.1);padding-top:clamp(56px,7cqi,90px);overflow:hidden}\n.scr-WebContact .ftr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:40px}\n.scr-WebContact .ftr-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px}\n.scr-WebContact .ftr-tag{margin:0;max-width:340px;font-size:16px;line-height:1.65;color:#4F5E57}\n.scr-WebContact .pets-row{display:flex}\n.scr-WebContact .pets-row span{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#1D3B30;background:#DDE3D8;box-shadow:inset 0 0 0 1px rgba(16,38,31,.18),0 0 0 4px #F1F3EE;margin-left:-12px}\n.scr-WebContact .pets-row span:first-child{margin-left:0}\n.scr-WebContact .ftr-h{margin:0 0 12px;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:#1D3B30}\n.scr-WebContact .ftr-l{display:block;padding:6px 0;font-size:15px;line-height:1.45;color:#4F5E57;text-align:left;transition:color .25s ease}\n.scr-WebContact .ftr-l:hover{color:#10261F}\n.scr-WebContact .ftr-word{margin-top:64px;font-family:var(--font-display),sans-serif;font-weight:800;font-size:clamp(100px,22cqi,300px);line-height:.78;letter-spacing:-.04em;text-align:center;background:linear-gradient(180deg,rgba(15,118,110,.09),rgba(15,118,110,0));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-user-select:none;user-select:none}\n.scr-WebContact .ftr-bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:24px 0 32px;border-top:1px solid rgba(16,38,31,.1);font-size:13px;line-height:1.5;color:#4F5E57}\n.scr-WebContact .dock{position:sticky;bottom:0;z-index:40;height:0}\n.scr-WebContact .ck{position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:26px;padding:20px 20px 18px;box-shadow:0 40px 80px -30px rgba(4,12,9,.45),inset 0 0 0 1px rgba(16,38,31,.1)}\n.scr-WebContact .fab{position:absolute;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;color:#10261F;background:#F3B33D;box-shadow:0 0 0 6px rgba(243,179,61,.18),0 18px 36px -14px rgba(16,38,31,.55);transition:transform .25s ease,background-color .2s ease}\n.scr-WebContact .fab::after{content:\"\";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(243,179,61,.55);animation:pwChatPing 2.6s ease-out infinite;pointer-events:none}\n.scr-WebContact .fab:hover{transform:translateY(-2px) scale(1.03)}\n.scr-WebContact .fab.is-open{background:#10261F;color:#E8ECE4;box-shadow:0 18px 36px -14px rgba(16,38,31,.6)}\n.scr-WebContact .fab.is-open::after{display:none}\n.scr-WebContact .fab-i{position:absolute;inset:0;display:grid;place-items:center}\n.scr-WebContact .fab-paw{position:absolute;top:23px;left:25px}\n@keyframes pwChatPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35)}}\n.scr-WebContact .chat-pn{position:absolute;right:24px;bottom:100px;width:384px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;color:#10261F;background:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(16,38,31,.1),0 40px 80px -30px rgba(4,12,9,.55)}\n.scr-WebContact .chat-hd{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;color:#E8ECE4;background:#10261F}\n.scr-WebContact .chat-av{width:40px;height:40px;border-radius:14px;display:block;flex:none}\n.scr-WebContact .chat-who{flex:1;min-width:0;display:flex;flex-direction:column}\n.scr-WebContact .chat-tt{font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.3}\n.scr-WebContact .chat-st{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;color:#A9BDB3}\n.scr-WebContact .chat-dot{width:7px;height:7px;border-radius:50%;background:#5EE3A8;box-shadow:0 0 0 3px rgba(94,227,168,.18);flex:none}\n.scr-WebContact .chat-x{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;color:#E8ECE4;background:rgba(232,236,228,.08)}\n.scr-WebContact .chat-x:hover{background:rgba(232,236,228,.16)}\n.scr-WebContact .chat-log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:18px 16px 8px}\n.scr-WebContact .chat-lk{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#10261F;background:#F3B33D}\n.scr-WebContact .chat-lk:hover{background:#F6C15C}\n.scr-WebContact .chat-chips{display:flex;flex-wrap:wrap;gap:6px}\n.scr-WebContact .chat-chip{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.16);font-size:13px;font-weight:500;line-height:1.4;text-align:left;transition:background-color .2s ease,box-shadow .2s ease}\n.scr-WebContact .chat-chip:hover{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #10261F}\n.scr-WebContact .chat-form{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:6px 6px 6px 16px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.08)}\n.scr-WebContact .chat-form:focus-within{box-shadow:0 0 0 2px #10261F}\n.scr-WebContact .chat-in{width:100%;min-width:0;border:0;outline:0;background:none;font-size:15px;color:#10261F}\n.scr-WebContact .chat-send{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:#10261F;background:#F3B33D}\n.scr-WebContact .chat-note{margin:0;padding:8px 16px 12px;font-size:11px;line-height:1.45;color:#4F5E57;text-align:center}\n@container page (max-width:1180px){.scr-WebContact .hdr-l{padding:8px 11px;font-size:13.5px}\n.scr-WebContact .hdr-demo{padding:0 6px}\n.scr-WebContact .hdr-demo-t,.scr-WebContact .hdr-lng-t{display:none}\n.scr-WebContact .ftr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}\n.scr-WebContact .ftr-brand{grid-column:1/-1}}\n@container page (max-width:1023px){.scr-WebContact .wrap{padding-left:32px;padding-right:32px}\n.scr-WebContact .sec{padding-top:72px;padding-bottom:72px}\n.scr-WebContact .hero-top{padding-top:calc(88px + clamp(32px,5cqi,56px))}\n.scr-WebContact .hdr-in{padding-left:32px;padding-right:32px}\n.scr-WebContact .hdr-nav,.scr-WebContact .hdr-demo{display:none}\n.scr-WebContact .hdr-lng-t{display:inline}\n.scr-WebContact .hdr-mb{display:inline-flex}\n.scr-WebContact .g3,.scr-WebContact .g4{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebContact .split{grid-template-columns:minmax(0,1fr);gap:40px}}\n@container page (max-width:639px){.scr-WebContact .wrap{padding-left:20px;padding-right:20px}\n.scr-WebContact .sec{padding-top:56px;padding-bottom:56px}\n.scr-WebContact .hero-top{padding-top:calc(76px + 32px)}\n.scr-WebContact .hdr-pad{padding-top:76px}\n.scr-WebContact .g2,.scr-WebContact .g3,.scr-WebContact .g4{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .hdr-in{padding:10px 12px 0}\n.scr-WebContact .hdr-bar{height:56px;padding-left:18px}\n.scr-WebContact .hdr-logo img{height:30px}\n.scr-WebContact .hdr-cta,.scr-WebContact .hdr-lng-t{display:none}\n.scr-WebContact .mnu{margin-top:6px;border-radius:24px}\n.scr-WebContact .row-ph>.btn{flex:1 1 100%}\n.scr-WebContact .ph-only{display:flex!important}\n.scr-WebContact .ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}\n.scr-WebContact .ftr-word{margin-top:44px}\n.scr-WebContact .chat-pn{left:8px;right:8px;bottom:8px;width:auto}\n.scr-WebContact .ck{left:12px;right:12px;bottom:84px;max-width:none}\n.scr-WebContact .fab{right:16px;bottom:16px;width:56px;height:56px}\n.scr-WebContact .fab-paw{top:20px;left:22px}\n.scr-WebContact .fab.is-open{display:none}}\n@media (prefers-reduced-motion:reduce){.scr-WebContact *{transition:none!important;scroll-behavior:auto!important}\n.scr-WebContact .fab::after{animation:none!important}}\n.scr-WebContact .ct-hero{padding-top:72px;padding-bottom:84px}\n.scr-WebContact .ct-hours{box-sizing:border-box;background:#1D3B30;border-radius:28px;padding:32px}\n.scr-WebContact .ct-hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:14px 0;border-bottom:1px solid #2C5244;font-size:16px;font-weight:600}\n.scr-WebContact .ct-em{background:#F8E1D8}\n.scr-WebContact .ct-em-in{display:flex;align-items:center;gap:20px;padding-top:24px;padding-bottom:24px}\n.scr-WebContact .ct-em-ic{flex:none;width:48px;height:48px;border-radius:24px;background:#C2441F;color:#FFFFFF;display:flex;align-items:center;justify-content:center}\n.scr-WebContact .ct-em-tx{flex:1;min-width:0}\n.scr-WebContact .ct-card{display:flex;flex-direction:column}\n.scr-WebContact .ct-ci{width:44px;height:44px;flex:none;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center}\n.scr-WebContact .ct-val{margin:6px 0 0;font-size:16px;font-weight:500;overflow-wrap:anywhere}\n.scr-WebContact .ct-hrs{margin:10px 0 0;font-size:13.5px;line-height:1.45;font-weight:600;color:#2F5A47}\n.scr-WebContact .ct-lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:auto;padding-top:12px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}\n.scr-WebContact .ct-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr);gap:28px;align-items:start}\n.scr-WebContact .ct-form{padding:36px}\n.scr-WebContact .ct-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}\n.scr-WebContact .ct-f{margin-top:22px}\n.scr-WebContact .ct-fs{border:0;margin:0;padding:0;min-width:0}\n.scr-WebContact .ct-sum{margin-top:20px;padding:16px 18px;border-radius:16px;background:#F8E1D8;color:#10261F}\n.scr-WebContact .ct-sum ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6}\n.scr-WebContact .ct-note{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.55}\n.scr-WebContact .ct-note-em{background:#F8E1D8;color:#B23D1B;font-weight:550}\n.scr-WebContact .ct-note-in{background:#F4F6F1;color:#10261F}\n.scr-WebContact .ct-note a{font-weight:650;text-decoration:underline}\n.scr-WebContact .ct-pre{display:flex;gap:8px}\n.scr-WebContact .ct-pfx{flex:none;width:auto;display:flex;align-items:center;justify-content:center;padding:12px;background:#F4F6F1;color:#4F5E57}\n.scr-WebContact .ct-mrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}\n.scr-WebContact .ct-count{flex:none;margin:6px 0 0;font-size:13px;color:#4F5E57}\n.scr-WebContact .ct-chk{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55;cursor:pointer}\n.scr-WebContact .ct-chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#10261F}\n.scr-WebContact .ct-chk a{font-weight:650;text-decoration:underline}\n.scr-WebContact .ct-send{justify-content:space-between;gap:14px 20px}\n.scr-WebContact .ct-hand{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;color:#4F5E57}\n.scr-WebContact .ct-ok-ic{width:56px;height:56px;border-radius:28px;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center}\n.scr-WebContact .ct-ref{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:22px;padding:16px 20px;border-radius:18px;background:#F4F6F1}\n.scr-WebContact .ct-steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}\n.scr-WebContact .ct-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.55}\n.scr-WebContact .ct-sn{flex:none;width:28px;height:28px;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:12.5px}\n.scr-WebContact .ct-urg{margin-top:24px;padding:18px 20px;border-radius:18px;background:#F8E1D8}\n.scr-WebContact .ct-side{display:flex;flex-direction:column;gap:20px}\n.scr-WebContact .ct-tag{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:15px;background:#E8ECE4;font-size:13px;font-weight:600;box-sizing:border-box}\n.scr-WebContact .ct-tips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}\n.scr-WebContact .ct-tips li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#10261F}\n.scr-WebContact .ct-tips svg{flex:none;margin-top:2px;color:#2F5A47}\n@container page (max-width:1023px){.scr-WebContact .ct-hero{padding-top:56px;padding-bottom:64px}\n.scr-WebContact .ct-grid{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .ct-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}\n@container page (max-width:639px){.scr-WebContact .ct-hero{padding-top:40px;padding-bottom:48px}\n.scr-WebContact .ct-hours{padding:22px;border-radius:22px}\n.scr-WebContact .ct-em-in{flex-direction:column;align-items:flex-start;gap:14px}\n.scr-WebContact .ct-em-in>.btn{width:100%}\n.scr-WebContact .ct-form{padding:22px 18px}\n.scr-WebContact .ct-2{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .ct-mrow{flex-direction:column;gap:0}\n.scr-WebContact .ct-side{grid-template-columns:minmax(0,1fr)}\n.scr-WebContact .ct-ref{padding:14px 16px}}";
 const __css = (str) => {
   const out = {};
   String(str || '').split(';').forEach((decl) => {
@@ -30,24 +30,24 @@ class WebContactScreen extends React.Component {
     const cookieFirst = false;
     const bannerFirst = false;
 
-    // ---- Shared chrome strings (copy unchanged) ----
+    // ---- Shared chrome strings (copy unchanged; scripts/sync-web-chrome.mjs keeps every page in step) ----
     const C = {
       en: {
         skip: 'Skip to content', homeLabel: 'Pawly home', navLabel: 'Main', langLabel: 'বাংলায় দেখুন (Bangla)', langOther: 'বাংলা',
-        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
+        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navApp: 'App', navAppLong: 'App and live demo', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
         liveDemo: 'Live demo', getApp: 'Get the app', menuOpen: 'Open menu', menuClose: 'Close menu',
         bannerTitle: 'Pawly: pet care', bannerSub: 'Free on Android and iPhone', bannerOpen: 'Get', bannerClose: 'Close the app banner',
         badgeIosSmall: 'Download on the', badgePlaySmall: 'Get it on', badgeIosLabel: 'Download Pawly on the App Store', badgePlayLabel: 'Get Pawly on Google Play',
         ftTagline: 'Gentle care for every pet: routines, health records, verified vets and a pet shop in one calm app.',
-        ftProduct: 'Product', ftPets: 'Pets we support', ftScreens: 'App screens and demo', ftDownload: 'Download',
+        ftProduct: 'Product', ftPets: 'Pets we support', ftStories: 'User stories', ftScreens: 'App screens and demo', ftDownload: 'Download',
         ftPartners: 'Partners', ftFindVet: 'Find a vet', ftVetWeb: 'Vet web panel sign-in',
         ftCompany: 'Company', ftAbout: 'About', ftHelp: 'Help centre', ftContact: 'Contact',
         ftLegal: 'Legal', ftPrivacy: 'Privacy policy', ftTerms: 'Terms of use', ftRefund: 'Refund policy', ftCookies: 'Cookie settings',
         ftCopy: '© 2026 Pawly. Made in Dhaka.', ftCare: 'Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now.',
         ckTitle: 'Cookies on pawly.app', ckBody: 'We use essential cookies to run the site. With your OK we also count visits to improve it. We never sell your data.',
         ckOnly: 'Only essential', ckAll: 'Accept all', ckSave: 'Save choices', ckMore: 'Settings', ckLess: 'Hide settings', ckEssential: 'Essential: sign-in, language, this choice', ckAlwaysOn: 'Always on', ckAnalytics: 'Analytics: anonymous visit counts',
-        chatFab: 'Ask Pawly', chatOpen: 'Open the Pawly assistant', chatClose: 'Close the assistant', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
-        chatInput: 'Type a question', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
+        chatFab: 'Ask Pawly', chatOpen: 'Chat with Pawly', chatClose: 'Close chat', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
+        chatInput: 'Ask about Pawly…', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
         chatHello: 'Hi! I can help with plans, vets, the shop, or joining as a vet or seller. What would you like to know?',
         q_plus: 'How much is Pet Plus?', a_plus: 'Pet Plus is ৳499 a month or ৳4,990 a year. It adds 2 vet chats a month, Sense guidance, unlimited pets and 10% member prices. Every new account starts with 15 days free.',
         q_chat: 'How do vet chats work?', a_chat: 'Pick a BVC-verified vet and one of their open times. The chat opens then, with your pet’s records attached. The vet can switch to video for a closer look.',
@@ -56,20 +56,20 @@ class WebContactScreen extends React.Component {
       },
       bn: {
         skip: 'মূল অংশে যান', homeLabel: 'Pawly হোম', navLabel: 'প্রধান', langLabel: 'View in English', langOther: 'English',
-        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
+        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navApp: 'অ্যাপ', navAppLong: 'অ্যাপ ও লাইভ ডেমো', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
         liveDemo: 'লাইভ ডেমো', getApp: 'অ্যাপ নিন', menuOpen: 'মেনু খুলুন', menuClose: 'মেনু বন্ধ করুন',
         bannerTitle: 'Pawly: পোষা প্রাণীর যত্ন', bannerSub: 'Android ও iPhone-এ ফ্রি', bannerOpen: 'নিন', bannerClose: 'অ্যাপ ব্যানার বন্ধ করুন',
         badgeIosSmall: 'ডাউনলোড করুন', badgePlaySmall: 'ডাউনলোড করুন', badgeIosLabel: 'App Store থেকে Pawly ডাউনলোড করুন', badgePlayLabel: 'Google Play থেকে Pawly ডাউনলোড করুন',
         ftTagline: 'প্রতিটি পোষা প্রাণীর জন্য কোমল যত্ন: রুটিন, স্বাস্থ্য রেকর্ড, যাচাইকৃত ভেট আর পেট শপ, একটি শান্ত অ্যাপে।',
-        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
+        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftStories: 'ব্যবহারকারীদের গল্প', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
         ftPartners: 'পার্টনার', ftFindVet: 'ভেট খুঁজুন', ftVetWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন',
         ftCompany: 'প্রতিষ্ঠান', ftAbout: 'আমাদের কথা', ftHelp: 'সহায়তা কেন্দ্র', ftContact: 'যোগাযোগ',
         ftLegal: 'আইনি তথ্য', ftPrivacy: 'গোপনীয়তা নীতি', ftTerms: 'ব্যবহারের শর্তাবলি', ftRefund: 'রিফান্ড নীতি', ftCookies: 'কুকি সেটিংস',
         ftCopy: '© ২০২৬ Pawly। ঢাকায় তৈরি।', ftCare: 'Pawly যত্নের পরামর্শ দেয়, রোগ নির্ণয় করে না। আপনার পোষা প্রাণী বিপদে থাকলে এখনই নিকটস্থ ভেটের কাছে যান।',
         ckTitle: 'pawly.app-এ কুকি', ckBody: 'সাইট চালাতে আমরা প্রয়োজনীয় কুকি ব্যবহার করি। আপনি সম্মতি দিলে সাইট উন্নত করতে ভিজিটও গুনি। আমরা কখনো আপনার তথ্য বিক্রি করি না।',
         ckOnly: 'শুধু প্রয়োজনীয়', ckAll: 'সব মেনে নিন', ckSave: 'পছন্দ সংরক্ষণ করুন', ckMore: 'সেটিংস', ckLess: 'সেটিংস লুকান', ckEssential: 'প্রয়োজনীয়: সাইন ইন, ভাষা, এই পছন্দ', ckAlwaysOn: 'সবসময় চালু', ckAnalytics: 'অ্যানালিটিক্স: নামহীন ভিজিট গণনা',
-        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly সহকারী খুলুন', chatClose: 'সহকারী বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
-        chatInput: 'প্রশ্ন লিখুন', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
+        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly-র সাথে চ্যাট করুন', chatClose: 'চ্যাট বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
+        chatInput: 'Pawly নিয়ে জিজ্ঞেস করুন…', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
         chatHello: 'হ্যালো! প্ল্যান, ভেট, শপ, কিংবা ভেট বা বিক্রেতা হিসেবে যোগ দেওয়া নিয়ে সাহায্য করতে পারি। কী জানতে চান?',
         q_plus: 'Pet Plus-এর দাম কত?', a_plus: 'Pet Plus মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০। এতে মাসে ২টি ভেট চ্যাট, Sense-এর পরামর্শ, যত খুশি পোষা প্রাণী আর ১০% সদস্য-মূল্য আছে। প্রতিটি নতুন অ্যাকাউন্ট ১৫ দিন ফ্রি দিয়ে শুরু হয়।',
         q_chat: 'ভেট চ্যাট কীভাবে কাজ করে?', a_chat: 'একজন BVC-যাচাইকৃত ভেট আর তাঁর খালি একটি সময় বেছে নিন। সেই সময়ে চ্যাট খুলবে, সাথে থাকবে আপনার পোষা প্রাণীর রেকর্ড। কাছ থেকে দেখতে ভেট ভিডিওতে যেতে পারেন।',
@@ -232,34 +232,38 @@ class WebContactScreen extends React.Component {
       okCopy: how === 'email' ? t.okEmail.replace('{x}', val('email')) : t.okSms.replace('{x}', bn ? toBn(phoneShown) : phoneShown)
     };
 
-    // ---- Shared chrome logic (copy unchanged) ----
-    const keys = ['features', 'pets', 'stories', 'vets', 'sellers', 'pricing', 'blog', 'app', 'help'];
+    // ---- Shared chrome logic (copy unchanged; returned as `...chrome`) ----
+    const keys = ['features', 'pets', 'stories', 'app', 'vets', 'sellers', 'pricing', 'blog', 'help'];
     const nc = {}, mc = {}, cur = {};
-    keys.forEach((k) => { nc[k] = k === here ? 'nl on' : 'nl'; mc[k] = k === here ? 'ml on' : 'ml'; cur[k] = k === here ? 'page' : undefined; });
+    keys.forEach((k) => { nc[k] = k === here ? 'hdr-l on' : 'hdr-l'; mc[k] = k === here ? 'mnu-l on' : 'mnu-l'; cur[k] = k === here ? 'page' : undefined; });
     const menuOpen = !!st.menu;
-    const chatOpen = !!st.chat;
+    const chatOpen = !!st.chat && !menuOpen;
     const asked = st.asked || [];
-    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;line-height:1.5' };
-    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#10261F;color:#FFFFFF;font-size:14px;line-height:1.5' };
+    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.06);font-size:14.5px;line-height:1.5' };
+    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 6px 18px;background:#10261F;color:#E8ECE4;font-size:14.5px;line-height:1.5' };
     const chatMsgs = [Object.assign({ text: t.chatHello }, bot)];
     asked.forEach((k) => { chatMsgs.push(Object.assign({ text: t['q_' + k] }, me)); chatMsgs.push(Object.assign({ text: t['a_' + k] }, bot)); });
     const last = asked[asked.length - 1];
+    const quick = ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) }));
     const cookieDone = st.cookie !== undefined ? st.cookie : !cookieFirst;
-    return {
-      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+    const chrome = {
       menuOpen, menuClosed: !menuOpen, menuLabel: menuOpen ? t.menuClose : t.menuOpen,
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       toggleLang: () => { const nx = bn ? 'en' : 'bn'; if (this.props && this.props.onLang) { this.setState({ menu: false }); this.props.onLang(nx); } else this.setState({ lang: nx, menu: false }); },
       showAppBanner: bannerFirst && !st.bannerClosed, closeBanner: () => this.setState({ bannerClosed: true }),
-      chatOpen: chatOpen && !menuOpen, chatClosed: !chatOpen && !menuOpen, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
-      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person',
-      quick: ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) })),
+      showFab: !menuOpen, fabCls: chatOpen ? 'fab is-open' : 'fab', fabLabel: chatOpen ? t.chatClose : t.chatOpen,
+      chatOpen, chatClosed: !chatOpen, toggleChat: () => this.setState({ chat: !chatOpen }), openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person', quick, hasQuick: quick.length > 0,
       showCookie: !cookieDone && !menuOpen, cookieMore: !!st.ckMore, analytics: !!st.analytics,
       cookieAllLabel: st.ckMore ? t.ckSave : t.ckAll, cookieMoreLabel: st.ckMore ? t.ckLess : t.ckMore,
       toggleCookieMore: () => this.setState({ ckMore: !st.ckMore }), toggleAnalytics: () => this.setState({ analytics: !st.analytics }),
       cookieEssential: () => this.setState({ cookie: true, analytics: false, ckMore: false }),
       cookieAll: () => this.setState({ cookie: true, analytics: st.ckMore ? !!st.analytics : true, ckMore: false }),
       openCookie: () => this.setState({ cookie: false, ckMore: true })
+    };
+    return {
+      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+      ...chrome
     };
   }
 
@@ -274,168 +278,201 @@ class WebContactScreen extends React.Component {
           </a>
           {" "}
           {" "}
-          <header style={{ position: "sticky", top: "0", zIndex: "30", background: "#10261F", color: "#F1F4EE", boxShadow: "0 1px 0 #1D3B30" }}>
-            {(v.showAppBanner) ? (
-              <>
-                <div className={"ph-only"} style={{ alignItems: "center", gap: "12px", padding: "10px 14px 10px 12px", background: "#F1F4EE", color: "#10261F" }}>
-                  <button type={"button"} onClick={v.closeBanner} aria-label={v.t?.bannerClose} style={{ width: "32px", height: "32px", flex: "none", borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
-                    <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M6 6l12 12M18 6L6 18"}></path>
+          {(v.showAppBanner) ? (
+            <>
+              <div className={"ph-only"} style={{ alignItems: "center", gap: "12px", padding: "10px 14px 10px 12px", background: "#F1F4EE", color: "#10261F", boxShadow: "inset 0 -1px 0 rgba(16,38,31,.1)" }}>
+                <button type={"button"} onClick={v.closeBanner} aria-label={v.t?.bannerClose} style={{ width: "32px", height: "32px", flex: "none", borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
+                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <path d={"M6 6l12 12M18 6L6 18"}></path>
+                  </svg>
+                </button>
+                {" "}
+                <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "40px", height: "40px", borderRadius: "10px", flex: "none", display: "block" }} />
+                {" "}
+                <span style={{ flex: "1", minWidth: "0" }}>
+                  <span style={{ display: "block", fontSize: "14px", fontWeight: "650" }}>
+                    {v.t?.bannerTitle}
+                  </span>
+                  <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
+                    {v.t?.bannerSub}
+                  </span>
+                </span>
+                {" "}
+                <PLink to="WebDownload" className={"btn btn-p"} style={{ minHeight: "36px", padding: "0 16px", fontSize: "14px" }}>
+                  {v.t?.bannerOpen}
+                </PLink>
+              </div>
+            </>
+          ) : null}
+          {" "}
+          <header className={"hdr"}>
+            <div className={"hdr-in"}>
+              <div className={"hdr-bar"}>
+                <PLink to="WebHome" className={"hdr-logo"} aria-label={v.t?.homeLabel}>
+                  <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} />
+                </PLink>
+                {" "}
+                <nav className={"hdr-nav"} aria-label={v.t?.navLabel}>
+                  <PLink to="WebFeatures" className={v.nc?.features} aria-current={v.cur?.features}>
+                    {v.t?.navFeatures}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebPets" className={v.nc?.pets} aria-current={v.cur?.pets}>
+                    {v.t?.navPets}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebStories" className={v.nc?.stories} aria-current={v.cur?.stories}>
+                    {v.t?.navStories}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebAppScreens" className={v.nc?.app} aria-current={v.cur?.app}>
+                    {v.t?.navApp}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebVets" className={v.nc?.vets} aria-current={v.cur?.vets}>
+                    {v.t?.navVets}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebPricing" className={v.nc?.pricing} aria-current={v.cur?.pricing}>
+                    {v.t?.navPricing}
+                  </PLink>
+                </nav>
+                {" "}
+                <div className={"hdr-act"}>
+                  <button type={"button"} className={"hdr-lng"} onClick={v.toggleLang} aria-label={v.t?.langLabel}>
+                    <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                      <path d={"M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"}></path>
                     </svg>
+                    {" "}
+                    <span className={"hdr-lng-t"}>
+                      {v.t?.langOther}
+                    </span>
                   </button>
                   {" "}
-                  <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "40px", height: "40px", borderRadius: "10px", flex: "none", display: "block" }} />
-                  {" "}
-                  <span style={{ flex: "1", minWidth: "0" }}>
-                    <span style={{ display: "block", fontSize: "14px", fontWeight: "650" }}>
-                      {v.t?.bannerTitle}
+                  <PLink to="WebAppScreens" className={"hdr-demo"} aria-label={v.t?.liveDemo}>
+                    <span className={"hdr-dot"} aria-hidden={"true"}>
+                      <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"currentColor"} aria-hidden={"true"}>
+                        <path d={"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}></path>
+                      </svg>
                     </span>
-                    <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
-                      {v.t?.bannerSub}
-                    </span>
-                  </span>
-                  {" "}
-                  <PLink to="WebDownload" className={"btn btn-p"} style={{ minHeight: "36px", padding: "0 16px", fontSize: "14px" }}>
-                    {v.t?.bannerOpen}
-                  </PLink>
-                </div>
-              </>
-            ) : null}
-            {" "}
-            <div className={"wrap hd-in"} style={{ display: "flex", alignItems: "center", gap: "16px", height: "72px" }}>
-              <PLink to="WebHome" aria-label={v.t?.homeLabel} style={{ display: "flex", alignItems: "center", flex: "none", minHeight: "44px" }}>
-                <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "30px", width: "auto", display: "block" }} />
-              </PLink>
-              {" "}
-              <nav className={"hd-nav"} aria-label={v.t?.navLabel} style={{ flex: "1", minWidth: "0", display: "flex", justifyContent: "center", gap: "2px" }}>
-                <PLink to="WebFeatures" className={v.nc?.features} aria-current={v.cur?.features}>
-                  {v.t?.navFeatures}
-                </PLink>
-                {" "}
-                <PLink to="WebPets" className={v.nc?.pets} aria-current={v.cur?.pets}>
-                  {v.t?.navPets}
-                </PLink>
-                {" "}
-                <PLink to="WebStories" className={v.nc?.stories} aria-current={v.cur?.stories}>
-                  {v.t?.navStories}
-                </PLink>
-                {" "}
-                <PLink to="WebVets" className={v.nc?.vets} aria-current={v.cur?.vets}>
-                  {v.t?.navVets}
-                </PLink>
-                {" "}
-                <PLink to="WebSellers" className={v.nc?.sellers} aria-current={v.cur?.sellers}>
-                  {v.t?.navSellers}
-                </PLink>
-                {" "}
-                <PLink to="WebPricing" className={v.nc?.pricing} aria-current={v.cur?.pricing}>
-                  {v.t?.navPricing}
-                </PLink>
-                {" "}
-                <PLink to="WebBlog" className={v.nc?.blog} aria-current={v.cur?.blog}>
-                  {v.t?.navBlog}
-                </PLink>
-              </nav>
-              {" "}
-              <span className={"hd-mb"} style={{ flex: "1" }}></span>
-              {" "}
-              <button type={"button"} onClick={v.toggleLang} aria-label={v.t?.langLabel} style={{ height: "40px", padding: "0 10px", borderRadius: "20px", display: "inline-flex", alignItems: "center", gap: "7px", color: "#C9D6CF", fontSize: "14px", fontWeight: "600", flex: "none" }}>
-                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <circle cx={"12"} cy={"12"} r={"9"}></circle>
-                  <path d={"M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"}></path>
-                </svg>
-                {" "}
-                <span className={"hd-lng-t"}>
-                  {v.t?.langOther}
-                </span>
-              </button>
-              {" "}
-              <PLink to="WebAppScreens" className={"btn btn-g hd-live"} style={{ minHeight: "42px", padding: "0 16px", fontSize: "14px", flex: "none" }}>
-                {v.t?.liveDemo}
-              </PLink>
-              {" "}
-              <PLink to="WebDownload" className={"btn btn-a hd-cta"} style={{ minHeight: "42px", padding: "0 18px", fontSize: "14px", flex: "none" }}>
-                {v.t?.getApp}
-              </PLink>
-              {" "}
-              <button type={"button"} className={"hd-mb"} onClick={v.toggleMenu} aria-expanded={v.menuOpen} aria-label={v.menuLabel} style={{ width: "44px", height: "44px", borderRadius: "22px", alignItems: "center", justifyContent: "center", background: "#1D3B30", color: "#F1F4EE", flex: "none" }}>
-                {(v.menuOpen) ? (
-                  <>
-                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M6 6l12 12M18 6L6 18"}></path>
-                    </svg>
-                  </>
-                ) : null}
-                {" "}
-                {(v.menuClosed) ? (
-                  <>
-                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M4 7h16M4 12h16M4 17h16"}></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-            </div>
-            {" "}
-            {" "}
-            {(v.menuOpen) ? (
-              <>
-                <div className={"wrap"} style={{ paddingTop: "4px", paddingBottom: "24px", borderTop: "1px solid #1D3B30" }}>
-                  <nav aria-label={v.t?.navLabel} style={{ display: "flex", flexDirection: "column" }}>
-                    <PLink to="WebFeatures" className={v.mc?.features}>
-                      {v.t?.navFeatures}
-                    </PLink>
                     {" "}
-                    <PLink to="WebPets" className={v.mc?.pets}>
-                      {v.t?.navPets}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebStories" className={v.mc?.stories}>
-                      {v.t?.navStories}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebAppScreens" className={v.mc?.app}>
+                    <span className={"hdr-demo-t"}>
                       {v.t?.liveDemo}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebVets" className={v.mc?.vets}>
-                      {v.t?.navVetsLong}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebSellers" className={v.mc?.sellers}>
-                      {v.t?.navSellers}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebPricing" className={v.mc?.pricing}>
-                      {v.t?.navPricing}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebBlog" className={v.mc?.blog}>
-                      {v.t?.navBlog}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebHelp" className={v.mc?.help}>
-                      {v.t?.ftHelp}
-                    </PLink>
-                  </nav>
+                    </span>
+                  </PLink>
                   {" "}
-                  <div className={"row"} style={{ marginTop: "20px" }}>
-                    <PLink to="WebDownload" className={"btn btn-a"} style={{ flex: "1 1 200px" }}>
-                      {v.t?.getApp}
-                    </PLink>
+                  <PLink to="WebDownload" className={"btn btn-a btn-sm hdr-cta"}>
+                    {v.t?.getApp}
+                  </PLink>
+                  {" "}
+                  <button type={"button"} className={"hdr-mb"} onClick={v.toggleMenu} aria-expanded={v.menuOpen} aria-label={v.menuLabel}>
+                    {(v.menuOpen) ? (
+                      <>
+                        <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                          <path d={"M6 6l12 12M18 6L6 18"}></path>
+                        </svg>
+                      </>
+                    ) : null}
                     {" "}
-                    <button type={"button"} className={"btn btn-g"} onClick={v.toggleLang} style={{ flex: "1 1 140px" }}>
-                      {v.t?.langOther}
-                    </button>
-                  </div>
+                    {(v.menuClosed) ? (
+                      <>
+                        <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                          <path d={"M4 7h16M4 12h16M4 17h16"}></path>
+                        </svg>
+                      </>
+                    ) : null}
+                  </button>
                 </div>
-              </>
-            ) : null}
+              </div>
+              {" "}
+              {" "}
+              {(v.menuOpen) ? (
+                <>
+                  <div className={"mnu"}>
+                    <nav aria-label={v.t?.navLabel} style={{ display: "flex", flexDirection: "column" }}>
+                      <PLink to="WebFeatures" className={v.mc?.features} aria-current={v.cur?.features}>
+                        {v.t?.navFeatures}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebPets" className={v.mc?.pets} aria-current={v.cur?.pets}>
+                        {v.t?.navPets}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebStories" className={v.mc?.stories} aria-current={v.cur?.stories}>
+                        {v.t?.navStories}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebAppScreens" className={v.mc?.app} aria-current={v.cur?.app}>
+                        {v.t?.navAppLong}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebVets" className={v.mc?.vets} aria-current={v.cur?.vets}>
+                        {v.t?.navVetsLong}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebPricing" className={v.mc?.pricing} aria-current={v.cur?.pricing}>
+                        {v.t?.navPricing}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebSellers" className={v.mc?.sellers} aria-current={v.cur?.sellers}>
+                        {v.t?.navSellers}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebBlog" className={v.mc?.blog} aria-current={v.cur?.blog}>
+                        {v.t?.navBlog}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebHelp" className={v.mc?.help} aria-current={v.cur?.help}>
+                        {v.t?.ftHelp}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                    </nav>
+                    {" "}
+                    <div className={"mnu-ft"}>
+                      <PLink to="WebDownload" className={"btn btn-a"} style={{ flex: "1 1 200px" }}>
+                        {v.t?.getApp}
+                      </PLink>
+                      {" "}
+                      <button type={"button"} className={"btn btn-g"} onClick={v.toggleLang} style={{ flex: "1 1 140px" }}>
+                        {v.t?.langOther}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : null}
+            </div>
           </header>
           {" "}
           <main id={"main"}>
             {" "}
-            <section style={{ background: "#10261F", color: "#F1F4EE" }}>
+            <section className={"hdr-pad"} style={{ background: "#10261F", color: "#F1F4EE" }}>
               <div className={"wrap split ct-hero"}>
                 <div>
                   <p className={"eb"} style={{ color: "#F3B33D" }}>
@@ -1187,144 +1224,188 @@ class WebContactScreen extends React.Component {
           </main>
           {" "}
           {" "}
-          <footer style={{ background: "#0B1A15", color: "#F1F4EE" }}>
-            <div className={"wrap"} style={{ paddingTop: "64px", paddingBottom: "32px" }}>
-              <div className={"ft-top"} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,2.2fr)", gap: "48px" }}>
-                <div>
-                  <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "30px", width: "auto", display: "block" }} />
+          <footer className={"ftr"}>
+            <div className={"wrap"}>
+              <div className={"ftr-grid"}>
+                <div className={"ftr-brand"}>
+                  <PLink to="WebHome" aria-label={v.t?.homeLabel} style={{ display: "flex" }}>
+                    <img src={"/brand/pawly-logo.svg"} alt={"Pawly"} style={{ height: "34px", width: "auto", display: "block" }} />
+                  </PLink>
                   {" "}
-                  <p style={{ margin: "16px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#C9D6CF", maxWidth: "320px" }}>
+                  <p className={"ftr-tag"}>
                     {v.t?.ftTagline}
                   </p>
                   {" "}
-                  <div className={"row"} style={{ marginTop: "20px", gap: "8px" }}>
-                    <a href={"https://facebook.com"} aria-label={"Facebook"} style={{ width: "44px", height: "44px", borderRadius: "22px", background: "#1D3B30", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"currentColor"} aria-hidden={"true"}>
-                        <path d={"M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"}></path>
+                  <div className={"pets-row"} aria-hidden={"true"}>
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M11.25 16.25h1.5L12 17z"}></path>
+                        <path d={"M16 14v.5"}></path>
+                        <path d={"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"}></path>
+                        <path d={"M8 14v.5"}></path>
+                        <path d={"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"}></path>
                       </svg>
-                    </a>
+                    </span>
                     {" "}
-                    <a href={"https://instagram.com"} aria-label={"Instagram"} style={{ width: "44px", height: "44px", borderRadius: "22px", background: "#1D3B30", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} aria-hidden={"true"}>
-                        <rect x={"3.5"} y={"3.5"} width={"17"} height={"17"} rx={"5"}></rect>
-                        <circle cx={"12"} cy={"12"} r={"4"}></circle>
-                        <circle cx={"17.2"} cy={"6.8"} r={"1"} fill={"currentColor"} stroke={"none"}></circle>
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"}></path>
+                        <path d={"M8 14v.5"}></path>
+                        <path d={"M16 14v.5"}></path>
+                        <path d={"M11.25 16.25h1.5L12 17l-.75-.75Z"}></path>
                       </svg>
-                    </a>
+                    </span>
                     {" "}
-                    <a href={"https://youtube.com"} aria-label={"YouTube"} style={{ width: "44px", height: "44px", borderRadius: "22px", background: "#1D3B30", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"currentColor"} aria-hidden={"true"}>
-                        <path d={"M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"}></path>
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M16 7h.01"}></path>
+                        <path d={"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"}></path>
+                        <path d={"m20 7 2 .5-2 .5"}></path>
+                        <path d={"M10 18v3"}></path>
+                        <path d={"M14 17.75V21"}></path>
+                        <path d={"M7 18a6 6 0 0 0 3.84-10.61"}></path>
                       </svg>
-                    </a>
+                    </span>
+                    {" "}
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M13 16a3 3 0 0 1 2.24 5"}></path>
+                        <path d={"M18 12h.01"}></path>
+                        <path d={"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"}></path>
+                        <path d={"M20 8.54V4a2 2 0 1 0-4 0v3"}></path>
+                        <path d={"M7.612 12.524a3 3 0 1 0-1.6 4.3"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"}></path>
+                        <path d={"M18 12v.5"}></path>
+                        <path d={"M16 17.93a9.77 9.77 0 0 1 0-11.86"}></path>
+                        <path d={"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"}></path>
+                        <path d={"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"}></path>
+                        <path d={"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z"}></path>
+                        <path d={"M4.82 7.9 8 10"}></path>
+                        <path d={"M15.18 7.9 12 10"}></path>
+                        <path d={"M16.93 10H20a2 2 0 0 1 0 4H2"}></path>
+                      </svg>
+                    </span>
                   </div>
                 </div>
                 {" "}
-                <div className={"ft-cols"} style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "24px" }}>
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftProduct}
-                    </p>
-                    {" "}
-                    <PLink to="WebFeatures" className={"fl"}>
-                      {v.t?.navFeatures}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebPets" className={"fl"}>
-                      {v.t?.ftPets}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebStories" className={"fl"}>
-                      {v.t?.navStories}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebAppScreens" className={"fl"}>
-                      {v.t?.ftScreens}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebPricing" className={"fl"}>
-                      {v.t?.navPricing}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebDownload" className={"fl"}>
-                      {v.t?.ftDownload}
-                    </PLink>
-                  </div>
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftProduct}
+                  </h2>
                   {" "}
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftPartners}
-                    </p>
-                    {" "}
-                    <PLink to="WebVets" className={"fl"}>
-                      {v.t?.navVetsLong}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebSellers" className={"fl"}>
-                      {v.t?.navSellers}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebVetDirectory" className={"fl"}>
-                      {v.t?.ftFindVet}
-                    </PLink>
-                    {" "}
-                    <PLink to="VetWebOverview" className={"fl"}>
-                      {v.t?.ftVetWeb}
-                    </PLink>
-                  </div>
+                  <PLink to="WebFeatures" className={"ftr-l"}>
+                    {v.t?.navFeatures}
+                  </PLink>
                   {" "}
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftCompany}
-                    </p>
-                    {" "}
-                    <PLink to="WebAbout" className={"fl"}>
-                      {v.t?.ftAbout}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebBlog" className={"fl"}>
-                      {v.t?.navBlog}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebHelp" className={"fl"}>
-                      {v.t?.ftHelp}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebContact" className={"fl"}>
-                      {v.t?.ftContact}
-                    </PLink>
-                  </div>
+                  <PLink to="WebPets" className={"ftr-l"}>
+                    {v.t?.ftPets}
+                  </PLink>
                   {" "}
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftLegal}
-                    </p>
-                    {" "}
-                    <PLink to="WebPrivacy" className={"fl"}>
-                      {v.t?.ftPrivacy}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebTerms" className={"fl"}>
-                      {v.t?.ftTerms}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebRefund" className={"fl"}>
-                      {v.t?.ftRefund}
-                    </PLink>
-                    {" "}
-                    <button type={"button"} className={"fl"} onClick={v.openCookie} style={{ textAlign: "left" }}>
-                      {v.t?.ftCookies}
-                    </button>
-                  </div>
+                  <PLink to="WebStories" className={"ftr-l"}>
+                    {v.t?.ftStories}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebAppScreens" className={"ftr-l"}>
+                    {v.t?.ftScreens}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebPricing" className={"ftr-l"}>
+                    {v.t?.navPricing}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebDownload" className={"ftr-l"}>
+                    {v.t?.getApp}
+                  </PLink>
+                </div>
+                {" "}
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftPartners}
+                  </h2>
+                  {" "}
+                  <PLink to="WebVets" className={"ftr-l"}>
+                    {v.t?.navVetsLong}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebSellers" className={"ftr-l"}>
+                    {v.t?.navSellers}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebVetDirectory" className={"ftr-l"}>
+                    {v.t?.ftFindVet}
+                  </PLink>
+                  {" "}
+                  <PLink to="VetWebOverview" className={"ftr-l"}>
+                    {v.t?.ftVetWeb}
+                  </PLink>
+                </div>
+                {" "}
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftCompany}
+                  </h2>
+                  {" "}
+                  <PLink to="WebAbout" className={"ftr-l"}>
+                    {v.t?.ftAbout}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebBlog" className={"ftr-l"}>
+                    {v.t?.navBlog}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebHelp" className={"ftr-l"}>
+                    {v.t?.ftHelp}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebContact" className={"ftr-l"}>
+                    {v.t?.ftContact}
+                  </PLink>
+                </div>
+                {" "}
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftLegal}
+                  </h2>
+                  {" "}
+                  <PLink to="WebPrivacy" className={"ftr-l"}>
+                    {v.t?.ftPrivacy}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebTerms" className={"ftr-l"}>
+                    {v.t?.ftTerms}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebRefund" className={"ftr-l"}>
+                    {v.t?.ftRefund}
+                  </PLink>
+                  {" "}
+                  <button type={"button"} className={"ftr-l"} onClick={v.openCookie}>
+                    {v.t?.ftCookies}
+                  </button>
                 </div>
               </div>
               {" "}
-              <div style={{ marginTop: "48px", paddingTop: "24px", borderTop: "1px solid #1D3B30", display: "flex", flexWrap: "wrap", gap: "12px 24px", alignItems: "center", justifyContent: "space-between", fontSize: "13px", color: "#A9BDB3" }}>
+              <div className={"ftr-word"} aria-hidden={"true"}>
+                {"Pawly"}
+              </div>
+              {" "}
+              <div className={"ftr-bt"}>
                 <span>
                   {v.t?.ftCopy}
                 </span>
                 {" "}
-                <span style={{ maxWidth: "620px", lineHeight: "1.5" }}>
+                <span style={{ maxWidth: "640px" }}>
                   {v.t?.ftCare}
                 </span>
               </div>
@@ -1332,11 +1413,11 @@ class WebContactScreen extends React.Component {
           </footer>
           {" "}
           {" "}
-          <div style={{ position: "sticky", bottom: "0", zIndex: "40", height: "0" }}>
+          <div className={"dock"}>
             {(v.showCookie) ? (
               <>
-                <div className={"ck"} role={"dialog"} aria-label={v.t?.ckTitle} style={{ position: "absolute", left: "20px", bottom: "20px", maxWidth: "440px", boxSizing: "border-box", background: "#FFFFFF", color: "#10261F", borderRadius: "20px", padding: "20px", boxShadow: "0 12px 40px rgba(16,38,31,.22),inset 0 0 0 1px #E3E8DF" }}>
-                  <p style={{ margin: "0", fontSize: "15px", fontWeight: "650" }}>
+                <div className={"ck"} role={"dialog"} aria-label={v.t?.ckTitle}>
+                  <p className={"d"} style={{ margin: "0", fontSize: "17px", fontWeight: "750", letterSpacing: "-.02em" }}>
                     {v.t?.ckTitle}
                   </p>
                   {" "}
@@ -1347,7 +1428,7 @@ class WebContactScreen extends React.Component {
                   {(v.cookieMore) ? (
                     <>
                       <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "13.5px" }}>
-                        <span style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "10px 12px", borderRadius: "12px", background: "#F4F6F1" }}>
+                        <span style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "10px 14px", borderRadius: "14px", background: "#E8ECE4" }}>
                           <span>
                             {v.t?.ckEssential}
                           </span>
@@ -1356,7 +1437,7 @@ class WebContactScreen extends React.Component {
                           </span>
                         </span>
                         {" "}
-                        <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "10px 12px", borderRadius: "12px", background: "#F4F6F1", cursor: "pointer" }}>
+                        <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "10px 14px", borderRadius: "14px", background: "#E8ECE4", cursor: "pointer" }}>
                           <span>
                             {v.t?.ckAnalytics}
                           </span>
@@ -1367,15 +1448,15 @@ class WebContactScreen extends React.Component {
                   ) : null}
                   {" "}
                   <div className={"row"} style={{ marginTop: "14px", gap: "8px" }}>
-                    <button type={"button"} className={"btn btn-o"} onClick={v.cookieEssential} style={{ minHeight: "42px", flex: "1 1 140px", fontSize: "14px" }}>
+                    <button type={"button"} className={"btn btn-o btn-sm"} onClick={v.cookieEssential} style={{ flex: "1 1 140px" }}>
                       {v.t?.ckOnly}
                     </button>
                     {" "}
-                    <button type={"button"} className={"btn btn-p"} onClick={v.cookieAll} style={{ minHeight: "42px", flex: "1 1 140px", fontSize: "14px" }}>
+                    <button type={"button"} className={"btn btn-p btn-sm"} onClick={v.cookieAll} style={{ flex: "1 1 140px" }}>
                       {v.cookieAllLabel}
                     </button>
                     {" "}
-                    <button type={"button"} onClick={v.toggleCookieMore} style={{ minHeight: "42px", padding: "0 6px", fontSize: "13.5px", fontWeight: "600", textDecoration: "underline" }}>
+                    <button type={"button"} onClick={v.toggleCookieMore} style={{ minHeight: "42px", padding: "0 6px", fontSize: "13.5px", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
                       {v.cookieMoreLabel}
                     </button>
                   </div>
@@ -1383,44 +1464,30 @@ class WebContactScreen extends React.Component {
               </>
             ) : null}
             {" "}
-            {(v.chatClosed) ? (
-              <>
-                <button type={"button"} className={"fab"} onClick={v.openChat} aria-label={v.t?.chatOpen} style={{ position: "absolute", right: "24px", bottom: "24px", height: "56px", padding: "0 20px 0 16px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "10px", fontSize: "15px", fontWeight: "650", boxShadow: "0 10px 30px rgba(16,38,31,.28)" }}>
-                  <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"}></path>
-                    <path d={"M8.5 12h.01M12 12h.01M15.5 12h.01"}></path>
-                  </svg>
-                  {" "}
-                  <span>
-                    {v.t?.chatFab}
-                  </span>
-                </button>
-              </>
-            ) : null}
-            {" "}
             {(v.chatOpen) ? (
               <>
-                <div className={"chat-pn"} role={"dialog"} aria-label={v.t?.chatTitle} style={{ position: "absolute", right: "24px", bottom: "24px", width: "380px", boxSizing: "border-box", background: "#FFFFFF", color: "#10261F", borderRadius: "24px", overflow: "hidden", boxShadow: "0 20px 60px rgba(16,38,31,.3),inset 0 0 0 1px #E3E8DF", display: "flex", flexDirection: "column" }}>
-                  <div style={{ padding: "16px 16px 14px 18px", background: "#10261F", color: "#F1F4EE", display: "flex", alignItems: "center", gap: "12px" }}>
-                    <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "36px", height: "36px", borderRadius: "10px", display: "block", flex: "none" }} />
+                <div className={"chat-pn"} role={"dialog"} aria-label={v.t?.chatTitle}>
+                  <div className={"chat-hd"}>
+                    <img className={"chat-av"} src={"/brand/pawly-icon.svg"} alt={""} />
                     {" "}
-                    <span style={{ flex: "1", minWidth: "0" }}>
-                      <span style={{ display: "block", fontSize: "15px", fontWeight: "650" }}>
+                    <span className={"chat-who"}>
+                      <span className={"d chat-tt"}>
                         {v.t?.chatTitle}
                       </span>
-                      <span style={{ display: "block", fontSize: "12.5px", color: "#A9BDB3" }}>
+                      <span className={"chat-st"}>
+                        <span className={"chat-dot"} aria-hidden={"true"}></span>
                         {v.t?.chatSub}
                       </span>
                     </span>
                     {" "}
-                    <button type={"button"} onClick={v.closeChat} aria-label={v.t?.chatClose} style={{ width: "40px", height: "40px", borderRadius: "20px", display: "flex", alignItems: "center", justifyContent: "center", background: "#1D3B30" }}>
-                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <button type={"button"} className={"chat-x"} onClick={v.closeChat} aria-label={v.t?.chatClose}>
+                      <svg width={"17"} height={"17"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
                         <path d={"M6 6l12 12M18 6L6 18"}></path>
                       </svg>
                     </button>
                   </div>
                   {" "}
-                  <div data-scroll={""} aria-live={"polite"} style={{ maxHeight: "340px", overflowY: "auto", padding: "16px", display: "flex", flexDirection: "column", gap: "10px", background: "#F4F6F1" }}>
+                  <div className={"chat-log"} data-scroll={""} aria-live={"polite"}>
                     {(v.chatMsgs || []).map((_msg, i0) => (
                       <React.Fragment key={i0}>
                         <div style={__css(_msg?.wrap)}>
@@ -1433,50 +1500,96 @@ class WebContactScreen extends React.Component {
                     {" "}
                     {(v.chatVetLink) ? (
                       <>
-                        <PLink to="WebVets" style={{ alignSelf: "flex-start", fontSize: "14px", fontWeight: "650", textDecoration: "underline" }}>
-                          {v.t?.navVetsLong}{" →"}
+                        <PLink to="WebVets" className={"chat-lk"}>
+                          {v.t?.navVetsLong}
+                          <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14"}></path>
+                            <path d={"m12 5 7 7-7 7"}></path>
+                          </svg>
                         </PLink>
                       </>
                     ) : null}
                     {" "}
                     {(v.chatPersonLink) ? (
                       <>
-                        <PLink to="WebContact" style={{ alignSelf: "flex-start", fontSize: "14px", fontWeight: "650", textDecoration: "underline" }}>
-                          {v.t?.ftContact}{" →"}
+                        <PLink to="WebContact" className={"chat-lk"}>
+                          {v.t?.ftContact}
+                          <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14"}></path>
+                            <path d={"m12 5 7 7-7 7"}></path>
+                          </svg>
                         </PLink>
+                      </>
+                    ) : null}
+                    {" "}
+                    {(v.hasQuick) ? (
+                      <>
+                        <div className={"chat-chips"}>
+                          {(v.quick || []).map((_q, i0) => (
+                            <React.Fragment key={i0}>
+                              <button type={"button"} className={"chat-chip"} onClick={_q?.ask}>
+                                {_q?.label}
+                              </button>
+                            </React.Fragment>
+                          ))}
+                        </div>
                       </>
                     ) : null}
                   </div>
                   {" "}
-                  <div style={{ padding: "12px 16px 0", display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                    {(v.quick || []).map((_q, i0) => (
-                      <React.Fragment key={i0}>
-                        <button type={"button"} onClick={_q?.ask} style={{ minHeight: "36px", padding: "6px 12px", borderRadius: "18px", background: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px #C9D2C5", fontSize: "13px", fontWeight: "600", textAlign: "left" }}>
-                          {_q?.label}
-                        </button>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                  {" "}
-                  <div style={{ padding: "12px 16px 14px", display: "flex", gap: "8px", alignItems: "center" }}>
-                    <label style={{ flex: "1", minWidth: "0" }}>
+                  <div className={"chat-form"}>
+                    <label style={{ flex: "1", minWidth: "0", display: "flex" }}>
                       <span style={{ position: "absolute", left: "-9999px" }}>
                         {v.t?.chatInput}
                       </span>
-                      <input type={"text"} placeholder={v.t?.chatInput} style={{ width: "100%", boxSizing: "border-box", height: "44px", border: "0", outline: "0", borderRadius: "22px", background: "#F4F6F1", padding: "0 16px", fontSize: "14px" }} />
+                      <input className={"chat-in"} type={"text"} placeholder={v.t?.chatInput} />
                     </label>
                     {" "}
-                    <button type={"button"} aria-label={v.t?.chatSend} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "22px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M4 12l16-8-6 16-2.5-6.5L4 12z"}></path>
+                    <button type={"button"} className={"chat-send"} aria-label={v.t?.chatSend}>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"m5 12 7-7 7 7"}></path>
+                        <path d={"M12 19V5"}></path>
                       </svg>
                     </button>
                   </div>
                   {" "}
-                  <p style={{ margin: "0", padding: "0 16px 14px", fontSize: "12px", lineHeight: "1.45", color: "#4F5E57" }}>
+                  <p className={"chat-note"}>
                     {v.t?.chatNote}
                   </p>
                 </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showFab) ? (
+              <>
+                <button type={"button"} className={v.fabCls} onClick={v.toggleChat} aria-expanded={v.chatOpen} aria-label={v.fabLabel}>
+                  {(v.chatClosed) ? (
+                    <>
+                      <span className={"fab-i"} aria-hidden={"true"}>
+                        <svg width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"}></path>
+                        </svg>
+                        {" "}
+                        <svg className={"fab-paw"} width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <circle cx={"11"} cy={"4"} r={"2"}></circle>
+                          <circle cx={"18"} cy={"8"} r={"2"}></circle>
+                          <circle cx={"20"} cy={"16"} r={"2"}></circle>
+                          <path d={"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"}></path>
+                        </svg>
+                      </span>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.chatOpen) ? (
+                    <>
+                      <span className={"fab-i"} aria-hidden={"true"}>
+                        <svg width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                          <path d={"M6 6l12 12M18 6L6 18"}></path>
+                        </svg>
+                      </span>
+                    </>
+                  ) : null}
+                </button>
               </>
             ) : null}
           </div>

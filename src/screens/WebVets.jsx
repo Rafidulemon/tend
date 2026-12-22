@@ -5,7 +5,7 @@
 import React from 'react';
 import { PLink } from '@/proto/PLink';
 
-const css = ".scr-WebVets{margin:0;font-family:var(--font-sans),var(--font-bn-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-WebVets a{color:inherit;text-decoration:none}\n.scr-WebVets button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-WebVets input,.scr-WebVets select,.scr-WebVets textarea{font:inherit;color:inherit}\n.scr-WebVets img{max-width:100%}\n.scr-WebVets .d,.scr-WebVets .h1,.scr-WebVets .h2{font-family:var(--font-display),var(--font-bn-display),sans-serif}\n.scr-WebVets .m,.scr-WebVets .eb{font-family:var(--font-mono),var(--font-bn-sans),ui-monospace,monospace}\n.scr-WebVets .bn{font-family:var(--font-bn-sans),var(--font-sans),sans-serif}\n.scr-WebVets .bn .d,.scr-WebVets .bn .h1,.scr-WebVets .bn .h2{font-family:var(--font-bn-display),var(--font-display),sans-serif;letter-spacing:0!important;line-height:1.3!important}\n.scr-WebVets .bn .m,.scr-WebVets .bn .eb{font-family:var(--font-bn-sans),sans-serif;letter-spacing:.02em!important;text-transform:none!important}\n.scr-WebVets .bn p,.scr-WebVets .bn li{line-height:1.75!important}\n.scr-WebVets .skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}\n.scr-WebVets .skip:focus{left:16px}\n.scr-WebVets .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}\n.scr-WebVets .sec{padding-top:96px;padding-bottom:96px}\n.scr-WebVets .eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#2F5A47}\n.scr-WebVets .h1{margin:0;font-weight:760;font-size:clamp(38px,5.4cqi,70px);line-height:1.02;letter-spacing:-.035em}\n.scr-WebVets .h2{margin:0;font-weight:720;font-size:clamp(28px,3.4cqi,46px);line-height:1.06;letter-spacing:-.03em}\n.scr-WebVets .h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}\n.scr-WebVets .lead{margin:18px 0 0;font-size:clamp(16px,1.5cqi,19px);line-height:1.6;color:#4F5E57}\n.scr-WebVets .tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}\n.scr-WebVets .g2,.scr-WebVets .g3,.scr-WebVets .g4{display:grid;gap:20px}\n.scr-WebVets .g2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebVets .g3{grid-template-columns:repeat(3,minmax(0,1fr))}\n.scr-WebVets .g4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.scr-WebVets .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}\n.scr-WebVets .cd{box-sizing:border-box;background:#FFFFFF;border-radius:22px;box-shadow:inset 0 0 0 1px #E3E8DF;padding:26px}\n.scr-WebVets .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}\n.scr-WebVets .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font-size:15px;font-weight:650;white-space:nowrap;box-sizing:border-box}\n.scr-WebVets .btn-a{background:#F3B33D;color:#10261F}\n.scr-WebVets .btn-a:hover{background:#F6C460}\n.scr-WebVets .btn-p{background:#10261F;color:#FFFFFF}\n.scr-WebVets .btn-p:hover{background:#1D3B30}\n.scr-WebVets .btn-o{background:#FFFFFF;color:#10261F;box-shadow:inset 0 0 0 1.5px #C9D2C5}\n.scr-WebVets .btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F}\n.scr-WebVets .btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(241,244,238,.34)}\n.scr-WebVets .btn-g:hover{box-shadow:inset 0 0 0 1.5px #F1F4EE}\n.scr-WebVets .nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}\n.scr-WebVets .nl:hover{color:#FFFFFF;background:#1D3B30}\n.scr-WebVets .nl.on{color:#FFFFFF;background:#24473A}\n.scr-WebVets .ml{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:#F1F4EE;border-bottom:1px solid #24473A}\n.scr-WebVets .ml.on{color:#F3B33D}\n.scr-WebVets .fl{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#A9BDB3}\n.scr-WebVets .fl:hover{color:#FFFFFF}\n.scr-WebVets .sb{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:14px;background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4F5E57;box-sizing:border-box}\n.scr-WebVets .sb-s{display:block;font-size:10.5px;line-height:1.1;opacity:.85}\n.scr-WebVets .sb-b{display:block;font-size:17px;font-weight:650;line-height:1.15}\n.scr-WebVets .lbl{display:block;margin:0 0 6px;font-size:14px;font-weight:600}\n.scr-WebVets .inp{display:block;width:100%;box-sizing:border-box;min-height:48px;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:12px 14px;font-size:15px;line-height:1.4}\n.scr-WebVets .inp:focus{box-shadow:inset 0 0 0 2px #10261F}\n.scr-WebVets .inp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebVets .hint{margin:6px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}\n.scr-WebVets .errt{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:550;color:#B23D1B}\n.scr-WebVets .chp{min-height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5}\n.scr-WebVets .chp.on{background:#10261F;color:#FFFFFF;box-shadow:none}\n.scr-WebVets .qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}\n.scr-WebVets .phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}\n.scr-WebVets .scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}\n.scr-WebVets .hd-mb,.scr-WebVets .ph-only{display:none}\n@container page (max-width:1180px){.scr-WebVets .hd-live{display:none!important}}\n@container page (max-width:1023px){.scr-WebVets .wrap{padding-left:32px;padding-right:32px}\n.scr-WebVets .sec{padding-top:72px;padding-bottom:72px}\n.scr-WebVets .hd-nav{display:none!important}\n.scr-WebVets .hd-mb{display:inline-flex!important}\n.scr-WebVets .g3,.scr-WebVets .g4{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebVets .split{grid-template-columns:minmax(0,1fr);gap:40px}\n.scr-WebVets .ft-top{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}}\n@container page (max-width:639px){.scr-WebVets .wrap{padding-left:20px;padding-right:20px}\n.scr-WebVets .sec{padding-top:56px;padding-bottom:56px}\n.scr-WebVets .g2,.scr-WebVets .g3,.scr-WebVets .g4{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .hd-in{height:64px!important}\n.scr-WebVets .hd-cta,.scr-WebVets .hd-lng-t{display:none!important}\n.scr-WebVets .row-ph>.btn{flex:1 1 100%}\n.scr-WebVets .ph-only{display:flex!important}\n.scr-WebVets .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}\n.scr-WebVets .chat-pn{left:12px!important;right:12px!important;width:auto!important;bottom:12px!important}\n.scr-WebVets .ck{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}\n.scr-WebVets .fab{right:16px!important;bottom:16px!important}}\n@media (prefers-reduced-motion:reduce){.scr-WebVets *{transition:none!important;scroll-behavior:auto!important}}\n.scr-WebVets .hero{padding-top:72px;padding-bottom:88px}\n.scr-WebVets .cta-s{padding-top:96px;padding-bottom:96px}\n.scr-WebVets .alt{background:#E8ECE4}\n.scr-WebVets .himg{width:100%;aspect-ratio:4/3.6;object-fit:cover;border-radius:28px;display:block}\n.scr-WebVets .sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}\n.scr-WebVets .wr{white-space:normal!important;text-align:center;line-height:1.3;padding-top:10px;padding-bottom:10px}\n.scr-WebVets .pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:15px;font-size:13px;font-weight:600;line-height:1.3;box-sizing:border-box}\n.scr-WebVets .hchips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}\n.scr-WebVets .hchips li{background:#1D3B30;color:#C9D6CF}\n.scr-WebVets .lnk{font-weight:650;text-decoration:underline;text-underline-offset:3px}\n.scr-WebVets .ic{width:44px;height:44px;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;flex:none}\n.scr-WebVets .num{width:36px;height:36px;border-radius:11px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}\n.scr-WebVets .cap{margin:14px 0 0;font-size:13.5px;font-weight:600;color:#4F5E57;text-align:center}\n.scr-WebVets .st{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:650;white-space:nowrap;flex:none}\n.scr-WebVets .st-done{background:#DBE8DF;color:#2F5A47}\n.scr-WebVets .st-now{background:#F3B33D;color:#10261F}\n.scr-WebVets .st-next{background:#E3E8DF;color:#4F5E57}\n.scr-WebVets .st-new{background:#FBE7BC;color:#10261F}\n.scr-WebVets .st-low{background:#F8E1D8;color:#B23D1B}\n.scr-WebVets .ticks{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}\n.scr-WebVets .ticks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}\n.scr-WebVets .ticks svg{flex:none;margin-top:3px;color:#2F5A47}\n.scr-WebVets .dk .ticks svg{color:#F3B33D}\n.scr-WebVets .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:40px 0 0;padding:0;list-style:none}\n.scr-WebVets .plan{display:flex;flex-direction:column}\n.scr-WebVets .plan.hl{box-shadow:inset 0 0 0 2px #10261F}\n.scr-WebVets .price{margin:18px 0 0;font-size:24px;font-weight:720;letter-spacing:-.02em;line-height:1.2}\n.scr-WebVets .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}\n.scr-WebVets .fact{box-sizing:border-box;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;padding:20px 22px}\n.scr-WebVets .fact-k{display:block;font-size:28px;font-weight:740;letter-spacing:-.02em;line-height:1.15}\n.scr-WebVets .fact-l{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#4F5E57}\n.scr-WebVets .ph-note{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;padding:14px 16px;border-radius:16px;background:#FBE7BC;font-size:14px;line-height:1.55;color:#10261F}\n.scr-WebVets .ph-note svg{flex:none;margin-top:2px}\n.scr-WebVets .fsplit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;grid-template-areas:\"intro form\" \"ver form\";gap:28px 56px;align-items:start}\n.scr-WebVets .fs-i{grid-area:intro}\n.scr-WebVets .fs-f{grid-area:form}\n.scr-WebVets .fs-v{grid-area:ver}\n.scr-WebVets .frm{padding:32px;position:relative}\n.scr-WebVets .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}\n.scr-WebVets .fsp{grid-column:1/-1}\n.scr-WebVets .req{color:#B23D1B;font-weight:700}\n.scr-WebVets .pre{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;background:#E8ECE4;font-size:15px;font-weight:650;box-sizing:border-box}\n.scr-WebVets .chp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebVets .esum{margin:0 0 24px;padding:16px 18px;border-radius:16px;background:#F8E1D8;color:#10261F}\n.scr-WebVets .esum ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.6;color:#B23D1B;font-weight:550}\n.scr-WebVets .cons{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#F4F6F1;font-size:14px;line-height:1.55;cursor:pointer}\n.scr-WebVets .cons.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebVets .cons input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#10261F}\n.scr-WebVets .hand{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}\n.scr-WebVets .sbm{min-width:220px}\n.scr-WebVets .okic{width:56px;height:56px;border-radius:28px;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center}\n.scr-WebVets .refbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:22px;padding:16px 18px;border-radius:16px;background:#F4F6F1;box-shadow:inset 0 0 0 1px #E3E8DF}\n.scr-WebVets .oknext{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}\n.scr-WebVets .oknext li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}\n.scr-WebVets .vcard{box-sizing:border-box;border-radius:22px;background:#10261F;color:#F1F4EE;padding:24px}\n.scr-WebVets .faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}\n.scr-WebVets .qi{border-bottom:1px solid #C9D2C5}\n.scr-WebVets .qi .qa{border-bottom:0}\n.scr-WebVets .qx{width:32px;height:32px;border-radius:16px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px #E3E8DF}\n.scr-WebVets .qp{margin:0;padding:0 48px 20px 0;max-width:640px}\n.scr-WebVets .sk{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}\n.scr-WebVets .sk-ph{margin:0;display:flex;flex-direction:column;align-items:center}\n.scr-WebVets .dock{position:absolute;left:10px;right:10px;bottom:10px;height:48px;border-radius:24px;background:#10261F;color:#A9BDB3;display:flex;align-items:center;justify-content:space-around;padding:0 6px}\n.scr-WebVets .dock span{width:40px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}\n.scr-WebVets .dock .on{background:#F3B33D;color:#10261F}\n@container page (max-width:1023px){.scr-WebVets .hero{padding-top:56px;padding-bottom:64px}\n.scr-WebVets .cta-s{padding-top:72px;padding-bottom:72px}\n.scr-WebVets .himg{aspect-ratio:16/10}\n.scr-WebVets .steps{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebVets .fsplit{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:\"intro\" \"form\" \"ver\";gap:28px}\n.scr-WebVets .faqg{grid-template-columns:minmax(0,1fr);gap:28px}\n.scr-WebVets .sk{grid-template-columns:minmax(0,1fr);gap:40px}}\n@container page (max-width:639px){.scr-WebVets .hero{padding-top:36px;padding-bottom:48px}\n.scr-WebVets .cta-s{padding-top:56px;padding-bottom:56px}\n.scr-WebVets .himg{aspect-ratio:16/10;border-radius:22px}\n.scr-WebVets .steps{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .fg{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .frm{padding:22px 18px}\n.scr-WebVets .sbm{width:100%;min-width:0}\n.scr-WebVets .qp{padding-right:0}\n.scr-WebVets .sk{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .fact-k{font-size:24px}\n.scr-WebVets .facts{grid-template-columns:minmax(0,1fr)}}\n.scr-WebVets .hcard{position:absolute;left:20px;right:20px;bottom:20px;max-width:340px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 16px 40px rgba(11,26,21,.3)}\n.scr-WebVets .pnl{border-radius:22px;background:#FFFFFF;overflow:hidden;box-shadow:0 24px 60px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF}\n.scr-WebVets .pn{display:grid;grid-template-columns:176px minmax(0,1fr)}\n.scr-WebVets .pn-n{display:block;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:550;color:#C9D6CF}\n.scr-WebVets .pn-n.on{background:#24473A;color:#FFFFFF}\n.scr-WebVets .pn-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;margin-top:16px}\n.scr-WebVets .prow{display:flex;align-items:center;gap:10px;padding:9px 0 0;margin-top:9px;border-top:1px solid #EEF1EB}\n@container page (min-width:1024px) and (max-width:1180px){.scr-WebVets .pn{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .pn-side{display:none!important}}\n@container page (max-width:639px){.scr-WebVets .pn{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .pn-side{display:none!important}\n.scr-WebVets .pn-main{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .hcard{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:-36px 12px 0}}";
+const css = ".scr-WebVets{margin:0;font-family:var(--font-sans),var(--font-bn-sans),system-ui,sans-serif;color:#10261F;-webkit-font-smoothing:antialiased}\n.scr-WebVets a{color:inherit;text-decoration:none}\n.scr-WebVets button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}\n.scr-WebVets input,.scr-WebVets select,.scr-WebVets textarea{font:inherit;color:inherit}\n.scr-WebVets img{max-width:100%}\n.scr-WebVets .d,.scr-WebVets .h1,.scr-WebVets .h2{font-family:var(--font-display),var(--font-bn-display),sans-serif}\n.scr-WebVets .m,.scr-WebVets .eb{font-family:var(--font-mono),var(--font-bn-sans),ui-monospace,monospace}\n.scr-WebVets .bn{font-family:var(--font-bn-sans),var(--font-sans),sans-serif}\n.scr-WebVets .bn .d,.scr-WebVets .bn .h1,.scr-WebVets .bn .h2{font-family:var(--font-bn-display),var(--font-display),sans-serif;letter-spacing:0!important;line-height:1.3!important}\n.scr-WebVets .bn .m,.scr-WebVets .bn .eb{font-family:var(--font-bn-sans),sans-serif;letter-spacing:.02em!important;text-transform:none!important}\n.scr-WebVets .bn p,.scr-WebVets .bn li{line-height:1.75!important}\n.scr-WebVets .bn .mnu-l{font-family:var(--font-bn-display),var(--font-display),sans-serif;letter-spacing:0}\n.scr-WebVets .bn .ftr-h{letter-spacing:.02em;text-transform:none}\n.scr-WebVets .skip{position:absolute;left:-9999px;top:12px;z-index:60;background:#F3B33D;color:#10261F;padding:10px 16px;border-radius:12px;font-weight:600}\n.scr-WebVets .skip:focus{left:16px}\n.scr-WebVets .wrap{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}\n.scr-WebVets .sec{padding-top:96px;padding-bottom:96px}\n.scr-WebVets .hero-top{padding-top:calc(88px + clamp(36px,6cqi,84px))}\n.scr-WebVets .hdr-pad{padding-top:88px}\n.scr-WebVets .eb{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4F5E57}\n.scr-WebVets .eb::before{content:\"\";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F3B33D;margin-right:10px;vertical-align:.08em}\n.scr-WebVets .h1{margin:0;font-weight:800;font-size:clamp(40px,6.2cqi,88px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}\n.scr-WebVets .h2{margin:0;font-weight:800;font-size:clamp(32px,4.6cqi,60px);line-height:1;letter-spacing:-.045em;text-wrap:balance}\n.scr-WebVets .h3{margin:0;font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em}\n.scr-WebVets .lead{margin:18px 0 0;font-size:clamp(17px,1.45cqi,19px);line-height:1.6;color:#4F5E57}\n.scr-WebVets .tx{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4F5E57}\n.scr-WebVets .g2,.scr-WebVets .g3,.scr-WebVets .g4{display:grid;gap:20px}\n.scr-WebVets .g2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebVets .g3{grid-template-columns:repeat(3,minmax(0,1fr))}\n.scr-WebVets .g4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.scr-WebVets .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}\n.scr-WebVets .cd{box-sizing:border-box;background:#FFFFFF;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(16,38,31,.06),0 1px 2px rgba(16,38,31,.05),0 6px 18px -8px rgba(16,38,31,.14);padding:26px}\n.scr-WebVets .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}\n.scr-WebVets .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;box-sizing:border-box;transition:background-color .2s ease,box-shadow .2s ease,color .2s ease}\n.scr-WebVets .btn:active{transform:translateY(1px)}\n.scr-WebVets .btn-sm{min-height:42px;padding:0 18px;font-size:14px}\n.scr-WebVets .btn-a{background:#F3B33D;color:#10261F}\n.scr-WebVets .btn-a:hover{background:#F6C15C}\n.scr-WebVets .btn-p{background:#10261F;color:#FFFFFF}\n.scr-WebVets .btn-p:hover{background:#1D3B30}\n.scr-WebVets .btn-o{background:transparent;color:#10261F;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.18)}\n.scr-WebVets .btn-o:hover{box-shadow:inset 0 0 0 1.5px #10261F;background:rgba(16,38,31,.06)}\n.scr-WebVets .btn-g{color:#F1F4EE;box-shadow:inset 0 0 0 1.5px rgba(232,236,228,.24)}\n.scr-WebVets .btn-g:hover{box-shadow:inset 0 0 0 1.5px #E8ECE4;background:rgba(232,236,228,.06)}\n.scr-WebVets .nl{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:550;color:#C9D6CF;white-space:nowrap}\n.scr-WebVets .nl:hover{color:#FFFFFF;background:#1D3B30}\n.scr-WebVets .nl.on{color:#FFFFFF;background:#24473A}\n.scr-WebVets .ml{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:#F1F4EE;border-bottom:1px solid #24473A}\n.scr-WebVets .ml.on{color:#F3B33D}\n.scr-WebVets .fl{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#A9BDB3}\n.scr-WebVets .fl:hover{color:#FFFFFF}\n.scr-WebVets .sb{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:14px;background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4F5E57;box-sizing:border-box}\n.scr-WebVets .sb-s{display:block;font-size:10.5px;line-height:1.1;opacity:.85}\n.scr-WebVets .sb-b{display:block;font-size:17px;font-weight:650;line-height:1.15}\n.scr-WebVets .lbl{display:block;margin:0 0 6px;font-size:14px;font-weight:600}\n.scr-WebVets .inp{display:block;width:100%;box-sizing:border-box;min-height:48px;border:0;outline:0;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5;padding:12px 14px;font-size:15px;line-height:1.4}\n.scr-WebVets .inp:focus{box-shadow:inset 0 0 0 2px #10261F}\n.scr-WebVets .inp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebVets .hint{margin:6px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}\n.scr-WebVets .errt{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:550;color:#B23D1B}\n.scr-WebVets .chp{min-height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9D2C5}\n.scr-WebVets .chp.on{background:#10261F;color:#FFFFFF;box-shadow:none}\n.scr-WebVets .qa{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 0;text-align:left;font-size:17px;font-weight:620;border-bottom:1px solid #E3E8DF}\n.scr-WebVets .phone{width:min(300px,100%);aspect-ratio:9/19.5;box-sizing:border-box;border-radius:44px;background:#0B1A15;padding:10px;box-shadow:0 30px 60px rgba(16,38,31,.28)}\n.scr-WebVets .scrn{height:100%;border-radius:35px;overflow:hidden;background:#E8ECE4;position:relative}\n.scr-WebVets .ph-only{display:none}\n.scr-WebVets .hdr{position:sticky;top:0;z-index:30;height:0}\n.scr-WebVets .hdr-in{box-sizing:border-box;padding:14px 40px 0;pointer-events:none}\n.scr-WebVets .hdr-bar{pointer-events:auto;box-sizing:border-box;max-width:1200px;height:62px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 8px 0 22px;border-radius:999px;color:#E8ECE4;background:rgba(16,38,31,.78);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),inset 0 1px 0 rgba(255,255,255,.06),0 18px 44px -22px rgba(4,12,9,.7)}\n.scr-WebVets .hdr-logo{display:flex;align-items:center;flex:none;min-height:44px}\n.scr-WebVets .hdr-logo img{height:34px;width:auto;display:block}\n.scr-WebVets .hdr-nav{display:flex;align-items:center;min-width:0;padding:4px;border-radius:999px;background:rgba(232,236,228,.06)}\n.scr-WebVets .hdr-l{padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:500;line-height:1.4;color:rgba(232,236,228,.78);white-space:nowrap;transition:background-color .25s ease,color .25s ease}\n.scr-WebVets .hdr-l:hover,.scr-WebVets .hdr-l.on{background:#F3B33D;color:#10261F}\n.scr-WebVets .hdr-nav:hover .hdr-l.on:not(:hover){background:transparent;color:rgba(232,236,228,.78)}\n.scr-WebVets .hdr-act{display:flex;align-items:center;gap:6px;flex:none}\n.scr-WebVets .hdr-lng{height:42px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap}\n.scr-WebVets .hdr-lng:hover,.scr-WebVets .hdr-demo:hover{background:rgba(232,236,228,.08)}\n.scr-WebVets .hdr-demo{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border-radius:999px;color:#E8ECE4;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .2s ease}\n.scr-WebVets .hdr-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#10261F;background:#E8ECE4;box-shadow:0 0 0 4px rgba(232,236,228,.12);flex:none}\n.scr-WebVets .hdr-mb{display:none;width:44px;height:44px;border-radius:999px;align-items:center;justify-content:center;color:#E8ECE4;background:rgba(232,236,228,.06);flex:none}\n.scr-WebVets .hdr-mb:hover{color:#F3B33D}\n.scr-WebVets .mnu{pointer-events:auto;box-sizing:border-box;max-width:1200px;margin:8px auto 0;padding:10px 10px 16px;border-radius:28px;background:#10261F;color:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(232,236,228,.12),0 30px 60px -24px rgba(4,12,9,.7)}\n.scr-WebVets .mnu-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 14px;border-radius:14px;font-family:var(--font-display),var(--font-bn-display),sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;color:#E8ECE4}\n.scr-WebVets .mnu-l svg{color:#7F978B;flex:none}\n.scr-WebVets .mnu-l:hover{background:rgba(232,236,228,.06)}\n.scr-WebVets .mnu-l:hover svg{color:#F3B33D}\n.scr-WebVets .mnu-l.on{color:#F3B33D;background:rgba(232,236,228,.08)}\n.scr-WebVets .mnu-l.on svg{color:#F3B33D}\n.scr-WebVets .mnu-ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding:16px 4px 0;border-top:1px solid rgba(232,236,228,.12)}\n.scr-WebVets .ftr{background:#E8ECE4;color:#10261F;border-top:1px solid rgba(16,38,31,.1);padding-top:clamp(56px,7cqi,90px);overflow:hidden}\n.scr-WebVets .ftr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:40px}\n.scr-WebVets .ftr-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px}\n.scr-WebVets .ftr-tag{margin:0;max-width:340px;font-size:16px;line-height:1.65;color:#4F5E57}\n.scr-WebVets .pets-row{display:flex}\n.scr-WebVets .pets-row span{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#1D3B30;background:#DDE3D8;box-shadow:inset 0 0 0 1px rgba(16,38,31,.18),0 0 0 4px #F1F3EE;margin-left:-12px}\n.scr-WebVets .pets-row span:first-child{margin-left:0}\n.scr-WebVets .ftr-h{margin:0 0 12px;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:#1D3B30}\n.scr-WebVets .ftr-l{display:block;padding:6px 0;font-size:15px;line-height:1.45;color:#4F5E57;text-align:left;transition:color .25s ease}\n.scr-WebVets .ftr-l:hover{color:#10261F}\n.scr-WebVets .ftr-word{margin-top:64px;font-family:var(--font-display),sans-serif;font-weight:800;font-size:clamp(100px,22cqi,300px);line-height:.78;letter-spacing:-.04em;text-align:center;background:linear-gradient(180deg,rgba(15,118,110,.09),rgba(15,118,110,0));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-user-select:none;user-select:none}\n.scr-WebVets .ftr-bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:24px 0 32px;border-top:1px solid rgba(16,38,31,.1);font-size:13px;line-height:1.5;color:#4F5E57}\n.scr-WebVets .dock{position:sticky;bottom:0;z-index:40;height:0}\n.scr-WebVets .ck{position:absolute;left:20px;bottom:20px;max-width:440px;box-sizing:border-box;background:#FFFFFF;color:#10261F;border-radius:26px;padding:20px 20px 18px;box-shadow:0 40px 80px -30px rgba(4,12,9,.45),inset 0 0 0 1px rgba(16,38,31,.1)}\n.scr-WebVets .fab{position:absolute;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;color:#10261F;background:#F3B33D;box-shadow:0 0 0 6px rgba(243,179,61,.18),0 18px 36px -14px rgba(16,38,31,.55);transition:transform .25s ease,background-color .2s ease}\n.scr-WebVets .fab::after{content:\"\";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(243,179,61,.55);animation:pwChatPing 2.6s ease-out infinite;pointer-events:none}\n.scr-WebVets .fab:hover{transform:translateY(-2px) scale(1.03)}\n.scr-WebVets .fab.is-open{background:#10261F;color:#E8ECE4;box-shadow:0 18px 36px -14px rgba(16,38,31,.6)}\n.scr-WebVets .fab.is-open::after{display:none}\n.scr-WebVets .fab-i{position:absolute;inset:0;display:grid;place-items:center}\n.scr-WebVets .fab-paw{position:absolute;top:23px;left:25px}\n@keyframes pwChatPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35)}}\n.scr-WebVets .chat-pn{position:absolute;right:24px;bottom:100px;width:384px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;color:#10261F;background:#E8ECE4;box-shadow:inset 0 0 0 1px rgba(16,38,31,.1),0 40px 80px -30px rgba(4,12,9,.55)}\n.scr-WebVets .chat-hd{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;color:#E8ECE4;background:#10261F}\n.scr-WebVets .chat-av{width:40px;height:40px;border-radius:14px;display:block;flex:none}\n.scr-WebVets .chat-who{flex:1;min-width:0;display:flex;flex-direction:column}\n.scr-WebVets .chat-tt{font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.3}\n.scr-WebVets .chat-st{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;color:#A9BDB3}\n.scr-WebVets .chat-dot{width:7px;height:7px;border-radius:50%;background:#5EE3A8;box-shadow:0 0 0 3px rgba(94,227,168,.18);flex:none}\n.scr-WebVets .chat-x{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;color:#E8ECE4;background:rgba(232,236,228,.08)}\n.scr-WebVets .chat-x:hover{background:rgba(232,236,228,.16)}\n.scr-WebVets .chat-log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:18px 16px 8px}\n.scr-WebVets .chat-lk{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#10261F;background:#F3B33D}\n.scr-WebVets .chat-lk:hover{background:#F6C15C}\n.scr-WebVets .chat-chips{display:flex;flex-wrap:wrap;gap:6px}\n.scr-WebVets .chat-chip{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(16,38,31,.16);font-size:13px;font-weight:500;line-height:1.4;text-align:left;transition:background-color .2s ease,box-shadow .2s ease}\n.scr-WebVets .chat-chip:hover{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #10261F}\n.scr-WebVets .chat-form{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:6px 6px 6px 16px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.08)}\n.scr-WebVets .chat-form:focus-within{box-shadow:0 0 0 2px #10261F}\n.scr-WebVets .chat-in{width:100%;min-width:0;border:0;outline:0;background:none;font-size:15px;color:#10261F}\n.scr-WebVets .chat-send{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:#10261F;background:#F3B33D}\n.scr-WebVets .chat-note{margin:0;padding:8px 16px 12px;font-size:11px;line-height:1.45;color:#4F5E57;text-align:center}\n@container page (max-width:1180px){.scr-WebVets .hdr-l{padding:8px 11px;font-size:13.5px}\n.scr-WebVets .hdr-demo{padding:0 6px}\n.scr-WebVets .hdr-demo-t,.scr-WebVets .hdr-lng-t{display:none}\n.scr-WebVets .ftr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}\n.scr-WebVets .ftr-brand{grid-column:1/-1}}\n@container page (max-width:1023px){.scr-WebVets .wrap{padding-left:32px;padding-right:32px}\n.scr-WebVets .sec{padding-top:72px;padding-bottom:72px}\n.scr-WebVets .hero-top{padding-top:calc(88px + clamp(32px,5cqi,56px))}\n.scr-WebVets .hdr-in{padding-left:32px;padding-right:32px}\n.scr-WebVets .hdr-nav,.scr-WebVets .hdr-demo{display:none}\n.scr-WebVets .hdr-lng-t{display:inline}\n.scr-WebVets .hdr-mb{display:inline-flex}\n.scr-WebVets .g3,.scr-WebVets .g4{grid-template-columns:repeat(2,minmax(0,1fr))}\n.scr-WebVets .split{grid-template-columns:minmax(0,1fr);gap:40px}}\n@container page (max-width:639px){.scr-WebVets .wrap{padding-left:20px;padding-right:20px}\n.scr-WebVets .sec{padding-top:56px;padding-bottom:56px}\n.scr-WebVets .hero-top{padding-top:calc(76px + 32px)}\n.scr-WebVets .hdr-pad{padding-top:76px}\n.scr-WebVets .g2,.scr-WebVets .g3,.scr-WebVets .g4{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .hdr-in{padding:10px 12px 0}\n.scr-WebVets .hdr-bar{height:56px;padding-left:18px}\n.scr-WebVets .hdr-logo img{height:30px}\n.scr-WebVets .hdr-cta,.scr-WebVets .hdr-lng-t{display:none}\n.scr-WebVets .mnu{margin-top:6px;border-radius:24px}\n.scr-WebVets .row-ph>.btn{flex:1 1 100%}\n.scr-WebVets .ph-only{display:flex!important}\n.scr-WebVets .ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}\n.scr-WebVets .ftr-word{margin-top:44px}\n.scr-WebVets .chat-pn{left:8px;right:8px;bottom:8px;width:auto}\n.scr-WebVets .ck{left:12px;right:12px;bottom:84px;max-width:none}\n.scr-WebVets .fab{right:16px;bottom:16px;width:56px;height:56px}\n.scr-WebVets .fab-paw{top:20px;left:22px}\n.scr-WebVets .fab.is-open{display:none}}\n@media (prefers-reduced-motion:reduce){.scr-WebVets *{transition:none!important;scroll-behavior:auto!important}\n.scr-WebVets .fab::after{animation:none!important}}\n.scr-WebVets .alt{background:#E8ECE4}\n.scr-WebVets .mk{background:linear-gradient(transparent 60%,rgba(243,179,61,.7) 60%,rgba(243,179,61,.7) 92%,transparent 92%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}\n.scr-WebVets .lnk{font-weight:650;text-decoration:underline;text-underline-offset:3px}\n.scr-WebVets .wr{white-space:normal!important;text-align:center;line-height:1.3;padding-top:10px;padding-bottom:10px}\n.scr-WebVets .pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:15px;font-size:13px;font-weight:600;line-height:1.3;box-sizing:border-box}\n.scr-WebVets .num{width:36px;height:36px;border-radius:11px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}\n.scr-WebVets .st{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:650;white-space:nowrap;flex:none}\n.scr-WebVets .st-done{background:#DBE8DF;color:#2F5A47}\n.scr-WebVets .st-now{background:#F3B33D;color:#10261F}\n.scr-WebVets .st-next{background:#E3E8DF;color:#4F5E57}\n.scr-WebVets .st-new{background:#FBE7BC;color:#10261F}\n.scr-WebVets .st-low{background:#F8E1D8;color:#B23D1B}\n.scr-WebVets .ticks{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}\n.scr-WebVets .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.55}\n.scr-WebVets .ticks svg{flex:none;margin-top:4px;color:#2F5A47}\n.scr-WebVets .head{max-width:780px}\n.scr-WebVets .head.ctr{margin:0 auto;text-align:center}\n.scr-WebVets .head.ctr .lead{margin-left:auto;margin-right:auto;max-width:640px}\n.scr-WebVets .hc{overflow:hidden}\n.scr-WebVets .hc-copy{max-width:940px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}\n.scr-WebVets .hc .h1{font-size:clamp(40px,5.6cqi,80px)}\n.scr-WebVets .hc .lead{max-width:640px;margin-left:auto;margin-right:auto}\n.scr-WebVets .hc-row{justify-content:center;margin-top:30px}\n.scr-WebVets .hc-sub{margin:18px 0 0;font-size:15px;color:#4F5E57}\n.scr-WebVets .orb{--d:min(760px,118cqi);position:relative;margin-top:clamp(28px,5cqi,56px);padding-bottom:clamp(56px,7cqi,96px);display:flex;justify-content:center;align-items:flex-start}\n.scr-WebVets .orb-art{--pad:64px;position:absolute;left:50%;top:calc(var(--pad) * -1);width:calc(var(--d) + var(--pad) * 2);height:calc(var(--d) + var(--pad) * 2);transform:translateX(-50%);pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--pad) + var(--d) * .5),transparent calc(var(--pad) + var(--d) * .9));mask-image:linear-gradient(to bottom,#000 calc(var(--pad) + var(--d) * .5),transparent calc(var(--pad) + var(--d) * .9))}\n.scr-WebVets .orb-disc{position:absolute;inset:calc(var(--pad) + var(--d) * .16);border-radius:50%;background:radial-gradient(circle at 50% 35%,#FFFFFF 0%,#EEF2EA 55%,#E3E9DE 100%);box-shadow:inset 0 0 0 1px rgba(16,38,31,.06),0 0 0 28px rgba(16,38,31,.025),0 0 0 56px rgba(16,38,31,.018)}\n.scr-WebVets .orb-ring{position:absolute;border-radius:50%;border:1px dashed rgba(16,38,31,.16);animation:vtSpin 60s linear infinite}\n.scr-WebVets .orb-o{inset:calc(var(--pad) + var(--d) * .02)}\n.scr-WebVets .orb-i{inset:calc(var(--pad) + var(--d) * .22);border-style:solid;border-color:rgba(16,38,31,.08);animation-duration:44s;animation-direction:reverse}\n.scr-WebVets .orb-it{--s:52px;position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1))}\n.scr-WebVets .orb-o .orb-it{--r:calc(var(--d) * .48)}\n.scr-WebVets .orb-i .orb-it{--s:42px;--r:calc(var(--d) * .28)}\n.scr-WebVets .orb-ic{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#1D3B30;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(16,38,31,.08),0 10px 24px -12px rgba(16,38,31,.3);animation:vtSpin 60s linear infinite reverse}\n.scr-WebVets .orb-i .orb-ic{animation-duration:44s;animation-direction:normal;color:#4F5E57}\n@keyframes vtSpin{to{rotate:360deg}}\n.scr-WebVets .orb-ph{position:relative;z-index:2;margin-top:calc(var(--d) * .08)}\n.scr-WebVets .orb-ph .phone{width:290px}\n.scr-WebVets .phone .scrn,.scr-WebVets .pnl{color:#10261F}\n.scr-WebVets .vdock{position:absolute;left:10px;right:10px;bottom:10px;height:48px;border-radius:24px;background:#10261F;color:#A9BDB3;display:flex;align-items:center;justify-content:space-around;padding:0 6px}\n.scr-WebVets .vdock span{width:40px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}\n.scr-WebVets .vdock .on{background:#F3B33D;color:#10261F}\n.scr-WebVets .sk-in{padding:26px 14px 0;display:flex;flex-direction:column;gap:8px}\n.scr-WebVets .sk-w{display:block;border-radius:14px;background:#FFFFFF;padding:10px}\n.scr-WebVets .sk-r{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px}\n.scr-WebVets .sk-r .m{color:#4F5E57;flex:none}\n.scr-WebVets .sk-r .gr{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.scr-WebVets .sk-btn{display:flex;align-items:center;justify-content:center;height:34px;border-radius:17px;background:#F3B33D;color:#10261F;font-size:12.5px;font-weight:700;padding:0 10px;text-align:center}\n.scr-WebVets .sk-k{display:block;font-size:10.5px;color:#4F5E57}\n.scr-WebVets .sk-v{display:block;font-size:12.5px;font-weight:650;line-height:1.35}\n.scr-WebVets .sk-bub{margin:0;max-width:86%;padding:8px 10px;font-size:11.5px;line-height:1.45}\n.scr-WebVets .msteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}\n.scr-WebVets .mstep{box-sizing:border-box;padding:18px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;display:grid;gap:6px;align-content:start}\n.scr-WebVets .mstep .m{font-size:13px;color:#2F5A47}\n.scr-WebVets .mstep b{font-family:var(--font-display),var(--font-bn-display),sans-serif;font-weight:700;font-size:16px;line-height:1.3}\n.scr-WebVets .mstep small{font-size:14px;line-height:1.55;color:#4F5E57}\n.scr-WebVets .msw{display:flex;flex-direction:column;align-items:center;gap:24px;min-width:0}\n.scr-WebVets .mtog{display:inline-flex;max-width:100%;box-sizing:border-box;padding:4px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(16,38,31,.18)}\n.scr-WebVets .mtog button{min-height:42px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;color:#4F5E57;white-space:nowrap;transition:background-color .25s ease,color .25s ease}\n.scr-WebVets .mtog button.on{background:#10261F;color:#FFFFFF}\n.scr-WebVets .msw .phone{width:290px}\n.scr-WebVets .msw-cap{margin:0;font-size:13.5px;font-weight:600;color:#4F5E57;text-align:center;max-width:320px}\n.scr-WebVets .can{margin-top:56px}\n.scr-WebVets .icb{width:48px;height:48px;border-radius:14px;background:#10261F;color:#F3B33D;display:flex;align-items:center;justify-content:center;flex:none}\n.scr-WebVets .cdh{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}\n.scr-WebVets .cdh:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(16,38,31,.06),0 1px 2px rgba(16,38,31,.06),0 28px 56px -28px rgba(16,38,31,.32)}\n.scr-WebVets .pnl{margin-top:40px;border-radius:22px;background:#FFFFFF;overflow:hidden;box-shadow:0 24px 60px rgba(16,38,31,.14),inset 0 0 0 1px #E3E8DF}\n.scr-WebVets .pnl-bar{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#F4F6F1;box-shadow:inset 0 -1px 0 #E3E8DF}\n.scr-WebVets .pn{display:grid;grid-template-columns:190px minmax(0,1fr)}\n.scr-WebVets .pn-side{background:#10261F;padding:16px 12px;display:flex;flex-direction:column;gap:2px}\n.scr-WebVets .pn-brand{display:block;padding:0 10px;font-size:15px;font-weight:720;color:#FFFFFF}\n.scr-WebVets .pn-cl{display:block;padding:2px 10px 12px;font-size:11.5px;line-height:1.4;color:#A9BDB3}\n.scr-WebVets .pn-n{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:550;color:#C9D6CF;white-space:nowrap}\n.scr-WebVets .pn-n:hover{background:#1D3B30;color:#FFFFFF}\n.scr-WebVets .pn-n.on{background:#F3B33D;color:#10261F}\n.scr-WebVets .pn-body{padding:20px;min-width:0;background:#F4F6F1;min-height:420px;box-sizing:border-box}\n.scr-WebVets .pn-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}\n.scr-WebVets .pn-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;margin-top:16px}\n.scr-WebVets .pn-card{display:block;border-radius:16px;background:#FFFFFF;padding:14px;box-shadow:inset 0 0 0 1px #E3E8DF;min-width:0}\n.scr-WebVets .prow{display:flex;align-items:center;gap:10px;padding:9px 0 0;margin-top:9px;border-top:1px solid #EEF1EB}\n.scr-WebVets .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}\n.scr-WebVets .wk-sc{overflow-x:auto;margin-top:16px}\n.scr-WebVets .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:640px}\n.scr-WebVets .wk-d{border-radius:14px;background:#FFFFFF;padding:10px 8px;box-shadow:inset 0 0 0 1px #E3E8DF;min-height:190px}\n.scr-WebVets .blk{display:block;border-radius:10px;padding:7px 8px;font-size:11.5px;line-height:1.35;margin-top:7px}\n.scr-WebVets .blk-c{background:#DBE8DF;color:#2F5A47}\n.scr-WebVets .blk-t{background:#FBE7BC;color:#10261F}\n.scr-WebVets .blk-m{background:#10261F;color:#F1F4EE}\n.scr-WebVets .blk-x{background:#F4F6F1;color:#7B8A83}\n.scr-WebVets .lg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#4F5E57}\n.scr-WebVets .lg i{width:10px;height:10px;border-radius:3px;display:block}\n.scr-WebVets .ptr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EEF1EB;font-size:12.5px}\n.scr-WebVets .ptr-h{border-top:0;padding-top:0;font-size:11px;font-weight:650;color:#4F5E57;text-transform:uppercase;letter-spacing:.06em}\n.scr-WebVets .bn .ptr-h{text-transform:none;letter-spacing:0}\n.scr-WebVets .pf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-top:16px}\n.scr-WebVets .pfr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:9px 0;border-top:1px solid #EEF1EB;font-size:12.5px;line-height:1.45}\n.scr-WebVets .pfr:first-child{border-top:0}\n.scr-WebVets .vsteps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}\n.scr-WebVets .vsteps li{display:flex;gap:18px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid rgba(16,38,31,.1)}\n.scr-WebVets .vsteps li:last-child{border-bottom:0;padding-bottom:0}\n.scr-WebVets .vsteps .m{font-size:15px;color:#2F5A47;min-width:26px;padding-top:2px}\n.scr-WebVets .vsteps b{display:block;font-family:var(--font-display),var(--font-bn-display),sans-serif;font-weight:700;font-size:18px;line-height:1.3}\n.scr-WebVets .vsteps small{display:block;margin-top:4px;font-size:15px;line-height:1.6;color:#4F5E57}\n.scr-WebVets .vpair{display:flex;justify-content:center;align-items:flex-start;gap:24px}\n.scr-WebVets .vpair figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}\n.scr-WebVets .vpair figure:nth-child(2){margin-top:48px}\n.scr-WebVets .vpair .phone{width:230px}\n.scr-WebVets .vpair figcaption{font-size:13px;font-weight:600;color:#4F5E57;text-align:center;max-width:220px}\n.scr-WebVets .flip>:first-child{order:2}\n.scr-WebVets .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}\n.scr-WebVets .slot{display:flex;align-items:center;justify-content:center;height:30px;border-radius:10px;font-size:11.5px;font-weight:650;background:#FFFFFF;box-shadow:inset 0 0 0 1px #C9D2C5}\n.scr-WebVets .slot.tk{background:#E3E8DF;color:#5F6D66;box-shadow:none;text-decoration:line-through}\n.scr-WebVets .slot.on{background:#10261F;color:#FFFFFF;box-shadow:none}\n.scr-WebVets .dchips{display:flex;gap:5px}\n.scr-WebVets .dchip{flex:1;display:flex;align-items:center;justify-content:center;height:28px;border-radius:9px;font-size:10.5px;font-weight:650;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;white-space:nowrap}\n.scr-WebVets .dchip.on{background:#F3B33D;box-shadow:none}\n.scr-WebVets .dchip.off{color:#5F6D66;background:#E3E8DF;box-shadow:none}\n.scr-WebVets .map{position:relative;height:84px;border-radius:14px;overflow:hidden;background:#DDE5D8}\n.scr-WebVets .map i{position:absolute;display:block;background:#FFFFFF}\n.scr-WebVets .try-b{border-radius:32px;background:#1D3B30;color:#E8ECE4;scroll-margin-top:90px}\n.scr-WebVets .try-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5cqi,72px);align-items:center;padding:clamp(36px,6cqi,80px)}\n.scr-WebVets .try-b .eb{color:#F3B33D}\n.scr-WebVets .try-b .lead{color:#A9BDB3}\n.scr-WebVets .tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}\n.scr-WebVets .tchip{min-height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(232,236,228,.26);color:#A9BDB3;font-size:14px;font-weight:600;white-space:nowrap;transition:color .25s ease,background-color .25s ease}\n.scr-WebVets .tchip:hover{color:#FFFFFF}\n.scr-WebVets .tchip.on{background:#F3B33D;color:#10261F;box-shadow:none}\n.scr-WebVets .tprog{margin-top:20px;padding:20px 22px;border-radius:18px;background:rgba(232,236,228,.05);box-shadow:inset 0 0 0 1px rgba(232,236,228,.14)}\n.scr-WebVets .tprog-s{display:block;font-size:13px;color:#8EA79B}\n.scr-WebVets .tprog-t{display:block;margin-top:4px;font-size:26px;font-weight:750;letter-spacing:-.03em;line-height:1.25;color:#F1F4EE}\n.scr-WebVets .tpips{display:flex;gap:6px;margin-top:14px}\n.scr-WebVets .tpip{flex:1;height:22px;position:relative}\n.scr-WebVets .tpip::before{content:\"\";position:absolute;left:0;right:0;top:10px;bottom:10px;border-radius:2px;background:rgba(232,236,228,.18)}\n.scr-WebVets .tpip.done::before{background:rgba(243,179,61,.5)}\n.scr-WebVets .tpip.on::before{background:#F3B33D}\n.scr-WebVets .tacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}\n.scr-WebVets .tacts .btn:disabled{opacity:.35;cursor:default}\n.scr-WebVets .try-st{display:flex;justify-content:center;min-width:0}\n.scr-WebVets .try-st .phone{width:290px}\n.scr-WebVets .clc{padding:30px}\n.scr-WebVets .plch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}\n.scr-WebVets .plch span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;font-weight:600}\n.scr-WebVets .cta-b{position:relative;overflow:hidden;border-radius:32px;background:#F3B33D;color:#10261F;padding:clamp(32px,5cqi,64px)}\n.scr-WebVets .cta-b::before,.scr-WebVets .cta-b::after{content:\"\";position:absolute;border-radius:50%;border:2px solid rgba(16,38,31,.14);pointer-events:none}\n.scr-WebVets .cta-b::before{width:420px;height:420px;left:-140px;bottom:-220px}\n.scr-WebVets .cta-b::after{width:300px;height:300px;right:-90px;top:-150px}\n.scr-WebVets .cta-b .eb{color:#10261F}\n.scr-WebVets .cta-b .eb::before{background:#10261F}\n.scr-WebVets .cta-b .lead{color:rgba(16,38,31,.78)}\n.scr-WebVets .cta-b .ticks svg{color:#10261F}\n.scr-WebVets .cta-u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}\n.scr-WebVets .fsplit{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;grid-template-areas:\"intro form\" \"ver form\";gap:28px 56px;align-items:start}\n.scr-WebVets .fs-i{grid-area:intro}\n.scr-WebVets .fs-f{grid-area:form}\n.scr-WebVets .fs-v{grid-area:ver}\n.scr-WebVets .frm{padding:32px;position:relative}\n.scr-WebVets .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}\n.scr-WebVets .fsp{grid-column:1/-1}\n.scr-WebVets .req{color:#B23D1B;font-weight:700}\n.scr-WebVets .pre{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;background:#E8ECE4;font-size:15px;font-weight:650;box-sizing:border-box}\n.scr-WebVets .chp.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebVets .esum{margin:0 0 24px;padding:16px 18px;border-radius:16px;background:#F8E1D8;color:#10261F}\n.scr-WebVets .esum ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.6;color:#B23D1B;font-weight:550}\n.scr-WebVets .cons{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#F4F6F1;font-size:14px;line-height:1.55;cursor:pointer}\n.scr-WebVets .cons.bad{box-shadow:inset 0 0 0 2px #C2441F;background:#FDF6F3}\n.scr-WebVets .cons input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#10261F}\n.scr-WebVets .hand{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:13px;line-height:1.45;color:#4F5E57}\n.scr-WebVets .sbm{min-width:220px}\n.scr-WebVets .okic{width:56px;height:56px;border-radius:28px;background:#DBE8DF;color:#2F5A47;display:flex;align-items:center;justify-content:center}\n.scr-WebVets .refbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:22px;padding:16px 18px;border-radius:16px;background:#F4F6F1;box-shadow:inset 0 0 0 1px #E3E8DF}\n.scr-WebVets .oknext{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}\n.scr-WebVets .oknext li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}\n.scr-WebVets .vcard{box-sizing:border-box;border-radius:22px;background:#10261F;color:#F1F4EE;padding:24px}\n@media (prefers-reduced-motion:reduce){.scr-WebVets .orb-ring,.scr-WebVets .orb-ic{animation:none!important}}\n@container page (max-width:1180px){.scr-WebVets .pn{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .pn-side{flex-direction:row;align-items:center;gap:4px;overflow-x:auto;padding:10px}\n.scr-WebVets .pn-brand,.scr-WebVets .pn-cl{display:none}\n.scr-WebVets .pn-n{width:auto}}\n@container page (min-width:1024px) and (max-width:1180px){.scr-WebVets .vpair .phone{zoom:.84}}\n@container page (max-width:1023px){.scr-WebVets .hc-copy{max-width:720px}\n.scr-WebVets .pstats{grid-template-columns:repeat(3,minmax(0,1fr))}\n.scr-WebVets .flip>:first-child{order:0}\n.scr-WebVets .fsplit{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:\"intro\" \"form\" \"ver\";gap:28px}\n.scr-WebVets .can{margin-top:40px}\n.scr-WebVets .pnl{margin-top:32px}\n.scr-WebVets .try-st .phone{zoom:.8}}\n@container page (max-width:639px){.scr-WebVets .orb{--d:132cqi}\n.scr-WebVets .orb-ph .phone,.scr-WebVets .msw .phone,.scr-WebVets .try-st .phone{zoom:.86}\n.scr-WebVets .orb-it{--s:44px}\n.scr-WebVets .orb-i .orb-it{--s:36px}\n.scr-WebVets .hc-row>.btn{flex:1 1 100%}\n.scr-WebVets .msteps{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .mtog{width:100%}\n.scr-WebVets .mtog button{flex:1 1 0;min-width:0;padding:6px 10px;font-size:13px;white-space:normal;line-height:1.25;text-align:center}\n.scr-WebVets .vpair{gap:14px}\n.scr-WebVets .vpair .phone{zoom:.7}\n.scr-WebVets .vpair figure:nth-child(2){margin-top:32px}\n.scr-WebVets .vpair figcaption{font-size:12px}\n.scr-WebVets .pn-body{padding:14px;min-height:0}\n.scr-WebVets .pn-main,.scr-WebVets .pf{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .pstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}\n.scr-WebVets .pstats>:last-child{grid-column:1/-1}\n.scr-WebVets .ptr{grid-template-columns:minmax(0,1fr) auto}\n.scr-WebVets .pt-o,.scr-WebVets .pt-n{display:none}\n.scr-WebVets .try-g{grid-template-columns:minmax(0,1fr);padding:32px 20px;gap:32px}\n.scr-WebVets .tacts>.btn{flex:1 1 auto}\n.scr-WebVets .clc{padding:22px 18px}\n.scr-WebVets .fg{grid-template-columns:minmax(0,1fr)}\n.scr-WebVets .frm{padding:22px 18px}\n.scr-WebVets .sbm{width:100%;min-width:0}\n.scr-WebVets .cta-b{padding:28px 18px;border-radius:26px}}";
 const __css = (str) => {
   const out = {};
   String(str || '').split(';').forEach((decl) => {
@@ -30,24 +30,24 @@ class WebVetsScreen extends React.Component {
     const cookieFirst = false;
     const bannerFirst = false;
 
-    // ---- Shared chrome strings (copy unchanged) ----
+    // ---- Shared chrome strings (copy unchanged; scripts/sync-web-chrome.mjs keeps every page in step) ----
     const C = {
       en: {
         skip: 'Skip to content', homeLabel: 'Pawly home', navLabel: 'Main', langLabel: 'বাংলায় দেখুন (Bangla)', langOther: 'বাংলা',
-        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
+        navFeatures: 'Features', navPets: 'Pets', navStories: 'Stories', navApp: 'App', navAppLong: 'App and live demo', navVets: 'For vets', navVetsLong: 'For vets and clinics', navSellers: 'For sellers', navPricing: 'Pricing', navBlog: 'Blog',
         liveDemo: 'Live demo', getApp: 'Get the app', menuOpen: 'Open menu', menuClose: 'Close menu',
         bannerTitle: 'Pawly: pet care', bannerSub: 'Free on Android and iPhone', bannerOpen: 'Get', bannerClose: 'Close the app banner',
         badgeIosSmall: 'Download on the', badgePlaySmall: 'Get it on', badgeIosLabel: 'Download Pawly on the App Store', badgePlayLabel: 'Get Pawly on Google Play',
         ftTagline: 'Gentle care for every pet: routines, health records, verified vets and a pet shop in one calm app.',
-        ftProduct: 'Product', ftPets: 'Pets we support', ftScreens: 'App screens and demo', ftDownload: 'Download',
+        ftProduct: 'Product', ftPets: 'Pets we support', ftStories: 'User stories', ftScreens: 'App screens and demo', ftDownload: 'Download',
         ftPartners: 'Partners', ftFindVet: 'Find a vet', ftVetWeb: 'Vet web panel sign-in',
         ftCompany: 'Company', ftAbout: 'About', ftHelp: 'Help centre', ftContact: 'Contact',
         ftLegal: 'Legal', ftPrivacy: 'Privacy policy', ftTerms: 'Terms of use', ftRefund: 'Refund policy', ftCookies: 'Cookie settings',
         ftCopy: '© 2026 Pawly. Made in Dhaka.', ftCare: 'Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now.',
         ckTitle: 'Cookies on pawly.app', ckBody: 'We use essential cookies to run the site. With your OK we also count visits to improve it. We never sell your data.',
         ckOnly: 'Only essential', ckAll: 'Accept all', ckSave: 'Save choices', ckMore: 'Settings', ckLess: 'Hide settings', ckEssential: 'Essential: sign-in, language, this choice', ckAlwaysOn: 'Always on', ckAnalytics: 'Analytics: anonymous visit counts',
-        chatFab: 'Ask Pawly', chatOpen: 'Open the Pawly assistant', chatClose: 'Close the assistant', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
-        chatInput: 'Type a question', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
+        chatFab: 'Ask Pawly', chatOpen: 'Chat with Pawly', chatClose: 'Close chat', chatTitle: 'Pawly assistant', chatSub: 'Answers about Pawly. Not medical advice.',
+        chatInput: 'Ask about Pawly…', chatSend: 'Send', chatNote: 'For a sick pet, talk to a vet, not a chatbot.',
         chatHello: 'Hi! I can help with plans, vets, the shop, or joining as a vet or seller. What would you like to know?',
         q_plus: 'How much is Pet Plus?', a_plus: 'Pet Plus is ৳499 a month or ৳4,990 a year. It adds 2 vet chats a month, Sense guidance, unlimited pets and 10% member prices. Every new account starts with 15 days free.',
         q_chat: 'How do vet chats work?', a_chat: 'Pick a BVC-verified vet and one of their open times. The chat opens then, with your pet’s records attached. The vet can switch to video for a closer look.',
@@ -56,20 +56,20 @@ class WebVetsScreen extends React.Component {
       },
       bn: {
         skip: 'মূল অংশে যান', homeLabel: 'Pawly হোম', navLabel: 'প্রধান', langLabel: 'View in English', langOther: 'English',
-        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
+        navFeatures: 'ফিচার', navPets: 'পোষা প্রাণী', navStories: 'গল্প', navApp: 'অ্যাপ', navAppLong: 'অ্যাপ ও লাইভ ডেমো', navVets: 'ভেটদের জন্য', navVetsLong: 'ভেট ও ক্লিনিকের জন্য', navSellers: 'বিক্রেতাদের জন্য', navPricing: 'মূল্য', navBlog: 'ব্লগ',
         liveDemo: 'লাইভ ডেমো', getApp: 'অ্যাপ নিন', menuOpen: 'মেনু খুলুন', menuClose: 'মেনু বন্ধ করুন',
         bannerTitle: 'Pawly: পোষা প্রাণীর যত্ন', bannerSub: 'Android ও iPhone-এ ফ্রি', bannerOpen: 'নিন', bannerClose: 'অ্যাপ ব্যানার বন্ধ করুন',
         badgeIosSmall: 'ডাউনলোড করুন', badgePlaySmall: 'ডাউনলোড করুন', badgeIosLabel: 'App Store থেকে Pawly ডাউনলোড করুন', badgePlayLabel: 'Google Play থেকে Pawly ডাউনলোড করুন',
         ftTagline: 'প্রতিটি পোষা প্রাণীর জন্য কোমল যত্ন: রুটিন, স্বাস্থ্য রেকর্ড, যাচাইকৃত ভেট আর পেট শপ, একটি শান্ত অ্যাপে।',
-        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
+        ftProduct: 'অ্যাপ', ftPets: 'যেসব প্রাণীর জন্য', ftStories: 'ব্যবহারকারীদের গল্প', ftScreens: 'অ্যাপের স্ক্রিন ও ডেমো', ftDownload: 'ডাউনলোড',
         ftPartners: 'পার্টনার', ftFindVet: 'ভেট খুঁজুন', ftVetWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন',
         ftCompany: 'প্রতিষ্ঠান', ftAbout: 'আমাদের কথা', ftHelp: 'সহায়তা কেন্দ্র', ftContact: 'যোগাযোগ',
         ftLegal: 'আইনি তথ্য', ftPrivacy: 'গোপনীয়তা নীতি', ftTerms: 'ব্যবহারের শর্তাবলি', ftRefund: 'রিফান্ড নীতি', ftCookies: 'কুকি সেটিংস',
         ftCopy: '© ২০২৬ Pawly। ঢাকায় তৈরি।', ftCare: 'Pawly যত্নের পরামর্শ দেয়, রোগ নির্ণয় করে না। আপনার পোষা প্রাণী বিপদে থাকলে এখনই নিকটস্থ ভেটের কাছে যান।',
         ckTitle: 'pawly.app-এ কুকি', ckBody: 'সাইট চালাতে আমরা প্রয়োজনীয় কুকি ব্যবহার করি। আপনি সম্মতি দিলে সাইট উন্নত করতে ভিজিটও গুনি। আমরা কখনো আপনার তথ্য বিক্রি করি না।',
         ckOnly: 'শুধু প্রয়োজনীয়', ckAll: 'সব মেনে নিন', ckSave: 'পছন্দ সংরক্ষণ করুন', ckMore: 'সেটিংস', ckLess: 'সেটিংস লুকান', ckEssential: 'প্রয়োজনীয়: সাইন ইন, ভাষা, এই পছন্দ', ckAlwaysOn: 'সবসময় চালু', ckAnalytics: 'অ্যানালিটিক্স: নামহীন ভিজিট গণনা',
-        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly সহকারী খুলুন', chatClose: 'সহকারী বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
-        chatInput: 'প্রশ্ন লিখুন', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
+        chatFab: 'Pawly-কে জিজ্ঞেস করুন', chatOpen: 'Pawly-র সাথে চ্যাট করুন', chatClose: 'চ্যাট বন্ধ করুন', chatTitle: 'Pawly সহকারী', chatSub: 'Pawly নিয়ে উত্তর দেয়। চিকিৎসা পরামর্শ নয়।',
+        chatInput: 'Pawly নিয়ে জিজ্ঞেস করুন…', chatSend: 'পাঠান', chatNote: 'অসুস্থ পোষা প্রাণীর জন্য চ্যাটবট নয়, ভেটের সাথে কথা বলুন।',
         chatHello: 'হ্যালো! প্ল্যান, ভেট, শপ, কিংবা ভেট বা বিক্রেতা হিসেবে যোগ দেওয়া নিয়ে সাহায্য করতে পারি। কী জানতে চান?',
         q_plus: 'Pet Plus-এর দাম কত?', a_plus: 'Pet Plus মাসে ৳৪৯৯ বা বছরে ৳৪,৯৯০। এতে মাসে ২টি ভেট চ্যাট, Sense-এর পরামর্শ, যত খুশি পোষা প্রাণী আর ১০% সদস্য-মূল্য আছে। প্রতিটি নতুন অ্যাকাউন্ট ১৫ দিন ফ্রি দিয়ে শুরু হয়।',
         q_chat: 'ভেট চ্যাট কীভাবে কাজ করে?', a_chat: 'একজন BVC-যাচাইকৃত ভেট আর তাঁর খালি একটি সময় বেছে নিন। সেই সময়ে চ্যাট খুলবে, সাথে থাকবে আপনার পোষা প্রাণীর রেকর্ড। কাছ থেকে দেখতে ভেট ভিডিওতে যেতে পারেন।',
@@ -81,30 +81,11 @@ class WebVetsScreen extends React.Component {
     // ---- Page strings: every visible word, in both languages ----
     const P = {
       en: {
-        heroEb: 'For vets and clinics', heroTitle: 'Bring your practice', heroTitleEm: 'to Pawly.',
-        heroLead: 'Pawly Vet is a separate app for BVC-verified vets and clinic staff, with a web panel for the clinic desk. Pet parents book inside the hours you open and arrive with their pet’s records.',
-        heroApply: 'Apply to join', heroGetVet: 'Already verified? Get Pawly Vet', heroPanel: 'Sign in to the vet web panel',
-        heroChips: ['Pawly Vet app · iOS and Android', 'Vet web panel · vet.pawly.app', 'BVC-verified vets only'],
-        heroImgAlt: 'A vet examining a pet in a clinic', heroCardEb: 'Example profile', heroCardName: 'Dr. Farhana Rahman', heroCardMeta: 'Feline medicine · 11 yrs · Dhanmondi', heroCardBadge: 'BVC verified',
-
-        getEb: 'What you get', getTitle: 'Your whole practice, in one app and one panel.',
-        getLead: 'Everything a consult needs, from the booking to the follow-up, on your phone or at the clinic desk.',
-        gets: [
-          { title: 'Patients with full records', body: 'Every pet you see, with the owner, vaccines, weight, allergies and the owner’s daily logs.' },
-          { title: 'Your hours, your leave', body: 'Set your own chamber and chat hours, and take leave. Parents can only book inside the times you open.' },
-          { title: 'Live chat, video when needed', body: 'The chat opens at the booked time with the record and allergies pinned on top. Switch to video for a closer look.' },
-          { title: 'Prescriptions and follow-ups', body: 'Sign a digital prescription with your BVC number. It goes to the pet’s timeline, and you book the follow-up there.' },
-          { title: 'Earnings, paid on Sundays', body: 'See every fee as it comes in. Payouts go out every Sunday to your bKash or bank account.' },
-          { title: 'A public profile and reviews', body: 'Speciality, qualification, fees and chambers on one page, with the BVC badge and reviews from pet parents.' },
-          { title: 'Clinic team and calendar', body: 'Add vets, front desk and technicians with their own roles, and see the whole clinic’s day on one calendar.' }
-        ],
-        sepTitle: 'A separate app, made for vets', sepBody: 'Pawly Vet is not a mode inside the pet-parent app. Your patients live in Pawly Vet; your own pets stay in Pawly.',
-
-        skEb: 'See it', skTitle: 'Your phone for consults. A bigger screen for the desk.',
-        skLead: 'One account works in the Pawly Vet app and in the vet web panel at vet.pawly.app.',
+        heroEb: 'For vets and clinics', heroTitle: 'Pawly Vet.', heroTitleEm: 'Made for your practice.',
+        heroLead: 'A separate app for BVC-verified vets and clinic staff, with a web panel for the clinic desk. Get verified and your patients, hours, consults and profile are all in one place.',
+        heroTry: 'Try Pawly Vet', heroApply: 'Apply to join', heroVerified: 'Already verified?', heroGetVet: 'Get Pawly Vet', heroPanel: 'Sign in to the web panel',
+        orbitLabel: 'The Pawly Vet app in the middle of a circle of pets: dogs, cats, birds, rabbits, fish and turtles.',
         skPhoneAlt: 'Sketch of the Pawly Vet home screen: Dr. Farhana’s next chat consult is with Mishti at 18:40, and Mishti’s chicken allergy shows on the card.',
-        skPanelAlt: 'Sketch of the vet web panel overview: today’s four consults, the next chat with Mishti and this week’s earnings.',
-        skPhoneCap: 'Pawly Vet app · iOS and Android', skPanelCap: 'Vet web panel at vet.pawly.app · for the clinic desk',
         sDate: 'Sat 28 Nov · 18:38', sHello: 'Good evening, Dr. Farhana', sNow: 'Now · 18:40 chat', sPet: 'Mishti', sPetMeta: 'British Shorthair · 3 yrs 8 mo · 4.6 kg',
         sAllergy: 'Allergy: chicken protein', sOpen: 'Open room', sReq: 'Requests', sReqN: '2', sWeek: 'This week', sWeekN: '৳12,240', sToday: 'Today · 4 consults',
         sRows: [
@@ -112,7 +93,45 @@ class WebVetsScreen extends React.Component {
           { tm: '11:20', who: 'Bella · clinic visit', st: 'Done', cls: 'st st-done' },
           { tm: '19:20', who: 'Simba · chat', st: 'Next', cls: 'st st-next' }
         ],
-        pClinic: 'Pawly Partner Clinic, Dhanmondi', pNav: ['Overview', 'Weekly hours', 'Patients', 'Consults', 'Earnings', 'Profile', 'Clinic'],
+
+        modesEb: 'Two apps, one Pawly', modesTitle: 'Pet parents and vets,', modesEm: 'on the same Pawly.',
+        modesLead: 'Pet parents use the Pawly app. Vets use Pawly Vet, a separate app made for practice. Bookings, records and chats pass between the two, so nobody copies anything across.',
+        modeSteps: [
+          { n: '01', title: 'Download Pawly Vet', body: 'A separate app on the App Store and Google Play, not the pet-parent app.' },
+          { n: '02', title: 'Sign up as a vet', body: 'Your phone number, a one-time code, your BVC number and qualification.' },
+          { n: '03', title: 'Get verified', body: 'Pawly’s vet team checks the BVC register, usually within 2 working days.' },
+          { n: '04', title: 'Go live', body: 'Set your hours, fees and profile. Have pets too? Keep them in Pawly.' }
+        ],
+        modeGroup: 'Show the pet-parent app or the vet app', modeParent: 'Pawly · for parents', modeVet: 'Pawly Vet · for vets',
+        ppAlt: 'Sketch of the Pawly app: Nusrat’s chat with Dr. Farhana is today at 18:40 and Mishti’s records are shared.',
+        ppDate: 'Sat 28 Nov · 18:31', ppHello: 'Good evening, Nusrat', ppCardEb: 'Chat consult · today 18:40', ppVet: 'Dr. Farhana Rahman', ppVetMeta: 'Feline medicine · ৳800',
+        ppShared: 'Mishti’s records are shared', ppJoin: 'Join the waiting room', ppDay: 'Mishti’s evening',
+        ppRows: [
+          { tm: '18:30', who: 'Dinner', st: 'Done', cls: 'st st-done' },
+          { tm: '21:00', who: 'Dental gel', st: 'Next', cls: 'st st-next' },
+          { tm: '22:30', who: 'Litter', st: 'Later', cls: 'st st-next' }
+        ],
+        ppCap: 'Nusrat books a chat with Dr. Farhana in Pawly.',
+        vcAlt: 'Sketch of a Pawly Vet consult: Mishti’s record and allergy are pinned on top, Nusrat sends a photo of her gums, and Dr. Farhana can switch to video.',
+        vcLive: 'Live · 18:40', vcPinned: 'Pinned record', vcMeta: '3 yrs 8 mo · Nusrat Jahan', vcMsg1: 'Her gums look red since Tuesday. Here’s a photo.', vcMsg2: 'Thanks. I can see her logs too. Let’s take a closer look on video.',
+        vcVideo: 'Switch to video', vcRx: 'Prescription', vcCap: 'Dr. Farhana opens it in Pawly Vet, records attached.',
+
+        canEb: 'What vets can do', canTitle: 'A whole practice,', canEm: 'in one app and one panel.',
+        canLead: 'Pet parents find you, book inside your hours and share their pet’s records. You do the rest in Pawly Vet on your phone, or in the vet web panel at the desk.',
+        canItems: [
+          { title: 'Manage patients', body: 'Every pet you care for, with the owner, history, vaccines, weight, allergies and the owner’s daily logs.' },
+          { title: 'Set your own schedule', body: 'Open chamber and chat hours, and take leave. Parents can only book inside them.' },
+          { title: 'Chat, video and meetings', body: 'Chats open at the booked time with records attached, and you can switch to video. For a longer meeting, parents book on your Cal.com or Calendly.' },
+          { title: 'A profile people trust', body: 'Speciality, qualification, fees, chambers and hours, with the BVC badge and every chamber on the map.' },
+          { title: 'Prescriptions and follow-ups', body: 'Sign a digital prescription with your BVC number. It goes to the pet’s timeline, and you book the follow-up there.' },
+          { title: 'Earnings and reviews', body: 'Fees per consult type, payouts every Sunday to bKash or bank, and reviews from pet parents.' }
+        ],
+
+        admEb: 'Vet web panel', admTitle: 'Same account,', admEm: 'bigger screen.',
+        admLead: 'Sign in at vet.pawly.app with your Pawly Vet account for a bigger view of your practice. Click through it: today’s overview, weekly hours, patients, consults and your profile.',
+        admNavLabel: 'Vet web panel menu', admOpen: 'Open the vet web panel prototype',
+        pClinic: 'Pawly Partner Clinic, Dhanmondi', pNav: ['Overview', 'Weekly hours', 'Patients', 'Consults', 'Profile'], bvcBadge: 'BVC verified',
+        oStats: [{ n: '4', l: 'Consults today' }, { n: '2', l: 'New requests' }, { n: '৳12,240', l: 'Earned this week' }],
         pToday: 'Today · Sat 28 Nov',
         pRows: [
           { tm: '10:00', who: 'Lalu', what: 'Clinic visit · Nusrat Jahan', st: 'Done', cls: 'st st-done' },
@@ -121,34 +140,141 @@ class WebVetsScreen extends React.Component {
           { tm: '19:20', who: 'Simba', what: 'Chat · Rumana Islam', st: 'Next', cls: 'st st-next' }
         ],
         pOwner: 'Nusrat Jahan · red gums', pOpen: 'Open consult', pEarn: 'Earnings · this week', pEarnNote: 'After Pawly’s 15% commission (placeholder)', pPayout: 'Next payout · Sun 29 Nov',
-
-        joinEb: 'How joining works', joinTitle: 'From the form to your first consult, in four steps.',
-        steps: [
-          { n: '01', title: 'Tell us about you', body: 'Send the form below, or download Pawly Vet and sign up with your phone number and a one-time code.' },
-          { n: '02', title: 'Add your BVC number', body: 'Enter your BVC registration number, qualification and documents in the app.' },
-          { n: '03', title: 'We check the register', body: 'Pawly’s vet team checks your details against the BVC register, usually within 2 working days.' },
-          { n: '04', title: 'Set up and go live', body: 'Set your hours, fees and public profile. Pet parents can then find you and book.' }
+        hChamber: 'Chamber', hChat: 'Chat', hMeet: 'Meeting · Cal.com',
+        wk: [
+          { d: 'Sat', b: [{ tm: '10:00–13:00', k: 'Chamber', cls: 'blk blk-c' }, { tm: '18:00–21:00', k: 'Chat', cls: 'blk blk-t' }] },
+          { d: 'Sun', b: [{ tm: '10:00–13:00', k: 'Chamber', cls: 'blk blk-c' }, { tm: '15:00–16:00', k: 'Meeting', cls: 'blk blk-m' }, { tm: '18:00–21:00', k: 'Chat', cls: 'blk blk-t' }] },
+          { d: 'Mon', b: [{ tm: '10:00–13:00', k: 'Chamber', cls: 'blk blk-c' }, { tm: '18:00–21:00', k: 'Chat', cls: 'blk blk-t' }] },
+          { d: 'Tue', b: [{ tm: '10:00–13:00', k: 'Chamber', cls: 'blk blk-c' }, { tm: '15:00–16:00', k: 'Meeting', cls: 'blk blk-m' }, { tm: '18:00–21:00', k: 'Chat', cls: 'blk blk-t' }] },
+          { d: 'Wed', b: [{ tm: '10:00–13:00', k: 'Chamber', cls: 'blk blk-c' }, { tm: '18:00–21:00', k: 'Chat', cls: 'blk blk-t' }] },
+          { d: 'Thu', b: [{ tm: '10:00–13:00', k: 'Chamber', cls: 'blk blk-c' }, { tm: '18:00–21:00', k: 'Chat', cls: 'blk blk-t' }] },
+          { d: 'Fri', b: [{ tm: '—', k: 'Day off', cls: 'blk blk-x' }] }
         ],
-        joinNote: 'Verification usually takes 2 working days.',
-
-        plansEb: 'Plans', plansTitle: 'Plans for independent vets and clinics.',
-        plansLead: 'Prices are still being set. Every plan includes the Pawly Vet app and the vet web panel, and our partner team will go through the details with you.',
-        priceTbd: '[Price to be set]',
-        plans: [
-          { name: 'Independent Vet', badge: '', who: 'For a vet who practises on their own.', intro: 'Includes', feats: ['Pawly Vet app and web panel', 'Public profile with the BVC badge', 'Chamber and chat hours, leave', 'Patients, records and daily logs', 'Chat and video consults', 'Prescriptions and follow-ups'] },
-          { name: 'Clinic Basic', badge: 'For clinics', who: 'For a clinic with a small team.', intro: 'Everything in Independent Vet, plus', feats: ['Several vets under one clinic', 'Front desk and technician roles', 'One clinic calendar', 'Clinic dashboard and reports'] },
-          { name: 'Clinic Pro', badge: '', who: 'For busy clinics with many vets.', intro: 'Everything in Clinic Basic, plus', feats: ['Advanced analytics', 'Staff roles and permissions', 'Billing for the clinic', 'Custom workflows'] }
+        hNote: 'Blocks repeat every week. Parents only see free times inside them; take leave and those times close.',
+        ptSearch: 'Search by pet or owner', ptPet: 'Pet', ptOwner: 'Owner', ptNext: 'Next', ptFlag: 'Flag',
+        pts: [
+          { pet: 'Mishti', kind: 'British Shorthair', owner: 'Nusrat Jahan', next: 'Today 18:40 chat', flag: 'Allergy', cls: 'st st-low' },
+          { pet: 'Simba', kind: 'Tabby cat', owner: 'Rumana Islam', next: 'Today 19:20 chat', flag: 'Follow-up', cls: 'st st-new' },
+          { pet: 'Bella', kind: 'Persian cat', owner: 'Tahmina Akter', next: 'Sat 5 Dec visit', flag: 'Vaccine due', cls: 'st st-new' },
+          { pet: 'Lalu', kind: 'Beagle', owner: 'Nusrat Jahan', next: 'None', flag: 'Seen today', cls: 'st st-done' },
+          { pet: 'Coco', kind: 'Rabbit', owner: 'Anika Roy', next: 'Sun 29 Nov chat', flag: 'New', cls: 'st st-next' }
         ],
-        facts: [
-          { k: '15%', l: 'Commission on consult fees booked through Pawly (placeholder).' },
-          { k: 'Sunday', l: 'Weekly payouts to bKash or bank, ৳1,000 minimum (placeholder).' },
-          { k: '৳300–৳5,000', l: 'Your fee per consult. You set it, separately for chat and clinic visits.' }
+        csNew: 'New request', csReqPet: 'Coco', csReqMeta: 'Rabbit · Anika Roy · chat · Sun 29 Nov 18:20', csReqNote: '“She has eaten less hay for two days.”', csAccept: 'Accept', csDecline: 'Decline',
+        csList: 'Today’s consults',
+        csRows: [
+          { tm: '18:40', who: 'Mishti', what: 'Chat · red gums', st: 'Now', cls: 'st st-now' },
+          { tm: '19:20', who: 'Simba', what: 'Chat · follow-up', st: 'Next', cls: 'st st-next' },
+          { tm: '11:20', who: 'Bella', what: 'Clinic visit · done', st: 'Done', cls: 'st st-done' },
+          { tm: '10:00', who: 'Lalu', what: 'Clinic visit · done', st: 'Done', cls: 'st st-done' }
         ],
-        planNote: 'Plan prices, the 15% commission and the ৳1,000 payout minimum are placeholders. What each plan includes may change before launch.',
-        planCta: 'Talk to our partner team', planAll: 'Compare all plans',
+        pfRows: [
+          { k: 'Speciality', v: 'Feline medicine' },
+          { k: 'Qualification', v: 'DVM, Bangladesh Agricultural University' },
+          { k: 'BVC number', v: 'BVC-04217 · verified' },
+          { k: 'Chamber', v: 'Pawly Partner Clinic, Road 27, Dhanmondi · Sat–Thu 10:00–13:00' },
+          { k: 'Chat hours', v: 'Sat–Thu 18:00–21:00' },
+          { k: 'Fees', v: 'Chat ৳800 · clinic visit ৳1,200' },
+          { k: 'Meeting link', v: 'cal.com/dr-farhana' }
+        ],
+        vetName: 'Dr. Farhana Rahman', vetMeta: 'Feline medicine · 11 yrs', vetRating: '★ 4.9 · 312 reviews', pfPreview: 'What parents see in Pawly',
 
-        formEb: 'Join Pawly', formTitle: 'Bring your practice to Pawly',
-        formLead: 'Leave your details. Our partner team will call you within 1 working day to answer questions and help you set up.',
+        schEb: 'How scheduling works', schTitle: 'You set the hours.', schEm: 'Parents pick a time.',
+        schSteps: [
+          { n: '01', title: 'You open your hours', body: 'Chamber and chat blocks, repeated weekly if you like. Take leave and those times close.' },
+          { n: '02', title: 'Parents see only open times', body: 'They choose a free slot. They can never create or move one.' },
+          { n: '03', title: 'The chat opens on time', body: 'With the pet’s records shared. Need a longer meeting? Parents book on your Cal.com or Calendly.' }
+        ],
+        whAlt: 'Sketch of weekly hours in Pawly Vet: on Saturday a chamber block 10:00–13:00 and a chat block 18:00–21:00, repeating every week.',
+        whTitle: 'Weekly hours',
+        whDays: [{ d: 'Sat', cls: 'dchip on' }, { d: 'Sun', cls: 'dchip' }, { d: 'Mon', cls: 'dchip' }, { d: 'Tue', cls: 'dchip' }, { d: 'Wed', cls: 'dchip' }, { d: 'Thu', cls: 'dchip' }, { d: 'Fri', cls: 'dchip off' }],
+        whBlocks: [
+          { k: 'Chamber · Dhanmondi', tm: '10:00–13:00', cls: 'blk-c' },
+          { k: 'Chat', tm: '18:00–21:00 · 20 min each', cls: 'blk-t' },
+          { k: 'Meeting link', tm: 'cal.com/dr-farhana', cls: 'blk-m' }
+        ],
+        whRepeat: 'Repeat every week', whAdd: 'Add a block', schCapVet: 'You set the hours',
+        pkAlt: 'Sketch of booking in Pawly: Nusrat picks the 18:40 chat with Dr. Farhana on Saturday; taken times are crossed out.',
+        pkType: 'Chat consult · ৳800',
+        pkDays: [{ d: 'Sat 28', cls: 'dchip on' }, { d: 'Sun 29', cls: 'dchip' }, { d: 'Mon 30', cls: 'dchip' }],
+        pkOpen: 'Open times',
+        pkSlots: [
+          { tm: '18:00', cls: 'slot tk' }, { tm: '18:20', cls: 'slot' }, { tm: '18:40', cls: 'slot on' },
+          { tm: '19:00', cls: 'slot' }, { tm: '19:20', cls: 'slot tk' }, { tm: '19:40', cls: 'slot' },
+          { tm: '20:00', cls: 'slot' }, { tm: '20:20', cls: 'slot tk' }, { tm: '20:40', cls: 'slot' }
+        ],
+        pkBook: 'Book 18:40 · ৳800', pkMeet: 'Need longer? Book a meeting on Cal.com.', schCapParent: 'The pet parent picks a time',
+
+        prEb: 'Vet profile', prTitle: 'Easy to find, near or far.',
+        prLead: 'Your profile shows parents what they need before they book, and puts every chamber on the map so nearby parents find you first.',
+        prPoints: [
+          'Speciality and qualification, checked against the BVC register',
+          'Every chamber with its days, hours and address',
+          'Shown to parents searching near them or in their chosen area',
+          'Separate fees for clinic visits and chat, plus your Cal.com or Calendly link'
+        ],
+        peAlt: 'Sketch of the profile editor in Pawly Vet: speciality, qualification, chamber, hours, fees and a meeting link.',
+        peTitle: 'Edit profile',
+        peRows: [
+          { k: 'Speciality', v: 'Feline medicine' },
+          { k: 'Qualification', v: 'DVM · BAU' },
+          { k: 'Chamber', v: 'Road 27, Dhanmondi' },
+          { k: 'Days and hours', v: 'Sat–Thu · 10:00–13:00' },
+          { k: 'Fees', v: 'Chat ৳800 · visit ৳1,200' },
+          { k: 'Meeting link', v: 'cal.com/dr-farhana' }
+        ],
+        peSave: 'Save changes', prCapEdit: 'What you edit',
+        puAlt: 'Sketch of Dr. Farhana’s public profile in Pawly: BVC verified, 4.9 stars from 312 reviews, her chamber on a map, and her fees.',
+        puWhere: 'Pawly Partner Clinic · Road 27, Dhanmondi', puChat: 'Chat consult', puChatFee: '৳800', puVisit: 'Clinic visit', puVisitFee: '৳1,200', puBook: 'Book a time', prCapPublic: 'What parents see',
+
+        dmEb: 'Pawly Vet demo', dmTitle: 'Try Pawly Vet', dmEm: 'yourself.',
+        dmLead: 'Tap through a vet’s day: a patient’s record, setting hours and how parents see them, the consult inbox and the profile.',
+        dmJump: 'Jump to a part of Pawly Vet', dmFlows: ['Patients', 'Schedule', 'Consults', 'Profile'],
+        dmSteps: ['Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3'], dmPipLabel: ['Go to step 1', 'Go to step 2', 'Go to step 3'],
+        dmBack: 'Back', dmNext: 'Next', dmRestart: 'Start over',
+        dmNote: 'A light sketch of the app.', dmFull: 'Open the full Pawly Vet prototype',
+        dmAltPre: 'Sketch of the Pawly Vet app, ',
+        dm: [
+          [
+            { name: 'Find a patient', eb: 'Patients', title: 'Your patients', k: 'Next · 18:40 chat', v: 'Mishti', sub: 'Nusrat Jahan · red gums', pill: 'Allergy: chicken protein', cta: 'Open Mishti’s record',
+              rows: [{ a: 'Simba', b: 'Tabby cat · 19:20 chat', st: 'Next', cls: 'st st-next' }, { a: 'Bella', b: 'Persian cat · vaccine', st: 'Due', cls: 'st st-new' }, { a: 'Lalu', b: 'Beagle · seen today', st: 'Done', cls: 'st st-done' }] },
+            { name: 'Read Mishti’s record', eb: 'Patient record', title: 'Mishti', k: 'British Shorthair · 3 yrs 8 mo', v: '4.6 kg', sub: 'Weight steady for 3 months', pill: 'Allergy: chicken protein', cta: 'See today’s logs',
+              rows: [{ a: 'Rabies', b: 'Booster · Sat 5 Dec', st: 'Due', cls: 'st st-new' }, { a: 'FVRCP', b: 'Up to date', st: 'Done', cls: 'st st-done' }, { a: 'Owner', b: 'Nusrat Jahan · Dhanmondi', st: 'Shared', cls: 'st st-done' }] },
+            { name: 'Check her daily logs', eb: 'Daily logs · from Nusrat', title: 'Mishti’s day', k: 'Today', v: '5 of 6 done', sub: 'Logged by Nusrat in Pawly', pill: 'Ate half her breakfast', cta: 'Start the chat',
+              rows: [{ a: '07:30', b: 'Breakfast', st: 'Half', cls: 'st st-low' }, { a: '12:00', b: 'Play', st: 'Done', cls: 'st st-done' }, { a: '18:30', b: 'Dinner', st: 'Done', cls: 'st st-done' }] }
+          ],
+          [
+            { name: 'See your week', eb: 'Weekly hours', title: 'Sat 28 Nov', k: 'Today', v: '2 blocks open', sub: 'Chamber 10:00–13:00 · chat 18:00–21:00', pill: 'Repeats every week', cta: 'Add a block',
+              rows: [{ a: 'Sun', b: 'Chamber · meeting · chat', st: 'Open', cls: 'st st-done' }, { a: 'Thu', b: 'Chamber · chat', st: 'Open', cls: 'st st-done' }, { a: 'Fri', b: 'Day off', st: 'Closed', cls: 'st st-next' }] },
+            { name: 'Add a chat block', eb: 'New block', title: 'Chat hours', k: 'Sun 29 Nov', v: '18:00–21:00', sub: '20-minute slots · ৳800 per chat', pill: 'Repeat every week', cta: 'Save the block',
+              rows: [{ a: 'Type', b: 'Chat', st: 'Set', cls: 'st st-done' }, { a: 'Slots', b: '20 minutes', st: 'Set', cls: 'st st-done' }, { a: 'Fee', b: '৳800', st: 'Set', cls: 'st st-done' }] },
+            { name: 'See what parents see', eb: 'Parent view', title: 'Dr. Farhana Rahman', k: 'Chat consult', v: '৳800', sub: 'Sun 29 Nov · free times only', pill: 'BVC verified', cta: 'Parents book here',
+              rows: [{ a: '18:00', b: 'Chat', st: 'Open', cls: 'st st-done' }, { a: '18:20', b: 'Chat', st: 'Booked', cls: 'st st-next' }, { a: '18:40', b: 'Chat', st: 'Open', cls: 'st st-done' }] }
+          ],
+          [
+            { name: 'Check the inbox', eb: 'Consults', title: 'Inbox', k: 'New request', v: 'Coco', sub: 'Rabbit · chat · Sun 29 Nov 18:20', pill: 'Waiting for you', cta: 'Accept the request',
+              rows: [{ a: '18:40', b: 'Mishti · chat', st: 'Now', cls: 'st st-now' }, { a: '19:20', b: 'Simba · chat', st: 'Next', cls: 'st st-next' }, { a: '10:00', b: 'Lalu · visit', st: 'Done', cls: 'st st-done' }] },
+            { name: 'Chat with Mishti', eb: 'Live · 18:40', title: 'Mishti', k: 'Pinned', v: 'Red gums since Tue', sub: 'Record and logs attached', pill: 'Allergy: chicken protein', cta: 'Switch to video',
+              rows: [{ a: 'Nusrat', b: 'Photo of her gums', st: 'Sent', cls: 'st st-done' }, { a: 'You', b: 'Let’s look on video', st: 'Sent', cls: 'st st-done' }, { a: 'Video', b: 'Ready when you are', st: 'Ready', cls: 'st st-now' }] },
+            { name: 'Send a prescription', eb: 'Prescription', title: 'Mishti · 28 Nov', k: 'Finding', v: 'Early gingivitis', sub: 'Signed · Dr. Farhana Rahman · BVC-04217', pill: 'Goes to her timeline', cta: 'Send to Nusrat',
+              rows: [{ a: 'Rx', b: 'Dental gel · daily 21:00', st: 'Added', cls: 'st st-done' }, { a: 'Re-check', b: 'Sun 3 Jan 2027', st: 'Booked', cls: 'st st-done' }, { a: 'Owner', b: 'Nusrat Jahan', st: 'Notified', cls: 'st st-done' }] }
+          ],
+          [
+            { name: 'Your public profile', eb: 'Profile', title: 'Dr. Farhana Rahman', k: 'Feline medicine · 11 yrs', v: '★ 4.9', sub: '312 reviews from pet parents', pill: 'BVC verified', cta: 'Edit the profile',
+              rows: [{ a: 'Chamber', b: 'Road 27, Dhanmondi', st: 'On map', cls: 'st st-done' }, { a: 'Chat', b: 'Sat–Thu 18:00–21:00', st: 'Open', cls: 'st st-done' }, { a: 'Meeting', b: 'cal.com/dr-farhana', st: 'Linked', cls: 'st st-done' }] },
+            { name: 'Add a chamber', eb: 'Chambers', title: 'Pawly Partner Clinic', k: 'Road 27, Dhanmondi', v: 'Sat–Thu', sub: '10:00–13:00 · clinic visit ৳1,200', pill: 'Pinned on the map', cta: 'Save the chamber',
+              rows: [{ a: 'Days', b: 'Sat–Thu', st: 'Set', cls: 'st st-done' }, { a: 'Hours', b: '10:00–13:00', st: 'Set', cls: 'st st-done' }, { a: 'Fee', b: '৳1,200 per visit', st: 'Set', cls: 'st st-done' }] },
+            { name: 'Set fees and links', eb: 'Fees and links', title: 'Your fees', k: 'You decide', v: '৳300–৳5,000', sub: 'Per consult, separately for chat and visits', pill: 'Parents pay in the app', cta: 'Save',
+              rows: [{ a: 'Chat', b: '৳800', st: 'Set', cls: 'st st-done' }, { a: 'Visit', b: '৳1,200', st: 'Set', cls: 'st st-done' }, { a: 'Meeting', b: 'Cal.com or Calendly', st: 'Linked', cls: 'st st-done' }] }
+          ]
+        ],
+
+        clEb: 'Clinic account', clTitle: 'Run the whole clinic from one screen.',
+        clLead: 'Independent vet or multi-vet hospital, the same Pawly Vet fits both. Front desk and technicians join through the clinic’s account.',
+        clPlansT: 'Plans', clPrice: 'Prices are still being set [Price to be set].', clCompare: 'Compare plans',
+        clPoints: ['Several vets and staff, each with their own role', 'One clinic calendar for chambers, chats and meetings', 'Patient records in one place', 'Billing, revenue and reports', 'One subscription for the whole clinic'],
+
+        formEb: 'Join Pawly', formTitle: 'Bring your practice', formTitleEm: 'to Pawly.',
+        formLead: 'Leave your details and our partner team will call you within 1 working day. Verification usually takes 2 working days.',
         formPts: ['A person from our team calls you, not a bot', 'Help with your BVC documents and profile', 'Answers about plans, fees and payouts'],
         verTitle: 'Already verified?', verBody: 'Sign in with the phone number you used for Pawly Vet, on your phone or at the desk.',
         verApp: 'Download Pawly Vet', verWeb: 'Sign in to the vet web panel',
@@ -180,45 +306,13 @@ class WebVetsScreen extends React.Component {
           { n: '3', body: 'Our vet team checks the BVC register, usually within 2 working days.' }
         ],
         okApp: 'Download Pawly Vet', okBack: 'Back to the form',
-
-        faqEb: 'Questions from vets', faqTitle: 'Good to know before you join.',
-        faqLead: 'Short answers to what vets and clinic owners ask us first.', faqMore: 'More in the help centre',
-        faq: [
-          { q: 'Is Pawly Vet a separate app?', a: 'Yes. Pawly Vet is its own app for BVC-verified vets and clinic staff, on iOS and Android, with a web panel at vet.pawly.app. Pet parents use the Pawly app. If you have pets of your own, keep them in Pawly.' },
-          { q: 'Who can join?', a: 'Vets registered with the Bangladesh Veterinary Council (BVC), and the clinics they work in. Front-desk staff and technicians join through their clinic’s account.' },
-          { q: 'How long does verification take?', a: 'Our vet team checks your BVC registration and documents, usually within 2 working days. If anything is missing, we tell you what to add.' },
-          { q: 'Who sets my fees and hours?', a: 'You do. Your fee can be anything from ৳300 to ৳5,000 per consult, set separately for chat and clinic visits. Parents can only book inside the hours you open.' },
-          { q: 'How and when am I paid?', a: 'Parents pay in the app with bKash, Nagad or card. Pawly keeps a 15% commission (placeholder) and pays the rest every Sunday to your bKash or bank account, once your balance is ৳1,000 or more (placeholder).' },
-          { q: 'What does a consult look like?', a: 'At the booked time the chat opens with the pet’s record, allergies and recent daily logs pinned on top. You can switch to video, then send a digital prescription and book a follow-up.' },
-          { q: 'Can I still see patients at my chamber?', a: 'Yes. Parents book a clinic visit in your chamber hours and pay the visit fee in the app. Vaccines and medicines are paid at the clinic.' }
-        ],
-        ctaTitle: 'Ready to see your patients on Pawly?', ctaLead: 'Leave your details and our partner team will call you within 1 working day.'
       },
       bn: {
-        heroEb: 'ভেট ও ক্লিনিকের জন্য', heroTitle: 'আপনার প্র্যাকটিস নিয়ে আসুন', heroTitleEm: 'Pawly-তে।',
-        heroLead: 'Pawly Vet হলো BVC-যাচাইকৃত ভেট ও ক্লিনিক কর্মীদের জন্য আলাদা একটি অ্যাপ, সাথে ক্লিনিকের ডেস্কের জন্য একটি ওয়েব প্যানেল। পোষা প্রাণীর অভিভাবকেরা আপনার খোলা সময়ের মধ্যেই বুক করেন, আর আসেন পোষা প্রাণীর রেকর্ড সাথে নিয়ে।',
-        heroApply: 'যোগ দিতে আবেদন করুন', heroGetVet: 'যাচাই হয়ে গেছে? Pawly Vet নিন', heroPanel: 'ভেট ওয়েব প্যানেলে সাইন ইন করুন',
-        heroChips: ['Pawly Vet অ্যাপ · iOS ও Android', 'ভেট ওয়েব প্যানেল · vet.pawly.app', 'শুধু BVC-যাচাইকৃত ভেট'],
-        heroImgAlt: 'ক্লিনিকে একজন ভেট একটি পোষা প্রাণী পরীক্ষা করছেন', heroCardEb: 'উদাহরণ প্রোফাইল', heroCardName: 'ডা. ফারহানা রহমান', heroCardMeta: 'বিড়ালের চিকিৎসা · ১১ বছর · ধানমন্ডি', heroCardBadge: 'BVC যাচাইকৃত',
-
-        getEb: 'যা পাবেন', getTitle: 'পুরো প্র্যাকটিস, একটি অ্যাপ আর একটি প্যানেলে।',
-        getLead: 'বুকিং থেকে ফলো-আপ পর্যন্ত একটি কনসাল্টে যা যা লাগে, সব আপনার ফোনে বা ক্লিনিকের ডেস্কে।',
-        gets: [
-          { title: 'পুরো রেকর্ডসহ রোগী', body: 'আপনার দেখা প্রতিটি পোষা প্রাণী: মালিক, টিকা, ওজন, অ্যালার্জি আর মালিকের প্রতিদিনের লগ।' },
-          { title: 'আপনার সময়, আপনার ছুটি', body: 'চেম্বার আর চ্যাটের সময় নিজেই ঠিক করুন, ছুটিও নিন। অভিভাবকেরা শুধু আপনার খোলা সময়েই বুক করতে পারেন।' },
-          { title: 'লাইভ চ্যাট, দরকারে ভিডিও', body: 'বুক করা সময়ে চ্যাট খোলে, ওপরে পিন করা থাকে রেকর্ড আর অ্যালার্জি। কাছ থেকে দেখতে ভিডিওতে যান।' },
-          { title: 'প্রেসক্রিপশন ও ফলো-আপ', body: 'আপনার BVC নম্বর দিয়ে ডিজিটাল প্রেসক্রিপশনে সই করুন। সেটি যায় পোষা প্রাণীর টাইমলাইনে, সেখান থেকেই ফলো-আপ বুক করুন।' },
-          { title: 'আয়, প্রতি রবিবার পেমেন্ট', body: 'প্রতিটি ফি আসার সাথে সাথেই দেখুন। প্রতি রবিবার টাকা যায় আপনার bKash বা ব্যাংক অ্যাকাউন্টে।' },
-          { title: 'পাবলিক প্রোফাইল ও রিভিউ', body: 'বিশেষত্ব, যোগ্যতা, ফি আর চেম্বার এক পাতায়, সাথে BVC ব্যাজ আর অভিভাবকদের রিভিউ।' },
-          { title: 'ক্লিনিকের টিম ও ক্যালেন্ডার', body: 'ভেট, ফ্রন্ট ডেস্ক আর টেকনিশিয়ানদের নিজ নিজ ভূমিকায় যোগ করুন, পুরো ক্লিনিকের দিন দেখুন এক ক্যালেন্ডারে।' }
-        ],
-        sepTitle: 'ভেটদের জন্য আলাদা অ্যাপ', sepBody: 'Pawly Vet অভিভাবকদের অ্যাপের ভেতরের কোনো মোড নয়। আপনার রোগীরা থাকে Pawly Vet-এ, আর আপনার নিজের পোষা প্রাণী থাকে Pawly-তে।',
-
-        skEb: 'দেখে নিন', skTitle: 'কনসাল্টের জন্য ফোন। ডেস্কের জন্য বড় স্ক্রিন।',
-        skLead: 'একই অ্যাকাউন্ট চলে Pawly Vet অ্যাপে আর vet.pawly.app-এর ভেট ওয়েব প্যানেলে।',
+        heroEb: 'ভেট ও ক্লিনিকের জন্য', heroTitle: 'Pawly Vet।', heroTitleEm: 'আপনার প্র্যাকটিসের জন্য তৈরি।',
+        heroLead: 'BVC-যাচাইকৃত ভেট ও ক্লিনিক কর্মীদের জন্য আলাদা একটি অ্যাপ, সাথে ক্লিনিকের ডেস্কের জন্য ওয়েব প্যানেল। যাচাই হয়ে গেলে আপনার রোগী, সময়, কনসাল্ট আর প্রোফাইল সব এক জায়গায়।',
+        heroTry: 'Pawly Vet চালিয়ে দেখুন', heroApply: 'যোগ দিতে আবেদন করুন', heroVerified: 'যাচাই হয়ে গেছে?', heroGetVet: 'Pawly Vet নিন', heroPanel: 'ওয়েব প্যানেলে সাইন ইন করুন',
+        orbitLabel: 'মাঝখানে Pawly Vet অ্যাপ, চারপাশে নানা পোষা প্রাণী: কুকুর, বিড়াল, পাখি, খরগোশ, মাছ আর কচ্ছপ।',
         skPhoneAlt: 'Pawly Vet হোম স্ক্রিনের স্কেচ: ডা. ফারহানার পরের চ্যাট কনসাল্ট ১৮:৪০-এ মিষ্টির সাথে, আর কার্ডেই দেখা যাচ্ছে মিষ্টির চিকেন অ্যালার্জি।',
-        skPanelAlt: 'ভেট ওয়েব প্যানেলের ওভারভিউয়ের স্কেচ: আজকের চারটি কনসাল্ট, মিষ্টির সাথে পরের চ্যাট আর এই সপ্তাহের আয়।',
-        skPhoneCap: 'Pawly Vet অ্যাপ · iOS ও Android', skPanelCap: 'vet.pawly.app-এ ভেট ওয়েব প্যানেল · ক্লিনিকের ডেস্কের জন্য',
         sDate: 'শনি ২৮ নভেম্বর · ১৮:৩৮', sHello: 'শুভ সন্ধ্যা, ডা. ফারহানা', sNow: 'এখন · ১৮:৪০ চ্যাট', sPet: 'মিষ্টি', sPetMeta: 'ব্রিটিশ শর্টহেয়ার · ৩ বছর ৮ মাস · ৪.৬ কেজি',
         sAllergy: 'অ্যালার্জি: চিকেন প্রোটিন', sOpen: 'রুম খুলুন', sReq: 'অনুরোধ', sReqN: '২', sWeek: 'এই সপ্তাহ', sWeekN: '৳১২,২৪০', sToday: 'আজ · ৪টি কনসাল্ট',
         sRows: [
@@ -226,7 +320,45 @@ class WebVetsScreen extends React.Component {
           { tm: '১১:২০', who: 'বেলা · ক্লিনিক ভিজিট', st: 'শেষ', cls: 'st st-done' },
           { tm: '১৯:২০', who: 'সিম্বা · চ্যাট', st: 'এরপর', cls: 'st st-next' }
         ],
-        pClinic: 'Pawly পার্টনার ক্লিনিক, ধানমন্ডি', pNav: ['ওভারভিউ', 'সাপ্তাহিক সময়', 'রোগী', 'কনসাল্ট', 'আয়', 'প্রোফাইল', 'ক্লিনিক'],
+
+        modesEb: 'দুটি অ্যাপ, একই Pawly', modesTitle: 'অভিভাবক আর ভেট,', modesEm: 'একই Pawly-তে।',
+        modesLead: 'পোষা প্রাণীর অভিভাবকেরা ব্যবহার করেন Pawly অ্যাপ। ভেটরা ব্যবহার করেন Pawly Vet, প্র্যাকটিসের জন্য তৈরি আলাদা একটি অ্যাপ। বুকিং, রেকর্ড আর চ্যাট দুই অ্যাপের মধ্যে নিজে থেকেই চলে যায়, কাউকে কিছু কপি করতে হয় না।',
+        modeSteps: [
+          { n: '০১', title: 'Pawly Vet ডাউনলোড করুন', body: 'App Store ও Google Play-তে আলাদা একটি অ্যাপ, অভিভাবকদের অ্যাপ নয়।' },
+          { n: '০২', title: 'ভেট হিসেবে সাইন আপ করুন', body: 'ফোন নম্বর, একটি ওয়ান-টাইম কোড, আপনার BVC নম্বর আর যোগ্যতা।' },
+          { n: '০৩', title: 'যাচাই করিয়ে নিন', body: 'Pawly-র ভেট টিম BVC রেজিস্টার মিলিয়ে দেখে, সাধারণত ২ কর্মদিবসের মধ্যে।' },
+          { n: '০৪', title: 'চালু করুন', body: 'আপনার সময়, ফি আর প্রোফাইল ঠিক করুন। নিজের পোষা প্রাণী আছে? সেগুলো Pawly-তেই রাখুন।' }
+        ],
+        modeGroup: 'অভিভাবকদের অ্যাপ বা ভেটদের অ্যাপ দেখুন', modeParent: 'Pawly · অভিভাবকদের জন্য', modeVet: 'Pawly Vet · ভেটদের জন্য',
+        ppAlt: 'Pawly অ্যাপের স্কেচ: ডা. ফারহানার সাথে নুসরাতের চ্যাট আজ ১৮:৪০-এ, আর মিষ্টির রেকর্ড শেয়ার করা আছে।',
+        ppDate: 'শনি ২৮ নভেম্বর · ১৮:৩১', ppHello: 'শুভ সন্ধ্যা, নুসরাত', ppCardEb: 'চ্যাট কনসাল্ট · আজ ১৮:৪০', ppVet: 'ডা. ফারহানা রহমান', ppVetMeta: 'বিড়ালের চিকিৎসা · ৳৮০০',
+        ppShared: 'মিষ্টির রেকর্ড শেয়ার করা আছে', ppJoin: 'ওয়েটিং রুমে ঢুকুন', ppDay: 'মিষ্টির সন্ধ্যা',
+        ppRows: [
+          { tm: '১৮:৩০', who: 'রাতের খাবার', st: 'শেষ', cls: 'st st-done' },
+          { tm: '২১:০০', who: 'ডেন্টাল জেল', st: 'এরপর', cls: 'st st-next' },
+          { tm: '২২:৩০', who: 'লিটার', st: 'পরে', cls: 'st st-next' }
+        ],
+        ppCap: 'নুসরাত Pawly-তে ডা. ফারহানার সাথে চ্যাট বুক করেন।',
+        vcAlt: 'Pawly Vet কনসাল্টের স্কেচ: ওপরে পিন করা মিষ্টির রেকর্ড আর অ্যালার্জি, নুসরাত মাড়ির ছবি পাঠাচ্ছেন, আর ডা. ফারহানা ভিডিওতে যেতে পারেন।',
+        vcLive: 'লাইভ · ১৮:৪০', vcPinned: 'পিন করা রেকর্ড', vcMeta: '৩ বছর ৮ মাস · নুসরাত জাহান', vcMsg1: 'মঙ্গলবার থেকে ওর মাড়ি লাল দেখাচ্ছে। এই যে ছবি।', vcMsg2: 'ধন্যবাদ। ওর লগও দেখতে পাচ্ছি। চলুন ভিডিওতে ভালো করে দেখি।',
+        vcVideo: 'ভিডিওতে যান', vcRx: 'প্রেসক্রিপশন', vcCap: 'ডা. ফারহানা Pawly Vet-এ খোলেন, রেকর্ডসহ।',
+
+        canEb: 'ভেটরা যা করতে পারেন', canTitle: 'পুরো প্র্যাকটিস,', canEm: 'একটি অ্যাপ আর একটি প্যানেলে।',
+        canLead: 'অভিভাবকেরা আপনাকে খুঁজে পান, আপনার সময়ের মধ্যে বুক করেন আর পোষা প্রাণীর রেকর্ড শেয়ার করেন। বাকিটা আপনি করেন ফোনে Pawly Vet-এ, বা ডেস্কে ভেট ওয়েব প্যানেলে।',
+        canItems: [
+          { title: 'রোগী সামলান', body: 'আপনার দেখা প্রতিটি পোষা প্রাণী: মালিক, আগের ইতিহাস, টিকা, ওজন, অ্যালার্জি আর মালিকের প্রতিদিনের লগ।' },
+          { title: 'নিজের সময় নিজে ঠিক করুন', body: 'চেম্বার আর চ্যাটের সময় খুলুন, ছুটিও নিন। অভিভাবকেরা শুধু সেই সময়ের মধ্যেই বুক করতে পারেন।' },
+          { title: 'চ্যাট, ভিডিও আর মিটিং', body: 'বুক করা সময়ে রেকর্ডসহ চ্যাট খোলে, দরকারে ভিডিওতে যান। লম্বা মিটিংয়ের জন্য অভিভাবকেরা আপনার Cal.com বা Calendly-তে বুক করেন।' },
+          { title: 'ভরসা করার মতো প্রোফাইল', body: 'বিশেষত্ব, যোগ্যতা, ফি, চেম্বার আর সময়, সাথে BVC ব্যাজ, আর প্রতিটি চেম্বার ম্যাপে।' },
+          { title: 'প্রেসক্রিপশন ও ফলো-আপ', body: 'আপনার BVC নম্বর দিয়ে ডিজিটাল প্রেসক্রিপশনে সই করুন। সেটি যায় পোষা প্রাণীর টাইমলাইনে, সেখান থেকেই ফলো-আপ বুক করুন।' },
+          { title: 'আয় আর রিভিউ', body: 'প্রতিটি কনসাল্টের ধরন অনুযায়ী ফি, প্রতি রবিবার bKash বা ব্যাংকে পেমেন্ট, আর অভিভাবকদের রিভিউ।' }
+        ],
+
+        admEb: 'ভেট ওয়েব প্যানেল', admTitle: 'একই অ্যাকাউন্ট,', admEm: 'বড় স্ক্রিন।',
+        admLead: 'আপনার Pawly Vet অ্যাকাউন্ট দিয়ে vet.pawly.app-এ সাইন ইন করুন, পুরো প্র্যাকটিস দেখুন বড় করে। ক্লিক করে ঘুরে দেখুন: আজকের ওভারভিউ, সাপ্তাহিক সময়, রোগী, কনসাল্ট আর আপনার প্রোফাইল।',
+        admNavLabel: 'ভেট ওয়েব প্যানেলের মেনু', admOpen: 'ভেট ওয়েব প্যানেলের প্রোটোটাইপ খুলুন',
+        pClinic: 'Pawly পার্টনার ক্লিনিক, ধানমন্ডি', pNav: ['ওভারভিউ', 'সাপ্তাহিক সময়', 'রোগী', 'কনসাল্ট', 'প্রোফাইল'], bvcBadge: 'BVC যাচাইকৃত',
+        oStats: [{ n: '৪', l: 'আজকের কনসাল্ট' }, { n: '২', l: 'নতুন অনুরোধ' }, { n: '৳১২,২৪০', l: 'এই সপ্তাহের আয়' }],
         pToday: 'আজ · শনি ২৮ নভেম্বর',
         pRows: [
           { tm: '১০:০০', who: 'লালু', what: 'ক্লিনিক ভিজিট · নুসরাত জাহান', st: 'শেষ', cls: 'st st-done' },
@@ -235,34 +367,141 @@ class WebVetsScreen extends React.Component {
           { tm: '১৯:২০', who: 'সিম্বা', what: 'চ্যাট · রুমানা ইসলাম', st: 'এরপর', cls: 'st st-next' }
         ],
         pOwner: 'নুসরাত জাহান · মাড়ি লাল', pOpen: 'কনসাল্ট খুলুন', pEarn: 'আয় · এই সপ্তাহ', pEarnNote: 'Pawly-র ১৫% কমিশনের পরে (প্লেসহোল্ডার)', pPayout: 'পরের পেমেন্ট · রবি ২৯ নভেম্বর',
-
-        joinEb: 'কীভাবে যোগ দেবেন', joinTitle: 'ফর্ম থেকে প্রথম কনসাল্ট, চারটি ধাপে।',
-        steps: [
-          { n: '০১', title: 'আপনার কথা জানান', body: 'নিচের ফর্মটি পাঠান, অথবা Pawly Vet ডাউনলোড করে ফোন নম্বর আর একটি ওয়ান-টাইম কোড দিয়ে সাইন আপ করুন।' },
-          { n: '০২', title: 'BVC নম্বর দিন', body: 'অ্যাপে আপনার BVC রেজিস্ট্রেশন নম্বর, যোগ্যতা আর কাগজপত্র দিন।' },
-          { n: '০৩', title: 'আমরা রেজিস্টার মিলিয়ে দেখি', body: 'Pawly-র ভেট টিম BVC রেজিস্টারের সাথে আপনার তথ্য মিলিয়ে দেখে, সাধারণত ২ কর্মদিবসের মধ্যে।' },
-          { n: '০৪', title: 'সাজিয়ে নিন, চালু করুন', body: 'আপনার সময়, ফি আর পাবলিক প্রোফাইল ঠিক করুন। তারপর অভিভাবকেরা আপনাকে খুঁজে বুক করতে পারবেন।' }
+        hChamber: 'চেম্বার', hChat: 'চ্যাট', hMeet: 'মিটিং · Cal.com',
+        wk: [
+          { d: 'শনি', b: [{ tm: '১০:০০–১৩:০০', k: 'চেম্বার', cls: 'blk blk-c' }, { tm: '১৮:০০–২১:০০', k: 'চ্যাট', cls: 'blk blk-t' }] },
+          { d: 'রবি', b: [{ tm: '১০:০০–১৩:০০', k: 'চেম্বার', cls: 'blk blk-c' }, { tm: '১৫:০০–১৬:০০', k: 'মিটিং', cls: 'blk blk-m' }, { tm: '১৮:০০–২১:০০', k: 'চ্যাট', cls: 'blk blk-t' }] },
+          { d: 'সোম', b: [{ tm: '১০:০০–১৩:০০', k: 'চেম্বার', cls: 'blk blk-c' }, { tm: '১৮:০০–২১:০০', k: 'চ্যাট', cls: 'blk blk-t' }] },
+          { d: 'মঙ্গল', b: [{ tm: '১০:০০–১৩:০০', k: 'চেম্বার', cls: 'blk blk-c' }, { tm: '১৫:০০–১৬:০০', k: 'মিটিং', cls: 'blk blk-m' }, { tm: '১৮:০০–২১:০০', k: 'চ্যাট', cls: 'blk blk-t' }] },
+          { d: 'বুধ', b: [{ tm: '১০:০০–১৩:০০', k: 'চেম্বার', cls: 'blk blk-c' }, { tm: '১৮:০০–২১:০০', k: 'চ্যাট', cls: 'blk blk-t' }] },
+          { d: 'বৃহস্পতি', b: [{ tm: '১০:০০–১৩:০০', k: 'চেম্বার', cls: 'blk blk-c' }, { tm: '১৮:০০–২১:০০', k: 'চ্যাট', cls: 'blk blk-t' }] },
+          { d: 'শুক্র', b: [{ tm: '—', k: 'ছুটির দিন', cls: 'blk blk-x' }] }
         ],
-        joinNote: 'যাচাই সাধারণত ২ কর্মদিবসে হয়ে যায়।',
-
-        plansEb: 'প্ল্যান', plansTitle: 'স্বাধীন ভেট ও ক্লিনিকের জন্য প্ল্যান।',
-        plansLead: 'দাম এখনো ঠিক হচ্ছে। প্রতিটি প্ল্যানে আছে Pawly Vet অ্যাপ আর ভেট ওয়েব প্যানেল, বিস্তারিত আমাদের পার্টনার টিম আপনাকে বুঝিয়ে বলবে।',
-        priceTbd: '[দাম ঠিক হবে]',
-        plans: [
-          { name: 'Independent Vet', badge: '', who: 'নিজে প্র্যাকটিস করেন এমন ভেটের জন্য।', intro: 'যা থাকছে', feats: ['Pawly Vet অ্যাপ ও ওয়েব প্যানেল', 'BVC ব্যাজসহ পাবলিক প্রোফাইল', 'চেম্বার ও চ্যাটের সময়, ছুটি', 'রোগী, রেকর্ড ও প্রতিদিনের লগ', 'চ্যাট ও ভিডিও কনসাল্ট', 'প্রেসক্রিপশন ও ফলো-আপ'] },
-          { name: 'Clinic Basic', badge: 'ক্লিনিকের জন্য', who: 'ছোট টিমের ক্লিনিকের জন্য।', intro: 'Independent Vet-এর সবকিছু, সাথে', feats: ['এক ক্লিনিকে একাধিক ভেট', 'ফ্রন্ট ডেস্ক ও টেকনিশিয়ানের ভূমিকা', 'পুরো ক্লিনিকের একটি ক্যালেন্ডার', 'ক্লিনিক ড্যাশবোর্ড ও রিপোর্ট'] },
-          { name: 'Clinic Pro', badge: '', who: 'অনেক ভেটের ব্যস্ত ক্লিনিকের জন্য।', intro: 'Clinic Basic-এর সবকিছু, সাথে', feats: ['বিস্তারিত অ্যানালিটিক্স', 'কর্মীদের ভূমিকা ও অনুমতি', 'ক্লিনিকের বিলিং', 'নিজের মতো ওয়ার্কফ্লো'] }
+        hNote: 'ব্লকগুলো প্রতি সপ্তাহে আবার আসে। অভিভাবকেরা শুধু এর ভেতরের খালি সময় দেখেন; ছুটি নিলে সেই সময়গুলো বন্ধ হয়ে যায়।',
+        ptSearch: 'পোষা প্রাণী বা মালিকের নামে খুঁজুন', ptPet: 'পোষা প্রাণী', ptOwner: 'মালিক', ptNext: 'এরপর', ptFlag: 'খেয়াল রাখুন',
+        pts: [
+          { pet: 'মিষ্টি', kind: 'ব্রিটিশ শর্টহেয়ার', owner: 'নুসরাত জাহান', next: 'আজ ১৮:৪০ চ্যাট', flag: 'অ্যালার্জি', cls: 'st st-low' },
+          { pet: 'সিম্বা', kind: 'ট্যাবি বিড়াল', owner: 'রুমানা ইসলাম', next: 'আজ ১৯:২০ চ্যাট', flag: 'ফলো-আপ', cls: 'st st-new' },
+          { pet: 'বেলা', kind: 'পারসিয়ান বিড়াল', owner: 'তাহমিনা আক্তার', next: 'শনি ৫ ডিসেম্বর ভিজিট', flag: 'টিকা বাকি', cls: 'st st-new' },
+          { pet: 'লালু', kind: 'বিগল', owner: 'নুসরাত জাহান', next: 'নেই', flag: 'আজ দেখা হয়েছে', cls: 'st st-done' },
+          { pet: 'কোকো', kind: 'খরগোশ', owner: 'আনিকা রায়', next: 'রবি ২৯ নভেম্বর চ্যাট', flag: 'নতুন', cls: 'st st-next' }
         ],
-        facts: [
-          { k: '১৫%', l: 'Pawly-তে বুক হওয়া কনসাল্ট ফি-র ওপর কমিশন (প্লেসহোল্ডার)।' },
-          { k: 'রবিবার', l: 'প্রতি সপ্তাহে bKash বা ব্যাংকে পেমেন্ট, ন্যূনতম ৳১,০০০ (প্লেসহোল্ডার)।' },
-          { k: '৳৩০০–৳৫,০০০', l: 'প্রতি কনসাল্টে আপনার ফি। চ্যাট আর ক্লিনিক ভিজিটের জন্য আলাদা করে আপনিই ঠিক করেন।' }
+        csNew: 'নতুন অনুরোধ', csReqPet: 'কোকো', csReqMeta: 'খরগোশ · আনিকা রায় · চ্যাট · রবি ২৯ নভেম্বর ১৮:২০', csReqNote: '“দুই দিন ধরে ও খড় কম খাচ্ছে।”', csAccept: 'গ্রহণ করুন', csDecline: 'না করুন',
+        csList: 'আজকের কনসাল্ট',
+        csRows: [
+          { tm: '১৮:৪০', who: 'মিষ্টি', what: 'চ্যাট · মাড়ি লাল', st: 'এখন', cls: 'st st-now' },
+          { tm: '১৯:২০', who: 'সিম্বা', what: 'চ্যাট · ফলো-আপ', st: 'এরপর', cls: 'st st-next' },
+          { tm: '১১:২০', who: 'বেলা', what: 'ক্লিনিক ভিজিট · শেষ', st: 'শেষ', cls: 'st st-done' },
+          { tm: '১০:০০', who: 'লালু', what: 'ক্লিনিক ভিজিট · শেষ', st: 'শেষ', cls: 'st st-done' }
         ],
-        planNote: 'প্ল্যানের দাম, ১৫% কমিশন আর ৳১,০০০ ন্যূনতম পেমেন্ট এখনো প্লেসহোল্ডার। কোন প্ল্যানে কী থাকবে, চালুর আগে তা বদলাতে পারে।',
-        planCta: 'পার্টনার টিমের সাথে কথা বলুন', planAll: 'সব প্ল্যান মিলিয়ে দেখুন',
+        pfRows: [
+          { k: 'বিশেষত্ব', v: 'বিড়ালের চিকিৎসা' },
+          { k: 'যোগ্যতা', v: 'DVM, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়' },
+          { k: 'BVC নম্বর', v: 'BVC-04217 · যাচাইকৃত' },
+          { k: 'চেম্বার', v: 'Pawly পার্টনার ক্লিনিক, রোড ২৭, ধানমন্ডি · শনি–বৃহস্পতি ১০:০০–১৩:০০' },
+          { k: 'চ্যাটের সময়', v: 'শনি–বৃহস্পতি ১৮:০০–২১:০০' },
+          { k: 'ফি', v: 'চ্যাট ৳৮০০ · ক্লিনিক ভিজিট ৳১,২০০' },
+          { k: 'মিটিং লিংক', v: 'cal.com/dr-farhana' }
+        ],
+        vetName: 'ডা. ফারহানা রহমান', vetMeta: 'বিড়ালের চিকিৎসা · ১১ বছর', vetRating: '★ ৪.৯ · ৩১২টি রিভিউ', pfPreview: 'Pawly-তে অভিভাবকেরা যা দেখেন',
 
-        formEb: 'Pawly-তে যোগ দিন', formTitle: 'আপনার প্র্যাকটিস নিয়ে আসুন Pawly-তে',
-        formLead: 'আপনার তথ্য দিন। প্রশ্নের উত্তর দিতে আর সেটআপে সাহায্য করতে আমাদের পার্টনার টিম ১ কর্মদিবসের মধ্যে আপনাকে ফোন করবে।',
+        schEb: 'সময় ঠিক করা যেভাবে চলে', schTitle: 'সময় ঠিক করেন আপনি।', schEm: 'অভিভাবকেরা বেছে নেন।',
+        schSteps: [
+          { n: '০১', title: 'আপনি সময় খোলেন', body: 'চেম্বার আর চ্যাটের ব্লক, চাইলে প্রতি সপ্তাহে একই রকম। ছুটি নিলে সেই সময়গুলো বন্ধ হয়ে যায়।' },
+          { n: '০২', title: 'অভিভাবকেরা শুধু খালি সময় দেখেন', body: 'তাঁরা একটি খালি স্লট বেছে নেন। নিজে থেকে কোনো স্লট বানাতে বা সরাতে পারেন না।' },
+          { n: '০৩', title: 'ঠিক সময়ে চ্যাট খোলে', body: 'পোষা প্রাণীর রেকর্ডসহ। লম্বা মিটিং দরকার? অভিভাবকেরা আপনার Cal.com বা Calendly-তে বুক করেন।' }
+        ],
+        whAlt: 'Pawly Vet-এ সাপ্তাহিক সময়ের স্কেচ: শনিবার ১০:০০–১৩:০০ চেম্বার আর ১৮:০০–২১:০০ চ্যাট, প্রতি সপ্তাহে একই।',
+        whTitle: 'সাপ্তাহিক সময়',
+        whDays: [{ d: 'শ', cls: 'dchip on' }, { d: 'র', cls: 'dchip' }, { d: 'সো', cls: 'dchip' }, { d: 'ম', cls: 'dchip' }, { d: 'বু', cls: 'dchip' }, { d: 'বৃ', cls: 'dchip' }, { d: 'শু', cls: 'dchip off' }],
+        whBlocks: [
+          { k: 'চেম্বার · ধানমন্ডি', tm: '১০:০০–১৩:০০', cls: 'blk-c' },
+          { k: 'চ্যাট', tm: '১৮:০০–২১:০০ · প্রতিটি ২০ মিনিট', cls: 'blk-t' },
+          { k: 'মিটিং লিংক', tm: 'cal.com/dr-farhana', cls: 'blk-m' }
+        ],
+        whRepeat: 'প্রতি সপ্তাহে একই', whAdd: 'ব্লক যোগ করুন', schCapVet: 'সময় ঠিক করেন আপনি',
+        pkAlt: 'Pawly-তে বুকিংয়ের স্কেচ: নুসরাত শনিবার ১৮:৪০-এ ডা. ফারহানার সাথে চ্যাট বেছে নিচ্ছেন; বুক হয়ে যাওয়া সময়গুলো কাটা।',
+        pkType: 'চ্যাট কনসাল্ট · ৳৮০০',
+        pkDays: [{ d: 'শনি ২৮', cls: 'dchip on' }, { d: 'রবি ২৯', cls: 'dchip' }, { d: 'সোম ৩০', cls: 'dchip' }],
+        pkOpen: 'খালি সময়',
+        pkSlots: [
+          { tm: '১৮:০০', cls: 'slot tk' }, { tm: '১৮:২০', cls: 'slot' }, { tm: '১৮:৪০', cls: 'slot on' },
+          { tm: '১৯:০০', cls: 'slot' }, { tm: '১৯:২০', cls: 'slot tk' }, { tm: '১৯:৪০', cls: 'slot' },
+          { tm: '২০:০০', cls: 'slot' }, { tm: '২০:২০', cls: 'slot tk' }, { tm: '২০:৪০', cls: 'slot' }
+        ],
+        pkBook: '১৮:৪০ বুক করুন · ৳৮০০', pkMeet: 'আরও সময় দরকার? Cal.com-এ মিটিং বুক করুন।', schCapParent: 'অভিভাবক সময় বেছে নেন',
+
+        prEb: 'ভেট প্রোফাইল', prTitle: 'কাছে হোক বা দূরে, সহজেই খুঁজে পাওয়া যায়।',
+        prLead: 'বুক করার আগে অভিভাবকদের যা জানা দরকার, আপনার প্রোফাইলে তা থাকে। প্রতিটি চেম্বার থাকে ম্যাপে, তাই কাছের অভিভাবকেরা আপনাকে আগে খুঁজে পান।',
+        prPoints: [
+          'বিশেষত্ব আর যোগ্যতা, BVC রেজিস্টারের সাথে মিলিয়ে দেখা',
+          'প্রতিটি চেম্বারের দিন, সময় আর ঠিকানা',
+          'কাছাকাছি বা পছন্দের এলাকায় খোঁজা অভিভাবকদের সামনে দেখায়',
+          'ক্লিনিক ভিজিট আর চ্যাটের আলাদা ফি, সাথে আপনার Cal.com বা Calendly লিংক'
+        ],
+        peAlt: 'Pawly Vet-এ প্রোফাইল এডিটরের স্কেচ: বিশেষত্ব, যোগ্যতা, চেম্বার, সময়, ফি আর মিটিং লিংক।',
+        peTitle: 'প্রোফাইল এডিট',
+        peRows: [
+          { k: 'বিশেষত্ব', v: 'বিড়ালের চিকিৎসা' },
+          { k: 'যোগ্যতা', v: 'DVM · BAU' },
+          { k: 'চেম্বার', v: 'রোড ২৭, ধানমন্ডি' },
+          { k: 'দিন ও সময়', v: 'শনি–বৃহস্পতি · ১০:০০–১৩:০০' },
+          { k: 'ফি', v: 'চ্যাট ৳৮০০ · ভিজিট ৳১,২০০' },
+          { k: 'মিটিং লিংক', v: 'cal.com/dr-farhana' }
+        ],
+        peSave: 'পরিবর্তন সেভ করুন', prCapEdit: 'আপনি যা এডিট করেন',
+        puAlt: 'Pawly-তে ডা. ফারহানার পাবলিক প্রোফাইলের স্কেচ: BVC যাচাইকৃত, ৩১২টি রিভিউতে ৪.৯ তারা, ম্যাপে তাঁর চেম্বার আর তাঁর ফি।',
+        puWhere: 'Pawly পার্টনার ক্লিনিক · রোড ২৭, ধানমন্ডি', puChat: 'চ্যাট কনসাল্ট', puChatFee: '৳৮০০', puVisit: 'ক্লিনিক ভিজিট', puVisitFee: '৳১,২০০', puBook: 'সময় বুক করুন', prCapPublic: 'অভিভাবকেরা যা দেখেন',
+
+        dmEb: 'Pawly Vet ডেমো', dmTitle: 'Pawly Vet', dmEm: 'নিজেই চালিয়ে দেখুন।',
+        dmLead: 'একজন ভেটের দিন ট্যাপ করে দেখুন: রোগীর রেকর্ড, সময় ঠিক করা আর অভিভাবকেরা তা কীভাবে দেখেন, কনসাল্টের ইনবক্স আর প্রোফাইল।',
+        dmJump: 'Pawly Vet-এর একটি অংশে যান', dmFlows: ['রোগী', 'সময়সূচি', 'কনসাল্ট', 'প্রোফাইল'],
+        dmSteps: ['ধাপ ১/৩', 'ধাপ ২/৩', 'ধাপ ৩/৩'], dmPipLabel: ['ধাপ ১-এ যান', 'ধাপ ২-এ যান', 'ধাপ ৩-এ যান'],
+        dmBack: 'পেছনে', dmNext: 'পরেরটি', dmRestart: 'আবার শুরু',
+        dmNote: 'অ্যাপের একটি হালকা স্কেচ।', dmFull: 'Pawly Vet-এর পুরো প্রোটোটাইপ খুলুন',
+        dmAltPre: 'Pawly Vet অ্যাপের স্কেচ, ',
+        dm: [
+          [
+            { name: 'রোগী খুঁজুন', eb: 'রোগী', title: 'আপনার রোগী', k: 'এরপর · ১৮:৪০ চ্যাট', v: 'মিষ্টি', sub: 'নুসরাত জাহান · মাড়ি লাল', pill: 'অ্যালার্জি: চিকেন প্রোটিন', cta: 'মিষ্টির রেকর্ড খুলুন',
+              rows: [{ a: 'সিম্বা', b: 'ট্যাবি বিড়াল · ১৯:২০ চ্যাট', st: 'এরপর', cls: 'st st-next' }, { a: 'বেলা', b: 'পারসিয়ান বিড়াল · টিকা', st: 'বাকি', cls: 'st st-new' }, { a: 'লালু', b: 'বিগল · আজ দেখা হয়েছে', st: 'শেষ', cls: 'st st-done' }] },
+            { name: 'মিষ্টির রেকর্ড দেখুন', eb: 'রোগীর রেকর্ড', title: 'মিষ্টি', k: 'ব্রিটিশ শর্টহেয়ার · ৩ বছর ৮ মাস', v: '৪.৬ কেজি', sub: '৩ মাস ধরে ওজন একই আছে', pill: 'অ্যালার্জি: চিকেন প্রোটিন', cta: 'আজকের লগ দেখুন',
+              rows: [{ a: 'জলাতঙ্ক', b: 'বুস্টার · শনি ৫ ডিসেম্বর', st: 'বাকি', cls: 'st st-new' }, { a: 'FVRCP', b: 'হালনাগাদ', st: 'শেষ', cls: 'st st-done' }, { a: 'মালিক', b: 'নুসরাত জাহান · ধানমন্ডি', st: 'শেয়ার করা', cls: 'st st-done' }] },
+            { name: 'প্রতিদিনের লগ দেখুন', eb: 'প্রতিদিনের লগ · নুসরাতের দেওয়া', title: 'মিষ্টির দিন', k: 'আজ', v: '৬টির ৫টি শেষ', sub: 'নুসরাত Pawly-তে লিখেছেন', pill: 'সকালের খাবার অর্ধেক খেয়েছে', cta: 'চ্যাট শুরু করুন',
+              rows: [{ a: '০৭:৩০', b: 'সকালের খাবার', st: 'অর্ধেক', cls: 'st st-low' }, { a: '১২:০০', b: 'খেলা', st: 'শেষ', cls: 'st st-done' }, { a: '১৮:৩০', b: 'রাতের খাবার', st: 'শেষ', cls: 'st st-done' }] }
+          ],
+          [
+            { name: 'আপনার সপ্তাহ দেখুন', eb: 'সাপ্তাহিক সময়', title: 'শনি ২৮ নভেম্বর', k: 'আজ', v: '২টি ব্লক খোলা', sub: 'চেম্বার ১০:০০–১৩:০০ · চ্যাট ১৮:০০–২১:০০', pill: 'প্রতি সপ্তাহে একই', cta: 'ব্লক যোগ করুন',
+              rows: [{ a: 'রবি', b: 'চেম্বার · মিটিং · চ্যাট', st: 'খোলা', cls: 'st st-done' }, { a: 'বৃহঃ', b: 'চেম্বার · চ্যাট', st: 'খোলা', cls: 'st st-done' }, { a: 'শুক্র', b: 'ছুটির দিন', st: 'বন্ধ', cls: 'st st-next' }] },
+            { name: 'চ্যাটের ব্লক যোগ করুন', eb: 'নতুন ব্লক', title: 'চ্যাটের সময়', k: 'রবি ২৯ নভেম্বর', v: '১৮:০০–২১:০০', sub: '২০ মিনিটের স্লট · প্রতি চ্যাট ৳৮০০', pill: 'প্রতি সপ্তাহে একই', cta: 'ব্লক সেভ করুন',
+              rows: [{ a: 'ধরন', b: 'চ্যাট', st: 'ঠিক আছে', cls: 'st st-done' }, { a: 'স্লট', b: '২০ মিনিট', st: 'ঠিক আছে', cls: 'st st-done' }, { a: 'ফি', b: '৳৮০০', st: 'ঠিক আছে', cls: 'st st-done' }] },
+            { name: 'অভিভাবকেরা যা দেখেন', eb: 'অভিভাবকের চোখে', title: 'ডা. ফারহানা রহমান', k: 'চ্যাট কনসাল্ট', v: '৳৮০০', sub: 'রবি ২৯ নভেম্বর · শুধু খালি সময়', pill: 'BVC যাচাইকৃত', cta: 'অভিভাবকেরা এখানে বুক করেন',
+              rows: [{ a: '১৮:০০', b: 'চ্যাট', st: 'খালি', cls: 'st st-done' }, { a: '১৮:২০', b: 'চ্যাট', st: 'বুক হয়েছে', cls: 'st st-next' }, { a: '১৮:৪০', b: 'চ্যাট', st: 'খালি', cls: 'st st-done' }] }
+          ],
+          [
+            { name: 'ইনবক্স দেখুন', eb: 'কনসাল্ট', title: 'ইনবক্স', k: 'নতুন অনুরোধ', v: 'কোকো', sub: 'খরগোশ · চ্যাট · রবি ২৯ নভেম্বর ১৮:২০', pill: 'আপনার উত্তরের অপেক্ষায়', cta: 'অনুরোধ গ্রহণ করুন',
+              rows: [{ a: '১৮:৪০', b: 'মিষ্টি · চ্যাট', st: 'এখন', cls: 'st st-now' }, { a: '১৯:২০', b: 'সিম্বা · চ্যাট', st: 'এরপর', cls: 'st st-next' }, { a: '১০:০০', b: 'লালু · ভিজিট', st: 'শেষ', cls: 'st st-done' }] },
+            { name: 'মিষ্টির সাথে চ্যাট', eb: 'লাইভ · ১৮:৪০', title: 'মিষ্টি', k: 'পিন করা', v: 'মঙ্গলবার থেকে মাড়ি লাল', sub: 'রেকর্ড আর লগ সংযুক্ত', pill: 'অ্যালার্জি: চিকেন প্রোটিন', cta: 'ভিডিওতে যান',
+              rows: [{ a: 'নুসরাত', b: 'মাড়ির ছবি', st: 'পাঠানো', cls: 'st st-done' }, { a: 'আপনি', b: 'চলুন ভিডিওতে দেখি', st: 'পাঠানো', cls: 'st st-done' }, { a: 'ভিডিও', b: 'আপনি চাইলেই শুরু', st: 'তৈরি', cls: 'st st-now' }] },
+            { name: 'প্রেসক্রিপশন পাঠান', eb: 'প্রেসক্রিপশন', title: 'মিষ্টি · ২৮ নভেম্বর', k: 'যা পাওয়া গেল', v: 'প্রাথমিক জিঞ্জিভাইটিস', sub: 'সই · ডা. ফারহানা রহমান · BVC-04217', pill: 'ওর টাইমলাইনে যাবে', cta: 'নুসরাতকে পাঠান',
+              rows: [{ a: 'ওষুধ', b: 'ডেন্টাল জেল · রোজ ২১:০০', st: 'যোগ হয়েছে', cls: 'st st-done' }, { a: 'আবার দেখা', b: 'রবি ৩ জানুয়ারি ২০২৭', st: 'বুক হয়েছে', cls: 'st st-done' }, { a: 'মালিক', b: 'নুসরাত জাহান', st: 'জানানো হয়েছে', cls: 'st st-done' }] }
+          ],
+          [
+            { name: 'আপনার পাবলিক প্রোফাইল', eb: 'প্রোফাইল', title: 'ডা. ফারহানা রহমান', k: 'বিড়ালের চিকিৎসা · ১১ বছর', v: '★ ৪.৯', sub: 'অভিভাবকদের ৩১২টি রিভিউ', pill: 'BVC যাচাইকৃত', cta: 'প্রোফাইল এডিট করুন',
+              rows: [{ a: 'চেম্বার', b: 'রোড ২৭, ধানমন্ডি', st: 'ম্যাপে', cls: 'st st-done' }, { a: 'চ্যাট', b: 'শনি–বৃহঃ ১৮:০০–২১:০০', st: 'খোলা', cls: 'st st-done' }, { a: 'মিটিং', b: 'cal.com/dr-farhana', st: 'যুক্ত', cls: 'st st-done' }] },
+            { name: 'চেম্বার যোগ করুন', eb: 'চেম্বার', title: 'Pawly পার্টনার ক্লিনিক', k: 'রোড ২৭, ধানমন্ডি', v: 'শনি–বৃহস্পতি', sub: '১০:০০–১৩:০০ · ক্লিনিক ভিজিট ৳১,২০০', pill: 'ম্যাপে চিহ্নিত', cta: 'চেম্বার সেভ করুন',
+              rows: [{ a: 'দিন', b: 'শনি–বৃহস্পতি', st: 'ঠিক আছে', cls: 'st st-done' }, { a: 'সময়', b: '১০:০০–১৩:০০', st: 'ঠিক আছে', cls: 'st st-done' }, { a: 'ফি', b: 'প্রতি ভিজিট ৳১,২০০', st: 'ঠিক আছে', cls: 'st st-done' }] },
+            { name: 'ফি আর লিংক ঠিক করুন', eb: 'ফি ও লিংক', title: 'আপনার ফি', k: 'আপনিই ঠিক করেন', v: '৳৩০০–৳৫,০০০', sub: 'প্রতি কনসাল্টে, চ্যাট আর ভিজিটের জন্য আলাদা', pill: 'অভিভাবকেরা অ্যাপেই টাকা দেন', cta: 'সেভ করুন',
+              rows: [{ a: 'চ্যাট', b: '৳৮০০', st: 'ঠিক আছে', cls: 'st st-done' }, { a: 'ভিজিট', b: '৳১,২০০', st: 'ঠিক আছে', cls: 'st st-done' }, { a: 'মিটিং', b: 'Cal.com বা Calendly', st: 'যুক্ত', cls: 'st st-done' }] }
+          ]
+        ],
+
+        clEb: 'ক্লিনিক অ্যাকাউন্ট', clTitle: 'পুরো ক্লিনিক চালান এক স্ক্রিন থেকে।',
+        clLead: 'একা প্র্যাকটিস করা ভেট হোন বা অনেক ভেটের হাসপাতাল, একই Pawly Vet দুটোতেই চলে। ফ্রন্ট ডেস্ক আর টেকনিশিয়ানরা যোগ দেন ক্লিনিকের অ্যাকাউন্টের মাধ্যমে।',
+        clPlansT: 'প্ল্যান', clPrice: 'দাম এখনো ঠিক হচ্ছে [দাম ঠিক হবে]।', clCompare: 'প্ল্যান মিলিয়ে দেখুন',
+        clPoints: ['একাধিক ভেট ও কর্মী, প্রত্যেকের নিজের ভূমিকা', 'চেম্বার, চ্যাট আর মিটিংয়ের জন্য ক্লিনিকের একটি ক্যালেন্ডার', 'সব রোগীর রেকর্ড এক জায়গায়', 'বিলিং, আয় আর রিপোর্ট', 'পুরো ক্লিনিকের জন্য একটি সাবস্ক্রিপশন'],
+
+        formEb: 'Pawly-তে যোগ দিন', formTitle: 'আপনার প্র্যাকটিস নিয়ে আসুন', formTitleEm: 'Pawly-তে।',
+        formLead: 'আপনার তথ্য দিন, আমাদের পার্টনার টিম ১ কর্মদিবসের মধ্যে আপনাকে ফোন করবে। যাচাই সাধারণত ২ কর্মদিবসে হয়ে যায়।',
         formPts: ['ফোন করবেন আমাদের টিমের একজন মানুষ, কোনো বট নয়', 'BVC কাগজপত্র আর প্রোফাইল সাজাতে সাহায্য', 'প্ল্যান, ফি আর পেমেন্ট নিয়ে সব উত্তর'],
         verTitle: 'যাচাই হয়ে গেছে?', verBody: 'Pawly Vet-এ যে ফোন নম্বর দিয়েছিলেন, সেটি দিয়েই সাইন ইন করুন, ফোনে বা ডেস্কে।',
         verApp: 'Pawly Vet ডাউনলোড করুন', verWeb: 'ভেট ওয়েব প্যানেলে সাইন ইন করুন',
@@ -294,35 +533,48 @@ class WebVetsScreen extends React.Component {
           { n: '৩', body: 'আমাদের ভেট টিম BVC রেজিস্টার মিলিয়ে দেখবে, সাধারণত ২ কর্মদিবসের মধ্যে।' }
         ],
         okApp: 'Pawly Vet ডাউনলোড করুন', okBack: 'ফর্মে ফিরে যান',
-
-        faqEb: 'ভেটদের প্রশ্ন', faqTitle: 'যোগ দেওয়ার আগে জেনে নিন।',
-        faqLead: 'ভেট আর ক্লিনিক মালিকেরা প্রথমে যা জানতে চান, তার ছোট উত্তর।', faqMore: 'সহায়তা কেন্দ্রে আরও দেখুন',
-        faq: [
-          { q: 'Pawly Vet কি আলাদা অ্যাপ?', a: 'হ্যাঁ। Pawly Vet হলো BVC-যাচাইকৃত ভেট ও ক্লিনিক কর্মীদের নিজস্ব অ্যাপ, iOS ও Android-এ, সাথে vet.pawly.app-এ একটি ওয়েব প্যানেল। অভিভাবকেরা ব্যবহার করেন Pawly অ্যাপ। আপনার নিজের পোষা প্রাণী থাকলে সেগুলো Pawly-তেই রাখুন।' },
-          { q: 'কারা যোগ দিতে পারেন?', a: 'বাংলাদেশ ভেটেরিনারি কাউন্সিলে (BVC) নিবন্ধিত ভেট, আর তাঁরা যেসব ক্লিনিকে কাজ করেন। ফ্রন্ট ডেস্ক ও টেকনিশিয়ানরা যোগ দেন ক্লিনিকের অ্যাকাউন্টের মাধ্যমে।' },
-          { q: 'যাচাই করতে কত সময় লাগে?', a: 'আমাদের ভেট টিম আপনার BVC রেজিস্ট্রেশন আর কাগজপত্র মিলিয়ে দেখে, সাধারণত ২ কর্মদিবসের মধ্যে। কিছু বাকি থাকলে কী দিতে হবে, তা আমরা জানিয়ে দিই।' },
-          { q: 'আমার ফি আর সময় কে ঠিক করে?', a: 'আপনি নিজেই। প্রতি কনসাল্টে ফি ৳৩০০ থেকে ৳৫,০০০ পর্যন্ত রাখতে পারেন, চ্যাট আর ক্লিনিক ভিজিটের জন্য আলাদা করে। অভিভাবকেরা শুধু আপনার খোলা সময়েই বুক করতে পারেন।' },
-          { q: 'কীভাবে আর কখন টাকা পাব?', a: 'অভিভাবকেরা অ্যাপে bKash, Nagad বা কার্ডে টাকা দেন। Pawly ১৫% কমিশন (প্লেসহোল্ডার) রেখে বাকিটা প্রতি রবিবার আপনার bKash বা ব্যাংক অ্যাকাউন্টে পাঠায়, ব্যালান্স ৳১,০০০ বা তার বেশি হলে (প্লেসহোল্ডার)।' },
-          { q: 'একটি কনসাল্ট কেমন হয়?', a: 'বুক করা সময়ে চ্যাট খোলে, ওপরে পিন করা থাকে পোষা প্রাণীর রেকর্ড, অ্যালার্জি আর সাম্প্রতিক লগ। দরকারে ভিডিওতে যেতে পারেন, তারপর ডিজিটাল প্রেসক্রিপশন পাঠিয়ে ফলো-আপ বুক করেন।' },
-          { q: 'চেম্বারেও কি রোগী দেখতে পারব?', a: 'হ্যাঁ। অভিভাবকেরা আপনার চেম্বারের সময়ে ক্লিনিক ভিজিট বুক করে অ্যাপেই ফি দেন। টিকা আর ওষুধের দাম দেওয়া হয় ক্লিনিকে।' }
-        ],
-        ctaTitle: 'Pawly-তে রোগী দেখতে প্রস্তুত?', ctaLead: 'আপনার তথ্য দিন, আমাদের পার্টনার টিম ১ কর্মদিবসের মধ্যে আপনাকে ফোন করবে।'
       }
     };
     const t = Object.assign({}, C[lang], P[lang]);
     // ---- Page logic: WebVets ----
     const ICONS = [
-      'M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM9 8.5h6M9 12h6M9 15.5h4',
-      'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2',
-      'M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12zM10 9.5v5l4-2.5z',
+      'M9 11.5a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM3.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M16.5 11a2.5 2.5 0 1 0 0-5M17.5 14.8c1.8.4 3 1.9 3.3 4.7',
+      'M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3.5v4M16 3.5v4M12 13.5V16l1.8 1.2',
+      'M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12zM9 10.5h6M9 13.5h4',
+      'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5z',
       'M4 20l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM13.5 7.5l3 3',
-      'M5 6.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM3 10h17M15.5 14.5h2',
-      'M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z',
-      'M9 11.5a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM3.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M16.5 11a2.5 2.5 0 1 0 0-5M17.5 14.8c1.8.4 3 1.9 3.3 4.7'
+      'M4 19.5h16M6.5 16V11M11 16V7M15.5 16v-6M20 16V4.5'
     ];
-    const gets = t.gets.map((g, i) => Object.assign({ d: ICONS[i] }, g));
-    const plans = t.plans.map((p, i) => Object.assign({}, p, { cls: i === 1 ? 'cd plan hl' : 'cd plan', hasBadge: !!p.badge }));
-    const pNav = t.pNav.map((label, i) => ({ label, cls: i === 0 ? 'pn-n on' : 'pn-n' }));
+    const cans = t.canItems.map((g, i) => Object.assign({ d: ICONS[i] }, g));
+
+    // Two apps: which phone the switch shows (the pet-parent app first, as on the live page).
+    const mode = st.mode === 'vet' ? 'vet' : 'parent';
+    const mIsParent = mode === 'parent';
+
+    // Vet web panel: a clickable menu with five views.
+    const AP = ['overview', 'hours', 'patients', 'consults', 'profile'];
+    const ap = AP.indexOf(st.ap) >= 0 ? st.ap : 'overview';
+    const apNav = AP.map((k, i) => ({ label: t.pNav[i], cls: k === ap ? 'pn-n on' : 'pn-n', on: k === ap ? 'true' : 'false', pick: () => this.setState({ ap: k }) }));
+    const apTitle = ap === 'overview' ? t.sHello : t.pNav[AP.indexOf(ap)];
+
+    // Pawly Vet demo: four flows of three steps; Next runs on into the next flow.
+    const nF = t.dm.length;
+    const fl = Math.min(Math.max(st.fl || 0, 0), nF - 1);
+    const nS = t.dm[fl].length;
+    const sp = Math.min(Math.max(st.sp || 0, 0), nS - 1);
+    const dm = t.dm[fl][sp];
+    const atEnd = fl === nF - 1 && sp === nS - 1;
+    const atStart = fl === 0 && sp === 0;
+    const dmChips = t.dmFlows.map((label, i) => ({ label, cls: i === fl ? 'tchip on' : 'tchip', on: i === fl ? 'true' : 'false', pick: () => this.setState({ fl: i, sp: 0 }) }));
+    const dmPips = t.dm[fl].map((s, i) => ({ cls: i < sp ? 'tpip done' : (i === sp ? 'tpip on' : 'tpip'), cur: i === sp ? 'step' : undefined, label: t.dmPipLabel[i], pick: () => this.setState({ fl, sp: i }) }));
+    const DOCK = [
+      'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM4.5 20.5c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6',
+      'M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3.5v4M16 3.5v4',
+      'M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z',
+      'M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z'
+    ];
+    const dmDock = DOCK.map((p, i) => ({ p, cls: i === fl ? 'on' : '' }));
+
     // Select options are written out in the markup (the HTML parser drops <sc-for> inside <select>).
     const areaL = {}, vetsL = {};
     ['dhanmondi', 'gulshan', 'banani', 'uttara', 'mirpur', 'mohammadpur', 'bashundhara', 'old_dhaka', 'dhaka_other', 'outside'].forEach((k, i) => { areaL[k] = t.areas[i]; });
@@ -367,15 +619,17 @@ class WebVetsScreen extends React.Component {
     const vSent = !!st.vSent;
     const okNext = t.okNext;
 
-    // FAQ accordion: the first answer starts open.
-    const fo = st.faq === undefined ? 0 : st.faq;
-    const faq = t.faq.map((f, i) => ({
-      q: f.q, a: f.a, open: fo === i, closed: fo !== i, exp: fo === i ? 'true' : 'false', id: 'vq-' + i, aid: 'vqa-' + i,
-      toggle: () => this.setState({ faq: fo === i ? -1 : i })
-    }));
-
     const pg = {
-      gets, plans, pNav, areaL, vetsL, faq, okNext,
+      cans, areaL, vetsL, okNext,
+      mIsParent, mIsVet: !mIsParent,
+      mParentCls: mIsParent ? 'on' : '', mVetCls: mIsParent ? '' : 'on', mParentP: mIsParent ? 'true' : 'false', mVetP: mIsParent ? 'false' : 'true',
+      setParent: () => this.setState({ mode: 'parent' }), setVet: () => this.setState({ mode: 'vet' }),
+      apNav, apTitle, apIsOverview: ap === 'overview', apIsHours: ap === 'hours', apIsPatients: ap === 'patients', apIsConsults: ap === 'consults', apIsProfile: ap === 'profile',
+      dm, dmChips, dmPips, dmDock, dmStepLabel: t.dmSteps[sp], dmAlt: t.dmAltPre + t.dmFlows[fl] + ': ' + dm.name,
+      dmBackOff: atStart, dmNextOff: atEnd,
+      dmBack: () => { if (sp > 0) this.setState({ fl, sp: sp - 1 }); else if (fl > 0) this.setState({ fl: fl - 1, sp: t.dm[fl - 1].length - 1 }); },
+      dmNext: () => { if (sp < nS - 1) this.setState({ fl, sp: sp + 1 }); else if (fl < nF - 1) this.setState({ fl: fl + 1, sp: 0 }); },
+      dmRestart: () => this.setState({ fl: 0, sp: 0 }),
       vf, ve, vi, vc, on, vRoles, vSum, vHasErr: vSum.length > 0,
       vClinicReq: isClinic, vClinicReqS: isClinic ? 'true' : 'false', vBvcReq: isVet, vBvcReqS: isVet ? 'true' : 'false',
       vConsCls: ve.consent ? 'cons bad' : 'cons',
@@ -389,34 +643,38 @@ class WebVetsScreen extends React.Component {
       vReset: () => this.setState({ vSent: false, vTried: false, vf: {} })
     };
 
-    // ---- Shared chrome logic (copy unchanged) ----
-    const keys = ['features', 'pets', 'stories', 'vets', 'sellers', 'pricing', 'blog', 'app', 'help'];
+    // ---- Shared chrome logic (copy unchanged; returned as `...chrome`) ----
+    const keys = ['features', 'pets', 'stories', 'app', 'vets', 'sellers', 'pricing', 'blog', 'help'];
     const nc = {}, mc = {}, cur = {};
-    keys.forEach((k) => { nc[k] = k === here ? 'nl on' : 'nl'; mc[k] = k === here ? 'ml on' : 'ml'; cur[k] = k === here ? 'page' : undefined; });
+    keys.forEach((k) => { nc[k] = k === here ? 'hdr-l on' : 'hdr-l'; mc[k] = k === here ? 'mnu-l on' : 'mnu-l'; cur[k] = k === here ? 'page' : undefined; });
     const menuOpen = !!st.menu;
-    const chatOpen = !!st.chat;
+    const chatOpen = !!st.chat && !menuOpen;
     const asked = st.asked || [];
-    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8DF;font-size:14px;line-height:1.5' };
-    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:86%;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#10261F;color:#FFFFFF;font-size:14px;line-height:1.5' };
+    const bot = { wrap: 'display:flex;justify-content:flex-start', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#FFFFFF;box-shadow:0 1px 2px rgba(16,38,31,.06);font-size:14.5px;line-height:1.5' };
+    const me = { wrap: 'display:flex;justify-content:flex-end', bubble: 'margin:0;max-width:88%;padding:11px 14px;border-radius:18px 18px 6px 18px;background:#10261F;color:#E8ECE4;font-size:14.5px;line-height:1.5' };
     const chatMsgs = [Object.assign({ text: t.chatHello }, bot)];
     asked.forEach((k) => { chatMsgs.push(Object.assign({ text: t['q_' + k] }, me)); chatMsgs.push(Object.assign({ text: t['a_' + k] }, bot)); });
     const last = asked[asked.length - 1];
+    const quick = ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) }));
     const cookieDone = st.cookie !== undefined ? st.cookie : !cookieFirst;
-    return {
-      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+    const chrome = {
       menuOpen, menuClosed: !menuOpen, menuLabel: menuOpen ? t.menuClose : t.menuOpen,
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       toggleLang: () => { const nx = bn ? 'en' : 'bn'; if (this.props && this.props.onLang) { this.setState({ menu: false }); this.props.onLang(nx); } else this.setState({ lang: nx, menu: false }); },
       showAppBanner: bannerFirst && !st.bannerClosed, closeBanner: () => this.setState({ bannerClosed: true }),
-      chatOpen: chatOpen && !menuOpen, chatClosed: !chatOpen && !menuOpen, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
-      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person',
-      quick: ['plus', 'chat', 'vet', 'person'].filter((k) => asked.indexOf(k) < 0).map((k) => ({ label: t['q_' + k], ask: () => this.setState({ asked: asked.concat([k]) }) })),
+      showFab: !menuOpen, fabCls: chatOpen ? 'fab is-open' : 'fab', fabLabel: chatOpen ? t.chatClose : t.chatOpen,
+      chatOpen, chatClosed: !chatOpen, toggleChat: () => this.setState({ chat: !chatOpen }), openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      chatMsgs, chatVetLink: last === 'vet', chatPersonLink: last === 'person', quick, hasQuick: quick.length > 0,
       showCookie: !cookieDone && !menuOpen, cookieMore: !!st.ckMore, analytics: !!st.analytics,
       cookieAllLabel: st.ckMore ? t.ckSave : t.ckAll, cookieMoreLabel: st.ckMore ? t.ckLess : t.ckMore,
       toggleCookieMore: () => this.setState({ ckMore: !st.ckMore }), toggleAnalytics: () => this.setState({ analytics: !st.analytics }),
       cookieEssential: () => this.setState({ cookie: true, analytics: false, ckMore: false }),
       cookieAll: () => this.setState({ cookie: true, analytics: st.ckMore ? !!st.analytics : true, ckMore: false }),
       openCookie: () => this.setState({ cookie: false, ckMore: true })
+    };
+    return {
+      t, lang, rootCls: bn ? 'bn' : 'en', nc, mc, cur, ...pg,
+      ...chrome
     };
   }
 
@@ -431,324 +689,363 @@ class WebVetsScreen extends React.Component {
           </a>
           {" "}
           {" "}
-          <header style={{ position: "sticky", top: "0", zIndex: "30", background: "#10261F", color: "#F1F4EE", boxShadow: "0 1px 0 #1D3B30" }}>
-            {(v.showAppBanner) ? (
-              <>
-                <div className={"ph-only"} style={{ alignItems: "center", gap: "12px", padding: "10px 14px 10px 12px", background: "#F1F4EE", color: "#10261F" }}>
-                  <button type={"button"} onClick={v.closeBanner} aria-label={v.t?.bannerClose} style={{ width: "32px", height: "32px", flex: "none", borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
-                    <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M6 6l12 12M18 6L6 18"}></path>
+          {(v.showAppBanner) ? (
+            <>
+              <div className={"ph-only"} style={{ alignItems: "center", gap: "12px", padding: "10px 14px 10px 12px", background: "#F1F4EE", color: "#10261F", boxShadow: "inset 0 -1px 0 rgba(16,38,31,.1)" }}>
+                <button type={"button"} onClick={v.closeBanner} aria-label={v.t?.bannerClose} style={{ width: "32px", height: "32px", flex: "none", borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F5E57" }}>
+                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <path d={"M6 6l12 12M18 6L6 18"}></path>
+                  </svg>
+                </button>
+                {" "}
+                <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "40px", height: "40px", borderRadius: "10px", flex: "none", display: "block" }} />
+                {" "}
+                <span style={{ flex: "1", minWidth: "0" }}>
+                  <span style={{ display: "block", fontSize: "14px", fontWeight: "650" }}>
+                    {v.t?.bannerTitle}
+                  </span>
+                  <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
+                    {v.t?.bannerSub}
+                  </span>
+                </span>
+                {" "}
+                <PLink to="WebDownload" className={"btn btn-p"} style={{ minHeight: "36px", padding: "0 16px", fontSize: "14px" }}>
+                  {v.t?.bannerOpen}
+                </PLink>
+              </div>
+            </>
+          ) : null}
+          {" "}
+          <header className={"hdr"}>
+            <div className={"hdr-in"}>
+              <div className={"hdr-bar"}>
+                <PLink to="WebHome" className={"hdr-logo"} aria-label={v.t?.homeLabel}>
+                  <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} />
+                </PLink>
+                {" "}
+                <nav className={"hdr-nav"} aria-label={v.t?.navLabel}>
+                  <PLink to="WebFeatures" className={v.nc?.features} aria-current={v.cur?.features}>
+                    {v.t?.navFeatures}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebPets" className={v.nc?.pets} aria-current={v.cur?.pets}>
+                    {v.t?.navPets}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebStories" className={v.nc?.stories} aria-current={v.cur?.stories}>
+                    {v.t?.navStories}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebAppScreens" className={v.nc?.app} aria-current={v.cur?.app}>
+                    {v.t?.navApp}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebVets" className={v.nc?.vets} aria-current={v.cur?.vets}>
+                    {v.t?.navVets}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebPricing" className={v.nc?.pricing} aria-current={v.cur?.pricing}>
+                    {v.t?.navPricing}
+                  </PLink>
+                </nav>
+                {" "}
+                <div className={"hdr-act"}>
+                  <button type={"button"} className={"hdr-lng"} onClick={v.toggleLang} aria-label={v.t?.langLabel}>
+                    <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                      <circle cx={"12"} cy={"12"} r={"9"}></circle>
+                      <path d={"M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"}></path>
                     </svg>
+                    {" "}
+                    <span className={"hdr-lng-t"}>
+                      {v.t?.langOther}
+                    </span>
                   </button>
                   {" "}
-                  <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "40px", height: "40px", borderRadius: "10px", flex: "none", display: "block" }} />
-                  {" "}
-                  <span style={{ flex: "1", minWidth: "0" }}>
-                    <span style={{ display: "block", fontSize: "14px", fontWeight: "650" }}>
-                      {v.t?.bannerTitle}
+                  <PLink to="WebAppScreens" className={"hdr-demo"} aria-label={v.t?.liveDemo}>
+                    <span className={"hdr-dot"} aria-hidden={"true"}>
+                      <svg width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"currentColor"} aria-hidden={"true"}>
+                        <path d={"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}></path>
+                      </svg>
                     </span>
-                    <span style={{ display: "block", fontSize: "12.5px", color: "#4F5E57" }}>
-                      {v.t?.bannerSub}
-                    </span>
-                  </span>
-                  {" "}
-                  <PLink to="WebDownload" className={"btn btn-p"} style={{ minHeight: "36px", padding: "0 16px", fontSize: "14px" }}>
-                    {v.t?.bannerOpen}
-                  </PLink>
-                </div>
-              </>
-            ) : null}
-            {" "}
-            <div className={"wrap hd-in"} style={{ display: "flex", alignItems: "center", gap: "16px", height: "72px" }}>
-              <PLink to="WebHome" aria-label={v.t?.homeLabel} style={{ display: "flex", alignItems: "center", flex: "none", minHeight: "44px" }}>
-                <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "30px", width: "auto", display: "block" }} />
-              </PLink>
-              {" "}
-              <nav className={"hd-nav"} aria-label={v.t?.navLabel} style={{ flex: "1", minWidth: "0", display: "flex", justifyContent: "center", gap: "2px" }}>
-                <PLink to="WebFeatures" className={v.nc?.features} aria-current={v.cur?.features}>
-                  {v.t?.navFeatures}
-                </PLink>
-                {" "}
-                <PLink to="WebPets" className={v.nc?.pets} aria-current={v.cur?.pets}>
-                  {v.t?.navPets}
-                </PLink>
-                {" "}
-                <PLink to="WebStories" className={v.nc?.stories} aria-current={v.cur?.stories}>
-                  {v.t?.navStories}
-                </PLink>
-                {" "}
-                <PLink to="WebVets" className={v.nc?.vets} aria-current={v.cur?.vets}>
-                  {v.t?.navVets}
-                </PLink>
-                {" "}
-                <PLink to="WebSellers" className={v.nc?.sellers} aria-current={v.cur?.sellers}>
-                  {v.t?.navSellers}
-                </PLink>
-                {" "}
-                <PLink to="WebPricing" className={v.nc?.pricing} aria-current={v.cur?.pricing}>
-                  {v.t?.navPricing}
-                </PLink>
-                {" "}
-                <PLink to="WebBlog" className={v.nc?.blog} aria-current={v.cur?.blog}>
-                  {v.t?.navBlog}
-                </PLink>
-              </nav>
-              {" "}
-              <span className={"hd-mb"} style={{ flex: "1" }}></span>
-              {" "}
-              <button type={"button"} onClick={v.toggleLang} aria-label={v.t?.langLabel} style={{ height: "40px", padding: "0 10px", borderRadius: "20px", display: "inline-flex", alignItems: "center", gap: "7px", color: "#C9D6CF", fontSize: "14px", fontWeight: "600", flex: "none" }}>
-                <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                  <circle cx={"12"} cy={"12"} r={"9"}></circle>
-                  <path d={"M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"}></path>
-                </svg>
-                {" "}
-                <span className={"hd-lng-t"}>
-                  {v.t?.langOther}
-                </span>
-              </button>
-              {" "}
-              <PLink to="WebAppScreens" className={"btn btn-g hd-live"} style={{ minHeight: "42px", padding: "0 16px", fontSize: "14px", flex: "none" }}>
-                {v.t?.liveDemo}
-              </PLink>
-              {" "}
-              <PLink to="WebDownload" className={"btn btn-a hd-cta"} style={{ minHeight: "42px", padding: "0 18px", fontSize: "14px", flex: "none" }}>
-                {v.t?.getApp}
-              </PLink>
-              {" "}
-              <button type={"button"} className={"hd-mb"} onClick={v.toggleMenu} aria-expanded={v.menuOpen} aria-label={v.menuLabel} style={{ width: "44px", height: "44px", borderRadius: "22px", alignItems: "center", justifyContent: "center", background: "#1D3B30", color: "#F1F4EE", flex: "none" }}>
-                {(v.menuOpen) ? (
-                  <>
-                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M6 6l12 12M18 6L6 18"}></path>
-                    </svg>
-                  </>
-                ) : null}
-                {" "}
-                {(v.menuClosed) ? (
-                  <>
-                    <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                      <path d={"M4 7h16M4 12h16M4 17h16"}></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-            </div>
-            {" "}
-            {" "}
-            {(v.menuOpen) ? (
-              <>
-                <div className={"wrap"} style={{ paddingTop: "4px", paddingBottom: "24px", borderTop: "1px solid #1D3B30" }}>
-                  <nav aria-label={v.t?.navLabel} style={{ display: "flex", flexDirection: "column" }}>
-                    <PLink to="WebFeatures" className={v.mc?.features}>
-                      {v.t?.navFeatures}
-                    </PLink>
                     {" "}
-                    <PLink to="WebPets" className={v.mc?.pets}>
-                      {v.t?.navPets}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebStories" className={v.mc?.stories}>
-                      {v.t?.navStories}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebAppScreens" className={v.mc?.app}>
+                    <span className={"hdr-demo-t"}>
                       {v.t?.liveDemo}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebVets" className={v.mc?.vets}>
-                      {v.t?.navVetsLong}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebSellers" className={v.mc?.sellers}>
-                      {v.t?.navSellers}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebPricing" className={v.mc?.pricing}>
-                      {v.t?.navPricing}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebBlog" className={v.mc?.blog}>
-                      {v.t?.navBlog}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebHelp" className={v.mc?.help}>
-                      {v.t?.ftHelp}
-                    </PLink>
-                  </nav>
+                    </span>
+                  </PLink>
                   {" "}
-                  <div className={"row"} style={{ marginTop: "20px" }}>
-                    <PLink to="WebDownload" className={"btn btn-a"} style={{ flex: "1 1 200px" }}>
-                      {v.t?.getApp}
-                    </PLink>
+                  <PLink to="WebDownload" className={"btn btn-a btn-sm hdr-cta"}>
+                    {v.t?.getApp}
+                  </PLink>
+                  {" "}
+                  <button type={"button"} className={"hdr-mb"} onClick={v.toggleMenu} aria-expanded={v.menuOpen} aria-label={v.menuLabel}>
+                    {(v.menuOpen) ? (
+                      <>
+                        <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                          <path d={"M6 6l12 12M18 6L6 18"}></path>
+                        </svg>
+                      </>
+                    ) : null}
                     {" "}
-                    <button type={"button"} className={"btn btn-g"} onClick={v.toggleLang} style={{ flex: "1 1 140px" }}>
-                      {v.t?.langOther}
-                    </button>
-                  </div>
+                    {(v.menuClosed) ? (
+                      <>
+                        <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                          <path d={"M4 7h16M4 12h16M4 17h16"}></path>
+                        </svg>
+                      </>
+                    ) : null}
+                  </button>
                 </div>
-              </>
-            ) : null}
+              </div>
+              {" "}
+              {" "}
+              {(v.menuOpen) ? (
+                <>
+                  <div className={"mnu"}>
+                    <nav aria-label={v.t?.navLabel} style={{ display: "flex", flexDirection: "column" }}>
+                      <PLink to="WebFeatures" className={v.mc?.features} aria-current={v.cur?.features}>
+                        {v.t?.navFeatures}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebPets" className={v.mc?.pets} aria-current={v.cur?.pets}>
+                        {v.t?.navPets}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebStories" className={v.mc?.stories} aria-current={v.cur?.stories}>
+                        {v.t?.navStories}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebAppScreens" className={v.mc?.app} aria-current={v.cur?.app}>
+                        {v.t?.navAppLong}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebVets" className={v.mc?.vets} aria-current={v.cur?.vets}>
+                        {v.t?.navVetsLong}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebPricing" className={v.mc?.pricing} aria-current={v.cur?.pricing}>
+                        {v.t?.navPricing}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebSellers" className={v.mc?.sellers} aria-current={v.cur?.sellers}>
+                        {v.t?.navSellers}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebBlog" className={v.mc?.blog} aria-current={v.cur?.blog}>
+                        {v.t?.navBlog}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                      {" "}
+                      <PLink to="WebHelp" className={v.mc?.help} aria-current={v.cur?.help}>
+                        {v.t?.ftHelp}
+                        <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"m9 18 6-6-6-6"}></path>
+                        </svg>
+                      </PLink>
+                    </nav>
+                    {" "}
+                    <div className={"mnu-ft"}>
+                      <PLink to="WebDownload" className={"btn btn-a"} style={{ flex: "1 1 200px" }}>
+                        {v.t?.getApp}
+                      </PLink>
+                      {" "}
+                      <button type={"button"} className={"btn btn-g"} onClick={v.toggleLang} style={{ flex: "1 1 140px" }}>
+                        {v.t?.langOther}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : null}
+            </div>
           </header>
           {" "}
           <main id={"main"}>
             {" "}
-            <section aria-labelledby={"vh-title"} style={{ background: "#10261F", color: "#F1F4EE" }}>
-              <div className={"wrap split hero"}>
-                <div>
-                  <p className={"eb"} style={{ color: "#F3B33D" }}>
+            <section className={"hero-top hc"} aria-labelledby={"vh-title"}>
+              <div className={"wrap"}>
+                <div className={"hc-copy"}>
+                  <p className={"eb"}>
                     {v.t?.heroEb}
                   </p>
                   {" "}
                   <h1 className={"h1"} id={"vh-title"}>
-                    {v.t?.heroTitle}{" "}
-                    <span style={{ color: "#F3B33D" }}>
+                    {v.t?.heroTitle}
+                    <br />
+                    <span className={"mk"}>
                       {v.t?.heroTitleEm}
                     </span>
                   </h1>
                   {" "}
-                  <p className={"lead"} style={{ color: "#C9D6CF", maxWidth: "580px" }}>
+                  <p className={"lead"}>
                     {v.t?.heroLead}
                   </p>
                   {" "}
-                  <div className={"row row-ph"} style={{ marginTop: "30px" }}>
-                    <a className={"btn btn-a"} href={"#join"}>
-                      {v.t?.heroApply}
+                  <div className={"row row-ph hc-row"}>
+                    <a className={"btn btn-p"} href={"#try-vet"}>
+                      {v.t?.heroTry}
                     </a>
                     {" "}
-                    <PLink to="VetSignUp" className={"btn btn-g wr"}>
-                      {v.t?.heroGetVet}
-                    </PLink>
+                    <a className={"btn btn-o"} href={"#join"}>
+                      {v.t?.heroApply}
+                    </a>
                   </div>
                   {" "}
-                  <p style={{ margin: "18px 0 0", fontSize: "15px", color: "#C9D6CF" }}>
-                    <PLink to="VetWebOverview" className={"lnk"} style={{ color: "#F1F4EE" }}>
+                  <p className={"hc-sub"}>
+                    {v.t?.heroVerified}{" "}
+                    <PLink to="VetSignUp" className={"lnk"}>
+                      {v.t?.heroGetVet}
+                    </PLink>
+                    {" · "}
+                    <PLink to="VetWebOverview" className={"lnk"}>
                       {v.t?.heroPanel}
                     </PLink>
-                    {" →"}
                   </p>
-                  {" "}
-                  <ul className={"hchips"}>
-                    {(v.t?.heroChips || []).map((_c, i0) => (
-                      <React.Fragment key={i0}>
-                        <li className={"pill"}>
-                          {_c}
-                        </li>
-                      </React.Fragment>
-                    ))}
-                  </ul>
                 </div>
                 {" "}
-                <div style={{ position: "relative" }}>
-                  <img className={"himg"} src={"/photos/vet-exam.jpg"} alt={v.t?.heroImgAlt} />
-                  {" "}
-                  <div className={"hcard"}>
-                    <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "56px", height: "56px", borderRadius: "16px", objectFit: "cover", display: "block", flex: "none" }} />
+                <div className={"orb"}>
+                  <div className={"orb-art"} role={"img"} aria-label={v.t?.orbitLabel}>
+                    <div className={"orb-disc"}></div>
                     {" "}
-                    <div style={{ minWidth: "0" }}>
-                      <span className={"m"} style={{ display: "block", fontSize: "11px", letterSpacing: ".12em", textTransform: "uppercase", color: "#4F5E57" }}>
-                        {v.t?.heroCardEb}
+                    <div className={"orb-ring orb-o"}>
+                      <span className={"orb-it"} style={{ "--a": "0deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M11.25 16.25h1.5L12 17z"}></path>
+                            <path d={"M16 14v.5"}></path>
+                            <path d={"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"}></path>
+                            <path d={"M8 14v.5"}></path>
+                            <path d={"M8.5 8.5c-.384 1.050-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"}></path>
+                          </svg>
+                        </span>
                       </span>
                       {" "}
-                      <span style={{ display: "block", marginTop: "2px", fontSize: "16px", fontWeight: "650" }}>
-                        {v.t?.heroCardName}
+                      <span className={"orb-it"} style={{ "--a": "60deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.890-6.42-.5-7 1.39-.58 4.720.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"}></path>
+                            <path d={"M8 14v.5"}></path>
+                            <path d={"M16 14v.5"}></path>
+                            <path d={"M11.25 16.25h1.5L12 17l-.75-.75Z"}></path>
+                          </svg>
+                        </span>
                       </span>
                       {" "}
-                      <span style={{ display: "block", fontSize: "13px", lineHeight: "1.45", color: "#4F5E57" }}>
-                        {v.t?.heroCardMeta}
+                      <span className={"orb-it"} style={{ "--a": "120deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M16 7h.01"}></path>
+                            <path d={"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"}></path>
+                            <path d={"m20 7 2 .5-2 .5"}></path>
+                            <path d={"M10 18v3"}></path>
+                            <path d={"M14 17.75V21"}></path>
+                            <path d={"M7 18a6 6 0 0 0 3.84-10.61"}></path>
+                          </svg>
+                        </span>
                       </span>
                       {" "}
-                      <span className={"st st-done"} style={{ marginTop: "6px", minHeight: "24px", fontSize: "12px" }}>
-                        <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                          <path d={"M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z"}></path>
-                          <path d={"M8.8 12.2l2.3 2.3 4.3-4.6"}></path>
-                        </svg>
-                        {"\n                "}{v.t?.heroCardBadge}{"\n              "}
+                      <span className={"orb-it"} style={{ "--a": "180deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M13 16a3 3 0 0 1 2.24 5"}></path>
+                            <path d={"M18 12h.01"}></path>
+                            <path d={"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"}></path>
+                            <path d={"M20 8.54V4a2 2 0 1 0-4 0v3"}></path>
+                            <path d={"M7.612 12.524a3 3 0 1 0-1.6 4.3"}></path>
+                          </svg>
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"orb-it"} style={{ "--a": "240deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"}></path>
+                            <path d={"M18 12v.5"}></path>
+                            <path d={"M16 17.93a9.77 9.77 0 0 1 0-11.86"}></path>
+                            <path d={"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"}></path>
+                            <path d={"M10.46 7.26C10.2 5.880 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"}></path>
+                            <path d={"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.490-3.98"}></path>
+                          </svg>
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"orb-it"} style={{ "--a": "300deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z"}></path>
+                            <path d={"M4.82 7.9 8 10"}></path>
+                            <path d={"M15.18 7.9 12 10"}></path>
+                            <path d={"M16.93 10H20a2 2 0 0 1 0 4H2"}></path>
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    {" "}
+                    <div className={"orb-ring orb-i"}>
+                      <span className={"orb-it"} style={{ "--a": "30deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <circle cx={"11"} cy={"4"} r={"2"}></circle>
+                            <circle cx={"18"} cy={"8"} r={"2"}></circle>
+                            <circle cx={"20"} cy={"16"} r={"2"}></circle>
+                            <path d={"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"}></path>
+                          </svg>
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"orb-it"} style={{ "--a": "120deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"}></path>
+                            <path d={"M8 15a6 6 0 0 0 12 0v-3"}></path>
+                            <circle cx={"20"} cy={"10"} r={"2"}></circle>
+                          </svg>
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"orb-it"} style={{ "--a": "210deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3.5v4M16 3.5v4"}></path>
+                          </svg>
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"orb-it"} style={{ "--a": "300deg" }}>
+                        <span className={"orb-ic"}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"}></path>
+                          </svg>
+                        </span>
                       </span>
                     </div>
                   </div>
-                </div>
-              </div>
-            </section>
-            {" "}
-            {" "}
-            <section className={"sec"} aria-labelledby={"vg-title"}>
-              <div className={"wrap"}>
-                <p className={"eb"}>
-                  {v.t?.getEb}
-                </p>
-                {" "}
-                <h2 className={"h2"} id={"vg-title"} style={{ maxWidth: "760px" }}>
-                  {v.t?.getTitle}
-                </h2>
-                {" "}
-                <p className={"lead"} style={{ maxWidth: "660px" }}>
-                  {v.t?.getLead}
-                </p>
-                {" "}
-                <div className={"g4"} style={{ marginTop: "40px" }}>
-                  {(v.gets || []).map((_g, i0) => (
-                    <React.Fragment key={i0}>
-                      <div className={"cd"}>
-                        <span className={"ic"}>
-                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                            <path d={_g?.d}></path>
-                          </svg>
-                        </span>
-                        {" "}
-                        <h3 className={"h3"} style={{ marginTop: "18px" }}>
-                          {_g?.title}
-                        </h3>
-                        {" "}
-                        <p className={"tx"}>
-                          {_g?.body}
-                        </p>
-                      </div>
-                    </React.Fragment>
-                  ))}
                   {" "}
-                  <div className={"cd"} style={{ background: "#10261F", color: "#F1F4EE", boxShadow: "none" }}>
-                    <span className={"ic"} style={{ background: "#F3B33D", color: "#10261F" }}>
-                      <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <rect x={"3"} y={"4"} width={"8"} height={"16"} rx={"2.2"}></rect>
-                        <rect x={"13"} y={"4"} width={"8"} height={"16"} rx={"2.2"}></rect>
-                        <path d={"M6.5 17h1M16.5 17h1"}></path>
-                      </svg>
-                    </span>
-                    {" "}
-                    <h3 className={"h3"} style={{ marginTop: "18px" }}>
-                      {v.t?.sepTitle}
-                    </h3>
-                    {" "}
-                    <p className={"tx"} style={{ color: "#C9D6CF" }}>
-                      {v.t?.sepBody}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-            {" "}
-            {" "}
-            <section className={"sec alt"} aria-labelledby={"vs-title"}>
-              <div className={"wrap"}>
-                <div style={{ maxWidth: "760px" }}>
-                  <p className={"eb"}>
-                    {v.t?.skEb}
-                  </p>
-                  {" "}
-                  <h2 className={"h2"} id={"vs-title"}>
-                    {v.t?.skTitle}
-                  </h2>
-                  {" "}
-                  <p className={"lead"}>
-                    {v.t?.skLead}
-                  </p>
-                </div>
-                {" "}
-                <div className={"sk"} style={{ marginTop: "44px" }}>
-                  <figure className={"sk-ph"}>
+                  <div className={"orb-ph"}>
                     <div className={"phone"} role={"img"} aria-label={v.t?.skPhoneAlt}>
                       <div className={"scrn"}>
-                        <div style={{ padding: "26px 14px 0", display: "flex", flexDirection: "column", gap: "8px" }}>
+                        <div className={"sk-in"}>
                           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
                             <span style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                               <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "26px", height: "26px", borderRadius: "8px", display: "block" }} />
@@ -793,14 +1090,14 @@ class WebVetsScreen extends React.Component {
                               {v.t?.sAllergy}
                             </span>
                             {" "}
-                            <span style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: "10px", height: "32px", borderRadius: "16px", background: "#F3B33D", color: "#10261F", fontSize: "12.5px", fontWeight: "700" }}>
+                            <span className={"sk-btn"} style={{ marginTop: "10px" }}>
                               {v.t?.sOpen}
                             </span>
                           </span>
                           {" "}
                           <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                            <span style={{ display: "block", borderRadius: "14px", background: "#FFFFFF", padding: "9px 10px" }}>
-                              <span style={{ display: "block", fontSize: "10.5px", color: "#4F5E57" }}>
+                            <span className={"sk-w"}>
+                              <span className={"sk-k"}>
                                 {v.t?.sReq}
                               </span>
                               <span className={"d"} style={{ display: "block", fontSize: "18px", fontWeight: "720" }}>
@@ -808,8 +1105,8 @@ class WebVetsScreen extends React.Component {
                               </span>
                             </span>
                             {" "}
-                            <span style={{ display: "block", borderRadius: "14px", background: "#FFFFFF", padding: "9px 10px" }}>
-                              <span style={{ display: "block", fontSize: "10.5px", color: "#4F5E57" }}>
+                            <span className={"sk-w"}>
+                              <span className={"sk-k"}>
                                 {v.t?.sWeek}
                               </span>
                               <span className={"d"} style={{ display: "block", fontSize: "18px", fontWeight: "720" }}>
@@ -818,18 +1115,18 @@ class WebVetsScreen extends React.Component {
                             </span>
                           </span>
                           {" "}
-                          <span style={{ display: "block", borderRadius: "14px", background: "#FFFFFF", padding: "10px" }}>
+                          <span className={"sk-w"}>
                             <span style={{ display: "block", fontSize: "11px", fontWeight: "700" }}>
                               {v.t?.sToday}
                             </span>
                             {" "}
                             {(v.t?.sRows || []).map((_r, i0) => (
                               <React.Fragment key={i0}>
-                                <span style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "7px", fontSize: "11px" }}>
-                                  <span className={"m"} style={{ color: "#4F5E57", flex: "none" }}>
+                                <span className={"sk-r"}>
+                                  <span className={"m"}>
                                     {_r?.tm}
                                   </span>
-                                  <span style={{ flex: "1", minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                  <span className={"gr"}>
                                     {_r?.who}
                                   </span>
                                   <span className={_r?.cls}>
@@ -841,7 +1138,7 @@ class WebVetsScreen extends React.Component {
                           </span>
                         </div>
                         {" "}
-                        <div className={"dock"}>
+                        <div className={"vdock"}>
                           <span className={"on"}>
                             <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                               <path d={"M4 11l8-6.5 8 6.5V20h-5v-5H9v5H4z"}></path>
@@ -874,72 +1171,394 @@ class WebVetsScreen extends React.Component {
                         </div>
                       </div>
                     </div>
-                    {" "}
-                    <figcaption className={"cap"}>
-                      {v.t?.skPhoneCap}
-                    </figcaption>
-                  </figure>
+                  </div>
+                </div>
+              </div>
+            </section>
+            {" "}
+            {" "}
+            <section className={"sec"} aria-labelledby={"vm-title"}>
+              <div className={"wrap split"}>
+                <div>
+                  <p className={"eb"}>
+                    {v.t?.modesEb}
+                  </p>
                   {" "}
-                  <figure style={{ margin: "0", minWidth: "0" }}>
-                    <div className={"pnl"} role={"img"} aria-label={v.t?.skPanelAlt}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px 14px", background: "#F4F6F1", boxShadow: "inset 0 -1px 0 #E3E8DF" }}>
-                        <span style={{ display: "flex", gap: "6px", flex: "none" }}>
-                          <span style={{ width: "9px", height: "9px", borderRadius: "5px", background: "#C9D2C5" }}></span>
-                          <span style={{ width: "9px", height: "9px", borderRadius: "5px", background: "#C9D2C5" }}></span>
-                          <span style={{ width: "9px", height: "9px", borderRadius: "5px", background: "#C9D2C5" }}></span>
-                        </span>
-                        {" "}
-                        <span className={"m"} style={{ flex: "1", minWidth: "0", maxWidth: "280px", margin: "0 auto", height: "26px", borderRadius: "13px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11.5px", color: "#4F5E57", boxShadow: "inset 0 0 0 1px #E3E8DF" }}>
-                          {"vet.pawly.app"}
-                        </span>
-                        {" "}
-                        <span style={{ width: "39px", flex: "none" }}></span>
-                      </div>
-                      {" "}
-                      <div className={"pn"}>
-                        <div className={"pn-side"} style={{ background: "#10261F", padding: "16px 12px", display: "flex", flexDirection: "column", gap: "2px" }}>
-                          <span className={"d"} style={{ display: "block", padding: "0 10px", fontSize: "15px", fontWeight: "720", color: "#FFFFFF" }}>
-                            {"Pawly "}
-                            <span style={{ color: "#F3B33D" }}>
-                              {"Vet"}
-                            </span>
+                  <h2 className={"h2"} id={"vm-title"}>
+                    {v.t?.modesTitle}{" "}
+                    <span className={"mk"}>
+                      {v.t?.modesEm}
+                    </span>
+                  </h2>
+                  {" "}
+                  <p className={"lead"}>
+                    {v.t?.modesLead}
+                  </p>
+                  {" "}
+                  <div className={"msteps"}>
+                    {(v.t?.modeSteps || []).map((_s, i0) => (
+                      <React.Fragment key={i0}>
+                        <div className={"mstep"}>
+                          <span className={"m"}>
+                            {_s?.n}
                           </span>
-                          {" "}
-                          <span style={{ display: "block", padding: "2px 10px 12px", fontSize: "11.5px", lineHeight: "1.4", color: "#A9BDB3" }}>
-                            {v.t?.pClinic}
-                          </span>
-                          {" "}
-                          {(v.pNav || []).map((_n, i0) => (
-                            <React.Fragment key={i0}>
-                              <span className={_n?.cls}>
-                                {_n?.label}
-                              </span>
-                            </React.Fragment>
-                          ))}
+                          <b>
+                            {_s?.title}
+                          </b>
+                          <small>
+                            {_s?.body}
+                          </small>
                         </div>
-                        {" "}
-                        <div style={{ padding: "20px", minWidth: "0", background: "#F4F6F1" }}>
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                            <span style={{ display: "block", minWidth: "0" }}>
-                              <span className={"m"} style={{ display: "block", fontSize: "11px", color: "#4F5E57" }}>
-                                {v.t?.sDate}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                {" "}
+                <div className={"msw"}>
+                  <div className={"mtog"} role={"group"} aria-label={v.t?.modeGroup}>
+                    <button type={"button"} className={v.mParentCls} aria-pressed={v.mParentP} onClick={v.setParent}>
+                      {v.t?.modeParent}
+                    </button>
+                    {" "}
+                    <button type={"button"} className={v.mVetCls} aria-pressed={v.mVetP} onClick={v.setVet}>
+                      {v.t?.modeVet}
+                    </button>
+                  </div>
+                  {" "}
+                  {(v.mIsParent) ? (
+                    <>
+                      <div className={"phone"} role={"img"} aria-label={v.t?.ppAlt}>
+                        <div className={"scrn"}>
+                          <div className={"sk-in"}>
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                              <span style={{ display: "flex", alignItems: "center", gap: "7px" }}>
+                                <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "26px", height: "26px", borderRadius: "8px", display: "block" }} />
+                                <span className={"d"} style={{ fontSize: "15px", fontWeight: "720" }}>
+                                  {"Pawly"}
+                                </span>
                               </span>
-                              <span className={"d"} style={{ display: "block", fontSize: "20px", fontWeight: "720", lineHeight: "1.25" }}>
-                                {v.t?.sHello}
+                              {" "}
+                              <img src={"/photos/owner-nusrat.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "14px", objectFit: "cover", display: "block" }} />
+                            </div>
+                            {" "}
+                            <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#4F5E57" }}>
+                              {v.t?.ppDate}
+                            </span>
+                            {" "}
+                            <span className={"d"} style={{ display: "block", fontSize: "18px", fontWeight: "720", lineHeight: "1.2" }}>
+                              {v.t?.ppHello}
+                            </span>
+                            {" "}
+                            <span style={{ display: "block", borderRadius: "18px", background: "#FFFFFF", padding: "12px", boxShadow: "inset 0 0 0 1px #E3E8DF" }}>
+                              <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#2F5A47" }}>
+                                {v.t?.ppCardEb}
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
+                                <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "40px", height: "40px", borderRadius: "12px", objectFit: "cover", display: "block", flex: "none" }} />
+                                {" "}
+                                <span style={{ minWidth: "0" }}>
+                                  <span className={"d"} style={{ display: "block", fontSize: "15px", fontWeight: "720", lineHeight: "1.25" }}>
+                                    {v.t?.ppVet}
+                                  </span>
+                                  <span style={{ display: "block", fontSize: "11px", lineHeight: "1.35", color: "#4F5E57" }}>
+                                    {v.t?.ppVetMeta}
+                                  </span>
+                                </span>
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "10px", padding: "7px 9px", borderRadius: "10px", background: "#DBE8DF", color: "#2F5A47", fontSize: "11px", fontWeight: "650" }}>
+                                <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "20px", height: "20px", borderRadius: "6px", objectFit: "cover", display: "block", flex: "none" }} />
+                                {v.t?.ppShared}{"\n                    "}
+                              </span>
+                              {" "}
+                              <span className={"sk-btn"} style={{ marginTop: "10px" }}>
+                                {v.t?.ppJoin}
                               </span>
                             </span>
                             {" "}
-                            <span className={"st st-done"} style={{ minHeight: "26px", padding: "0 10px", fontSize: "12px" }}>
-                              <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                                <path d={"M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z"}></path>
-                                <path d={"M8.8 12.2l2.3 2.3 4.3-4.6"}></path>
-                              </svg>
-                              {v.t?.heroCardBadge}
+                            <span className={"sk-w"}>
+                              <span style={{ display: "block", fontSize: "11px", fontWeight: "700" }}>
+                                {v.t?.ppDay}
+                              </span>
+                              {" "}
+                              {(v.t?.ppRows || []).map((_r, i0) => (
+                                <React.Fragment key={i0}>
+                                  <span className={"sk-r"}>
+                                    <span className={"m"}>
+                                      {_r?.tm}
+                                    </span>
+                                    <span className={"gr"}>
+                                      {_r?.who}
+                                    </span>
+                                    <span className={_r?.cls}>
+                                      {_r?.st}
+                                    </span>
+                                  </span>
+                                </React.Fragment>
+                              ))}
                             </span>
                           </div>
                           {" "}
+                          <div className={"vdock"}>
+                            <span className={"on"}>
+                              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                <path d={"M4 11l8-6.5 8 6.5V20h-5v-5H9v5H4z"}></path>
+                              </svg>
+                            </span>
+                            {" "}
+                            <span>
+                              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                <path d={"M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3.5v4M16 3.5v4"}></path>
+                              </svg>
+                            </span>
+                            {" "}
+                            <span>
+                              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                <path d={"M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z"}></path>
+                              </svg>
+                            </span>
+                            {" "}
+                            <span>
+                              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                <path d={"M5 7h14l-1.5 12h-11zM9 7a3 3 0 0 1 6 0"}></path>
+                              </svg>
+                            </span>
+                            {" "}
+                            <span>
+                              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                <path d={"M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM4.5 20.5c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"}></path>
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      {" "}
+                      <p className={"msw-cap"}>
+                        {v.t?.ppCap}
+                      </p>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.mIsVet) ? (
+                    <>
+                      <div className={"phone"} role={"img"} aria-label={v.t?.vcAlt}>
+                        <div className={"scrn"} style={{ background: "#F4F6F1" }}>
+                          <div className={"sk-in"}>
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                              <span className={"d"} style={{ fontSize: "15px", fontWeight: "720" }}>
+                                {"Pawly "}
+                                <span style={{ color: "#2F5A47" }}>
+                                  {"Vet"}
+                                </span>
+                              </span>
+                              {" "}
+                              <span className={"st st-now"}>
+                                {v.t?.vcLive}
+                              </span>
+                            </div>
+                            {" "}
+                            <span style={{ display: "block", borderRadius: "18px", background: "#10261F", color: "#F1F4EE", padding: "12px" }}>
+                              <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#F3B33D" }}>
+                                {v.t?.vcPinned}
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
+                                <img src={"/photos/pet-mishti.jpg"} alt={""} style={{ width: "40px", height: "40px", borderRadius: "12px", objectFit: "cover", display: "block", flex: "none" }} />
+                                {" "}
+                                <span style={{ minWidth: "0" }}>
+                                  <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "720" }}>
+                                    {v.t?.sPet}
+                                  </span>
+                                  <span style={{ display: "block", fontSize: "11px", lineHeight: "1.35", color: "#C9D6CF" }}>
+                                    {v.t?.vcMeta}
+                                  </span>
+                                </span>
+                              </span>
+                              {" "}
+                              <span style={{ display: "inline-flex", marginTop: "9px", padding: "3px 9px", borderRadius: "10px", background: "#F8E1D8", color: "#B23D1B", fontSize: "11px", fontWeight: "700" }}>
+                                {v.t?.sAllergy}
+                              </span>
+                            </span>
+                            {" "}
+                            <span style={{ display: "flex", justifyContent: "flex-start" }}>
+                              <span className={"sk-bub"} style={{ borderRadius: "14px 14px 14px 5px", background: "#FFFFFF", boxShadow: "0 1px 2px rgba(16,38,31,.06)" }}>
+                                {v.t?.vcMsg1}
+                              </span>
+                            </span>
+                            {" "}
+                            <span style={{ display: "flex", justifyContent: "flex-start" }}>
+                              <img src={"/photos/pet-mishti-2.jpg"} alt={""} style={{ width: "120px", height: "80px", borderRadius: "12px", objectFit: "cover", display: "block" }} />
+                            </span>
+                            {" "}
+                            <span style={{ display: "flex", justifyContent: "flex-end" }}>
+                              <span className={"sk-bub"} style={{ borderRadius: "14px 14px 5px 14px", background: "#10261F", color: "#E8ECE4" }}>
+                                {v.t?.vcMsg2}
+                              </span>
+                            </span>
+                            {" "}
+                            <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                              <span className={"sk-btn"}>
+                                {v.t?.vcVideo}
+                              </span>
+                              {" "}
+                              <span className={"sk-btn"} style={{ background: "#FFFFFF", boxShadow: "inset 0 0 0 1px #C9D2C5" }}>
+                                {v.t?.vcRx}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      {" "}
+                      <p className={"msw-cap"}>
+                        {v.t?.vcCap}
+                      </p>
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            </section>
+            {" "}
+            {" "}
+            <section className={"sec alt"} aria-labelledby={"vc-title"}>
+              <div className={"wrap"}>
+                <div className={"head ctr"}>
+                  <p className={"eb"}>
+                    {v.t?.canEb}
+                  </p>
+                  {" "}
+                  <h2 className={"h2"} id={"vc-title"}>
+                    {v.t?.canTitle}{" "}
+                    <span className={"mk"}>
+                      {v.t?.canEm}
+                    </span>
+                  </h2>
+                  {" "}
+                  <p className={"lead"}>
+                    {v.t?.canLead}
+                  </p>
+                </div>
+                {" "}
+                <div className={"g3 can"}>
+                  {(v.cans || []).map((_g, i0) => (
+                    <React.Fragment key={i0}>
+                      <div className={"cd cdh"}>
+                        <span className={"icb"}>
+                          <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={_g?.d}></path>
+                          </svg>
+                        </span>
+                        {" "}
+                        <h3 className={"h3"} style={{ marginTop: "18px" }}>
+                          {_g?.title}
+                        </h3>
+                        {" "}
+                        <p className={"tx"}>
+                          {_g?.body}
+                        </p>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            </section>
+            {" "}
+            {" "}
+            <section className={"sec"} id={"admin"} aria-labelledby={"va-title"}>
+              <div className={"wrap"}>
+                <div className={"head ctr"}>
+                  <p className={"eb"}>
+                    {v.t?.admEb}
+                  </p>
+                  {" "}
+                  <h2 className={"h2"} id={"va-title"}>
+                    {v.t?.admTitle}{" "}
+                    <span className={"mk"}>
+                      {v.t?.admEm}
+                    </span>
+                  </h2>
+                  {" "}
+                  <p className={"lead"}>
+                    {v.t?.admLead}
+                  </p>
+                </div>
+                {" "}
+                <div className={"pnl"}>
+                  <div className={"pnl-bar"}>
+                    <span style={{ display: "flex", gap: "6px", flex: "none" }}>
+                      <span style={{ width: "9px", height: "9px", borderRadius: "5px", background: "#C9D2C5" }}></span>
+                      <span style={{ width: "9px", height: "9px", borderRadius: "5px", background: "#C9D2C5" }}></span>
+                      <span style={{ width: "9px", height: "9px", borderRadius: "5px", background: "#C9D2C5" }}></span>
+                    </span>
+                    {" "}
+                    <span className={"m"} style={{ flex: "1", minWidth: "0", maxWidth: "280px", margin: "0 auto", height: "26px", borderRadius: "13px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11.5px", color: "#4F5E57", boxShadow: "inset 0 0 0 1px #E3E8DF" }}>
+                      {"vet.pawly.app"}
+                    </span>
+                    {" "}
+                    <span style={{ width: "39px", flex: "none" }}></span>
+                  </div>
+                  {" "}
+                  <div className={"pn"}>
+                    <nav className={"pn-side"} aria-label={v.t?.admNavLabel}>
+                      <span className={"d pn-brand"}>
+                        {"Pawly "}
+                        <span style={{ color: "#F3B33D" }}>
+                          {"Vet"}
+                        </span>
+                      </span>
+                      {" "}
+                      <span className={"pn-cl"}>
+                        {v.t?.pClinic}
+                      </span>
+                      {" "}
+                      {(v.apNav || []).map((_n, i0) => (
+                        <React.Fragment key={i0}>
+                          <button type={"button"} className={_n?.cls} aria-pressed={_n?.on} onClick={_n?.pick}>
+                            {_n?.label}
+                          </button>
+                        </React.Fragment>
+                      ))}
+                    </nav>
+                    {" "}
+                    <div className={"pn-body"}>
+                      <div className={"pn-top"}>
+                        <span style={{ display: "block", minWidth: "0" }}>
+                          <span className={"m"} style={{ display: "block", fontSize: "11px", color: "#4F5E57" }}>
+                            {v.t?.sDate}
+                          </span>
+                          <span className={"d"} style={{ display: "block", fontSize: "20px", fontWeight: "720", lineHeight: "1.25" }}>
+                            {v.apTitle}
+                          </span>
+                        </span>
+                        {" "}
+                        <span className={"st st-done"} style={{ minHeight: "26px", padding: "0 10px", fontSize: "12px" }}>
+                          <svg width={"13"} height={"13"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z"}></path>
+                            <path d={"M8.8 12.2l2.3 2.3 4.3-4.6"}></path>
+                          </svg>
+                          {v.t?.bvcBadge}
+                        </span>
+                      </div>
+                      {" "}
+                      {(v.apIsOverview) ? (
+                        <>
+                          <div className={"pstats"}>
+                            {(v.t?.oStats || []).map((_s, i0) => (
+                              <React.Fragment key={i0}>
+                                <span className={"pn-card"}>
+                                  <span className={"d"} style={{ display: "block", fontSize: "22px", fontWeight: "740" }}>
+                                    {_s?.n}
+                                  </span>
+                                  <span style={{ display: "block", marginTop: "2px", fontSize: "11.5px", color: "#4F5E57" }}>
+                                    {_s?.l}
+                                  </span>
+                                </span>
+                              </React.Fragment>
+                            ))}
+                          </div>
+                          {" "}
                           <div className={"pn-main"}>
-                            <span style={{ display: "block", borderRadius: "16px", background: "#FFFFFF", padding: "14px", boxShadow: "inset 0 0 0 1px #E3E8DF" }}>
+                            <span className={"pn-card"}>
                               <span style={{ display: "block", fontSize: "12.5px", fontWeight: "700" }}>
                                 {v.t?.pToday}
                               </span>
@@ -984,12 +1603,12 @@ class WebVetsScreen extends React.Component {
                                   {v.t?.sAllergy}
                                 </span>
                                 {" "}
-                                <span style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: "10px", height: "32px", borderRadius: "16px", background: "#F3B33D", color: "#10261F", fontSize: "12.5px", fontWeight: "700" }}>
+                                <span className={"sk-btn"} style={{ marginTop: "10px", height: "32px" }}>
                                   {v.t?.pOpen}
                                 </span>
                               </span>
                               {" "}
-                              <span style={{ display: "block", borderRadius: "16px", background: "#FFFFFF", padding: "14px", boxShadow: "inset 0 0 0 1px #E3E8DF" }}>
+                              <span className={"pn-card"}>
                                 <span style={{ display: "block", fontSize: "11.5px", color: "#4F5E57" }}>
                                   {v.t?.pEarn}
                                 </span>
@@ -1008,12 +1627,377 @@ class WebVetsScreen extends React.Component {
                               </span>
                             </span>
                           </div>
+                        </>
+                      ) : null}
+                      {" "}
+                      {(v.apIsHours) ? (
+                        <>
+                          <div className={"row"} style={{ gap: "16px", marginTop: "14px" }}>
+                            <span className={"lg"}>
+                              <i style={{ background: "#DBE8DF" }}></i>
+                              {v.t?.hChamber}
+                            </span>
+                            {" "}
+                            <span className={"lg"}>
+                              <i style={{ background: "#FBE7BC" }}></i>
+                              {v.t?.hChat}
+                            </span>
+                            {" "}
+                            <span className={"lg"}>
+                              <i style={{ background: "#10261F" }}></i>
+                              {v.t?.hMeet}
+                            </span>
+                          </div>
+                          {" "}
+                          <div className={"wk-sc"}>
+                            <div className={"wk"}>
+                              {(v.t?.wk || []).map((_w, i0) => (
+                                <React.Fragment key={i0}>
+                                  <div className={"wk-d"}>
+                                    <span style={{ display: "block", fontSize: "12px", fontWeight: "700" }}>
+                                      {_w?.d}
+                                    </span>
+                                    {" "}
+                                    {(_w?.b || []).map((_b, i1) => (
+                                      <React.Fragment key={i1}>
+                                        <span className={_b?.cls}>
+                                          <span className={"m"} style={{ display: "block", fontSize: "10.5px" }}>
+                                            {_b?.tm}
+                                          </span>
+                                          {_b?.k}
+                                        </span>
+                                      </React.Fragment>
+                                    ))}
+                                  </div>
+                                </React.Fragment>
+                              ))}
+                            </div>
+                          </div>
+                          {" "}
+                          <p style={{ margin: "12px 0 0", fontSize: "12px", lineHeight: "1.5", color: "#4F5E57" }}>
+                            {v.t?.hNote}
+                          </p>
+                        </>
+                      ) : null}
+                      {" "}
+                      {(v.apIsPatients) ? (
+                        <>
+                          <div className={"pn-card"} style={{ marginTop: "16px" }}>
+                            <span style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", padding: "0 12px", borderRadius: "10px", background: "#F4F6F1", fontSize: "12.5px", color: "#7B8A83" }}>
+                              <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                                <circle cx={"11"} cy={"11"} r={"7"}></circle>
+                                <path d={"m20 20-3.5-3.5"}></path>
+                              </svg>
+                              {v.t?.ptSearch}
+                            </span>
+                            {" "}
+                            <div className={"ptr ptr-h"} style={{ marginTop: "12px" }}>
+                              <span>
+                                {v.t?.ptPet}
+                              </span>
+                              <span className={"pt-o"}>
+                                {v.t?.ptOwner}
+                              </span>
+                              <span className={"pt-n"}>
+                                {v.t?.ptNext}
+                              </span>
+                              <span>
+                                {v.t?.ptFlag}
+                              </span>
+                            </div>
+                            {" "}
+                            {(v.t?.pts || []).map((_p, i0) => (
+                              <React.Fragment key={i0}>
+                                <div className={"ptr"}>
+                                  <span style={{ minWidth: "0" }}>
+                                    <span style={{ display: "block", fontWeight: "650" }}>
+                                      {_p?.pet}
+                                    </span>
+                                    <span style={{ display: "block", fontSize: "11px", color: "#4F5E57" }}>
+                                      {_p?.kind}
+                                    </span>
+                                  </span>
+                                  <span className={"pt-o"}>
+                                    {_p?.owner}
+                                  </span>
+                                  <span className={"pt-n"}>
+                                    {_p?.next}
+                                  </span>
+                                  <span>
+                                    <span className={_p?.cls}>
+                                      {_p?.flag}
+                                    </span>
+                                  </span>
+                                </div>
+                              </React.Fragment>
+                            ))}
+                          </div>
+                        </>
+                      ) : null}
+                      {" "}
+                      {(v.apIsConsults) ? (
+                        <>
+                          <div className={"pn-main"}>
+                            <span style={{ display: "block", borderRadius: "16px", background: "#FFFFFF", padding: "14px", boxShadow: "inset 0 0 0 2px #F3B33D" }}>
+                              <span className={"st st-new"}>
+                                {v.t?.csNew}
+                              </span>
+                              {" "}
+                              <span className={"d"} style={{ display: "block", marginTop: "8px", fontSize: "18px", fontWeight: "720" }}>
+                                {v.t?.csReqPet}
+                              </span>
+                              {" "}
+                              <span style={{ display: "block", fontSize: "12px", lineHeight: "1.45", color: "#4F5E57" }}>
+                                {v.t?.csReqMeta}
+                              </span>
+                              {" "}
+                              <span style={{ display: "block", marginTop: "6px", fontSize: "12px", lineHeight: "1.45" }}>
+                                {v.t?.csReqNote}
+                              </span>
+                              {" "}
+                              <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "12px" }}>
+                                <span className={"sk-btn"} style={{ height: "32px" }}>
+                                  {v.t?.csAccept}
+                                </span>
+                                {" "}
+                                <span className={"sk-btn"} style={{ height: "32px", background: "#FFFFFF", boxShadow: "inset 0 0 0 1px #C9D2C5" }}>
+                                  {v.t?.csDecline}
+                                </span>
+                              </span>
+                            </span>
+                            {" "}
+                            <span className={"pn-card"}>
+                              <span style={{ display: "block", fontSize: "12.5px", fontWeight: "700" }}>
+                                {v.t?.csList}
+                              </span>
+                              {" "}
+                              {(v.t?.csRows || []).map((_r, i0) => (
+                                <React.Fragment key={i0}>
+                                  <span className={"prow"}>
+                                    <span className={"m"} style={{ fontSize: "11.5px", color: "#4F5E57", flex: "none" }}>
+                                      {_r?.tm}
+                                    </span>
+                                    <span style={{ flex: "1", minWidth: "0" }}>
+                                      <span style={{ display: "block", fontSize: "12.5px", fontWeight: "650" }}>
+                                        {_r?.who}
+                                      </span>
+                                      <span style={{ display: "block", fontSize: "11px", color: "#4F5E57" }}>
+                                        {_r?.what}
+                                      </span>
+                                    </span>
+                                    <span className={_r?.cls}>
+                                      {_r?.st}
+                                    </span>
+                                  </span>
+                                </React.Fragment>
+                              ))}
+                            </span>
+                          </div>
+                        </>
+                      ) : null}
+                      {" "}
+                      {(v.apIsProfile) ? (
+                        <>
+                          <div className={"pf"}>
+                            <div className={"pn-card"}>
+                              {(v.t?.pfRows || []).map((_f, i0) => (
+                                <React.Fragment key={i0}>
+                                  <div className={"pfr"}>
+                                    <span style={{ color: "#4F5E57" }}>
+                                      {_f?.k}
+                                    </span>
+                                    <span style={{ fontWeight: "600", minWidth: "0", overflowWrap: "anywhere" }}>
+                                      {_f?.v}
+                                    </span>
+                                  </div>
+                                </React.Fragment>
+                              ))}
+                            </div>
+                            {" "}
+                            <div className={"pn-card"} style={{ textAlign: "center" }}>
+                              <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "72px", height: "72px", borderRadius: "36px", objectFit: "cover", display: "block", margin: "4px auto 0" }} />
+                              {" "}
+                              <span className={"d"} style={{ display: "block", marginTop: "10px", fontSize: "16px", fontWeight: "720" }}>
+                                {v.t?.vetName}
+                              </span>
+                              {" "}
+                              <span style={{ display: "block", fontSize: "11.5px", color: "#4F5E57" }}>
+                                {v.t?.vetMeta}
+                              </span>
+                              {" "}
+                              <span style={{ display: "block", marginTop: "6px", fontSize: "12px", fontWeight: "650" }}>
+                                {v.t?.vetRating}
+                              </span>
+                              {" "}
+                              <span className={"st st-done"} style={{ marginTop: "8px" }}>
+                                {v.t?.bvcBadge}
+                              </span>
+                              {" "}
+                              <span style={{ display: "block", marginTop: "10px", fontSize: "11px", color: "#4F5E57" }}>
+                                {v.t?.pfPreview}
+                              </span>
+                            </div>
+                          </div>
+                        </>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+                {" "}
+                <div className={"row row-ph"} style={{ justifyContent: "center", marginTop: "28px" }}>
+                  <PLink to="VetWebOverview" className={"btn btn-o wr"}>
+                    {v.t?.admOpen}
+                  </PLink>
+                </div>
+              </div>
+            </section>
+            {" "}
+            {" "}
+            <section className={"sec alt"} aria-labelledby={"vsc-title"}>
+              <div className={"wrap split"}>
+                <div>
+                  <p className={"eb"}>
+                    {v.t?.schEb}
+                  </p>
+                  {" "}
+                  <h2 className={"h2"} id={"vsc-title"}>
+                    {v.t?.schTitle}{" "}
+                    <span className={"mk"}>
+                      {v.t?.schEm}
+                    </span>
+                  </h2>
+                  {" "}
+                  <ol className={"vsteps"}>
+                    {(v.t?.schSteps || []).map((_s, i0) => (
+                      <React.Fragment key={i0}>
+                        <li>
+                          <span className={"m"}>
+                            {_s?.n}
+                          </span>
+                          <span>
+                            <b>
+                              {_s?.title}
+                            </b>
+                            <small>
+                              {_s?.body}
+                            </small>
+                          </span>
+                        </li>
+                      </React.Fragment>
+                    ))}
+                  </ol>
+                </div>
+                {" "}
+                <div className={"vpair"}>
+                  <figure>
+                    <div className={"phone"} role={"img"} aria-label={v.t?.whAlt}>
+                      <div className={"scrn"}>
+                        <div className={"sk-in"}>
+                          <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "720" }}>
+                            {v.t?.whTitle}
+                          </span>
+                          {" "}
+                          <span className={"dchips"}>
+                            {(v.t?.whDays || []).map((_c, i0) => (
+                              <React.Fragment key={i0}>
+                                <span className={_c?.cls}>
+                                  {_c?.d}
+                                </span>
+                              </React.Fragment>
+                            ))}
+                          </span>
+                          {" "}
+                          {(v.t?.whBlocks || []).map((_b, i0) => (
+                            <React.Fragment key={i0}>
+                              <span className={"sk-w"} style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                                <span className={_b?.cls} style={{ display: "block", flex: "none", width: "6px", height: "30px", borderRadius: "3px" }}></span>
+                                <span style={{ minWidth: "0", flex: "1" }}>
+                                  <span className={"sk-v"}>
+                                    {_b?.k}
+                                  </span>
+                                  <span className={"sk-k"}>
+                                    {_b?.tm}
+                                  </span>
+                                </span>
+                              </span>
+                            </React.Fragment>
+                          ))}
+                          {" "}
+                          <span className={"sk-w"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                            <span className={"sk-v"}>
+                              {v.t?.whRepeat}
+                            </span>
+                            <span style={{ width: "30px", height: "18px", borderRadius: "9px", background: "#2F5A47", position: "relative", flex: "none" }}>
+                              <span style={{ position: "absolute", right: "2px", top: "2px", width: "14px", height: "14px", borderRadius: "7px", background: "#FFFFFF" }}></span>
+                            </span>
+                          </span>
+                          {" "}
+                          <span className={"sk-btn"}>
+                            {v.t?.whAdd}
+                          </span>
                         </div>
                       </div>
                     </div>
                     {" "}
-                    <figcaption className={"cap"}>
-                      {v.t?.skPanelCap}
+                    <figcaption>
+                      {v.t?.schCapVet}
+                    </figcaption>
+                  </figure>
+                  {" "}
+                  <figure>
+                    <div className={"phone"} role={"img"} aria-label={v.t?.pkAlt}>
+                      <div className={"scrn"}>
+                        <div className={"sk-in"}>
+                          <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                            <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "34px", height: "34px", borderRadius: "17px", objectFit: "cover", display: "block", flex: "none" }} />
+                            {" "}
+                            <span style={{ minWidth: "0" }}>
+                              <span className={"sk-v"}>
+                                {v.t?.vetName}
+                              </span>
+                              <span className={"sk-k"}>
+                                {v.t?.pkType}
+                              </span>
+                            </span>
+                          </span>
+                          {" "}
+                          <span className={"dchips"}>
+                            {(v.t?.pkDays || []).map((_c, i0) => (
+                              <React.Fragment key={i0}>
+                                <span className={_c?.cls}>
+                                  {_c?.d}
+                                </span>
+                              </React.Fragment>
+                            ))}
+                          </span>
+                          {" "}
+                          <span className={"sk-k"} style={{ fontWeight: "650" }}>
+                            {v.t?.pkOpen}
+                          </span>
+                          {" "}
+                          <span className={"slots"}>
+                            {(v.t?.pkSlots || []).map((_s, i0) => (
+                              <React.Fragment key={i0}>
+                                <span className={_s?.cls}>
+                                  {_s?.tm}
+                                </span>
+                              </React.Fragment>
+                            ))}
+                          </span>
+                          {" "}
+                          <span className={"sk-btn"}>
+                            {v.t?.pkBook}
+                          </span>
+                          {" "}
+                          <span className={"sk-k"} style={{ textAlign: "center", lineHeight: "1.4" }}>
+                            {v.t?.pkMeet}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    {" "}
+                    <figcaption>
+                      {v.t?.schCapParent}
                     </figcaption>
                   </figure>
                 </div>
@@ -1021,170 +2005,26 @@ class WebVetsScreen extends React.Component {
             </section>
             {" "}
             {" "}
-            <section className={"sec"} aria-labelledby={"vj-title"}>
-              <div className={"wrap"}>
-                <p className={"eb"}>
-                  {v.t?.joinEb}
-                </p>
-                {" "}
-                <h2 className={"h2"} id={"vj-title"} style={{ maxWidth: "760px" }}>
-                  {v.t?.joinTitle}
-                </h2>
-                {" "}
-                <ol className={"steps"}>
-                  {(v.t?.steps || []).map((_s, i0) => (
-                    <React.Fragment key={i0}>
-                      <li className={"cd"}>
-                        <span className={"m num"}>
-                          {_s?.n}
-                        </span>
-                        {" "}
-                        <h3 className={"h3"} style={{ marginTop: "18px" }}>
-                          {_s?.title}
-                        </h3>
-                        {" "}
-                        <p className={"tx"}>
-                          {_s?.body}
-                        </p>
-                      </li>
-                    </React.Fragment>
-                  ))}
-                </ol>
-                {" "}
-                <p className={"pill"} style={{ margin: "22px 0 0", background: "#DBE8DF", color: "#2F5A47", minHeight: "36px", padding: "6px 14px", fontSize: "14px" }}>
-                  <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2"}></path>
-                  </svg>
-                  {"\n          "}{v.t?.joinNote}{"\n        "}
-                </p>
-              </div>
-            </section>
-            {" "}
-            {" "}
-            <section className={"sec alt"} aria-labelledby={"vp-title"}>
-              <div className={"wrap"}>
-                <div style={{ maxWidth: "760px" }}>
+            <section className={"sec"} aria-labelledby={"vpr-title"}>
+              <div className={"wrap split flip"}>
+                <div>
                   <p className={"eb"}>
-                    {v.t?.plansEb}
+                    {v.t?.prEb}
                   </p>
                   {" "}
-                  <h2 className={"h2"} id={"vp-title"}>
-                    {v.t?.plansTitle}
+                  <h2 className={"h2"} id={"vpr-title"}>
+                    {v.t?.prTitle}
                   </h2>
                   {" "}
                   <p className={"lead"}>
-                    {v.t?.plansLead}
-                  </p>
-                </div>
-                {" "}
-                <div className={"g3"} style={{ marginTop: "40px" }}>
-                  {(v.plans || []).map((_p, i0) => (
-                    <React.Fragment key={i0}>
-                      <div className={_p?.cls}>
-                        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                          <h3 className={"h3 d"} style={{ fontSize: "22px", fontWeight: "720" }}>
-                            {_p?.name}
-                          </h3>
-                          {" "}
-                          {(_p?.hasBadge) ? (
-                            <>
-                              <span className={"pill"} style={{ background: "#FBE7BC", color: "#10261F", minHeight: "26px", fontSize: "12px" }}>
-                                {_p?.badge}
-                              </span>
-                            </>
-                          ) : null}
-                        </div>
-                        {" "}
-                        <p className={"tx"}>
-                          {_p?.who}
-                        </p>
-                        {" "}
-                        <p className={"d price"}>
-                          {v.t?.priceTbd}
-                        </p>
-                        {" "}
-                        <p className={"m"} style={{ margin: "20px 0 0", fontSize: "12px", letterSpacing: ".08em", textTransform: "uppercase", color: "#4F5E57" }}>
-                          {_p?.intro}
-                        </p>
-                        {" "}
-                        <ul className={"ticks"}>
-                          {(_p?.feats || []).map((_f, i1) => (
-                            <React.Fragment key={i1}>
-                              <li>
-                                <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                                  <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                                </svg>
-                                <span>
-                                  {_f}
-                                </span>
-                              </li>
-                            </React.Fragment>
-                          ))}
-                        </ul>
-                      </div>
-                    </React.Fragment>
-                  ))}
-                </div>
-                {" "}
-                <div className={"facts"} style={{ marginTop: "20px" }}>
-                  {(v.t?.facts || []).map((_f, i0) => (
-                    <React.Fragment key={i0}>
-                      <div className={"fact"}>
-                        <span className={"d fact-k"}>
-                          {_f?.k}
-                        </span>
-                        <span className={"fact-l"}>
-                          {_f?.l}
-                        </span>
-                      </div>
-                    </React.Fragment>
-                  ))}
-                </div>
-                {" "}
-                <p className={"ph-note"}>
-                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} aria-hidden={"true"}>
-                    <circle cx={"12"} cy={"12"} r={"9"}></circle>
-                    <path d={"M12 11v5.5M12 7.6v.1"}></path>
-                  </svg>
-                  {" "}
-                  <span>
-                    {v.t?.planNote}
-                  </span>
-                </p>
-                {" "}
-                <div className={"row row-ph"} style={{ marginTop: "28px" }}>
-                  <a className={"btn btn-p"} href={"#join"}>
-                    {v.t?.planCta}
-                  </a>
-                  {" "}
-                  <PLink to="WebPricing" className={"btn btn-o"}>
-                    {v.t?.planAll}
-                  </PLink>
-                </div>
-              </div>
-            </section>
-            {" "}
-            {" "}
-            <section className={"sec"} id={"join"} aria-labelledby={"vf-title"}>
-              <div className={"wrap fsplit"}>
-                <div className={"fs-i"}>
-                  <p className={"eb"}>
-                    {v.t?.formEb}
+                    {v.t?.prLead}
                   </p>
                   {" "}
-                  <h2 className={"h2"} id={"vf-title"}>
-                    {v.t?.formTitle}
-                  </h2>
-                  {" "}
-                  <p className={"lead"}>
-                    {v.t?.formLead}
-                  </p>
-                  {" "}
-                  <ul className={"ticks"} style={{ marginTop: "22px" }}>
-                    {(v.t?.formPts || []).map((_f, i0) => (
+                  <ul className={"ticks"} style={{ marginTop: "24px" }}>
+                    {(v.t?.prPoints || []).map((_f, i0) => (
                       <React.Fragment key={i0}>
                         <li>
-                          <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                             <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
                           </svg>
                           <span>
@@ -1196,432 +2036,262 @@ class WebVetsScreen extends React.Component {
                   </ul>
                 </div>
                 {" "}
-                <div className={"fs-f"}>
-                  <div className={"cd frm"}>
-                    {(v.vFormOn) ? (
-                      <>
-                        <form onSubmit={v.vSubmit} noValidate={true} aria-labelledby={"vf-title"}>
-                          {(v.vHasErr) ? (
-                            <>
-                              <div className={"esum"} role={"alert"}>
-                                <p style={{ margin: "0", fontSize: "15px", fontWeight: "650" }}>
-                                  {v.t?.fSumTitle}
-                                </p>
-                                {" "}
-                                <ul>
-                                  {(v.vSum || []).map((_e, i0) => (
-                                    <React.Fragment key={i0}>
-                                      <li>
-                                        {_e}
-                                      </li>
-                                    </React.Fragment>
-                                  ))}
-                                </ul>
-                              </div>
-                            </>
-                          ) : null}
-                          {" "}
-                          <p className={"hint"} style={{ margin: "0 0 18px" }}>
-                            {v.t?.fReq}
-                          </p>
-                          {" "}
-                          <div className={"fg"}>
-                            <div className={"fsp"}>
-                              <label className={"lbl"} htmlFor={"vf-name"}>
-                                {v.t?.fName}{" "}
-                                <span className={"req"} aria-hidden={"true"}>
-                                  {"*"}
-                                </span>
-                              </label>
-                              {" "}
-                              <input id={"vf-name"} className={v.vc?.name} type={"text"} autoComplete={"name"} defaultValue={v.vf?.name} onInput={v.on?.name} aria-required={"true"} aria-invalid={v.vi?.name} aria-describedby={"vf-name-e"} />
-                              {" "}
-                              {(v.ve?.name) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-name-e"}>
-                                    {v.ve?.name}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div className={"fsp"}>
-                              <p className={"lbl"} id={"vf-role-l"}>
-                                {v.t?.fRole}{" "}
-                                <span className={"req"} aria-hidden={"true"}>
-                                  {"*"}
-                                </span>
-                              </p>
-                              {" "}
-                              <div className={"row"} role={"group"} aria-labelledby={"vf-role-l"} aria-describedby={"vf-role-e"} style={{ gap: "8px" }}>
-                                {(v.vRoles || []).map((_r, i0) => (
-                                  <React.Fragment key={i0}>
-                                    <button type={"button"} className={_r?.cls} aria-pressed={_r?.on} onClick={_r?.pick}>
-                                      {_r?.label}
-                                    </button>
-                                  </React.Fragment>
-                                ))}
-                              </div>
-                              {" "}
-                              {(v.ve?.role) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-role-e"}>
-                                    {v.ve?.role}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div>
-                              <label className={"lbl"} htmlFor={"vf-clinic"}>
-                                {v.t?.fClinic}
-                                {(v.vClinicReq) ? (
-                                  <>
-                                    {" "}
-                                    <span className={"req"} aria-hidden={"true"}>
-                                      {"*"}
-                                    </span>
-                                  </>
-                                ) : null}
-                              </label>
-                              {" "}
-                              <input id={"vf-clinic"} className={v.vc?.clinic} type={"text"} autoComplete={"organization"} defaultValue={v.vf?.clinic} onInput={v.on?.clinic} aria-required={v.vClinicReqS} aria-invalid={v.vi?.clinic} aria-describedby={"vf-clinic-h vf-clinic-e"} />
-                              {" "}
-                              <p className={"hint"} id={"vf-clinic-h"}>
-                                {v.t?.fClinicHint}
-                              </p>
-                              {" "}
-                              {(v.ve?.clinic) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-clinic-e"}>
-                                    {v.ve?.clinic}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div>
-                              <label className={"lbl"} htmlFor={"vf-bvc"}>
-                                {v.t?.fBvc}
-                                {(v.vBvcReq) ? (
-                                  <>
-                                    {" "}
-                                    <span className={"req"} aria-hidden={"true"}>
-                                      {"*"}
-                                    </span>
-                                  </>
-                                ) : null}
-                              </label>
-                              {" "}
-                              <input id={"vf-bvc"} className={v.vc?.bvc} type={"text"} autoComplete={"off"} placeholder={v.t?.fBvcPh} defaultValue={v.vf?.bvc} onInput={v.on?.bvc} aria-required={v.vBvcReqS} aria-invalid={v.vi?.bvc} aria-describedby={"vf-bvc-h vf-bvc-e"} />
-                              {" "}
-                              <p className={"hint"} id={"vf-bvc-h"}>
-                                {v.t?.fBvcHint}
-                              </p>
-                              {" "}
-                              {(v.ve?.bvc) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-bvc-e"}>
-                                    {v.ve?.bvc}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div>
-                              <label className={"lbl"} htmlFor={"vf-phone"}>
-                                {v.t?.fPhone}{" "}
-                                <span className={"req"} aria-hidden={"true"}>
-                                  {"*"}
-                                </span>
-                              </label>
-                              {" "}
-                              <div style={{ display: "flex", gap: "8px" }}>
-                                <span className={"pre"} id={"vf-phone-p"}>
-                                  {"+880"}
-                                </span>
-                                {" "}
-                                <input id={"vf-phone"} className={v.vc?.phone} type={"tel"} inputMode={"numeric"} autoComplete={"tel-national"} placeholder={v.t?.fPhonePh} defaultValue={v.vf?.phone} onInput={v.on?.phone} aria-required={"true"} aria-invalid={v.vi?.phone} aria-describedby={"vf-phone-p vf-phone-h vf-phone-e"} style={{ flex: "1", minWidth: "0" }} />
-                              </div>
-                              {" "}
-                              <p className={"hint"} id={"vf-phone-h"}>
-                                {v.t?.fPhoneHint}
-                              </p>
-                              {" "}
-                              {(v.ve?.phone) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-phone-e"}>
-                                    {v.ve?.phone}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div>
-                              <label className={"lbl"} htmlFor={"vf-email"}>
-                                {v.t?.fEmail}{" "}
-                                <span className={"req"} aria-hidden={"true"}>
-                                  {"*"}
-                                </span>
-                              </label>
-                              {" "}
-                              <input id={"vf-email"} className={v.vc?.email} type={"email"} inputMode={"email"} autoComplete={"email"} placeholder={v.t?.fEmailPh} defaultValue={v.vf?.email} onInput={v.on?.email} aria-required={"true"} aria-invalid={v.vi?.email} aria-describedby={"vf-email-e"} />
-                              {" "}
-                              {(v.ve?.email) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-email-e"}>
-                                    {v.ve?.email}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div>
-                              <label className={"lbl"} htmlFor={"vf-area"}>
-                                {v.t?.fArea}{" "}
-                                <span className={"req"} aria-hidden={"true"}>
-                                  {"*"}
-                                </span>
-                              </label>
-                              {" "}
-                              <select id={"vf-area"} className={v.vc?.area} defaultValue={v.vf?.area} onChange={v.on?.area} aria-required={"true"} aria-invalid={v.vi?.area} aria-describedby={"vf-area-e"}>
-                                <option value={""}>
-                                  {v.t?.areaChoose}
-                                </option>
-                                <option value={"dhanmondi"}>
-                                  {v.areaL?.dhanmondi}
-                                </option>
-                                <option value={"gulshan"}>
-                                  {v.areaL?.gulshan}
-                                </option>
-                                <option value={"banani"}>
-                                  {v.areaL?.banani}
-                                </option>
-                                <option value={"uttara"}>
-                                  {v.areaL?.uttara}
-                                </option>
-                                <option value={"mirpur"}>
-                                  {v.areaL?.mirpur}
-                                </option>
-                                <option value={"mohammadpur"}>
-                                  {v.areaL?.mohammadpur}
-                                </option>
-                                <option value={"bashundhara"}>
-                                  {v.areaL?.bashundhara}
-                                </option>
-                                <option value={"old_dhaka"}>
-                                  {v.areaL?.old_dhaka}
-                                </option>
-                                <option value={"dhaka_other"}>
-                                  {v.areaL?.dhaka_other}
-                                </option>
-                                <option value={"outside"}>
-                                  {v.areaL?.outside}
-                                </option>
-                              </select>
-                              {" "}
-                              {(v.ve?.area) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-area-e"}>
-                                    {v.ve?.area}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div>
-                              <label className={"lbl"} htmlFor={"vf-vets"}>
-                                {v.t?.fVets}{" "}
-                                <span className={"req"} aria-hidden={"true"}>
-                                  {"*"}
-                                </span>
-                              </label>
-                              {" "}
-                              <select id={"vf-vets"} className={v.vc?.vets} defaultValue={v.vf?.vets} onChange={v.on?.vets} aria-required={"true"} aria-invalid={v.vi?.vets} aria-describedby={"vf-vets-e"}>
-                                <option value={""}>
-                                  {v.t?.vetsChoose}
-                                </option>
-                                <option value={"v1"}>
-                                  {v.vetsL?.v1}
-                                </option>
-                                <option value={"v2_3"}>
-                                  {v.vetsL?.v2_3}
-                                </option>
-                                <option value={"v4_10"}>
-                                  {v.vetsL?.v4_10}
-                                </option>
-                                <option value={"v10_plus"}>
-                                  {v.vetsL?.v10_plus}
-                                </option>
-                              </select>
-                              {" "}
-                              {(v.ve?.vets) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-vets-e"}>
-                                    {v.ve?.vets}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div className={"fsp"}>
-                              <label className={"lbl"} htmlFor={"vf-msg"}>
-                                {v.t?.fMsg}{" "}
-                                <span style={{ fontWeight: "500", color: "#4F5E57" }}>
-                                  {v.t?.optional}
-                                </span>
-                              </label>
-                              {" "}
-                              <textarea id={"vf-msg"} className={"inp"} rows={"3"} placeholder={v.t?.fMsgPh} defaultValue={v.vf?.msg} onInput={v.on?.msg} style={{ resize: "vertical" }}></textarea>
-                            </div>
-                            {" "}
-                            <div aria-hidden={"true"} style={{ position: "absolute", left: "-9999px", top: "0", width: "1px", height: "1px", overflow: "hidden" }}>
-                              <label htmlFor={"vf-web"}>
-                                {v.t?.hpLabel}
-                              </label>
-                              {" "}
-                              <input id={"vf-web"} type={"text"} name={"website"} tabIndex={"-1"} autoComplete={"off"} />
-                            </div>
-                            {" "}
-                            <div className={"fsp"}>
-                              <label className={v.vConsCls} htmlFor={"vf-consent"}>
-                                <input id={"vf-consent"} type={"checkbox"} defaultChecked={v.vf?.consent} onChange={v.on?.consent} aria-required={"true"} aria-invalid={v.vi?.consent} aria-describedby={"vf-consent-e"} />
-                                {" "}
-                                <span>
-                                  {v.t?.fConsentA}
-                                  <PLink to="WebPrivacy" className={"lnk"}>
-                                    {v.t?.fConsentLink}
-                                  </PLink>
-                                  {v.t?.fConsentB}{" "}
-                                  <span className={"req"} aria-hidden={"true"}>
-                                    {"*"}
-                                  </span>
-                                </span>
-                              </label>
-                              {" "}
-                              {(v.ve?.consent) ? (
-                                <>
-                                  <p className={"errt"} id={"vf-consent-e"}>
-                                    {v.ve?.consent}
-                                  </p>
-                                </>
-                              ) : null}
-                            </div>
-                            {" "}
-                            <div className={"fsp"}>
-                              <button type={"submit"} className={"btn btn-a sbm"}>
-                                {v.t?.fSubmit}
-                              </button>
-                              {" "}
-                              {(v.vHasErr) ? (
-                                <>
-                                  <p className={"errt"}>
-                                    {v.t?.fNearSubmit}
-                                  </p>
-                                </>
-                              ) : null}
-                              {" "}
-                              <p className={"hand"}>
-                                <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                                  <path d={"M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z"}></path>
-                                </svg>
-                                <span>
-                                  {v.t?.fHand}
-                                </span>
-                              </p>
-                            </div>
-                          </div>
-                        </form>
-                      </>
-                    ) : null}
-                    {" "}
-                    {(v.vSent) ? (
-                      <>
-                        <div role={"status"}>
-                          <span className={"okic"}>
-                            <svg width={"28"} height={"28"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                              <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
-                            </svg>
+                <div className={"vpair"}>
+                  <figure>
+                    <div className={"phone"} role={"img"} aria-label={v.t?.peAlt}>
+                      <div className={"scrn"}>
+                        <div className={"sk-in"}>
+                          <span className={"d"} style={{ display: "block", fontSize: "17px", fontWeight: "720" }}>
+                            {v.t?.peTitle}
                           </span>
                           {" "}
-                          <h3 className={"h3 d"} style={{ marginTop: "18px", fontSize: "26px", fontWeight: "720" }}>
-                            {v.t?.okTitle}
-                          </h3>
-                          {" "}
-                          <p className={"tx"} style={{ fontSize: "16px" }}>
-                            {v.t?.okBody}
-                          </p>
-                          {" "}
-                          <div className={"refbox"}>
-                            <span style={{ fontSize: "14px", color: "#4F5E57" }}>
-                              {v.t?.okRefL}
-                            </span>
-                            {" "}
-                            <span className={"m"} style={{ fontSize: "20px", fontWeight: "500", letterSpacing: ".04em" }}>
-                              {v.t?.okRef}
-                            </span>
-                          </div>
-                          {" "}
-                          <p className={"tx"}>
-                            {v.t?.okSmsA}
-                            <strong style={{ color: "#10261F" }}>
-                              {v.vPhoneShown}
-                            </strong>
-                            {v.t?.okSmsB}
-                          </p>
-                          {" "}
-                          <p className={"eb"} style={{ margin: "26px 0 0" }}>
-                            {v.t?.okNextT}
-                          </p>
-                          {" "}
-                          <ol className={"oknext"}>
-                            {(v.okNext || []).map((_s, i0) => (
+                          <span className={"sk-w"} style={{ padding: "4px 10px" }}>
+                            {(v.t?.peRows || []).map((_f, i0) => (
                               <React.Fragment key={i0}>
-                                <li>
-                                  <span className={"m num"} style={{ width: "28px", height: "28px", borderRadius: "9px", fontSize: "11px" }}>
-                                    {_s?.n}
+                                <span style={{ display: "block", padding: "7px 0", borderTop: "1px solid #EEF1EB" }}>
+                                  <span className={"sk-k"}>
+                                    {_f?.k}
                                   </span>
-                                  <span>
-                                    {_s?.body}
+                                  <span className={"sk-v"} style={{ overflowWrap: "anywhere" }}>
+                                    {_f?.v}
                                   </span>
-                                </li>
+                                </span>
                               </React.Fragment>
                             ))}
-                          </ol>
+                          </span>
                           {" "}
-                          <div className={"row row-ph"} style={{ marginTop: "26px" }}>
-                            <PLink to="VetSignUp" className={"btn btn-p"}>
-                              {v.t?.okApp}
-                            </PLink>
+                          <span className={"sk-btn"}>
+                            {v.t?.peSave}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    {" "}
+                    <figcaption>
+                      {v.t?.prCapEdit}
+                    </figcaption>
+                  </figure>
+                  {" "}
+                  <figure>
+                    <div className={"phone"} role={"img"} aria-label={v.t?.puAlt}>
+                      <div className={"scrn"}>
+                        <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "100%", height: "120px", objectFit: "cover", display: "block" }} />
+                        {" "}
+                        <div style={{ padding: "10px 12px 0", display: "flex", flexDirection: "column", gap: "7px" }}>
+                          <span>
+                            <span className={"d"} style={{ display: "block", fontSize: "16px", fontWeight: "720", lineHeight: "1.25" }}>
+                              {v.t?.vetName}
+                            </span>
+                            <span className={"sk-k"}>
+                              {v.t?.vetMeta}
+                            </span>
+                          </span>
+                          {" "}
+                          <span style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
+                            <span className={"st st-done"}>
+                              {v.t?.bvcBadge}
+                            </span>
+                            <span style={{ fontSize: "11px", fontWeight: "650" }}>
+                              {v.t?.vetRating}
+                            </span>
+                          </span>
+                          {" "}
+                          <span className={"map"} aria-hidden={"true"}>
+                            <i style={{ left: "0", right: "0", top: "38px", height: "6px" }}></i>
+                            <i style={{ top: "0", bottom: "0", left: "52px", width: "6px" }}></i>
+                            <i style={{ top: "0", bottom: "0", left: "140px", width: "4px" }}></i>
+                            <i style={{ left: "0", right: "0", top: "12px", height: "3px" }}></i>
                             {" "}
-                            <button type={"button"} className={"btn btn-o"} onClick={v.vReset}>
-                              {v.t?.okBack}
+                            <span style={{ position: "absolute", left: "84px", top: "18px", width: "22px", height: "22px", borderRadius: "11px 11px 11px 2px", transform: "rotate(-45deg)", background: "#10261F", boxShadow: "0 0 0 4px rgba(243,179,61,.6)" }}></span>
+                          </span>
+                          {" "}
+                          <span className={"sk-k"} style={{ fontWeight: "650", color: "#10261F" }}>
+                            {v.t?.puWhere}
+                          </span>
+                          {" "}
+                          <span className={"sk-w"} style={{ padding: "8px 10px" }}>
+                            <span style={{ display: "flex", justifyContent: "space-between", gap: "6px", fontSize: "11px" }}>
+                              <span>
+                                {v.t?.puChat}
+                              </span>
+                              <b>
+                                {v.t?.puChatFee}
+                              </b>
+                            </span>
+                            {" "}
+                            <span style={{ display: "flex", justifyContent: "space-between", gap: "6px", marginTop: "5px", fontSize: "11px" }}>
+                              <span>
+                                {v.t?.puVisit}
+                              </span>
+                              <b>
+                                {v.t?.puVisitFee}
+                              </b>
+                            </span>
+                          </span>
+                          {" "}
+                          <span className={"sk-btn"}>
+                            {v.t?.puBook}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    {" "}
+                    <figcaption>
+                      {v.t?.prCapPublic}
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+            {" "}
+            {" "}
+            <section aria-labelledby={"vd-title"} style={{ paddingBottom: "clamp(56px,7cqi,96px)" }}>
+              <div className={"wrap"}>
+                <div className={"try-b"} id={"try-vet"}>
+                  <div className={"try-g"}>
+                    <div style={{ minWidth: "0" }}>
+                      <p className={"eb"}>
+                        {v.t?.dmEb}
+                      </p>
+                      {" "}
+                      <h2 className={"h2"} id={"vd-title"}>
+                        {v.t?.dmTitle}{" "}
+                        <span style={{ color: "#F3B33D" }}>
+                          {v.t?.dmEm}
+                        </span>
+                      </h2>
+                      {" "}
+                      <p className={"lead"}>
+                        {v.t?.dmLead}
+                      </p>
+                      {" "}
+                      <div className={"tchips"} role={"group"} aria-label={v.t?.dmJump}>
+                        {(v.dmChips || []).map((_c, i0) => (
+                          <React.Fragment key={i0}>
+                            <button type={"button"} className={_c?.cls} aria-pressed={_c?.on} onClick={_c?.pick}>
+                              {_c?.label}
+                            </button>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                      {" "}
+                      <div className={"tprog"}>
+                        <span className={"tprog-s"}>
+                          {v.dmStepLabel}
+                        </span>
+                        {" "}
+                        <span className={"d tprog-t"}>
+                          {v.dm?.name}
+                        </span>
+                        {" "}
+                        <div className={"tpips"}>
+                          {(v.dmPips || []).map((_p, i0) => (
+                            <React.Fragment key={i0}>
+                              <button type={"button"} className={_p?.cls} aria-label={_p?.label} aria-current={_p?.cur} onClick={_p?.pick}></button>
+                            </React.Fragment>
+                          ))}
+                        </div>
+                      </div>
+                      {" "}
+                      <div className={"tacts"}>
+                        <button type={"button"} className={"btn btn-g btn-sm"} onClick={v.dmBack} disabled={v.dmBackOff}>
+                          {v.t?.dmBack}
+                        </button>
+                        {" "}
+                        <button type={"button"} className={"btn btn-a btn-sm"} onClick={v.dmNext} disabled={v.dmNextOff}>
+                          {v.t?.dmNext}
+                        </button>
+                        {" "}
+                        <button type={"button"} className={"btn btn-g btn-sm"} onClick={v.dmRestart}>
+                          {v.t?.dmRestart}
+                        </button>
+                      </div>
+                      {" "}
+                      <p style={{ margin: "20px 0 0", fontSize: "14px", color: "#A9BDB3" }}>
+                        {v.t?.dmNote}{" "}
+                        <PLink to="VetHome" className={"lnk"} style={{ color: "#F1F4EE" }}>
+                          {v.t?.dmFull}
+                        </PLink>
+                      </p>
+                    </div>
+                    {" "}
+                    <div className={"try-st"}>
+                      <div className={"phone"} role={"img"} aria-label={v.dmAlt}>
+                        <div className={"scrn"}>
+                          <div className={"sk-in"}>
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                              <span className={"d"} style={{ fontSize: "15px", fontWeight: "720" }}>
+                                {"Pawly "}
+                                <span style={{ color: "#2F5A47" }}>
+                                  {"Vet"}
+                                </span>
+                              </span>
+                              {" "}
+                              <img src={"/photos/vet-farhana.jpg"} alt={""} style={{ width: "28px", height: "28px", borderRadius: "14px", objectFit: "cover", display: "block" }} />
+                            </div>
+                            {" "}
+                            <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#4F5E57" }}>
+                              {v.dm?.eb}
+                            </span>
+                            {" "}
+                            <span className={"d"} style={{ display: "block", fontSize: "19px", fontWeight: "720", lineHeight: "1.2" }}>
+                              {v.dm?.title}
+                            </span>
+                            {" "}
+                            <span style={{ display: "block", borderRadius: "18px", background: "#10261F", color: "#F1F4EE", padding: "12px" }}>
+                              <span className={"m"} style={{ display: "block", fontSize: "10.5px", color: "#F3B33D" }}>
+                                {v.dm?.k}
+                              </span>
+                              {" "}
+                              <span className={"d"} style={{ display: "block", marginTop: "6px", fontSize: "20px", fontWeight: "720", lineHeight: "1.2" }}>
+                                {v.dm?.v}
+                              </span>
+                              {" "}
+                              <span style={{ display: "block", marginTop: "2px", fontSize: "11px", lineHeight: "1.4", color: "#C9D6CF" }}>
+                                {v.dm?.sub}
+                              </span>
+                              {" "}
+                              <span style={{ display: "inline-flex", marginTop: "9px", padding: "3px 9px", borderRadius: "10px", background: "#FBE7BC", color: "#10261F", fontSize: "11px", fontWeight: "700" }}>
+                                {v.dm?.pill}
+                              </span>
+                            </span>
+                            {" "}
+                            <span className={"sk-w"}>
+                              {(v.dm?.rows || []).map((_r, i0) => (
+                                <React.Fragment key={i0}>
+                                  <span className={"sk-r"} style={{ margin: "0", padding: "8px 0", borderTop: "1px solid #EEF1EB" }}>
+                                    <span className={"m"} style={{ minWidth: "52px" }}>
+                                      {_r?.a}
+                                    </span>
+                                    <span className={"gr"}>
+                                      {_r?.b}
+                                    </span>
+                                    <span className={_r?.cls}>
+                                      {_r?.st}
+                                    </span>
+                                  </span>
+                                </React.Fragment>
+                              ))}
+                            </span>
+                            {" "}
+                            <button type={"button"} className={"sk-btn"} onClick={v.dmNext} style={{ width: "100%" }}>
+                              {v.dm?.cta}
                             </button>
                           </div>
+                          {" "}
+                          <div className={"vdock"}>
+                            {(v.dmDock || []).map((_d, i0) => (
+                              <React.Fragment key={i0}>
+                                <span className={_d?.cls}>
+                                  <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                    <path d={_d?.p}></path>
+                                  </svg>
+                                </span>
+                              </React.Fragment>
+                            ))}
+                          </div>
                         </div>
-                      </>
-                    ) : null}
-                  </div>
-                </div>
-                {" "}
-                <div className={"fs-v"}>
-                  <div className={"vcard"}>
-                    <h3 className={"h3"}>
-                      {v.t?.verTitle}
-                    </h3>
-                    {" "}
-                    <p className={"tx"} style={{ color: "#C9D6CF" }}>
-                      {v.t?.verBody}
-                    </p>
-                    {" "}
-                    <div className={"row row-ph"} style={{ marginTop: "18px", gap: "10px" }}>
-                      <PLink to="VetSignUp" className={"btn btn-a wr"}>
-                        {v.t?.verApp}
-                      </PLink>
-                      {" "}
-                      <PLink to="VetWebOverview" className={"btn btn-g wr"}>
-                        {v.t?.verWeb}
-                      </PLink>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1629,96 +2299,530 @@ class WebVetsScreen extends React.Component {
             </section>
             {" "}
             {" "}
-            <section className={"sec alt"} aria-labelledby={"vq-title"}>
-              <div className={"wrap faqg"}>
+            <section className={"sec alt"} aria-labelledby={"vcl-title"}>
+              <div className={"wrap split"}>
                 <div>
                   <p className={"eb"}>
-                    {v.t?.faqEb}
+                    {v.t?.clEb}
                   </p>
                   {" "}
-                  <h2 className={"h2"} id={"vq-title"}>
-                    {v.t?.faqTitle}
+                  <h2 className={"h2"} id={"vcl-title"}>
+                    {v.t?.clTitle}
                   </h2>
                   {" "}
                   <p className={"lead"}>
-                    {v.t?.faqLead}
+                    {v.t?.clLead}
                   </p>
                   {" "}
-                  <div className={"row row-ph"} style={{ marginTop: "24px" }}>
-                    <PLink to="WebHelp" className={"btn btn-o"}>
-                      {v.t?.faqMore}
-                    </PLink>
+                  <p className={"m"} style={{ margin: "26px 0 0", fontSize: "12px", letterSpacing: ".08em", textTransform: "uppercase", color: "#4F5E57" }}>
+                    {v.t?.clPlansT}
+                  </p>
+                  {" "}
+                  <div className={"plch"} style={{ marginTop: "10px" }}>
+                    <span>
+                      {"Independent Vet"}
+                    </span>
+                    <span>
+                      {"Clinic Basic"}
+                    </span>
+                    <span>
+                      {"Clinic Pro"}
+                    </span>
                   </div>
+                  {" "}
+                  <p style={{ margin: "12px 0 0", fontSize: "14px", lineHeight: "1.55", color: "#4F5E57" }}>
+                    {v.t?.clPrice}{" "}
+                    <PLink to="WebPricing" className={"lnk"} style={{ color: "#10261F" }}>
+                      {v.t?.clCompare}
+                    </PLink>
+                  </p>
                 </div>
                 {" "}
-                <div>
-                  {(v.faq || []).map((_f, i0) => (
-                    <React.Fragment key={i0}>
-                      <div className={"qi"}>
-                        <h3 style={{ margin: "0", fontSize: "inherit", fontWeight: "inherit" }}>
-                          <button type={"button"} className={"qa"} id={_f?.id} aria-expanded={_f?.exp} aria-controls={_f?.aid} onClick={_f?.toggle}>
-                            <span>
-                              {_f?.q}
-                            </span>
-                            {" "}
-                            <span className={"qx"}>
-                              {(_f?.open) ? (
-                                <>
-                                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                                    <path d={"M5 12h14"}></path>
-                                  </svg>
-                                </>
-                              ) : null}
-                              {" "}
-                              {(_f?.closed) ? (
-                                <>
-                                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
-                                    <path d={"M12 5v14M5 12h14"}></path>
-                                  </svg>
-                                </>
-                              ) : null}
-                            </span>
-                          </button>
-                        </h3>
-                        {" "}
-                        {(_f?.open) ? (
-                          <>
-                            <div id={_f?.aid} role={"region"} aria-labelledby={_f?.id}>
-                              <p className={"tx qp"}>
-                                {_f?.a}
-                              </p>
-                            </div>
-                          </>
-                        ) : null}
-                      </div>
-                    </React.Fragment>
-                  ))}
+                <div className={"cd clc"}>
+                  <ul className={"ticks"} style={{ margin: "0" }}>
+                    {(v.t?.clPoints || []).map((_f, i0) => (
+                      <React.Fragment key={i0}>
+                        <li>
+                          <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                          </svg>
+                          <span>
+                            {_f}
+                          </span>
+                        </li>
+                      </React.Fragment>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </section>
             {" "}
             {" "}
-            <section className={"cta-s"}>
+            <section className={"sec"} id={"join"} aria-labelledby={"vf-title"}>
               <div className={"wrap"}>
-                <div style={{ borderRadius: "32px", background: "#10261F", color: "#F1F4EE", padding: "clamp(32px,5cqi,64px)", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "center", justifyContent: "space-between" }}>
-                  <div style={{ flex: "1 1 420px", minWidth: "0" }}>
-                    <h2 className={"h2"}>
-                      {v.t?.ctaTitle}
-                    </h2>
+                <div className={"cta-b"}>
+                  <div className={"fsplit"}>
+                    <div className={"fs-i"}>
+                      <p className={"eb"}>
+                        {v.t?.formEb}
+                      </p>
+                      {" "}
+                      <h2 className={"h2"} id={"vf-title"}>
+                        {v.t?.formTitle}{" "}
+                        <span className={"cta-u"}>
+                          {v.t?.formTitleEm}
+                        </span>
+                      </h2>
+                      {" "}
+                      <p className={"lead"}>
+                        {v.t?.formLead}
+                      </p>
+                      {" "}
+                      <ul className={"ticks"} style={{ marginTop: "22px" }}>
+                        {(v.t?.formPts || []).map((_f, i0) => (
+                          <React.Fragment key={i0}>
+                            <li>
+                              <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                              </svg>
+                              <span>
+                                {_f}
+                              </span>
+                            </li>
+                          </React.Fragment>
+                        ))}
+                      </ul>
+                    </div>
                     {" "}
-                    <p className={"lead"} style={{ color: "#C9D6CF" }}>
-                      {v.t?.ctaLead}
-                    </p>
-                  </div>
-                  {" "}
-                  <div className={"row row-ph"} style={{ flex: "0 1 auto" }}>
-                    <a className={"btn btn-a"} href={"#join"}>
-                      {v.t?.heroApply}
-                    </a>
+                    <div className={"fs-f"}>
+                      <div className={"cd frm"}>
+                        {(v.vFormOn) ? (
+                          <>
+                            <form onSubmit={v.vSubmit} noValidate={true} aria-labelledby={"vf-title"}>
+                              {(v.vHasErr) ? (
+                                <>
+                                  <div className={"esum"} role={"alert"}>
+                                    <p style={{ margin: "0", fontSize: "15px", fontWeight: "650" }}>
+                                      {v.t?.fSumTitle}
+                                    </p>
+                                    {" "}
+                                    <ul>
+                                      {(v.vSum || []).map((_e, i0) => (
+                                        <React.Fragment key={i0}>
+                                          <li>
+                                            {_e}
+                                          </li>
+                                        </React.Fragment>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                </>
+                              ) : null}
+                              {" "}
+                              <p className={"hint"} style={{ margin: "0 0 18px" }}>
+                                {v.t?.fReq}
+                              </p>
+                              {" "}
+                              <div className={"fg"}>
+                                <div className={"fsp"}>
+                                  <label className={"lbl"} htmlFor={"vf-name"}>
+                                    {v.t?.fName}{" "}
+                                    <span className={"req"} aria-hidden={"true"}>
+                                      {"*"}
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  <input id={"vf-name"} className={v.vc?.name} type={"text"} autoComplete={"name"} defaultValue={v.vf?.name} onInput={v.on?.name} aria-required={"true"} aria-invalid={v.vi?.name} aria-describedby={"vf-name-e"} />
+                                  {" "}
+                                  {(v.ve?.name) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-name-e"}>
+                                        {v.ve?.name}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div className={"fsp"}>
+                                  <p className={"lbl"} id={"vf-role-l"}>
+                                    {v.t?.fRole}{" "}
+                                    <span className={"req"} aria-hidden={"true"}>
+                                      {"*"}
+                                    </span>
+                                  </p>
+                                  {" "}
+                                  <div className={"row"} role={"group"} aria-labelledby={"vf-role-l"} aria-describedby={"vf-role-e"} style={{ gap: "8px" }}>
+                                    {(v.vRoles || []).map((_r, i0) => (
+                                      <React.Fragment key={i0}>
+                                        <button type={"button"} className={_r?.cls} aria-pressed={_r?.on} onClick={_r?.pick}>
+                                          {_r?.label}
+                                        </button>
+                                      </React.Fragment>
+                                    ))}
+                                  </div>
+                                  {" "}
+                                  {(v.ve?.role) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-role-e"}>
+                                        {v.ve?.role}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div>
+                                  <label className={"lbl"} htmlFor={"vf-clinic"}>
+                                    {v.t?.fClinic}
+                                    {(v.vClinicReq) ? (
+                                      <>
+                                        {" "}
+                                        <span className={"req"} aria-hidden={"true"}>
+                                          {"*"}
+                                        </span>
+                                      </>
+                                    ) : null}
+                                  </label>
+                                  {" "}
+                                  <input id={"vf-clinic"} className={v.vc?.clinic} type={"text"} autoComplete={"organization"} defaultValue={v.vf?.clinic} onInput={v.on?.clinic} aria-required={v.vClinicReqS} aria-invalid={v.vi?.clinic} aria-describedby={"vf-clinic-h vf-clinic-e"} />
+                                  {" "}
+                                  <p className={"hint"} id={"vf-clinic-h"}>
+                                    {v.t?.fClinicHint}
+                                  </p>
+                                  {" "}
+                                  {(v.ve?.clinic) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-clinic-e"}>
+                                        {v.ve?.clinic}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div>
+                                  <label className={"lbl"} htmlFor={"vf-bvc"}>
+                                    {v.t?.fBvc}
+                                    {(v.vBvcReq) ? (
+                                      <>
+                                        {" "}
+                                        <span className={"req"} aria-hidden={"true"}>
+                                          {"*"}
+                                        </span>
+                                      </>
+                                    ) : null}
+                                  </label>
+                                  {" "}
+                                  <input id={"vf-bvc"} className={v.vc?.bvc} type={"text"} autoComplete={"off"} placeholder={v.t?.fBvcPh} defaultValue={v.vf?.bvc} onInput={v.on?.bvc} aria-required={v.vBvcReqS} aria-invalid={v.vi?.bvc} aria-describedby={"vf-bvc-h vf-bvc-e"} />
+                                  {" "}
+                                  <p className={"hint"} id={"vf-bvc-h"}>
+                                    {v.t?.fBvcHint}
+                                  </p>
+                                  {" "}
+                                  {(v.ve?.bvc) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-bvc-e"}>
+                                        {v.ve?.bvc}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div>
+                                  <label className={"lbl"} htmlFor={"vf-phone"}>
+                                    {v.t?.fPhone}{" "}
+                                    <span className={"req"} aria-hidden={"true"}>
+                                      {"*"}
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  <div style={{ display: "flex", gap: "8px" }}>
+                                    <span className={"pre"} id={"vf-phone-p"}>
+                                      {"+880"}
+                                    </span>
+                                    {" "}
+                                    <input id={"vf-phone"} className={v.vc?.phone} type={"tel"} inputMode={"numeric"} autoComplete={"tel-national"} placeholder={v.t?.fPhonePh} defaultValue={v.vf?.phone} onInput={v.on?.phone} aria-required={"true"} aria-invalid={v.vi?.phone} aria-describedby={"vf-phone-p vf-phone-h vf-phone-e"} style={{ flex: "1", minWidth: "0" }} />
+                                  </div>
+                                  {" "}
+                                  <p className={"hint"} id={"vf-phone-h"}>
+                                    {v.t?.fPhoneHint}
+                                  </p>
+                                  {" "}
+                                  {(v.ve?.phone) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-phone-e"}>
+                                        {v.ve?.phone}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div>
+                                  <label className={"lbl"} htmlFor={"vf-email"}>
+                                    {v.t?.fEmail}{" "}
+                                    <span className={"req"} aria-hidden={"true"}>
+                                      {"*"}
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  <input id={"vf-email"} className={v.vc?.email} type={"email"} inputMode={"email"} autoComplete={"email"} placeholder={v.t?.fEmailPh} defaultValue={v.vf?.email} onInput={v.on?.email} aria-required={"true"} aria-invalid={v.vi?.email} aria-describedby={"vf-email-e"} />
+                                  {" "}
+                                  {(v.ve?.email) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-email-e"}>
+                                        {v.ve?.email}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div>
+                                  <label className={"lbl"} htmlFor={"vf-area"}>
+                                    {v.t?.fArea}{" "}
+                                    <span className={"req"} aria-hidden={"true"}>
+                                      {"*"}
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  <select id={"vf-area"} className={v.vc?.area} defaultValue={v.vf?.area} onChange={v.on?.area} aria-required={"true"} aria-invalid={v.vi?.area} aria-describedby={"vf-area-e"}>
+                                    <option value={""}>
+                                      {v.t?.areaChoose}
+                                    </option>
+                                    <option value={"dhanmondi"}>
+                                      {v.areaL?.dhanmondi}
+                                    </option>
+                                    <option value={"gulshan"}>
+                                      {v.areaL?.gulshan}
+                                    </option>
+                                    <option value={"banani"}>
+                                      {v.areaL?.banani}
+                                    </option>
+                                    <option value={"uttara"}>
+                                      {v.areaL?.uttara}
+                                    </option>
+                                    <option value={"mirpur"}>
+                                      {v.areaL?.mirpur}
+                                    </option>
+                                    <option value={"mohammadpur"}>
+                                      {v.areaL?.mohammadpur}
+                                    </option>
+                                    <option value={"bashundhara"}>
+                                      {v.areaL?.bashundhara}
+                                    </option>
+                                    <option value={"old_dhaka"}>
+                                      {v.areaL?.old_dhaka}
+                                    </option>
+                                    <option value={"dhaka_other"}>
+                                      {v.areaL?.dhaka_other}
+                                    </option>
+                                    <option value={"outside"}>
+                                      {v.areaL?.outside}
+                                    </option>
+                                  </select>
+                                  {" "}
+                                  {(v.ve?.area) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-area-e"}>
+                                        {v.ve?.area}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div>
+                                  <label className={"lbl"} htmlFor={"vf-vets"}>
+                                    {v.t?.fVets}{" "}
+                                    <span className={"req"} aria-hidden={"true"}>
+                                      {"*"}
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  <select id={"vf-vets"} className={v.vc?.vets} defaultValue={v.vf?.vets} onChange={v.on?.vets} aria-required={"true"} aria-invalid={v.vi?.vets} aria-describedby={"vf-vets-e"}>
+                                    <option value={""}>
+                                      {v.t?.vetsChoose}
+                                    </option>
+                                    <option value={"v1"}>
+                                      {v.vetsL?.v1}
+                                    </option>
+                                    <option value={"v2_3"}>
+                                      {v.vetsL?.v2_3}
+                                    </option>
+                                    <option value={"v4_10"}>
+                                      {v.vetsL?.v4_10}
+                                    </option>
+                                    <option value={"v10_plus"}>
+                                      {v.vetsL?.v10_plus}
+                                    </option>
+                                  </select>
+                                  {" "}
+                                  {(v.ve?.vets) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-vets-e"}>
+                                        {v.ve?.vets}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div className={"fsp"}>
+                                  <label className={"lbl"} htmlFor={"vf-msg"}>
+                                    {v.t?.fMsg}{" "}
+                                    <span style={{ fontWeight: "500", color: "#4F5E57" }}>
+                                      {v.t?.optional}
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  <textarea id={"vf-msg"} className={"inp"} rows={"3"} placeholder={v.t?.fMsgPh} defaultValue={v.vf?.msg} onInput={v.on?.msg} style={{ resize: "vertical" }}></textarea>
+                                </div>
+                                {" "}
+                                <div aria-hidden={"true"} style={{ position: "absolute", left: "-9999px", top: "0", width: "1px", height: "1px", overflow: "hidden" }}>
+                                  <label htmlFor={"vf-web"}>
+                                    {v.t?.hpLabel}
+                                  </label>
+                                  {" "}
+                                  <input id={"vf-web"} type={"text"} name={"website"} tabIndex={"-1"} autoComplete={"off"} />
+                                </div>
+                                {" "}
+                                <div className={"fsp"}>
+                                  <label className={v.vConsCls} htmlFor={"vf-consent"}>
+                                    <input id={"vf-consent"} type={"checkbox"} defaultChecked={v.vf?.consent} onChange={v.on?.consent} aria-required={"true"} aria-invalid={v.vi?.consent} aria-describedby={"vf-consent-e"} />
+                                    {" "}
+                                    <span>
+                                      {v.t?.fConsentA}
+                                      <PLink to="WebPrivacy" className={"lnk"}>
+                                        {v.t?.fConsentLink}
+                                      </PLink>
+                                      {v.t?.fConsentB}{" "}
+                                      <span className={"req"} aria-hidden={"true"}>
+                                        {"*"}
+                                      </span>
+                                    </span>
+                                  </label>
+                                  {" "}
+                                  {(v.ve?.consent) ? (
+                                    <>
+                                      <p className={"errt"} id={"vf-consent-e"}>
+                                        {v.ve?.consent}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                </div>
+                                {" "}
+                                <div className={"fsp"}>
+                                  <button type={"submit"} className={"btn btn-p sbm"}>
+                                    {v.t?.fSubmit}
+                                  </button>
+                                  {" "}
+                                  {(v.vHasErr) ? (
+                                    <>
+                                      <p className={"errt"}>
+                                        {v.t?.fNearSubmit}
+                                      </p>
+                                    </>
+                                  ) : null}
+                                  {" "}
+                                  <p className={"hand"}>
+                                    <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                      <path d={"M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6l7-3z"}></path>
+                                    </svg>
+                                    <span>
+                                      {v.t?.fHand}
+                                    </span>
+                                  </p>
+                                </div>
+                              </div>
+                            </form>
+                          </>
+                        ) : null}
+                        {" "}
+                        {(v.vSent) ? (
+                          <>
+                            <div role={"status"}>
+                              <span className={"okic"}>
+                                <svg width={"28"} height={"28"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                                  <path d={"M5 12.5l4.5 4.5L19 7.5"}></path>
+                                </svg>
+                              </span>
+                              {" "}
+                              <h3 className={"h3 d"} style={{ marginTop: "18px", fontSize: "26px", fontWeight: "720" }}>
+                                {v.t?.okTitle}
+                              </h3>
+                              {" "}
+                              <p className={"tx"} style={{ fontSize: "16px" }}>
+                                {v.t?.okBody}
+                              </p>
+                              {" "}
+                              <div className={"refbox"}>
+                                <span style={{ fontSize: "14px", color: "#4F5E57" }}>
+                                  {v.t?.okRefL}
+                                </span>
+                                {" "}
+                                <span className={"m"} style={{ fontSize: "20px", fontWeight: "500", letterSpacing: ".04em" }}>
+                                  {v.t?.okRef}
+                                </span>
+                              </div>
+                              {" "}
+                              <p className={"tx"}>
+                                {v.t?.okSmsA}
+                                <strong style={{ color: "#10261F" }}>
+                                  {v.vPhoneShown}
+                                </strong>
+                                {v.t?.okSmsB}
+                              </p>
+                              {" "}
+                              <p className={"eb"} style={{ margin: "26px 0 0" }}>
+                                {v.t?.okNextT}
+                              </p>
+                              {" "}
+                              <ol className={"oknext"}>
+                                {(v.okNext || []).map((_s, i0) => (
+                                  <React.Fragment key={i0}>
+                                    <li>
+                                      <span className={"m num"} style={{ width: "28px", height: "28px", borderRadius: "9px", fontSize: "11px" }}>
+                                        {_s?.n}
+                                      </span>
+                                      <span>
+                                        {_s?.body}
+                                      </span>
+                                    </li>
+                                  </React.Fragment>
+                                ))}
+                              </ol>
+                              {" "}
+                              <div className={"row row-ph"} style={{ marginTop: "26px" }}>
+                                <PLink to="VetSignUp" className={"btn btn-p"}>
+                                  {v.t?.okApp}
+                                </PLink>
+                                {" "}
+                                <button type={"button"} className={"btn btn-o"} onClick={v.vReset}>
+                                  {v.t?.okBack}
+                                </button>
+                              </div>
+                            </div>
+                          </>
+                        ) : null}
+                      </div>
+                    </div>
                     {" "}
-                    <PLink to="VetSignUp" className={"btn btn-g"}>
-                      {v.t?.verApp}
-                    </PLink>
+                    <div className={"fs-v"}>
+                      <div className={"vcard"}>
+                        <h3 className={"h3"}>
+                          {v.t?.verTitle}
+                        </h3>
+                        {" "}
+                        <p className={"tx"} style={{ color: "#C9D6CF" }}>
+                          {v.t?.verBody}
+                        </p>
+                        {" "}
+                        <div className={"row row-ph"} style={{ marginTop: "18px", gap: "10px" }}>
+                          <PLink to="VetSignUp" className={"btn btn-a wr"}>
+                            {v.t?.verApp}
+                          </PLink>
+                          {" "}
+                          <PLink to="VetWebOverview" className={"btn btn-g wr"}>
+                            {v.t?.verWeb}
+                          </PLink>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1726,144 +2830,188 @@ class WebVetsScreen extends React.Component {
           </main>
           {" "}
           {" "}
-          <footer style={{ background: "#0B1A15", color: "#F1F4EE" }}>
-            <div className={"wrap"} style={{ paddingTop: "64px", paddingBottom: "32px" }}>
-              <div className={"ft-top"} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,2.2fr)", gap: "48px" }}>
-                <div>
-                  <img src={"/brand/pawly-logo-dark.svg"} alt={"Pawly"} style={{ height: "30px", width: "auto", display: "block" }} />
+          <footer className={"ftr"}>
+            <div className={"wrap"}>
+              <div className={"ftr-grid"}>
+                <div className={"ftr-brand"}>
+                  <PLink to="WebHome" aria-label={v.t?.homeLabel} style={{ display: "flex" }}>
+                    <img src={"/brand/pawly-logo.svg"} alt={"Pawly"} style={{ height: "34px", width: "auto", display: "block" }} />
+                  </PLink>
                   {" "}
-                  <p style={{ margin: "16px 0 0", fontSize: "15px", lineHeight: "1.6", color: "#C9D6CF", maxWidth: "320px" }}>
+                  <p className={"ftr-tag"}>
                     {v.t?.ftTagline}
                   </p>
                   {" "}
-                  <div className={"row"} style={{ marginTop: "20px", gap: "8px" }}>
-                    <a href={"https://facebook.com"} aria-label={"Facebook"} style={{ width: "44px", height: "44px", borderRadius: "22px", background: "#1D3B30", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"currentColor"} aria-hidden={"true"}>
-                        <path d={"M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.6v1.9H7.5v3.3H10V22h4V11.8h2.8l.5-3.3H14z"}></path>
+                  <div className={"pets-row"} aria-hidden={"true"}>
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M11.25 16.25h1.5L12 17z"}></path>
+                        <path d={"M16 14v.5"}></path>
+                        <path d={"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"}></path>
+                        <path d={"M8 14v.5"}></path>
+                        <path d={"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"}></path>
                       </svg>
-                    </a>
+                    </span>
                     {" "}
-                    <a href={"https://instagram.com"} aria-label={"Instagram"} style={{ width: "44px", height: "44px", borderRadius: "22px", background: "#1D3B30", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.9"} aria-hidden={"true"}>
-                        <rect x={"3.5"} y={"3.5"} width={"17"} height={"17"} rx={"5"}></rect>
-                        <circle cx={"12"} cy={"12"} r={"4"}></circle>
-                        <circle cx={"17.2"} cy={"6.8"} r={"1"} fill={"currentColor"} stroke={"none"}></circle>
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"}></path>
+                        <path d={"M8 14v.5"}></path>
+                        <path d={"M16 14v.5"}></path>
+                        <path d={"M11.25 16.25h1.5L12 17l-.75-.75Z"}></path>
                       </svg>
-                    </a>
+                    </span>
                     {" "}
-                    <a href={"https://youtube.com"} aria-label={"YouTube"} style={{ width: "44px", height: "44px", borderRadius: "22px", background: "#1D3B30", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"19"} height={"19"} viewBox={"0 0 24 24"} fill={"currentColor"} aria-hidden={"true"}>
-                        <path d={"M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"}></path>
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M16 7h.01"}></path>
+                        <path d={"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"}></path>
+                        <path d={"m20 7 2 .5-2 .5"}></path>
+                        <path d={"M10 18v3"}></path>
+                        <path d={"M14 17.75V21"}></path>
+                        <path d={"M7 18a6 6 0 0 0 3.84-10.61"}></path>
                       </svg>
-                    </a>
+                    </span>
+                    {" "}
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M13 16a3 3 0 0 1 2.24 5"}></path>
+                        <path d={"M18 12h.01"}></path>
+                        <path d={"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"}></path>
+                        <path d={"M20 8.54V4a2 2 0 1 0-4 0v3"}></path>
+                        <path d={"M7.612 12.524a3 3 0 1 0-1.6 4.3"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"}></path>
+                        <path d={"M18 12v.5"}></path>
+                        <path d={"M16 17.93a9.77 9.77 0 0 1 0-11.86"}></path>
+                        <path d={"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"}></path>
+                        <path d={"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"}></path>
+                        <path d={"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"}></path>
+                      </svg>
+                    </span>
+                    {" "}
+                    <span>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.7"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+                        <path d={"m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z"}></path>
+                        <path d={"M4.82 7.9 8 10"}></path>
+                        <path d={"M15.18 7.9 12 10"}></path>
+                        <path d={"M16.93 10H20a2 2 0 0 1 0 4H2"}></path>
+                      </svg>
+                    </span>
                   </div>
                 </div>
                 {" "}
-                <div className={"ft-cols"} style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "24px" }}>
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftProduct}
-                    </p>
-                    {" "}
-                    <PLink to="WebFeatures" className={"fl"}>
-                      {v.t?.navFeatures}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebPets" className={"fl"}>
-                      {v.t?.ftPets}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebStories" className={"fl"}>
-                      {v.t?.navStories}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebAppScreens" className={"fl"}>
-                      {v.t?.ftScreens}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebPricing" className={"fl"}>
-                      {v.t?.navPricing}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebDownload" className={"fl"}>
-                      {v.t?.ftDownload}
-                    </PLink>
-                  </div>
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftProduct}
+                  </h2>
                   {" "}
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftPartners}
-                    </p>
-                    {" "}
-                    <PLink to="WebVets" className={"fl"}>
-                      {v.t?.navVetsLong}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebSellers" className={"fl"}>
-                      {v.t?.navSellers}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebVetDirectory" className={"fl"}>
-                      {v.t?.ftFindVet}
-                    </PLink>
-                    {" "}
-                    <PLink to="VetWebOverview" className={"fl"}>
-                      {v.t?.ftVetWeb}
-                    </PLink>
-                  </div>
+                  <PLink to="WebFeatures" className={"ftr-l"}>
+                    {v.t?.navFeatures}
+                  </PLink>
                   {" "}
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftCompany}
-                    </p>
-                    {" "}
-                    <PLink to="WebAbout" className={"fl"}>
-                      {v.t?.ftAbout}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebBlog" className={"fl"}>
-                      {v.t?.navBlog}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebHelp" className={"fl"}>
-                      {v.t?.ftHelp}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebContact" className={"fl"}>
-                      {v.t?.ftContact}
-                    </PLink>
-                  </div>
+                  <PLink to="WebPets" className={"ftr-l"}>
+                    {v.t?.ftPets}
+                  </PLink>
                   {" "}
-                  <div>
-                    <p className={"eb"} style={{ color: "#7F968B", marginBottom: "10px" }}>
-                      {v.t?.ftLegal}
-                    </p>
-                    {" "}
-                    <PLink to="WebPrivacy" className={"fl"}>
-                      {v.t?.ftPrivacy}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebTerms" className={"fl"}>
-                      {v.t?.ftTerms}
-                    </PLink>
-                    {" "}
-                    <PLink to="WebRefund" className={"fl"}>
-                      {v.t?.ftRefund}
-                    </PLink>
-                    {" "}
-                    <button type={"button"} className={"fl"} onClick={v.openCookie} style={{ textAlign: "left" }}>
-                      {v.t?.ftCookies}
-                    </button>
-                  </div>
+                  <PLink to="WebStories" className={"ftr-l"}>
+                    {v.t?.ftStories}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebAppScreens" className={"ftr-l"}>
+                    {v.t?.ftScreens}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebPricing" className={"ftr-l"}>
+                    {v.t?.navPricing}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebDownload" className={"ftr-l"}>
+                    {v.t?.getApp}
+                  </PLink>
+                </div>
+                {" "}
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftPartners}
+                  </h2>
+                  {" "}
+                  <PLink to="WebVets" className={"ftr-l"}>
+                    {v.t?.navVetsLong}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebSellers" className={"ftr-l"}>
+                    {v.t?.navSellers}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebVetDirectory" className={"ftr-l"}>
+                    {v.t?.ftFindVet}
+                  </PLink>
+                  {" "}
+                  <PLink to="VetWebOverview" className={"ftr-l"}>
+                    {v.t?.ftVetWeb}
+                  </PLink>
+                </div>
+                {" "}
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftCompany}
+                  </h2>
+                  {" "}
+                  <PLink to="WebAbout" className={"ftr-l"}>
+                    {v.t?.ftAbout}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebBlog" className={"ftr-l"}>
+                    {v.t?.navBlog}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebHelp" className={"ftr-l"}>
+                    {v.t?.ftHelp}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebContact" className={"ftr-l"}>
+                    {v.t?.ftContact}
+                  </PLink>
+                </div>
+                {" "}
+                <div>
+                  <h2 className={"ftr-h"}>
+                    {v.t?.ftLegal}
+                  </h2>
+                  {" "}
+                  <PLink to="WebPrivacy" className={"ftr-l"}>
+                    {v.t?.ftPrivacy}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebTerms" className={"ftr-l"}>
+                    {v.t?.ftTerms}
+                  </PLink>
+                  {" "}
+                  <PLink to="WebRefund" className={"ftr-l"}>
+                    {v.t?.ftRefund}
+                  </PLink>
+                  {" "}
+                  <button type={"button"} className={"ftr-l"} onClick={v.openCookie}>
+                    {v.t?.ftCookies}
+                  </button>
                 </div>
               </div>
               {" "}
-              <div style={{ marginTop: "48px", paddingTop: "24px", borderTop: "1px solid #1D3B30", display: "flex", flexWrap: "wrap", gap: "12px 24px", alignItems: "center", justifyContent: "space-between", fontSize: "13px", color: "#A9BDB3" }}>
+              <div className={"ftr-word"} aria-hidden={"true"}>
+                {"Pawly"}
+              </div>
+              {" "}
+              <div className={"ftr-bt"}>
                 <span>
                   {v.t?.ftCopy}
                 </span>
                 {" "}
-                <span style={{ maxWidth: "620px", lineHeight: "1.5" }}>
+                <span style={{ maxWidth: "640px" }}>
                   {v.t?.ftCare}
                 </span>
               </div>
@@ -1871,11 +3019,11 @@ class WebVetsScreen extends React.Component {
           </footer>
           {" "}
           {" "}
-          <div style={{ position: "sticky", bottom: "0", zIndex: "40", height: "0" }}>
+          <div className={"dock"}>
             {(v.showCookie) ? (
               <>
-                <div className={"ck"} role={"dialog"} aria-label={v.t?.ckTitle} style={{ position: "absolute", left: "20px", bottom: "20px", maxWidth: "440px", boxSizing: "border-box", background: "#FFFFFF", color: "#10261F", borderRadius: "20px", padding: "20px", boxShadow: "0 12px 40px rgba(16,38,31,.22),inset 0 0 0 1px #E3E8DF" }}>
-                  <p style={{ margin: "0", fontSize: "15px", fontWeight: "650" }}>
+                <div className={"ck"} role={"dialog"} aria-label={v.t?.ckTitle}>
+                  <p className={"d"} style={{ margin: "0", fontSize: "17px", fontWeight: "750", letterSpacing: "-.02em" }}>
                     {v.t?.ckTitle}
                   </p>
                   {" "}
@@ -1886,7 +3034,7 @@ class WebVetsScreen extends React.Component {
                   {(v.cookieMore) ? (
                     <>
                       <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "13.5px" }}>
-                        <span style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "10px 12px", borderRadius: "12px", background: "#F4F6F1" }}>
+                        <span style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "10px 14px", borderRadius: "14px", background: "#E8ECE4" }}>
                           <span>
                             {v.t?.ckEssential}
                           </span>
@@ -1895,7 +3043,7 @@ class WebVetsScreen extends React.Component {
                           </span>
                         </span>
                         {" "}
-                        <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "10px 12px", borderRadius: "12px", background: "#F4F6F1", cursor: "pointer" }}>
+                        <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "10px 14px", borderRadius: "14px", background: "#E8ECE4", cursor: "pointer" }}>
                           <span>
                             {v.t?.ckAnalytics}
                           </span>
@@ -1906,15 +3054,15 @@ class WebVetsScreen extends React.Component {
                   ) : null}
                   {" "}
                   <div className={"row"} style={{ marginTop: "14px", gap: "8px" }}>
-                    <button type={"button"} className={"btn btn-o"} onClick={v.cookieEssential} style={{ minHeight: "42px", flex: "1 1 140px", fontSize: "14px" }}>
+                    <button type={"button"} className={"btn btn-o btn-sm"} onClick={v.cookieEssential} style={{ flex: "1 1 140px" }}>
                       {v.t?.ckOnly}
                     </button>
                     {" "}
-                    <button type={"button"} className={"btn btn-p"} onClick={v.cookieAll} style={{ minHeight: "42px", flex: "1 1 140px", fontSize: "14px" }}>
+                    <button type={"button"} className={"btn btn-p btn-sm"} onClick={v.cookieAll} style={{ flex: "1 1 140px" }}>
                       {v.cookieAllLabel}
                     </button>
                     {" "}
-                    <button type={"button"} onClick={v.toggleCookieMore} style={{ minHeight: "42px", padding: "0 6px", fontSize: "13.5px", fontWeight: "600", textDecoration: "underline" }}>
+                    <button type={"button"} onClick={v.toggleCookieMore} style={{ minHeight: "42px", padding: "0 6px", fontSize: "13.5px", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px" }}>
                       {v.cookieMoreLabel}
                     </button>
                   </div>
@@ -1922,44 +3070,30 @@ class WebVetsScreen extends React.Component {
               </>
             ) : null}
             {" "}
-            {(v.chatClosed) ? (
-              <>
-                <button type={"button"} className={"fab"} onClick={v.openChat} aria-label={v.t?.chatOpen} style={{ position: "absolute", right: "24px", bottom: "24px", height: "56px", padding: "0 20px 0 16px", borderRadius: "28px", background: "#F3B33D", color: "#10261F", display: "flex", alignItems: "center", gap: "10px", fontSize: "15px", fontWeight: "650", boxShadow: "0 10px 30px rgba(16,38,31,.28)" }}>
-                  <svg width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                    <path d={"M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z"}></path>
-                    <path d={"M8.5 12h.01M12 12h.01M15.5 12h.01"}></path>
-                  </svg>
-                  {" "}
-                  <span>
-                    {v.t?.chatFab}
-                  </span>
-                </button>
-              </>
-            ) : null}
-            {" "}
             {(v.chatOpen) ? (
               <>
-                <div className={"chat-pn"} role={"dialog"} aria-label={v.t?.chatTitle} style={{ position: "absolute", right: "24px", bottom: "24px", width: "380px", boxSizing: "border-box", background: "#FFFFFF", color: "#10261F", borderRadius: "24px", overflow: "hidden", boxShadow: "0 20px 60px rgba(16,38,31,.3),inset 0 0 0 1px #E3E8DF", display: "flex", flexDirection: "column" }}>
-                  <div style={{ padding: "16px 16px 14px 18px", background: "#10261F", color: "#F1F4EE", display: "flex", alignItems: "center", gap: "12px" }}>
-                    <img src={"/brand/pawly-icon.svg"} alt={""} style={{ width: "36px", height: "36px", borderRadius: "10px", display: "block", flex: "none" }} />
+                <div className={"chat-pn"} role={"dialog"} aria-label={v.t?.chatTitle}>
+                  <div className={"chat-hd"}>
+                    <img className={"chat-av"} src={"/brand/pawly-icon.svg"} alt={""} />
                     {" "}
-                    <span style={{ flex: "1", minWidth: "0" }}>
-                      <span style={{ display: "block", fontSize: "15px", fontWeight: "650" }}>
+                    <span className={"chat-who"}>
+                      <span className={"d chat-tt"}>
                         {v.t?.chatTitle}
                       </span>
-                      <span style={{ display: "block", fontSize: "12.5px", color: "#A9BDB3" }}>
+                      <span className={"chat-st"}>
+                        <span className={"chat-dot"} aria-hidden={"true"}></span>
                         {v.t?.chatSub}
                       </span>
                     </span>
                     {" "}
-                    <button type={"button"} onClick={v.closeChat} aria-label={v.t?.chatClose} style={{ width: "40px", height: "40px", borderRadius: "20px", display: "flex", alignItems: "center", justifyContent: "center", background: "#1D3B30" }}>
-                      <svg width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
+                    <button type={"button"} className={"chat-x"} onClick={v.closeChat} aria-label={v.t?.chatClose}>
+                      <svg width={"17"} height={"17"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} aria-hidden={"true"}>
                         <path d={"M6 6l12 12M18 6L6 18"}></path>
                       </svg>
                     </button>
                   </div>
                   {" "}
-                  <div data-scroll={""} aria-live={"polite"} style={{ maxHeight: "340px", overflowY: "auto", padding: "16px", display: "flex", flexDirection: "column", gap: "10px", background: "#F4F6F1" }}>
+                  <div className={"chat-log"} data-scroll={""} aria-live={"polite"}>
                     {(v.chatMsgs || []).map((_msg, i0) => (
                       <React.Fragment key={i0}>
                         <div style={__css(_msg?.wrap)}>
@@ -1972,50 +3106,96 @@ class WebVetsScreen extends React.Component {
                     {" "}
                     {(v.chatVetLink) ? (
                       <>
-                        <PLink to="WebVets" style={{ alignSelf: "flex-start", fontSize: "14px", fontWeight: "650", textDecoration: "underline" }}>
-                          {v.t?.navVetsLong}{" →"}
+                        <PLink to="WebVets" className={"chat-lk"}>
+                          {v.t?.navVetsLong}
+                          <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14"}></path>
+                            <path d={"m12 5 7 7-7 7"}></path>
+                          </svg>
                         </PLink>
                       </>
                     ) : null}
                     {" "}
                     {(v.chatPersonLink) ? (
                       <>
-                        <PLink to="WebContact" style={{ alignSelf: "flex-start", fontSize: "14px", fontWeight: "650", textDecoration: "underline" }}>
-                          {v.t?.ftContact}{" →"}
+                        <PLink to="WebContact" className={"chat-lk"}>
+                          {v.t?.ftContact}
+                          <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                            <path d={"M5 12h14"}></path>
+                            <path d={"m12 5 7 7-7 7"}></path>
+                          </svg>
                         </PLink>
+                      </>
+                    ) : null}
+                    {" "}
+                    {(v.hasQuick) ? (
+                      <>
+                        <div className={"chat-chips"}>
+                          {(v.quick || []).map((_q, i0) => (
+                            <React.Fragment key={i0}>
+                              <button type={"button"} className={"chat-chip"} onClick={_q?.ask}>
+                                {_q?.label}
+                              </button>
+                            </React.Fragment>
+                          ))}
+                        </div>
                       </>
                     ) : null}
                   </div>
                   {" "}
-                  <div style={{ padding: "12px 16px 0", display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                    {(v.quick || []).map((_q, i0) => (
-                      <React.Fragment key={i0}>
-                        <button type={"button"} onClick={_q?.ask} style={{ minHeight: "36px", padding: "6px 12px", borderRadius: "18px", background: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px #C9D2C5", fontSize: "13px", fontWeight: "600", textAlign: "left" }}>
-                          {_q?.label}
-                        </button>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                  {" "}
-                  <div style={{ padding: "12px 16px 14px", display: "flex", gap: "8px", alignItems: "center" }}>
-                    <label style={{ flex: "1", minWidth: "0" }}>
+                  <div className={"chat-form"}>
+                    <label style={{ flex: "1", minWidth: "0", display: "flex" }}>
                       <span style={{ position: "absolute", left: "-9999px" }}>
                         {v.t?.chatInput}
                       </span>
-                      <input type={"text"} placeholder={v.t?.chatInput} style={{ width: "100%", boxSizing: "border-box", height: "44px", border: "0", outline: "0", borderRadius: "22px", background: "#F4F6F1", padding: "0 16px", fontSize: "14px" }} />
+                      <input className={"chat-in"} type={"text"} placeholder={v.t?.chatInput} />
                     </label>
                     {" "}
-                    <button type={"button"} aria-label={v.t?.chatSend} style={{ width: "44px", height: "44px", flex: "none", borderRadius: "22px", background: "#10261F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-                        <path d={"M4 12l16-8-6 16-2.5-6.5L4 12z"}></path>
+                    <button type={"button"} className={"chat-send"} aria-label={v.t?.chatSend}>
+                      <svg width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                        <path d={"m5 12 7-7 7 7"}></path>
+                        <path d={"M12 19V5"}></path>
                       </svg>
                     </button>
                   </div>
                   {" "}
-                  <p style={{ margin: "0", padding: "0 16px 14px", fontSize: "12px", lineHeight: "1.45", color: "#4F5E57" }}>
+                  <p className={"chat-note"}>
                     {v.t?.chatNote}
                   </p>
                 </div>
+              </>
+            ) : null}
+            {" "}
+            {(v.showFab) ? (
+              <>
+                <button type={"button"} className={v.fabCls} onClick={v.toggleChat} aria-expanded={v.chatOpen} aria-label={v.fabLabel}>
+                  {(v.chatClosed) ? (
+                    <>
+                      <span className={"fab-i"} aria-hidden={"true"}>
+                        <svg width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <path d={"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"}></path>
+                        </svg>
+                        {" "}
+                        <svg className={"fab-paw"} width={"11"} height={"11"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.6"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                          <circle cx={"11"} cy={"4"} r={"2"}></circle>
+                          <circle cx={"18"} cy={"8"} r={"2"}></circle>
+                          <circle cx={"20"} cy={"16"} r={"2"}></circle>
+                          <path d={"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"}></path>
+                        </svg>
+                      </span>
+                    </>
+                  ) : null}
+                  {" "}
+                  {(v.chatOpen) ? (
+                    <>
+                      <span className={"fab-i"} aria-hidden={"true"}>
+                        <svg width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.4"} strokeLinecap={"round"} aria-hidden={"true"}>
+                          <path d={"M6 6l12 12M18 6L6 18"}></path>
+                        </svg>
+                      </span>
+                    </>
+                  ) : null}
+                </button>
               </>
             ) : null}
           </div>
